@@ -3994,9 +3994,6 @@ InterpArrayItem* NiControllerSequence_InterpArrayItem_operator_assign(InterpArra
 namespace ns_NiPointer_BSAnimNote_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
 struct NiTexture
 {
     void** vtbl;
@@ -4018,9 +4015,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -4126,7 +4121,6 @@ void NiControllerSequence_IDTag_default_ctor_closure(NiControllerSequence_IDTag*
 // @f4 0x141c19ac0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiControllerSequence_dtor(void*, int);
 
@@ -4135,11 +4129,7 @@ void* NiControllerSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4147,7 +4137,6 @@ void* NiControllerSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141c19b20
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiMultiTargetTransformController_dtor(void*, int);
 
@@ -4156,11 +4145,7 @@ void* NiMultiTargetTransformController_scalar_deleting_dtor(void* apArg1, int ap
     NiMultiTargetTransformController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4179,13 +4164,9 @@ struct NiTextKeyMatch
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char NiTextKeyMatch_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* NiTextKeyMatch_scalar_deleting_dtor(NiTextKeyMatch* apArg1, int apArg2)
@@ -4197,11 +4178,7 @@ void* NiTextKeyMatch_scalar_deleting_dtor(NiTextKeyMatch* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

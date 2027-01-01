@@ -9,35 +9,18 @@
 #include "types/NiTextKey.h"
 #include "types/NiCloningProcess.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c46890  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:29
 namespace ns_NiTextKeyExtraData_CopyMembers {
 // src: PC_PDB_2019 0x141c46890
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 class NiTextKey
 {
 public:
     static void* operator new[](size_t bytes)
     {
-        return MemoryManager::GetSingleton()->Allocate(bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
 
     void SetText(const BSFixedString& value); // NiTextKey::SetText
@@ -89,32 +72,6 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* pDest, NiCloningProcess
 
 // @f4 0x141c469d0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:56
 namespace ns_NiTextKeyExtraData_LoadBinary {
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 // src: PC_PDB_2019 (class name)
 class NiStream {
 public:
@@ -290,27 +247,8 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
 }   // namespace ns_NiTextKeyExtraData_LoadBinary
 
 // @f4 0x141c46c90  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:53
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
 
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -346,7 +284,7 @@ public:
 NiObject* NiTextKeyExtraData::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = GetMemoryManager().Allocate(sizeof(NiTextKeyExtraData), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiTextKeyExtraData), 0, false);
     if (memory) {
         return new (memory) NiTextKeyExtraData;
     }

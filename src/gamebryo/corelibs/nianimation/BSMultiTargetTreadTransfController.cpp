@@ -70,14 +70,8 @@ void BSMultiTargetTreadTransfController_IsEqual(void)
 
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
 namespace ns_BSMultiTargetTreadTransfController_CreateClone {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -191,10 +185,6 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor_usho
 namespace ns_BSMultiTargetTreadTransfController_dtor {
 extern "C" {
 extern const unsigned char BSMultiTargetTreadTransfController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_Deallocate(void* buffer, void* block, bool zero);
-void MemoryManager_UpdateInitState(void* buffer, unsigned* state);
 void NiFree_NiMemoryDefines(void* block);
 void NiTimeController_dtor(void* controller);
 }
@@ -235,18 +225,14 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
         else
         {
             AllocHeader* header = &((AllocHeader*)blend)[-1];
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, header, false);
+            MemoryManager::Instance().Deallocate(header, false);
         }
     }
 
     for (unsigned short i = 0; i < controller->usNumLinks; ++i)
     {
         void* link = controller->pLinksA[i];
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, false);
+        MemoryManager::Instance().Deallocate(link, false);
     }
     NiFree_NiMemoryDefines(controller->pLinksA);
 
@@ -853,10 +839,6 @@ namespace ns_BSBlendTreadTransfInterpolator_vector_deleting_dtor {
 typedef uint64_t code_t(...);
 
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSBlendTreadTransfInterpolator_dtor(uint64_t *a1);
 void BSBlendTreadTransfInterpolator_dtor(void);
 
@@ -873,29 +855,19 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_dtor(void *a1,uint32_t a2)
       BSBlendTreadTransfInterpolator_dtor((uint64_t *)(pv2));
     }
     if ((a2 & 1) != 0) {
-      if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-      }
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,(void *)((int64_t)a1 + -8),0);
+      MemoryManager::Instance().Deallocate((void *)((int64_t)a1 + -8),false);
     }
     return (void *)((int64_t)a1 + -8);
   }
   BSBlendTreadTransfInterpolator_dtor(static_cast<uint64_t *>(a1));
   if ((a2 & 1) != 0) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,a1,0);
+    MemoryManager::Instance().Deallocate(a1,false);
   }
   return a1;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_vector_deleting_dtor
 
 // @f4 0x141c1b570
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiTargetTreadTransfController_dtor(void*, int);
 
 void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -903,11 +875,7 @@ void* BSMultiTargetTreadTransfController_scalar_deleting_dtor(void* apArg1, int 
     BSMultiTargetTreadTransfController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

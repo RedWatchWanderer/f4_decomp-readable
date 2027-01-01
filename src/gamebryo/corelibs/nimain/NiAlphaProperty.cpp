@@ -20,15 +20,7 @@
 
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
-struct MemoryManager;
 struct CloneContext;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
 
 class SceneProperty;
 void NiObjectNET_ctor(SceneProperty* property) throw();
@@ -65,9 +57,7 @@ void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, 
 
 inline void* AllocateProperty(uint32_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* kCloning) const
@@ -272,11 +262,7 @@ namespace ns_NiAlphaProperty_CreateObject {
 extern "C" __declspec(thread) int32_t etMemContextS;
 
 // Memory-manager state and the block it hands out.  src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool flags);
 extern "C" void NiObjectNET_ctor(void* object);
 
 // The vtable of the object that is created.  src: RTTI (NiAlphaProperty)
@@ -304,10 +290,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
     guard.m_saved = etMemContextS;
     etMemContextS = 0x3b;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (property)
     {
         NiObjectNET_ctor(property);

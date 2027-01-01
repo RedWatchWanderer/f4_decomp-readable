@@ -29,6 +29,7 @@
 #include "types/NiObjectGroup.h"
 #include "types/NiControllerManager.h"
 #include "NiObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c2bcc0  gamebryo/corelibs/nianimation/NiInterpolator.cpp:234
 void NiObject_CopyMembers();
@@ -298,12 +299,7 @@ namespace ns_NiInterpolator_scalar_deleting_dtor {
 // NiRefObject teardown (drops the global object count), then returns the object to the
 // small-block pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class NiRefObject
 {
@@ -318,10 +314,7 @@ NiRefObject* NiRefObject::NiInterpolator_scalar_deleting_dtor(unsigned int a_fla
     this->NiRefObject::~NiRefObject();
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

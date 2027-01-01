@@ -266,12 +266,6 @@ void NiUnionBV::Copy(NiBoundingVolume* kABV)
 
 // @f4 0x141bf25a0  gamebryo/corelibs/nicollision/NiUnionBV.cpp:337
 namespace ns_NiUnionBV_Clone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-in for NiUnionBV (src: RTTI); its copy constructor is NiUnionBV_ctor.
 class NiUnionBV
 {
@@ -281,9 +275,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -635,19 +627,12 @@ NiTPrimitiveArray_NiBoundingVolume_ptr* ConstructNiTPrimitiveArray_NiBoundingVol
 // @f4 0x141bf2dd0
 namespace ns_NiTArray_scalar_deleting_dtor_NiBoundingVolume {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiBoundingVolume(void** self, uint32_t flags) {
@@ -662,12 +647,7 @@ void* NiTArray_scalar_deleting_dtor_NiBoundingVolume(void** self, uint32_t flags
 
 // @f4 0x141bf2e40
 namespace ns_NiTPrimitiveArray_NiBoundingVolume_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void NiFree_NiMemoryDefines(void* allocation) throw();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 
 template <class T, class Allocator>
@@ -687,9 +667,7 @@ NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*> >::NiTPrimitiv
     this->NiTArray::~NiTArray();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -701,9 +679,9 @@ namespace ns_NiUnionBV_scalar_deleting_dtor {
 extern const unsigned char NiUnionBV_vftable[];
 extern const unsigned char NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
 extern const unsigned char NiBoundingVolume_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);void NiFree_NiMemoryDefines(void*);
+void NiFree_NiMemoryDefines(void*);
 struct NiUnionBV{const void* vptr;const void* secondary;void* m_kBoundingVolume_m_pBase;void NiUnionBV_RemoveAllBoundingVolumes();NiUnionBV* NiUnionBV_scalar_deleting_dtor(unsigned);};
-NiUnionBV* NiUnionBV::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=m_kBoundingVolume_m_pBase;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+NiUnionBV* NiUnionBV::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=m_kBoundingVolume_m_pBase;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_NiUnionBV_scalar_deleting_dtor
 
 // @f4 0x141bf2f30  gamebryo/corelibs/nimain/NiTArray.inl:209

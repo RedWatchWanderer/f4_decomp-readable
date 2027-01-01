@@ -174,14 +174,8 @@ bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* pkO
 
 // @f4 0x141c395f0  gamebryo/corelibs/nianimation/NiBSplineTransformInterpolator.cpp:253
 namespace ns_NiBSplineTransformInterpolator_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -619,10 +613,6 @@ void CreateNS_NiBSplineTransformInterpolator_Create(void)
 }
 
 // @f4 0x141c39cb0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBSplineInterpolator_dtor(void*, int);
 
 void* NiBSplineTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -630,11 +620,7 @@ void* NiBSplineTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apAr
     NiBSplineInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

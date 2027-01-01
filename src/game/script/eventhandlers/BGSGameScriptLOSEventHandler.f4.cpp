@@ -1255,8 +1255,6 @@ void GameScript::LOSEventHandler::DumpEventInformationToLog(const char* apLinePr
 
 // @f4 0x141331080  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:903
 namespace ns_GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl {
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint64_t MemoryManager_Instance_cbuffer;
 extern "C" void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
 struct FuncObject {
@@ -1293,8 +1291,6 @@ struct AllocatorFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-extern "C" void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-extern "C" void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 extern "C" void BSTArray_ConditionalRemove_lambda_c89ef14c(BSTArray* holder, CallArgs* args, bool flag);
 extern "C" FuncObject* GameScript_Internal_LOSDetectionEventData_ctor(void* memory, FuncObject* func,
                                                void* arg3, void* arg4, uint32_t arg5);
@@ -1331,10 +1327,7 @@ void LOSEventHandler::RegisterForDetectLOSEventsImpl(FuncObject* apObject,
     if (bfound)
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
     FuncObject* created = memory ? GameScript_Internal_LOSDetectionEventData_ctor(memory, apObject, aViewer, aTarget, aeType) : 0;
     LocalRef localRef(created);
 
@@ -1375,11 +1368,7 @@ void BSFixedString_dtor(void* string);
 
 inline void* AllocateGameMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 
@@ -2218,8 +2207,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -2229,15 +2216,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -2247,7 +2225,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

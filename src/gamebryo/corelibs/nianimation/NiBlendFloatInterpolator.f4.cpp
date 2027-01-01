@@ -6,8 +6,6 @@
 
 // @f4 0x141c250d0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:141
 namespace ns_NiBlendFloatInterpolator_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float NiInterpolator_INVALID_FLOAT;
 
 
@@ -85,13 +83,8 @@ NiObject* NiBlendFloatInterpolator::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_NiBlendFloatInterpolator_CreateClone
 
 // @f4 0x141c252f0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:155
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
 extern float NiInterpolator_INVALID_FLOAT;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 class NiObject
 {
@@ -134,9 +127,7 @@ NiObject* NiBlendFloatInterpolator::CreateObject()
 {
     AllocationScope scope;
     scope.Enter(0x74);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiBlendFloatInterpolator), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiBlendFloatInterpolator), 0, false);
     NiObject* result = memory ? new (memory) NiBlendFloatInterpolator : 0;
     scope.Leave();
     return result;

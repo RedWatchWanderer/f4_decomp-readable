@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "types/NiFloatKey.h"
 #include "types/NiPosKey.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -228,11 +229,7 @@ struct NiFloatData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFloatData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_SetAnim(void*, void*, int, int);
 
@@ -242,11 +239,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
     {
         if (m_spFloatData == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
-            }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = (Object2*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
             Object2* value5;
             if (result2 != 0)
             {
@@ -327,11 +320,7 @@ struct NiPosData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiPosData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiPosData_SetAnim(void*, void*, int, int);
 
@@ -341,11 +330,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
     {
         if (m_spPoint3Data == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
-            }
-            Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* result2 = (Object2*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
             Object2* value5;
             if (result2 != 0)
             {

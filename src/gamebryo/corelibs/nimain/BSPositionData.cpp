@@ -116,15 +116,11 @@ void BSPositionData_IsEqual(void)
 
 // @f4 0x141baa360  gamebryo/corelibs/nimain/BSPositionData.cpp:143
 namespace ns_BSPositionData_CreateObject {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t BSPositionData_TagS;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 extern void* BSPositionData_vftable[];
 
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void NiExtraData_ctor_BSFixedString(void* object, const void* source);
 void atexit_atonexit(void* object);
 void NiExtraData_SetName(void* object, const void* name);
@@ -151,10 +147,7 @@ struct PositionData
 
 void* BSPositionData_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
     PositionData* data = (PositionData*)memory;
 
     if (memory)
@@ -196,10 +189,7 @@ struct BSPositionData
 	unsigned __int64 pSkinningData;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSPositionData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_dtor(BSPositionData*);
 
 void BSPositionData_dtor(BSPositionData* apThis)
@@ -208,20 +198,12 @@ void BSPositionData_dtor(BSPositionData* apThis)
 	apThis->pVtable = BSPositionData_vftable;
 	if (u182)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
+	MemoryManager::Instance().Deallocate((void*)u182, false);
 	}
 	unsigned __int64 u202 = apThis->pSkinningData;
 	if (u202)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
+	MemoryManager::Instance().Deallocate((void*)u202, false);
 	}
 	NiExtraData_dtor(apThis);
 }
@@ -255,11 +237,8 @@ struct BSPositionData
 	unsigned int uiUsers;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char BSPositionData_TagS[];
 extern void* BSPositionData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_ctor_BSFixedString(BSPositionData*, void*);
 void BSPositionData_LoadData(BSPositionData*, NiStream*, unsigned int);
 void NiObjectNET_AddExtraData(unsigned __int64, BSPositionData*);
@@ -273,11 +252,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 	BSPositionData* v2;
 	if (kLocal10.u0)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	BSPositionData* r2 = static_cast<BSPositionData*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	BSPositionData* r2 = static_cast<BSPositionData*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	BSPositionData* v1;
 	if (r2)
 	{
@@ -331,11 +306,6 @@ static uint16_t FloatToHalf(float value)
   return static_cast<uint16_t>(sign | magnitude);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-
 struct HalfPoint {
   unsigned short x, y, z;
 };
@@ -363,10 +333,8 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
   const unsigned uiskinsize = 12 * aNumVertex;
   BSPositionData *ppd = 0;
   if (apVertexData && apIndexData) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPositionData), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(BSPositionData), 0, false);
     ppd = storage ? BSPositionData_ctor_uint(storage, uisize + 2, uiskinsize) : 0;
 
     unsigned short *data = ppd->pData;
@@ -543,11 +511,6 @@ BSPositionData* BSPositionData_ctor(BSPositionData* apThis)
 
 // @f4 0x141baabc0
 namespace ns_BSPositionData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSPositionData;
 
 void BSPositionData_dtor(BSPositionData* object);  // BSPositionData's destructor
@@ -558,10 +521,7 @@ void* ScalarDeletingDestructor(BSPositionData* object, unsigned int flags)
 {
     BSPositionData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

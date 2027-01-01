@@ -13,11 +13,7 @@ namespace ns_NiBackToFrontAccumulator_CreateClone {
 class NiCloningProcess;
 
 extern __declspec(thread) uint32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const void* NiBackToFrontAccumulator_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // src: RTTI
 class NiBackToFrontAccumulator
@@ -58,9 +54,7 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateClone(NiCloningProcess
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x3B;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     NiBackToFrontAccumulator* clone = memory ? static_cast<NiBackToFrontAccumulator*>(memory)->Construct() : 0;
     NiAccumulator_CopyMembers(clone, kCloning);
     etMemContextS = saved.value;
@@ -380,10 +374,7 @@ void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int fl
 {
     NiBackToFrontAccumulator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

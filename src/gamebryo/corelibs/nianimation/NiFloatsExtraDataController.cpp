@@ -137,13 +137,9 @@ unsigned char ComparedRecord::NiFloatsExtraDataController_IsEqual(const Compared
 // @f4 0x141c3a4a0  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:151
 namespace ns_NiFloatsExtraDataController_CreateObject {
 extern const unsigned char NiFloatsExtraDataController_vftable[];        // NiFloatsExtraDataController vtable
-extern unsigned char MemoryManager_Instance_cbuffer[];              // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;                     // MemoryManager initFence
 extern "C" __declspec(thread) int etMemContextS;   // dynamic-initialization guard
 
 extern "C" {
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned int* fence);              // MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(unsigned char* buffer, unsigned int size, unsigned int alignment, bool flag);  // MemoryManager::Allocate
 void NiExtraDataController_ctor(void* self);                                             // NiExtraDataController::NiExtraDataController
 void BSFixedString_ctor_char(void* string, const char* value);                        // BSFixedString::BSFixedString
 }
@@ -171,11 +167,8 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject()
 {
     AllocationTagScope scope(0x74);
 
-    if (MemoryManager_Instance_uiinitFence != 2u)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     NiFloatsExtraDataController* pkObject =
-        (NiFloatsExtraDataController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x70u, 0u, false);
+        (NiFloatsExtraDataController*)MemoryManager::Instance().Allocate(0x70u, 0u, false);
     if (pkObject != nullptr)
     {
         NiExtraDataController_ctor(pkObject);
@@ -236,12 +229,6 @@ extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct T
 
 // @f4 0x141c3a670  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:45
 namespace ns_NiFloatsExtraDataController_CreatePoseInterpolator {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);       // the float at that index
 NiFloatInterpolator* NiFloatInterpolator_ctor_float(void* memory, float value);       // NiFloatInterpolator's constructor; returns it
 
@@ -256,10 +243,7 @@ struct NiFloatsExtraDataController {
 // interpolator on the engine heap holding the controlled float's current value.
 NiFloatInterpolator* CreatePoseInterpolator(NiFloatsExtraDataController* controller)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
     if (memory) {
         return NiFloatInterpolator_ctor_float(memory, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
     }
@@ -341,22 +325,14 @@ void NiFloatsExtraDataController_SynchronizePoseInterpolator(NiFloatsExtraDataCo
 
 // @f4 0x141c3a770  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:69
 // Thread-safe singleton state for the floats extra-data controller.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 
 // src: modding community (engine runtime helpers)
-void MemoryManager_UpdateInitState(void* singleton, int* guard);
-void* MemoryManager_Allocate(void* singleton, unsigned int size, unsigned int flags, unsigned int extra);
 void* NiBlendFloatInterpolator_ctor_bool(void* object, bool enabled, float value, unsigned char index);
 
 // NiFloatsExtraDataController_CreateBlendInterpolator: 99 bytes, NiFloatsExtraDataController virtual slot 60.
 // Creates a controller-owned float record from the supplied value and index.
 void* NiFloatsExtraDataController_CreateBlendInterpolator(int slot, int flags, bool enabled, int reserved, float value, unsigned char index) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* record = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* record = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (record) {
         return NiBlendFloatInterpolator_ctor_bool(record, enabled, value, index);
     }
@@ -512,13 +488,6 @@ namespace ns_NiFloatsExtraDataController_scalar_deleting_dtor {
 // Releases the extra-data name, runs the NiExtraDataController teardown, then returns the object
 // to its pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-
 void BSFixedString_dtor(NameString* a_name);
 
 class NiFloatsExtraDataController;
@@ -542,10 +511,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::NiFloatsExtraDataContr
     BSFixedString_dtor(&m_kCtlrID);
     NiExtraDataController_dtor(this);
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

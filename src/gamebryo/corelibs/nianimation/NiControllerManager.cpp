@@ -50,12 +50,6 @@ class NiControllerManager;
 // The per-thread scratch flag at TLS offset 0x9c0.  src: reasoned name (TLS family)
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
-// Finishes the manager's one-time initialisation.  src: traced callee
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-
 // Constructs the controller manager in the given storage and returns it.  src: RTTI
 // (the constructor stores ??_7NiControllerManager@@6B@)
 extern "C" void* NiControllerManager_ctor(void* memory);
@@ -76,10 +70,7 @@ void* NiControllerManager_CreateClone(NiControllerManager* self, void* kCloning)
     guard.saved = etMemContextS;
     etMemContextS = 0x74;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0xc8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xc8, 0, false);
     void* pkObject = memory ? NiControllerManager_ctor(memory) : NULL;
 
     NiControllerManager_CopyMembers(self, pkObject, kCloning);
@@ -3507,11 +3498,6 @@ extern const unsigned char NiTObjectArray_NiPointer_NiControllerSequence_vftable
 // Shared empty-scatter-table sentinel entry. // src: PDB 1.10.155
 extern unsigned char BSTScatterTableKernel_deadbeef_NiControllerSequence[];
 
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager allocation buffer
-extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager init fence
-
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);                                 // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* buffer, size_t size, unsigned int align, bool zeroed);   // MemoryManager::Allocate // src: PDB 1.10.155
 void NiTimeController_ctor(void* self);                                                    // NiTimeController::NiTimeController // src: PDB 1.10.155
 
 struct BSAnimNoteListener; // src: PDB 1.10.155
@@ -3607,10 +3593,7 @@ NiControllerManager* __fastcall NiControllerManager_ctor(NiControllerManager* th
     thisObj->m_kTempBlendSeqs.Construct();
     thisObj->m_spObjectPalette = nullptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    BSAnimNoteListener* listener = (BSAnimNoteListener*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    BSAnimNoteListener* listener = (BSAnimNoteListener*)MemoryManager::Instance().Allocate(0x18, 0, false);
     if (listener != nullptr)
         thisObj->pListener = BSAnimNoteListener_ctor(listener);
     else
@@ -3929,11 +3912,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_NiControllerSequence(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -3950,9 +3929,7 @@ void BSTScatterTableBase_KillTable_NiControllerSequence(BSTScatterTableBase* con
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            MemoryManager::Instance().Deallocate(memory, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -4325,13 +4302,8 @@ struct HashTable
     BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* buckets;  // 20
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_NiControllerSequence(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry, void** value);
 void BSFixedString_dtor(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry);
-void MemoryManager_UpdateInitState(void* global, void* flag);
-void MemoryManager_Deallocate(void* global, void* block, int mode);
 
 // Releases every node of the table and frees its bucket array.
 void BSTScatterTableBase_dtor_NiControllerSequence(HashTable* table)
@@ -4352,9 +4324,7 @@ void BSTScatterTableBase_dtor_NiControllerSequence(HashTable* table)
             ++entry;
         }
         entry = table->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entry, 0);
+        MemoryManager::Instance().Deallocate(entry, false);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -4455,9 +4425,6 @@ RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2
 namespace ns_NiPointer_NiControllerSequence_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
 struct NiTexture
 {
     void** vtbl;
@@ -4479,9 +4446,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -4516,7 +4481,6 @@ void* NiPointer_NiControllerSequence_vector_deleting_dtor(NiPointer* self, unsig
 // @f4 0x141c10730
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
@@ -4526,20 +4490,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiControllerSequence(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141c10790
 namespace ns_NiTArray_scalar_deleting_dtor_NiControllerSequence {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiControllerSequence;
 
 struct NiTArray {
@@ -4548,8 +4505,6 @@ struct NiTArray {
 };
 
 void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_t flags)
@@ -4559,12 +4514,7 @@ void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -4573,9 +4523,6 @@ void* NiTArray_scalar_deleting_dtor_NiControllerSequence(NiTArray* self, uint32_
 
 // @f4 0x141c10800
 namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiControllerSequence;
 
 struct NiTObjectArray_NiPointer_NiControllerSequence {
@@ -4584,8 +4531,6 @@ struct NiTObjectArray_NiPointer_NiControllerSequence {
 };
 
 void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiControllerSequence* self, uint32_t flags)
@@ -4595,12 +4540,7 @@ void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -4609,10 +4549,6 @@ void* NiTObjectArray_NiPointer_NiControllerSequence_scalar_deleting_dtor(NiTObje
 
 // @f4 0x141c10870
 namespace ns_BSAnimNoteListener_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSAnimNoteListener_dtor(void*, int);
 
 void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4620,11 +4556,7 @@ void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNoteListener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4633,7 +4565,6 @@ void* BSAnimNoteListener_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141c108d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiControllerManager_dtor(void*, int);
 
@@ -4642,11 +4573,7 @@ void* NiControllerManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiControllerManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4809,22 +4736,12 @@ template unsigned int NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<
 
 // @f4 0x141c10ad0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_NiControllerSequence(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiControllerSequence
 
@@ -4917,20 +4834,9 @@ void BSTScatterTableKernel_ConstructEntry_NiControllerSequence(ChainTarget* apEn
 
 // @f4 0x141c10e90  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiControllerSequence
 
@@ -4947,11 +4853,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** items)
 {
@@ -4967,9 +4868,7 @@ void NiTNewInterface_NiPointer_NiControllerSequence_Deallocate(NiRefObject** ite
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiControllerSequence_Deallocate
@@ -5281,12 +5180,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entry);
 
@@ -5296,10 +5189,8 @@ void BSTScatterTableBase_Rehash_NiControllerSequence(BSTScatterTableBase* table)
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr* entries = static_cast<BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -5328,9 +5219,7 @@ void BSTScatterTableBase_Rehash_NiControllerSequence(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiControllerSequence
 

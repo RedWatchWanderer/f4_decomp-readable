@@ -12,22 +12,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 struct BSIntrusiveRefCounted {
     mutable long refCount;
 };
@@ -58,7 +42,7 @@ struct WaitingOnQuestStageItemScripts : BSIntrusiveRefCounted {
     unsigned int uiPendingItems;
 
     static void operator delete(void* memory) {
-        MemoryManager::GetSingleton().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 }
@@ -190,22 +174,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 struct BSIntrusiveRefCounted {
     mutable long refCount;
 };
@@ -236,7 +204,7 @@ struct WaitingOnQuestStageItemScripts : BSIntrusiveRefCounted {
     unsigned int uiPendingItems;
 
     static void operator delete(void* memory) {
-        MemoryManager::GetSingleton().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 }

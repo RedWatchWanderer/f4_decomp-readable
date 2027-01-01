@@ -354,11 +354,7 @@ bool IsEqual(NiMultiTargetTransformController* controller, NiMultiTargetTransfor
 
 // @f4 0x141c1c560  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:29
 namespace ns_NiMultiTargetTransformController_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char NiMultiTargetTransformController_vftable[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTimeController_dtor(void*);
 void NiFree_NiMemoryDefines(void*);
 
@@ -383,11 +379,7 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, hdr, 0);
+            MemoryManager::Instance().Deallocate(hdr, false);
         }
     }
     NiFree_NiMemoryDefines(self->m_ppkTargets);
@@ -577,11 +569,6 @@ void NiMultiTargetTransformController_SetInterpolator()
 namespace ns_NiMultiTargetTransformController_CreatePoseInterpolator {
 // NiMultiTargetTransformController_CreatePoseInterpolator - NiMultiTargetTransformController::CreatePoseInterpolator  // src: PDB 1.10.155
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
-extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 extern void NiQuaternion_FromRotation(void* aQuaternion, const void* aMatrix);
 extern void* NiTransformInterpolator_ctor_NiQuatTransform(void* aInterpolator, const void* aPoseValue);
 
@@ -620,10 +607,7 @@ void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTrans
     float rz = kRotate.m_fZ;
     float scale = pkTarget->m_kLocal.m_fScale;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    void* result = MemoryManager::Instance().Allocate(0x48, 0, false);
     if (result != nullptr)
     {
         NiQuatTransform pose;
@@ -1130,10 +1114,6 @@ NiMultiTargetTransformController* NiMultiTargetTransformController_ctor(NiMultiT
 
 // @f4 0x141c1d170
 namespace ns_NiBlendTransformInterpolator_vector_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void*,void*);
-void MemoryManager_Deallocate(void*,void*,int);
 void NiBlendInterpolator_dtor(void* object);
 
 
@@ -1145,9 +1125,7 @@ struct ArrayHeader_141c1d170
 
 static inline void ReleaseBlock_141c1d170(void* block)
 {
-    if ((*&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (void*)(&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 void* NiBlendTransformInterpolator_vector_deleting_dtor(NiBlendTransformInterpolator* elements, uint32_t flags)

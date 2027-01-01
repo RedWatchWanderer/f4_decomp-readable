@@ -12,6 +12,7 @@
 #include "shared/RefCountedObject.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x14146c010  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:33
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -470,12 +471,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_dtor()
 
 // @f4 0x14146c510
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_4a19ab8e {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_4a19ab8e {
     const void* const* vtable;
@@ -494,10 +489,7 @@ CachedErrorMessageImpl_4a19ab8e* CachedErrorMessageImpl_4a19ab8e::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -526,13 +518,9 @@ struct IVirtualMachine
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char GameScript_TeleportEventHandler_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void* BSTArray_Clear_BSScript_Object(void*, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
@@ -553,11 +541,7 @@ void* GameScript_TeleportEventHandler_scalar_deleting_dtor(TeleportEventHandler*
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

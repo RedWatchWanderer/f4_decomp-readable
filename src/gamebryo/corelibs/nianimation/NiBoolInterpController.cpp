@@ -144,21 +144,12 @@ finish:
 // @f4 0x141c557c0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:57
 namespace ns_NiBoolInterpController_CreateBlendInterpolator {
 class NiBoolInterpController;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
 void NiBoolInterpController_CreateBlendInterpolator(const NiBoolInterpController* object, uint32_t usIndex, bool bManagerControlled, void* bAccumulateAnimations, float fWeightThreshold, uint8_t ucArraySize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* slot = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (slot != NULL)
         NiBlendBoolInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -245,11 +236,6 @@ void Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
 
 // @f4 0x141c55870
 namespace ns_NiBoolInterpController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* object);  // NiInterpController's destructor
@@ -287,10 +273,7 @@ void* ScalarDeletingDestructor(NiBoolInterpController* object, unsigned int flag
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

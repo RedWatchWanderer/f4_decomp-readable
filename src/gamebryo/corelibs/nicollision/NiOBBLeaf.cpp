@@ -13,6 +13,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c05b50  gamebryo/corelibs/nicollision/NiOBBLeaf.cpp:563
 namespace ns_NiOBBLeaf_TestCollision {
@@ -500,10 +501,6 @@ int NiOBBLeaf::FaceFaceCollision(NiOBBLeaf* pTestLeaf, NiAVObject* pkRoot0, NiAV
 }   // namespace ns_NiOBBLeaf_FaceFaceCollision
 
 // @f4 0x141c07570
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiOBBNode_dtor(void*, int);
 
 void* NiOBBLeaf_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -511,11 +508,7 @@ void* NiOBBLeaf_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiOBBNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -262,13 +262,6 @@ struct BSAnimNoteListener
     bool Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver* apReceiver);
 };
 
-extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-}
-
-void MemoryManager_UpdateInitState(void* pool, unsigned* initState);
-void MemoryManager_Deallocate(void* pool, void* block, bool freeBlock);
 void NiTArray_Compact(BSAnimNoteListener* array);
 
 // src: PC_PDB_2019 0x141c27020
@@ -305,9 +298,7 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
             pReceiverType = ptr;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pReceiverType, false);
+        MemoryManager::Instance().Deallocate(pReceiverType, false);
         NiTArray_Compact(this);
         return true;
     }
@@ -318,10 +309,6 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
 
 // @f4 0x141c27100  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:84
 namespace ns_BSAnimNoteListener_UnregisterAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct BSAnimNoteListener {
     char pad0[8];
     void** ReceiverA_m_pBase;       // 0x08
@@ -354,9 +341,7 @@ bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
         size_t n = uiRecASize;
         do {
             void* item = Pop();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         } while (--n);
         return true;
     }
@@ -472,9 +457,6 @@ NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* ConstructNiTPrimiti
 
 // @f4 0x141c27360
 namespace ns_NiTArray_scalar_deleting_dtor_BSAnimNoteListener {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSAnimNoteListener;
 
 struct NiTArray {
@@ -483,8 +465,6 @@ struct NiTArray {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t flags)
@@ -494,12 +474,7 @@ void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -508,9 +483,6 @@ void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t 
 
 // @f4 0x141c273d0
 namespace ns_NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSAnimNoteListener;
 
 struct NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr {
@@ -519,8 +491,6 @@ struct NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* self, uint32_t flags)
@@ -530,12 +500,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArra
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

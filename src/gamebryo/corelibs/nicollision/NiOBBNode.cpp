@@ -398,11 +398,11 @@ int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, vo
 
 // @f4 0x141c03da0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:87
 namespace ns_NiOBBNode_CreateRecursive {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct Leaf_NiOBBLeaf_ctor;
 struct NiOBBNode{
 void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* m_box_m_pRoot;NiOBBNode* m_pLeft;NiOBBNode* m_pRight;void* field98;
-NiOBBNode() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}
+NiOBBNode() throw();static void* operator new(size_t size) throw(){return MemoryManager::Instance().Allocate(size,0,false);}
 void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
 void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
 void NiOBBNode_CreateRecursive(NiOBBRoot*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
@@ -728,12 +728,6 @@ NiOBBox::NiOBBox(NiOBBRoot* pRoot) : m_center(NiPoint3_ZERO), m_wCenter(NiPoint3
 // @f4 0x141c052d0
 namespace ns_NiOBBNode_scalar_deleting_dtor {
 // Scalar deleting destructor of NiOBBNode. src: RTTI (??_7NiOBBNode@@6B@, vftable slot 0).
-extern "C" {
-    extern int  MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* heap, int* flag);
-    void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-}
 
 // Owned child node: slot 0 is the scalar deleting destructor. src: RTTI
 struct IBoundsNode {
@@ -753,9 +747,7 @@ public:
 
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 
 private:

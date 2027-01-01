@@ -37,6 +37,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiBlendInterpolator.h"
 #include "layout/NiPointer_NiInterpolator.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c29d10  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:831
 void NiInterpolator_LinkObject();
@@ -170,10 +171,6 @@ struct BlendBlockHeader {
 };
 
 extern "C" long _InterlockedDecrement(volatile long*);
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void*, void*);                 // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void*, void*, bool);           // src: PDB 1.10.155
 extern "C" void NiInterpolator_dtor(void*);                        // src: PDB 1.10.155
 
 // src: PDB 1.10.155
@@ -206,9 +203,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
     NiInterpolator_dtor(this);
 }
@@ -1422,11 +1417,7 @@ void* NiBlendInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

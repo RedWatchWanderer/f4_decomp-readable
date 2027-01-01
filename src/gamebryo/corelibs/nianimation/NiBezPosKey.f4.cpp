@@ -7,23 +7,6 @@
 
 // @f4 0x141c4b6d0  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:244
 namespace ns_NiBezPosKey_CreateFromStream {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t stSize, unsigned int uiAlignment, bool bAligned);
-protected:
-    static void UpdateInitState(char* pInstance, unsigned int* puiState);
-};
-
-
 class NiStream {
 public:
     virtual ~NiStream();
@@ -42,7 +25,7 @@ class NiAnimationKey {
 public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -86,19 +69,11 @@ NiAnimationKey* NiBezPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 
 // @f4 0x141c4b930  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:64
 // src: PDB 1.10.155 name NiBezPosKey::CreateArray.
-extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* mm, uint32_t* flag);
-}
 
 struct Elem {
     void* operator new[](size_t bytes)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(bytes, 0, false);
+        return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
 
     void operator delete[](void*) {}

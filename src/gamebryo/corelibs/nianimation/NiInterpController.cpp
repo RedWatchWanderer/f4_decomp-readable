@@ -8,6 +8,7 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "types/NiExtraDataContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c1b5f0  gamebryo/corelibs/nianimation/NiInterpController.cpp:126
 void NiTimeController_CopyMembers();
@@ -392,11 +393,6 @@ Object* NiInterpController_ctor(Object* apThis)
 struct NiInterpController;
 
 void NiTimeController_dtor(NiInterpController* self);
-void MemoryManager_UpdateInitState(void* manager, unsigned int* initFence);
-void MemoryManager_Deallocate(void* manager, void* block, bool freeMemory);
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned int flags)
 {
@@ -405,10 +401,8 @@ void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned
     if ((flags & 1) != 0)
     {
         // The pool must be fully initialized before it can take a block back.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;

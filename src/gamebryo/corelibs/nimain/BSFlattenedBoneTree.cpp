@@ -397,10 +397,6 @@ void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
 namespace ns_BSFlattenedBoneTree_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct NiRefObject {
     virtual ~NiRefObject() throw();
     virtual void DeleteThis();
@@ -465,9 +461,7 @@ BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
             FlattenedBone* array = pBoneA;
             if (array)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(array, true);
+                MemoryManager::Instance().Deallocate(array, true);
             }
         }
     }
@@ -1942,10 +1936,6 @@ int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
 }
 
 // @f4 0x141ba3230
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFlattenedBoneTree_dtor(void*, int);
 
 void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1953,11 +1943,7 @@ void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFlattenedBoneTree_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1982,10 +1968,6 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apArg1, int apArg2)
@@ -2001,11 +1983,7 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

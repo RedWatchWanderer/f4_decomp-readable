@@ -35,15 +35,10 @@ void* NiCollisionConvert_ConvertToSphereBV_Fast(float fRadius, const NiPoint3& k
 namespace ns_NiCollisionConvert_ConvertToSphereBV_Safe {
 struct Point{float x,y,z;};
 struct NiSphereBV {void* table;int x,y,z;float m_kSphere_m_fRadius;NiSphereBV* NiSphereBV_ctor(float scale,const Point* point);};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*,int*);
 extern const Point NiPoint3_ZERO;
 NiSphereBV* NiCollisionConvert_ConvertToSphereBV_Safe(float fRadius,const int* kCenter)
 {
-    if(MemoryManager_Instance_uiinitFence!=2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-    void* memory=MemoryManager_Instance_cbuffer.Allocate(24,0,false);
+    void* memory=MemoryManager::Instance().Allocate(24,0,false);
     NiSphereBV* pkSphereBV;
     if(memory)
         pkSphereBV=static_cast<NiSphereBV*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
