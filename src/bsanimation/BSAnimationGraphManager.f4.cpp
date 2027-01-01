@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -177,15 +178,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019
 template <class First, class Second>

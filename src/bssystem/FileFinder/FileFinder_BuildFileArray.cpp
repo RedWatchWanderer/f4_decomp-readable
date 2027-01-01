@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -5,6 +6,7 @@
 #include "MemoryManager.h"
 #include "shared/BSStaticStringT.h"
 #include "BSTArray_inst.h"
+#include "BSFixedString.h"
 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -31,13 +33,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A pooled string.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-
-    const char* pData;
-};
 
 
 namespace FilePathUtilities {

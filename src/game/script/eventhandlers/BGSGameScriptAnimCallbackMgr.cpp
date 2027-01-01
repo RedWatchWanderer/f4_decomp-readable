@@ -1,4 +1,6 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -54,6 +56,7 @@
 #include "layout/BSTSmartPointer_AnimationEventCallback.h"
 #include "layout/BSTSmartPointer_CallbackList.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -886,15 +889,6 @@ namespace ns_BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call {
 // builds the "is registered for animation event" debug line for one script registration.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    const char* pData;
-};
-
 namespace BSScript
 {
 class Object
@@ -1071,12 +1065,6 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call(lambda_ebcbc
 // @f4 0x1412cc530  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:866
 namespace ns_BGSGameScriptAnimCallbackMgr_lambda_845510b3_operator_call {
 struct lambda_845510b3 { const char* apLinePrefix; };   // the members used here
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024
@@ -1379,13 +1367,6 @@ Object* std_Callable_base_GameScript_AnimationEventArguments_0_ctor_BGSGameScrip
 
 // @f4 0x1412ccc20  VC/xrefwrap:415
 namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_BGSGameScriptAnimCallbackMgr
 {
@@ -4652,13 +4633,6 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_ctor(CachedErrorM
 
 // @f4 0x1412cf830  VC/xrefwrap:409
 namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr
 {
@@ -4678,13 +4652,6 @@ std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameS
 
 // @f4 0x1412cf870  VC/xrefwrap:404
 namespace ns_std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct std_Callable_obj_GameScript_AnimationEventArguments_0_ctor_Callable_obj_BGSGameScriptAnimCallbackMgr_2
 {
@@ -4731,13 +4698,6 @@ AnimEvent* GameScript_AnimCallbackMgr_AnimEvent_ctor_BGSGameScriptAnimCallbackMg
 
 // @f4 0x1412cf930  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:51
 namespace ns_GameScript_AnimationEventArguments_ctor_BGSGameScriptAnimCallbackMgr {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct GameScript_AnimationEventArguments_ctor_BGSGameScriptAnimCallbackMgr
 {
@@ -6735,21 +6695,11 @@ uint32_t BSTObjectArena_Add_GameScript(BSTObjectArena* self, BSTSmartPointer_Gam
 
 // @f4 0x1412d19f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimCallbackMgr {
-struct GameScript_AnimCallbackMgr_AnimEvent;  // GameScript::AnimCallbackMgr::AnimEvent
-
-// BSTArray<GameScript::AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>
-struct GameScript_AnimCallbackMgr_AnimEventArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AnimEvent {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_AnimCallbackMgr_AnimEventArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::AnimCallbackMgr::AnimEvent) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_AnimCallbackMgr
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimCallbackMgr::AnimEvent, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412d1a30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LatentAnimationCallback {

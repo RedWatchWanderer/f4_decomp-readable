@@ -15,10 +15,64 @@
 #include "BSTSmallArrayHeapAllocator_8.h"
 
 template<class T0, class T1> class BSTArray;
+template<class T0> class BSTArrayIterator;
+template<class T0> class BSTArrayConstIterator;
 
 // generic: one definition for 183 instance(s) here (BSTArray<BGSMod::Template::Item *,BSTArrayHeapAllocator>; BSTArray<ActorValueInfo *,BSTArrayHeapAllocator>; BSTArray<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *,BSTArrayHeapAllocator>; BSTArray<BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>; BSTArray<Ni)
 // bscore/bstarray.h:255  (size 0x18)
 template<class T0, class T1> class BSTArray : public T1, public BSTArrayBase
 {
 public:
+    // the original's member functions (1 Jan 2027, names and parameters from the type records); their bodies are in BSTArray.inl
+    using BSTArrayBase::MoveItems;
+    using BSTArrayBase::AddUninitialized;
+    using BSTArrayBase::InitialReserve;
+    using BSTArrayBase::InsertUninitialized;
+    using BSTArrayBase::SetAllocSize;
+
+#if defined(BSTARRAYCTORS_SPECIAL_MEMBERS)
+    // opt-in, together with BSTARRAY_SPECIAL_MEMBERS (and BSSCRAPARRAY_SPECIAL_MEMBERS for scrap arrays), which give the bases their own
+    BSTArray();
+    explicit BSTArray(unsigned int auiReserveSize);
+    BSTArray(unsigned int auiReserveSize, unsigned int auiInitialSize);
+    BSTArray(const BSTArray& arCopy);
+    ~BSTArray();
+#endif
+#if defined(BSTARRAYITERATORS_SPECIAL_MEMBERS)
+    // opt-in: many files loop over an array with begin and end functions of their own, which these members would hide
+    BSTArrayIterator<T0> begin();
+    BSTArrayConstIterator<T0> begin() const;
+    BSTArrayIterator<T0> end();
+    BSTArrayConstIterator<T0> end() const;
+#endif
+    bool SetSize(unsigned int auiNewSize);
+    bool SetAllocSize(unsigned int auiCount);
+    unsigned int Add();
+    unsigned int Add(const T0& arItem);
+    unsigned int Add(T0&& arItem);
+    bool Insert(unsigned int auiIndex, const T0& arItem);
+    bool Insert(unsigned int auiIndex, T0&& arItem);
+    void Remove(unsigned int auiIndex, unsigned int auiCount);
+    void RemoveFast(unsigned int auiIndex, unsigned int auiCount);
+    void Clear(bool abFreeMemory);
+    const T0& operator[](unsigned int auiIndex) const;
+    T0& operator[](unsigned int auiIndex);
+    const T0& GetAt(unsigned int auiIndex) const;
+    void SetAt(unsigned int auiIndex, const T0& arItem);
+    T0& GetFirst();
+    const T0& GetFirst() const;
+    T0& GetLast();
+    const T0& GetLast() const;
+    void RemoveFirst();
+    void RemoveLast();
+
+private:
+    unsigned int AddUninitialized();
+    bool InsertUninitialized(unsigned int auiIndex);
+    void ConstructDefaultItems(unsigned int auiStartIndex, unsigned int auiCount);
+    void ConstructItems(unsigned int auiStartIndex, unsigned int auiCount, const T0& arItem);
+    void DestructItems(unsigned int auiStartIndex, unsigned int auiCount);
+    void MoveItems(unsigned int auiDestIndex, unsigned int auiSrcIndex, unsigned int auiCount);
+    bool InitialReserve(unsigned int auiCount);
+    bool InitialSetup(unsigned int auiReserveSize, unsigned int auiInitialSize);
 };

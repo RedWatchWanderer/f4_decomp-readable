@@ -685,12 +685,6 @@ public:
     void* Allocate(size_t aSize, unsigned int aAlign, bool abAligned);
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    const char* QString() const;
-};
-
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, uint64_t aData, unsigned int aInitial);
 }
@@ -771,7 +765,7 @@ public:
             entry_type* pCur = &pEntries[uiIdx];
             if (pCur && pCur->next != pFound) {
                 do {
-                    if (pCur->key.data == arKey.data) {
+                    if (pCur->key.pData == arKey.pData) {
                         pFound = pCur;
                         break;
                     }

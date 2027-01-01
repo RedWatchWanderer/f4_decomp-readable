@@ -3676,34 +3676,12 @@ void ExportAccumulators::use(const hknpSolverInfo& npInfo, const hkSimdFloat32& 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417a90f0  Havok/common/base/types/hkBaseTypes.h:868
-namespace ns_hkPadSpu_hknpSolverVelocity_val {
-// src: PC_PDB_2019 0x1417a90f0  hkPadSpu<hknpSolverSumVelocity const*>::val
-struct hkPadSpu
-{
-    void* m_storage;                // 0x00
-    void* val() const;
-};
-
-void* hkPadSpu::val() const
-{
-    return m_storage;
-}
-}   // namespace ns_hkPadSpu_hknpSolverVelocity_val
+class hknpSolverVelocity;
+template hknpSolverVelocity*hkPadSpu<hknpSolverVelocity *>::val() const;
 
 // @f4 0x1417a9100  Havok/common/base/types/hkBaseTypes.h:868
-namespace ns_hkPadSpu_hknpSolverSumVelocity_val {
-// src: PC_PDB_2019 0x1417a9100  hkPadSpu<hknpSolverSumVelocity const*>::val
-struct hkPadSpu
-{
-    void* m_storage;                // 0x00
-    void* val() const;
-};
-
-void* hkPadSpu::val() const
-{
-    return m_storage;
-}
-}   // namespace ns_hkPadSpu_hknpSolverSumVelocity_val
+class hknpSolverSumVelocity;
+template const hknpSolverSumVelocity*hkPadSpu<hknpSolverSumVelocity const *>::val() const;
 
 // @f4 0x1417a9110  Havok/common/base/math/vector/sse/hkssesimdreal.inl:351
 void hkSimdFloat32_zeroIfTrue(__m128* dst, const __m128* comp)

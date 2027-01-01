@@ -450,73 +450,10 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpEaseConstraintsAction_scalar_deleting_dtor
 
 // @f4 0x141885180  Havok/common/base/container/array/hkarray.inl:351
-namespace ns_hkArrayBase_float_expandBy {
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Appends n uninitialized elements and returns the first (POD).
-    // src: PC_PDB_2019 0x141885180
-    T* _expandBy(hkMemoryAllocator& alloc, int n)
-    {
-        int oldsize = m_size;
-        _reserve(alloc, oldsize + n);
-        m_size += n;
-        return m_data + oldsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-template float* hkArrayBase<float>::_expandBy(hkMemoryAllocator& alloc, int n);
-}   // namespace ns_hkArrayBase_float_expandBy
+template float* hkArrayBase<float>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x1418851f0  Havok/common/base/container/array/hkarray.h:352
-namespace ns_hkArray_float_hkContainerHeapAllocator_expandBy {
-// src: placeholder name hkArray_float_hkContainerHeapAllocator_expandBy (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkElemStub { char bytes[4]; };
-struct hkArray_float {
-    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
-    hkElemStub *hkArray_float_hkContainerHeapAllocator_expandBy(int n);
-};
-hkElemStub *hkArray_float::hkArray_float_hkContainerHeapAllocator_expandBy(int n)
-{
-    int oldSize = m_size;
-    int newSize = oldSize + n;
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int want = cap * 2;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 4);
-    }
-    hkElemStub *p = m_data + oldSize;
-    m_size += n;
-    return p;
-}
-}   // namespace ns_hkArray_float_hkContainerHeapAllocator_expandBy
+template float* hkArray<float, hkContainerHeapAllocator>::expandBy(int);
 
 // @f4 0x141885260  Havok/physics/physics/extensions/actions/hknpAction.h:186
 namespace ns_hknpArrayAction_getBodies {

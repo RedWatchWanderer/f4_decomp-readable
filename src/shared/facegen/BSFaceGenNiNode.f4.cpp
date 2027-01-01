@@ -15,6 +15,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/BSFadeNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1406851f0  shared/facegen/BSFaceGenNiNode.cpp:440
 namespace ns_BSFaceGenNiNode_CreateClone {
@@ -203,27 +204,6 @@ class NiNode;
 class NiRTTI;
 class NiSwitchNode;
 class NiTriStrips;
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 class NiObject : public NiRefObject
 {
 protected:
@@ -290,7 +270,7 @@ class NiNode : public NiAVObject
 public:
     NiNode(unsigned int uiNumChildren);
     unsigned int GetChildCount() const { return m_kChildren.m_usSize; }
-    NiAVObject* GetAt(unsigned int uiIndex) const { return m_kChildren.m_pBase[uiIndex].m_pObject; }
+    NiAVObject* GetAt(unsigned int uiIndex) const { return m_kChildren.m_pBase[uiIndex]; }
     static const NiRTTI ms_RTTI;
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
     unsigned int DirtyState;
@@ -418,7 +398,7 @@ public:
     BSFadeNode* pFadeNode;
     unsigned char unknown050[0x20];
 };
-inline BSShaderProperty* BSGeometry::QShaderProperty() const { return static_cast<BSShaderProperty*>(spProperties[1].m_pObject); }
+inline BSShaderProperty* BSGeometry::QShaderProperty() const { return static_cast<BSShaderProperty*>(spProperties[1].getPtr()); }
 
 // src: PC_PDB_2019 0x140686040
 void BSFaceGenNiNode::UpdateMorphing(NiUpdateData& UpdateData)

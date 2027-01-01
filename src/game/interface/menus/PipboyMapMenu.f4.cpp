@@ -1163,11 +1163,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& crc, uint64_t data, uint32_t seed);
 }
 
-// src: modding community (class name)
-class BSFixedString {
-public:
-    const char* pData;
-};
 
 extern BSFixedString PipboyMapData_MarkerVisibleKeySC;
 

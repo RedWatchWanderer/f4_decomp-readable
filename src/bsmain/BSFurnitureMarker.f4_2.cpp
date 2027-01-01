@@ -1,4 +1,5 @@
 // Functions of bsmain/BSFurnitureMarker in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -13,17 +14,10 @@
 #include "types/BGSKeyword.h"
 #include "types/BSFurnitureMarker.h"
 #include "NiExtraData.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cc66d0  bsmain/BSFurnitureMarker.cpp:58
 namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName {
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-
-private:
-    const void* entry;
-};
 
 enum FurnitureAnimationFilterTypes : unsigned int
 {

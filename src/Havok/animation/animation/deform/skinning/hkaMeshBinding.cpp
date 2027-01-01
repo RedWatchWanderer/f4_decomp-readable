@@ -341,39 +341,7 @@ template void hkArrayBase<hkaMeshBinding::Mapping>::_clearAndDeallocate(hkMemory
 }   // namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clearAndDeallocate
 
 // @f4 0x141a6a1f0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkTransformf_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a6a1f0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
-    uint64_t f[8];
-};
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
-}   // namespace ns_hkArrayBase_hkTransformf_clearAndDeallocate
+template void hkArrayBase<hkTransformf>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a6a250  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clear {
@@ -539,39 +507,4 @@ template void hkArray<hkaMeshBinding::Mapping, hkContainerHeapAllocator>::clearA
 }   // namespace ns_hkArray_clearAndDeallocate_Mapping
 
 // @f4 0x141a6a3c0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x141a6a3c0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[8];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkTransformf_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkTransformf, hkContainerHeapAllocator>::clearAndDeallocate();

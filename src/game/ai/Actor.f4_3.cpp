@@ -2290,18 +2290,6 @@ class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-
-
-
 class TESObjectCELL;
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }

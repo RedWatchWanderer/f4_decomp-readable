@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShaderResourceManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include <windows.h>
@@ -1338,14 +1339,6 @@ void GetSettings(BSShaderResourceManager* manager, IRendererResourceManager_Fade
 
 // @f4 0x1428e19c0  bsshader/BSShaderResourceManager.cpp:533
 namespace ns_BSShaderResourceManager_GetCameraVectors {
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: reasoned layout. Part of the renderer's shared state: three direction vectors, 16 bytes apart.
 struct ShaderRendererState {

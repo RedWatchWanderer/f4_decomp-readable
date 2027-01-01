@@ -1,4 +1,11 @@
 // Functions of game/interface/FlatScreenModel in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -12,6 +19,9 @@
 #include "types/NiCamera.h"
 #include "enums/Interface3D.h"
 #include "enums/BSEventNotifyControl.h"
+#include "NiPoint3.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct UIAdvanceMenusFunctionCompleteEvent;
@@ -119,15 +129,6 @@ int FlatScreenModel::ProcessEvent(const void* event, void* source)
 namespace ns_FlatScreenModel_InitModel {
 class NiNode;
 
-// src: modding community (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (NiAVObject); layout src: modding community. Only the members used here are named.
 class NiAVObject
@@ -375,127 +376,16 @@ void BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent(void* apSin
 }   // namespace ns_BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent
 
 // @f4 0x140a02320  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_UIAdvanceMenusFunctionCompleteEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_UIAdvanceMenusFunctionCompleteEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_UIAdvanceMenusFunctionCompleteEvent
+template BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a02350  bscore/bstevent.h:126
-namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_UIAdvanceMenusFunctionCompleteEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_UIAdvanceMenusFunctionCompleteEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_ctor
+template BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::BSTEventSource();
 
 // @f4 0x140a02550  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_UIAdvanceMenusFunctionCompleteEvent {
-struct BSTEventSinkUIAdvanceMenusFunctionCompleteEvent;  // BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_UIAdvanceMenusFunctionCompleteEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray::BSTArray_dtor_UIAdvanceMenusFunctionCompleteEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_UIAdvanceMenusFunctionCompleteEvent
+template BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140a025a0
-namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor {
-extern "C" void BSTArrayBase_dtor(void *base);
-extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
-
-struct ArrayStub
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_UIAdvanceMenusFunctionCompleteEvent
-{
-    void *unk00;
-    ArrayStub first;
-    ArrayStub second;
-    ArrayStub third;
-
-    // src: reasoned name - releases and reinitialises the three array members from last to first.
-    void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor();
-};
-
-static void DestroyOne(ArrayStub *array)
-{
-    if (array->allocator.data != 0) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor()
-{
-    DestroyOne(&this->third);
-    DestroyOne(&this->second);
-    DestroyOne(&this->first);
-}
-}   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor
+template BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::~BSTEventSource();
 
 // @f4 0x140a026a0
 extern void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_dtor(void *pEventSource);
@@ -591,64 +481,13 @@ void* FlatScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_FlatScreenModel_scalar_deleting_dtor
 
 // @f4 0x140a02810  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_UIAdvanceMenusFunctionCompleteEvent
+template unsigned int BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>* const&);
 
 // @f4 0x140a02870  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_UIAdvanceMenusFunctionCompleteEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_UIAdvanceMenusFunctionCompleteEvent
+template unsigned int BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a028b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_UIAdvanceMenusFunctionCompleteEvent {
-struct BSTEventSinkUIAdvanceMenusFunctionCompleteEvent;  // BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>
-
-// BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkUIAdvanceMenusFunctionCompleteEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_UIAdvanceMenusFunctionCompleteEvent
+template void BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a02910  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_UIAdvanceMenusFunctionCompleteEvent {
@@ -703,18 +542,7 @@ void BSTGlobalEvent_EventSourceUIAdvanceMenusFunctionCompleteEventSDMBase::KillS
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_UIAdvanceMenusFunctionCompleteEvent
 
 // @f4 0x140a02970  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_UIAdvanceMenusFunctionCompleteEvent
+template void BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a029a0  bscore/BSTGlobalEvent.h:123
 namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_UIAdvanceMenusFunctionCompleteEvent {
@@ -768,217 +596,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<UIAdvanceMenusFunctionCompleteE
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_UIAdvanceMenusFunctionCompleteEvent
 
 // @f4 0x140a02a40  bscore/bstevent.h:131
-namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_RegisterSink
+template void BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::RegisterSink(BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*);
 
 // @f4 0x140a02bf0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent {
-void BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent
+template void BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a02c50  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_UIAdvanceMenusFunctionCompleteEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink
+template void BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::UnregisterSink(BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*);
 
 // @f4 0x142a77850  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];

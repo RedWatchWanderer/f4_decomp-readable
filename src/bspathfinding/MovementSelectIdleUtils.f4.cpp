@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementSelectIdleUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <DirectXMath.h>
@@ -6,6 +7,7 @@
 #include "IMovementInterface.h"
 #include "NiPoint3A.h"
 #include "types/CurrentMovementData.h"
+#include "BSFixedString.h"
 
 // @f4 0x1424f3eb0  bspathfinding/MovementSelectIdleUtils.cpp:701
 namespace ns_MovementSelectIdleUtils_PickAndPlayLargeDeltaWithPathIdle {
@@ -22,14 +24,6 @@ class NiMatrix3
 {
 public:
     NiPoint4 m_pEntry[3];
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
 };
 
 struct IdleMovementData

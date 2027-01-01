@@ -894,65 +894,10 @@ void hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate(ValueBuf
 }   // namespace ns_hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate
 
 // @f4 0x1419c45e0  Havok/common/base/container/array/hkarray.inl:361
-namespace ns_hkArrayBase_short_expandOne {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& _expandOne(hkMemoryAllocator& alloc);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-// src: PC_PDB_2019 0x1419c45e0
-template <>
-short& hkArrayBase<short>::_expandOne(hkMemoryAllocator& alloc) {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(short));
-    return m_data[m_size++];
-}
-}   // namespace ns_hkArrayBase_short_expandOne
+template short& hkArrayBase<short>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1419c4630  Havok/common/base/container/array/hkarray.inl:361
-namespace ns_hkArrayBase_hkQsTransformf_expandOne {
-struct hkQsTransformf
-{
-    uint8_t data[0x30];
-};
-
-struct hkArrayBase_hkQsTransformf
-{
-    hkQsTransformf* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* source, hkArrayBase_hkQsTransformf* array, int entrySize);
-
-hkQsTransformf* hkArrayBase_hkQsTransformf_expandOne(hkArrayBase_hkQsTransformf* array, void* alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkQsTransformf));
-    return array->m_data + array->m_size++;
-}
-}   // namespace ns_hkArrayBase_hkQsTransformf_expandOne
+template hkQsTransformf& hkArrayBase<hkQsTransformf>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1419c4680  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkaBone_expandOne {
@@ -1044,25 +989,8 @@ public:
     hknpBodyId m_bodyB;                                            // 0c
     hkFlags<hknpConstraint::FlagsEnum, unsigned char> m_flags;     // 10
 };
-template <typename T>
-class hkArrayBase {
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419c4740
-template <>
-void hkArrayBase<hknpConstraintCinfo>::_pushBack(hkMemoryAllocator& alloc, const hknpConstraintCinfo& t) {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(hknpConstraintCinfo));
-    new (m_data + m_size) hknpConstraintCinfo(t);
-    m_size++;
-}
 }   // namespace ns_hkArrayBase_hknpConstraintCinfo_pushBack
+template void hkArrayBase<ns_hkArrayBase_hknpConstraintCinfo_pushBack::hknpConstraintCinfo>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hknpConstraintCinfo_pushBack::hknpConstraintCinfo&);
 
 // @f4 0x1419c47e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_reserve {
@@ -1170,67 +1098,10 @@ void hkQueue_hknpRagdollUtils_ConstraintTreeNode_enqueue(Object* apArg1, Object2
 }   // namespace ns_hkQueue_hknpRagdollUtils_ConstraintTreeNode_enqueue
 
 // @f4 0x1419c4930  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_short_hkContainerHeapAllocator_expandOne {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-};
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int numElem);
-};
-
-template <typename T, typename Allocator>
-class hkArray {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    T& expandOne();
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419c4930
-template <>
-short& hkArray<short, hkContainerHeapAllocator>::expandOne() {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(short));
-    return m_data[m_size++];
-}
-}   // namespace ns_hkArray_short_hkContainerHeapAllocator_expandOne
+template short& hkArray<short, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1419c4980  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_expandOne {
-struct hkQsTransformf
-{
-    uint8_t data[0x30];
-};
-
-struct hkArray_hkQsTransformf
-{
-    hkQsTransformf* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* source, hkArray_hkQsTransformf* array, int entrySize);
-
-hkQsTransformf* hkArray_hkQsTransformf_hkContainerHeapAllocator_expandOne(hkArray_hkQsTransformf* array)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkQsTransformf));
-    return array->m_data + array->m_size++;
-}
-}   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_expandOne
+template hkQsTransformf& hkArray<hkQsTransformf, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1419c4ae0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hknpRagdollUtils {

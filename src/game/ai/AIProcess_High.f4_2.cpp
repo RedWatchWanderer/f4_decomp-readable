@@ -1,4 +1,7 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -24,6 +27,7 @@
 #include "types/ObjectstoAcquire.h"
 #include "types/BSNavmesh.h"
 #include "types/BGSSoundOutput.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e3b8f0  game/ai/AIProcess_High.cpp:6975
 namespace ns_AIProcess_CallforHelpQueued {
@@ -639,12 +643,6 @@ __forceinline void *GameAllocate(unsigned __int64 aSize) {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
 }
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 extern long NiRefObject_ms_uiObjects;
@@ -734,12 +732,7 @@ template <class K, class V> struct BSTHashMap {
     BSTHashMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_BGSActionData), pTable(0) {}
 };
 
-struct BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *self);
-struct BSFixedString {
-    const void *pData;
-    BSFixedString() { BSFixedString_ctor(this); }
-};
 struct BSFixedStringCS;
 extern void BSFixedStringCS_ctor(BSFixedStringCS *self);
 struct BSFixedStringCS {

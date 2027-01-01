@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 
 class TESForm;
 class TESObjectREFR;
@@ -15,13 +16,6 @@ public:
     ~BSFixedString();
 
     const char* pData;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
 };
 
 class ActionInput
@@ -202,7 +196,7 @@ CombatAnimation::CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data 
 
 bool CombatAnimation::CanExecute() const
 {
-    return BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(ActionData.spRef.m_pObject, ActionData.pAction);
+    return BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(ActionData.spRef, ActionData.pAction);
 }
 
 // src: PC_PDB_2019 0x140ffa350

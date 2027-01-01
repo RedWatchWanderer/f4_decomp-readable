@@ -1,15 +1,10 @@
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x140099fa0
 // ExtraDataList::SetWaterCurrentAngularVelocity
-
-struct NiPoint3
-{
-    bool operator==(const NiPoint3& pt) const { return (x == pt.x && y == pt.y && z == pt.z); }
-    bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 

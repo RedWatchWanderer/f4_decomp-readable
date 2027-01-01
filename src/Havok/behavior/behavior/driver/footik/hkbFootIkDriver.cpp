@@ -1005,174 +1005,44 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x141729930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate {
 struct InternalLegData { unsigned int values[12]; };
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hkbFootIkDriver_InternalLegData
-{
-    InternalLegData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-
-// src: New Vegas Havok array release reference.
-void hkArrayBase_hkbFootIkDriver_InternalLegData::hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(InternalLegData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbFootIkDriver_InternalLegData_clearAndDeallocate::InternalLegData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141729980  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkQuaternionf_clearAndDeallocate {
-struct hkQuaternionf { void* agent; void* collidable; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hkQuaternionf
-{
-    hkQuaternionf* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkQuaternionf_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hkQuaternionf::hkArrayBase_hkQuaternionf_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hkQuaternionf));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hkQuaternionf_clearAndDeallocate
+template void hkArrayBase<hkQuaternionf>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417299e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbFootIkDriver_InternalLegData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct InternalLegData {
+    uint64_t f[6];   // size 0x30
 };
-
-int32_t* hkArrayBase_hkbFootIkDriver_InternalLegData_reserve(hkArrayBase_hkbFootIkDriver_InternalLegData* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x30);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbFootIkDriver_InternalLegData_reserve::InternalLegData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141729a30  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkQuaternionf_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkQuaternionf {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-int32_t* hkArrayBase_hkQuaternionf_reserve(hkArrayBase_hkQuaternionf* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
-}   // namespace ns_hkArrayBase_hkQuaternionf_reserve
+template hkResult hkArrayBase<hkQuaternionf>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141729a80  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_setSize {
-struct Allocator;
 extern __m128 g_vectorfConstants_2_m128_f32_0;
-struct Vector{__m128 value;Vector(){value=g_vectorfConstants_2_m128_f32_0;}};struct InternalLegData{Vector m_groundPosition,m_groundNormal;void* m_footIkSolver;float m_verticalError;unsigned short flags,unknown2e;InternalLegData():m_footIkSolver(0),m_verticalError(0),flags(0){}};
-struct hkArrayBase_hkbFootIkDriver_InternalLegData;void hkArrayUtil_reserve(int*,Allocator*,hkArrayBase_hkbFootIkDriver_InternalLegData*,int,int);
-struct hkArrayBase_hkbFootIkDriver_InternalLegData{InternalLegData* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbFootIkDriver_InternalLegData_setSize(Allocator&,int);};
-void hkArrayBase_hkbFootIkDriver_InternalLegData::hkArrayBase_hkbFootIkDriver_InternalLegData_setSize(Allocator& alloc,int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int status;hkArrayUtil_reserve(&status,&alloc,this,n<twice?twice:n,48);}int added=n-m_size;InternalLegData* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)InternalLegData;m_size=n;}
+struct Vector{__m128 value;Vector(){value=g_vectorfConstants_2_m128_f32_0;}};
+struct InternalLegData{Vector m_groundPosition,m_groundNormal;void* m_footIkSolver;float m_verticalError;unsigned short flags,unknown2e;InternalLegData():m_footIkSolver(0),m_verticalError(0),flags(0){}};
 }   // namespace ns_hkArrayBase_hkbFootIkDriver_InternalLegData_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbFootIkDriver_InternalLegData_setSize::InternalLegData>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141729b30  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hkQuaternionf_setSize {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArrayBase_hkQuaternionf { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_hkQuaternionf_setSize(hkArrayBase_hkQuaternionf* self, void* alloc, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
-}   // namespace ns_hkArrayBase_hkQuaternionf_setSize
+template void hkArrayBase<hkQuaternionf>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141729be0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbFootIkDriver {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkbFootIkDriver_InternalLegData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct InternalLegData {
+    uint64_t f[6];   // size 0x30
 };
-
-void hkArray_clearAndDeallocate_hkbFootIkDriver(hkArray_hkbFootIkDriver_InternalLegData* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkDriver
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbFootIkDriver::InternalLegData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141729c40  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hkQuaternionf {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkQuaternionf_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkQuaternionf* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkQuaternionf, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141729cc0  Havok/animation/animation/rig/hkaPose.inl:100
 extern const hkQuadFloat32 hkMath_hkSse_floatTwo; // 2.0f in each lane
@@ -1535,14 +1405,11 @@ void hkaPose::setBoneLocalSpace(int boneIdx, const hkQsTransform& boneLocal)
 
 // @f4 0x14172a6f0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize {
-// Reference: saved FNV hkarrayutil.cpp _setSize. Target element construction inferred from two constant vector stores and zero scalar fields.
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 struct Vector {__m128 value;Vector():value(g_vectorfConstants_2_m128_f32_0){}};
 struct InternalLegData {Vector first,second;unsigned __int64 field20;unsigned field28;unsigned short field2c,field2e;InternalLegData():field20(0),field28(0),field2c(0){}};
-struct Heap;extern Heap hkContainerHeapAllocator_s_alloc;struct hkArray_hkbFootIkDriver_InternalLegData;extern void hkArrayUtil_reserve(int*,Heap&,hkArray_hkbFootIkDriver_InternalLegData*,int,int);
-struct hkArray_hkbFootIkDriver_InternalLegData {InternalLegData* m_data;int m_size,m_capacityAndFlags;void hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize(int);};
-void hkArray_hkbFootIkDriver_InternalLegData::hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize(int total){int cap=m_capacityAndFlags&0x3fffffff;if(cap<total){int twice=cap*2;int result;hkArrayUtil_reserve(&result,hkContainerHeapAllocator_s_alloc,this,total<twice?twice:total,sizeof(InternalLegData));}int added=total-m_size;InternalLegData* p=m_data+m_size;for(int i=0;i<added;++i)::new(p+i)InternalLegData();m_size=total;}
 }   // namespace ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkbFootIkDriver_InternalLegData_hkContainerHeapAllocator_setSize::InternalLegData, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x14172a7a0  Havok/common/base/container/array/hkarray.h:348
 // The array this routine grows: data, element count and capacity (the top two

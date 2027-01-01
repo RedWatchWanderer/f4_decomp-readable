@@ -21,6 +21,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -970,11 +971,6 @@ struct DebrisNode {
 };
 } // namespace NVFlex
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-};
-
 template <class TKey, class TValue>
 struct BSTScatterTableDefaultKVStorage {
     TKey Key;
@@ -995,7 +991,7 @@ DebrisNodeEntry* BSTScatterTableEntry_scalar_deleting_dtor_DebrisNode(DebrisNode
 {
     entry->pNext = nullptr;
 
-    NVFlex::DebrisNode* object = entry->Value.m_pObject;
+    NVFlex::DebrisNode* object = entry->Value;
     if (object != nullptr && _InterlockedDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
 

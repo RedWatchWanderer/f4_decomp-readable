@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalVDescTable in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stdlib.h>
@@ -10,6 +11,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 #include "layout/Internal_VDescTable.h"
+#include "BSFixedString.h"
 
 // @f4 0x142793f90  bsscript/BSScriptInternalVDescTable.cpp:38
 void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(layout::Internal_VDescTable* apThis)
@@ -56,13 +58,6 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* memory, bool zero);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSScript {
 

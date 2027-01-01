@@ -30,45 +30,6 @@ class NiCollisionObject;
 
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-
-
-
-
-
-
 class NiNode : public NiAVObject
 {
 public:
@@ -162,7 +123,7 @@ BGSAutoWater::BGSAutoWater()
     BSsprintf(pfilename, sizeof(pfilename), "%s\\Water\\DefaultProceduralWater.NIF", "Meshes");
     BSModelDB::Demand(pfilename, spmodel, BSModelDB::DBTraits::ArgsType());
     spDefaultCellWaterObject = spmodel && spmodel->m_kChildren.m_usESize ?
-        spmodel->m_kChildren.m_pBase[0].m_pObject : 0;
+        spmodel->m_kChildren.m_pBase[0].getPtr() : 0;
 
     BSsprintf(pfilename, sizeof(pfilename), "%s\\Water\\DefaultWaterRipples.NIF", "Meshes");
     BSModelDB::Demand(pfilename, spmodel, BSModelDB::DBTraits::ArgsType());

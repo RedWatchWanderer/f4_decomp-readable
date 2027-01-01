@@ -12,6 +12,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "types/HighActorCuller.h"
+#include "NiPointer.h"
 
 // @f4 0x140e92c00  game/ai/HighActorCuller.cpp:39
 namespace ns_HighActorCuller_dtor {
@@ -128,20 +129,6 @@ public:
     return MemoryManager_Allocate(getMemoryManager(), size, 0, false);
   }
 };
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  void operator=(T *next) {
-    T *old = m_pObject;
-    if (old != next) {
-      if (next)
-        next->IncRefCount();
-      m_pObject = next;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 class BSMultiBoundShape : public NiRefObject {
   int kCullResult;
 };
@@ -205,8 +192,8 @@ void HighActorCuller::Init(NiCamera *apCamera) {
   spMBSphere = new BSMultiBoundSphere;
   spMB = new BSMultiBound;
   spMBNode = new BSMultiBoundNode;
-  spMB.m_pObject->spShape = spMBSphere.m_pObject;
-  spMBNode.m_pObject->spMultiBound = spMB.m_pObject;
+  spMB->spShape = spMBSphere;
+  spMBNode->spMultiBound = spMB;
 }
 }   // namespace ns_HighActorCuller_Init
 

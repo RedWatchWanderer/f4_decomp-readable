@@ -1,4 +1,8 @@
 // Functions of gamebryo/corelibs/nicollision/NiBoxSphereIntersector in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
@@ -6,62 +10,6 @@
 
 // @f4 0x141bfc1c0  gamebryo/corelibs/nicollision/NiBoxSphereIntersector.cpp:55
 namespace ns_NiBoxSphereIntersector_ComputeContactInformation {
-struct NiPoint3 {
-    float x, y, z;
-
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs) {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& rhs) {
-        x -= rhs.x;
-        y -= rhs.y;
-        z -= rhs.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale) {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-
-    float SquaredLength() const {
-        return x * x + y * y + z * z;
-    }
-
-    void Unitize() {
-        float length = sqrtf(SquaredLength());
-        if (length > 1.0e-6f) {
-            float inv = 1.0f / length;
-            x *= inv;
-            y *= inv;
-            z *= inv;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-    }
-};
 
 
 struct NiBoxBV : NiBoundingVolume {
@@ -119,7 +67,7 @@ void NiBoxSphereIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
         contactNormal -= contactPoint;
         contactNormal.Unitize();
     } else {
-        float fDeltaVSqr = kV1.SquaredLength() - kV0.SquaredLength();
+        float fDeltaVSqr = kV1.SqrLength() - kV0.SqrLength();
         if (fDeltaVSqr < -1.0e-5f) {
             NiPoint3 direction = kV0;
             direction.Unitize();

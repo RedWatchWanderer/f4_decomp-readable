@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSCoreServicesManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
@@ -1723,14 +1724,6 @@ void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func
 namespace ns_BSPlatform_BSAsyncRequest_ctor_BSExternalServerStatusInfo {
 #define _VARIADIC_MAX 10
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace bnet {
 class AsyncOperationProxy {
 public:

@@ -19,6 +19,7 @@
 #include "types/GridCellArray.h"
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
 
 // @f4 0x1400fa0a0  shared/fileio/TES.cpp:7231
 namespace ns_TES_GetLandNormal {
@@ -367,7 +368,6 @@ namespace ns_TES_AttachModel {
 // src: PC_PDB_2019 0x1400faac0
 
 class TESObjectCELL;
-class Actor;
 
 class TESForm {
 public:
@@ -673,11 +673,6 @@ public:
 class TESObjectLIGH : public TESForm {
 public:
     void FixGravity(const NiPoint3& arAngle);
-};
-
-class Actor : public TESObjectREFR {
-public:
-    void ClearCached3DData();
 };
 
 class ProcessLists {

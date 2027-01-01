@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementAgentActorAvoider in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -28,6 +31,7 @@
 #include "types/MovementPathManagerAgentReturnData.h"
 #include "types/ScrapHeap.h"
 #include "types/BSPathingAvoidNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x142543b50  bspathfinding/MovementAgentActorAvoider.cpp:76
 namespace ns_IMovementQueryActorAvoidance_dtor {
@@ -1572,99 +1576,21 @@ extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* arE
 }
 
 // @f4 0x1425466e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_AddUninitialized {
-struct AvoidActorInfo;  // AvoidActorInfo
-class ScrapHeap;
-
-// BSTArray<AvoidActorInfo, BSScrapArrayAllocator>
-struct AvoidActorInfoArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t AvoidActorInfoArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(AvoidActorInfo) */);
-}
-}   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x142546720  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_AddUninitialized {
-struct AvoidActorInfo;  // AvoidActorInfo
-
-// BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>
-struct AvoidActorInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t AvoidActorInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(AvoidActorInfo) */);
-}
-}   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142546760  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Clear
+template void BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142546790  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Clear {
-struct AvoidActorInfo;  // AvoidActorInfo
-
-// BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>
-struct AvoidActorInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void AvoidActorInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1425467c0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems {
 // BSTArray<AvoidActorInfo,BSScrapArrayAllocator>::ConstructDefaultItems
 // src: PC_PDB_2019 0x1425467c0
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 struct AvoidActorInfo
@@ -1702,11 +1628,6 @@ void BSTArray_AvoidActorInfo_BSScrapArrayAllocator::BSTArray_AvoidActorInfo_BSSc
 
 // @f4 0x142546860  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern NiPoint3 NiPoint3_ZERO;
 struct MovementAvoidancePriority {
     int priority;
@@ -1783,37 +1704,14 @@ void BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_Destroy(void*, Mo
 
 // @f4 0x142546970  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_AvoidActorInfo_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142546980  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142546990  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_AvoidActorInfo_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 64-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_AvoidActorInfo_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
-}
-}   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142546a00  bspathfinding/MovementAgentActorAvoider.cpp:158
 namespace ns_BSPathingStream_Trait_AvoidActorInfo_Read {
@@ -2008,26 +1906,7 @@ void* PoolAlloc(Pool* pool)
 }
 
 // @f4 0x142546c20  bscore/BSTArray.inl:451
-namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_SetAllocSize {
-struct AvoidActorInfo;  // AvoidActorInfo
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<AvoidActorInfo, BSScrapArrayAllocator>
-struct AvoidActorInfoArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void AvoidActorInfoArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 64  /* sizeof(AvoidActorInfo) */);
-}
-}   // namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<AvoidActorInfo, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142546c60  bscore/BSTArray.inl:380
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_SetSize {

@@ -42,6 +42,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/TESCombatStyle.h"
+#include "NiPointer.h"
 
 // @f4 0x14123bfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAIFormulas_CloseMovement_lambda_3917b636_operator_call {
@@ -253,7 +254,6 @@ public:
 
 // Member types inferred from the inventory and equipment constructors and their save routines.
 class CombatInventoryItem;
-template<class T> class NiPointer { T* m_pObject; };
 class CombatEquipment
 {
     BSTArray<NiPointer<CombatInventoryItem> > items; // name inferred

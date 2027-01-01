@@ -1,4 +1,5 @@
 // Functions of bsmenu/UI in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -40,6 +41,7 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/UI.h"
+#include "BSTArray.inl"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -5425,67 +5427,13 @@ void* BSTScatterTableHeapAllocator_Allocate_UIMenuEntry(EntryAllocator*, uint32_
 }
 
 // @f4 0x142048480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMenuModeChangeEvent;  // BSTEventSink<MenuModeChangeEvent>
-
-// BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuModeChangeEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420484b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_MenuModeCounterChangedEvent {
-struct BSTEventSinkMenuModeCounterChangedEvent;  // BSTEventSink<MenuModeCounterChangedEvent>
-
-// BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeCounterChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuModeCounterChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_MenuModeCounterChangedEvent
+template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420484e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMenuOpenCloseEvent;  // BSTEventSink<MenuOpenCloseEvent>
-
-// BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuOpenCloseEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142048510  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear {

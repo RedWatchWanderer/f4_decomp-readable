@@ -1879,11 +1879,6 @@ namespace ns_BGSConveyorBelt_ConveyorBelt_OnDetach {
 // addr: 0x140058e50
 // src: public PC_PDB_2019 0x140058e50
 
-class BSFixedString {
-public:
-    void* pData;
-};
-
 class NiAVObject {
 public:
     virtual void unk00();

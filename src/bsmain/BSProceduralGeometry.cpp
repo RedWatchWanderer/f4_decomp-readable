@@ -1,4 +1,5 @@
 // Functions of bsmain/BSProceduralGeometry in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <stdint.h>
@@ -16,6 +17,7 @@
 #include "Setting.h"
 #include "shared/NiColorA.h"
 #include "types/NiStream.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cd8fc0  bsmain/BSProceduralGeometry.cpp:37
 namespace ns_BSProceduralGeometry_Geometry_Clear {
@@ -997,30 +999,11 @@ bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHea
 
 // @f4 0x141cdcf20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry {
-// BSProceduralGeometry::Lightning::Instance::BranchInfo
 struct BranchInfo {
-    uint32_t iParentIndex;
-    uint32_t value1;
-    uint32_t value2;
+    uint32_t f[3];   // size 0xc
 };
-
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
-struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BranchInfo& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Add(const BranchInfo& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BranchInfo));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BranchInfo*>(data)[iindex]) BranchInfo(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry
+template unsigned int BSTArray<ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry::BranchInfo&);
 
 // @f4 0x141cdcfa0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry_2 {
@@ -1053,42 +1036,19 @@ uint32_t BranchInfoArray::Add()
 
 // @f4 0x141cdd000  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSProceduralGeometry {
-struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
-
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
-struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BranchInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSProceduralGeometry_Lightning_Instance_BranchInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSProceduralGeometry::Lightning::Instance::BranchInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSProceduralGeometry
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cdd040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSProceduralGeometry {
-struct BSProceduralGeometry_Lightning_Instance_BranchInfo;  // BSProceduralGeometry::Lightning::Instance::BranchInfo
-
-// BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>
-struct BSProceduralGeometry_Lightning_Instance_BranchInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BranchInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSProceduralGeometry_Lightning_Instance_BranchInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BSProceduralGeometry
+template void BSTArray<ns_BSTArray_Clear_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cdd0b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1238,96 +1198,18 @@ void* BSProceduralGeometry_Geometry_QVerts(void* self)
 }
 
 // @f4 0x141cdd180  bscore/BSTArray.inl:451
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize {
-struct ScrapHeap;
-struct ArrayOperations;
-
-struct ScrapWordArray
-{
-    ScrapHeap* heap;
-    uint16_t* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-struct ArrayAllocation
-{
-    const ArrayOperations* operations;
-    ScrapWordArray* array;
-
-    explicit ArrayAllocation(ScrapWordArray* array);
-};
-
-extern const ArrayOperations BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-inline ArrayAllocation::ArrayAllocation(ScrapWordArray* storage)
-    : operations(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), array(storage) {}
-
-bool BSTArrayBase_SetAllocSize(uint32_t* count, ArrayAllocation* allocation, uint32_t capacity,
-                  uint32_t requested, uint32_t elementSize);
-
-bool BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize(ScrapWordArray* array, uint32_t aiAllocSize)
-{
-    const uint32_t capacity = array->capacity;
-    ArrayAllocation allocation(array);
-    return BSTArrayBase_SetAllocSize(&array->count, &allocation, capacity,
-                        aiAllocSize, sizeof(*array->entries));
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<unsigned short, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141cdd1c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSProceduralGeometry {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSProceduralGeometry(uint32_t count);
+struct BranchInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSProceduralGeometry(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BSProceduralGeometry
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141cdd200  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize {
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// ScrapHeap  // src: PDB 1.10.155
-struct ScrapHeap;
-
-// BSTArray<NiPoint3,BSScrapArrayAllocator> : BSScrapArrayAllocator, BSTArrayBase  // src: PDB 1.10.155
-struct NiPoint3Array : BSScrapArrayAllocator, BSTArrayBase
-{
-    bool BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize(unsigned int aiAllocSize);
-};
-
-// ScrapArrayFunctor  // src: PDB 1.10.155
-struct ScrapArrayFunctor
-{
-    const void* vftable;
-    BSScrapArrayAllocator* allocator;
-};
-
-// BSTArrayBase::SetAllocSize  // src: modding community
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, ScrapArrayFunctor* functor, uint32_t uiAllocSize, uint32_t aiAllocSize, uint32_t itemSize);
-
-// BSTArray<NiPoint3,BSScrapArrayAllocator>::SetAllocSize  // src: PDB 1.10.155
-bool NiPoint3Array::BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize(unsigned int aiAllocSize)
-{
-    unsigned int uiAllocSize = this->capacity;
-    ScrapArrayFunctor functor;
-    functor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = this;
-    return BSTArrayBase_SetAllocSize(this, &functor, uiAllocSize, aiAllocSize, sizeof(NiPoint3));
-}
-}   // namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<NiPoint3, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141cdd270  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSProceduralGeometry {

@@ -1,12 +1,9 @@
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
 #include "types/ScrapHeap.h"
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-};
+#include "NiPoint3.h"
 class BSPathingLocation {
 public:
   NiPoint3 Location;

@@ -14,6 +14,7 @@
 #include "shared/NiQuaternion.h"
 #include "layout/BGSSaveGameBuffer.h"
 #include "layout/BGSSaveLoadManager.h"
+#include "TESForm.h"
 
 // @f4 0x140d098b0  game/savegame/buffers/BGSSaveGameBuffer.cpp:25
 namespace ns_BGSSaveGameBuffer_ctor {
@@ -180,12 +181,6 @@ public:
 
 extern BGSSaveLoadManager* pSaveLoadManager_global;
 
-
-class TESForm {
-public:
-	uint8_t _pad[0x14];
-	unsigned int iFormID;
-};
 
 class BGSSaveGameBuffer {
 public:

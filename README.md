@@ -20,7 +20,9 @@ history under their own names.
   Several hundred loops are now one plain `for` loop.
 - Original types for about 1,100 local variables.
 - All original parameters for 2,430 more functions, with their original types, and the original result type for about 4,000 (most of them return nothing).
-- A first trial of shared classes: about 1,100 local copies of `NiPoint3`, `NiPointer`, `hkArray` and `TESObjectREFR` replaced by one definition each.
+- Shared classes: about 10,000 member functions of template classes (`BSTArray`, `hkArray`, `BSTEventSource`, the script thunks of Scaleform) now come from one
+  definition each, and about 3,800 local copies of plain classes (`BSFixedString`, `NiPoint3`, `NiPointer`, `TESForm`, `Actor` and others) are gone. That is about
+  430,000 lines less.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
   One function is left that still differs.
@@ -36,7 +38,7 @@ made wrong on purpose, AI reviewers judged without knowing which: they found 55 
 (45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. For 94 of the newest member names (26 exchanged on purpose, 14 of them for a neighboring member)
 they found all 26 and called none of ours wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
-**What is still rough.** Most files still have their own copies of the types they use, and many functions still use raw offsets.
+**What is still rough.** Most files still have their own copies of many types they use, and many functions still use raw offsets.
 In two functions of the Umbra library, some branches never run on PC and leave no code; what stands inside them is an assumption, and the comments there say so.
 
 The rest of this page comes from the main project.

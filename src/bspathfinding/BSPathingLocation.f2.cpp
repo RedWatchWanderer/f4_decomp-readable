@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -12,10 +14,6 @@
 // @f4 0x142489490  bspathfinding/BSPathingLocation.cpp:1375
 namespace ns_BSPathingLocation_GetNavMeshZRange {
 extern const float BSNavmeshTriangle_fMinHeightS;
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 struct BSNavmeshTriangle {
     unsigned short vertices[3], neighbors[3];
     float height;
@@ -89,19 +87,6 @@ bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, NiPoi
 
 // @f4 0x142489ab0  bspathfinding/BSPathingLocation.cpp:606
 namespace ns_BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  float SqrLength() const { return x * x + y * y + z * z; }
-};
 class BSNavmesh {
 public:
   virtual ~BSNavmesh();

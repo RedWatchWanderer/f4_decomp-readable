@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BaseFormComponent.h"
@@ -70,6 +71,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct InvInterfaceStateChangeEvent;
@@ -15325,265 +15327,38 @@ uint32_t BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add(SmallArray* pT
 }   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x140aa0300  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_InvInterfaceStateChangeEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_InvInterfaceStateChangeEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_InvInterfaceStateChangeEvent
+template unsigned int BSTArray<BSTEventSink<InvInterfaceStateChangeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InvInterfaceStateChangeEvent>* const&);
 
 // @f4 0x140aa0360  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_OpenContainerMenuEventData {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_OpenContainerMenuEventData(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_OpenContainerMenuEventData
+template unsigned int BSTArray<BSTEventSink<OpenContainerMenuEventData>*, BSTArrayHeapAllocator>::Add(BSTEventSink<OpenContainerMenuEventData>* const&);
 
 // @f4 0x140aa03c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BlockPipboyOpeningEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BlockPipboyOpeningEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BlockPipboyOpeningEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>* const&);
 
 // @f4 0x140aa0420  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_IsPipboyActiveEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_IsPipboyActiveEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_IsPipboyActiveEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>* const&);
 
 // @f4 0x140aa0480  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_RolloverSuppressedEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_RolloverSuppressedEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_RolloverSuppressedEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>>* const&);
 
 // @f4 0x140aa04e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BlockPipboyOpeningEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BlockPipboyOpeningEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BlockPipboyOpeningEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BlockPipboyOpeningEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BlockPipboyOpeningEvent>* const&);
 
 // @f4 0x140aa0540  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_IsPipboyActiveEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_IsPipboyActiveEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_IsPipboyActiveEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<IsPipboyActiveEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<IsPipboyActiveEvent>* const&);
 
 // @f4 0x140aa05a0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuModeChangeEvent>* const&);
 
 // @f4 0x140aa0600  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTEventSink_QuickContainerStateRequiresUpdate {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_QuickContainerStateRequiresUpdate(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTEventSink_QuickContainerStateRequiresUpdate
+template unsigned int BSTArray<BSTEventSink<QuickContainerStateRequiresUpdate>*, BSTArrayHeapAllocator>::Add(BSTEventSink<QuickContainerStateRequiresUpdate>* const&);
 
 // @f4 0x140aa0660  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_RolloverSuppressedEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_RolloverSuppressedEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RolloverSuppressedEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<RolloverSuppressedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RolloverSuppressedEvent>* const&);
 
 // @f4 0x140aa06c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_HUDQuickContainerDataModel {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_HUDQuickContainerDataModel(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_HUDQuickContainerDataModel
+class InventoryUserUIInterfaceEntry;
+template unsigned int BSTArray<InventoryUserUIInterfaceEntry const*, BSScrapArrayAllocator>::Add(const InventoryUserUIInterfaceEntry*&&);
 
 // @f4 0x140aa0720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_Stack_4 {

@@ -1,4 +1,8 @@
 // Functions of game/interface/PipboyDataManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -26,6 +30,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x140c05ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -1888,29 +1894,7 @@ void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable*
 }   // namespace ns_BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c07510  bscore/BSTArray.inl:155
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor {
-struct PipboyObject;  // PipboyObject
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void PipboyObjectPtrArray::BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor
+template BSTArray<PipboyObject*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c07a00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_PipboyInventoryData {
@@ -4330,25 +4314,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolic
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c09b50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear {
-struct PipboyObject;  // PipboyObject
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PipboyObjectPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c09b80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData {
@@ -5042,171 +5008,10 @@ void *BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QValue(void *value)
 }
 
 // @f4 0x140c0a2b0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PipboyValueChangedEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_PipboyValueChangedEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PipboyValueChangedEvent_RegisterSink(BSTEventSource_PipboyValueChangedEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_PipboyValueChangedEvent_RegisterSink
+template void BSTEventSource<PipboyValueChangedEvent>::RegisterSink(BSTEventSink<PipboyValueChangedEvent>*);
 
 // @f4 0x140c0a460  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PipboyValueChangedEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_PipboyValueChangedEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyValueChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(BSTEventSource_PipboyValueChangedEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_PipboyValueChangedEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_PipboyValueChangedEvent_UnregisterSink
+template void BSTEventSource<PipboyValueChangedEvent>::UnregisterSink(BSTEventSink<PipboyValueChangedEvent>*);
 
 // @f4 0x142a8e8e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager {

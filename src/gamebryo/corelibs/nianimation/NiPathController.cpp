@@ -1322,13 +1322,6 @@ public:
     unsigned char keySize;
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-};
-
-
 class NiPathController : public NiTimeController
 {
 protected:
@@ -1350,11 +1343,11 @@ NiPoint3 NiPathController::GenPathInterp(int iI1, int iI2, float fNormTime)
     int type;
     unsigned char ucSize;
     const NiPosKey* pkPathKeys;
-    if (m_spPathData.ptr)
+    if (m_spPathData)
     {
-        type = m_spPathData.ptr->interpolationType;
-        ucSize = m_spPathData.ptr->keySize;
-        pkPathKeys = m_spPathData.ptr->keys;
+        type = m_spPathData->interpolationType;
+        ucSize = m_spPathData->keySize;
+        pkPathKeys = m_spPathData->keys;
     }
     else
     {

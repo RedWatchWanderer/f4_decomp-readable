@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "shared/BSStorage.h"
 #include "BSTEventSink.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -65,18 +67,6 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41d40, 0x141b41e60, 0x141b41ed0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

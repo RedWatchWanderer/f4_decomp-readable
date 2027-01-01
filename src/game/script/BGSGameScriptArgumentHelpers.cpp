@@ -12,6 +12,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1412c57a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
@@ -105,12 +106,6 @@ struct AllocationTagScope
 	AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
 namespace BSScript
 {
 	class IComplexType;
@@ -190,7 +185,7 @@ bool GameScript_SingleObjectRefrHandleArgument_operator_call(GameScript::SingleO
 
 	BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 1);
 
-	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers(&varValue, pThis->pArg.m_pObject, pThis->rVM);
+	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers(&varValue, pThis->pArg, pThis->rVM);
 	BSScript::Variable& dest = arArgs->pBuffer[0];
 	varValue.Swap(dest);
 	BSScript_Variable_Cleanup(&varValue);

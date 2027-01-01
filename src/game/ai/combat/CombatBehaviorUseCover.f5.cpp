@@ -1297,10 +1297,6 @@ public:
 };
 
 
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
-
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
 template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
 class BSUntypedPointerHandle

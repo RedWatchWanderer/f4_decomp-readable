@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -68,6 +69,7 @@ public:
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // shared/directxmath, as the unit's BS_USE_DIRECTX_MATH build uses it
 namespace DirectX
@@ -353,14 +355,6 @@ BSPointerHandleManagerInterface<T, M>::GetHandle(T* apObject)
     return CreateHandle(apObject);
 }
 
-// src: PC_PDB_2019 BSFixedString  (bscore/bsfixedstring.h)
-class BSFixedString
-{
-public:
-    ~BSFixedString();                       // 0x141b41e60
-
-    const char* pData;
-};
 
 class BGSKeyword;
 class TBO_InstanceData;

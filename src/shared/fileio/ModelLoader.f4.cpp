@@ -1,4 +1,5 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -1510,17 +1511,6 @@ void QueuedReference::DoAttach3D()
 
 // @f4 0x1400e2410  shared/fileio/ModelLoader.cpp:884
 namespace ns_QueuedReference_DoTaskFinishedWork {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1589,7 +1579,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
@@ -3712,11 +3702,6 @@ public:
   char pad08[0x120 - 8];
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
-
 template <class T> struct NiTObjectArray {
   void *vtbl;
   T *m_pBase;
@@ -3840,7 +3825,7 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
     }
   }
   for (unsigned int n = 0; n < apNode->m_kChildren.GetSize(); ++n) {
-    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).m_pObject;
+    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).getPtr();
     if (pobj) {
       NiNode *pnode = pobj->IsNode();
       if (pnode)
@@ -5631,13 +5616,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* block) const;
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)
@@ -5846,11 +5824,6 @@ BSFaceGenPendingHeadData::~BSFaceGenPendingHeadData() {
 // @f4 0x1400eaba0  bsmain/BSQueuedResourceCollection.h:117
 namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSTextureDB_2 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -6102,11 +6075,6 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
 // @f4 0x1400ed720  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTextureDB_48 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -6630,11 +6598,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 // @f4 0x1400ee320  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSTextureDB_2 {
 namespace BSTextureDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -6797,13 +6760,6 @@ TextureLoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Force(TextureDB* db, c
 
 // @f4 0x1400ef830  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -7011,13 +6967,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x1400ef9a0  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_ModelDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -7226,13 +7175,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x1400efb10  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_TRI {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -7893,29 +7835,6 @@ struct BSHandleRefObject {
 
 class TESObjectREFR;
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -7947,12 +7866,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 
 template <class Interface>
@@ -8036,7 +7955,7 @@ bool QueuedHead::TryCompleteTask()
     ScopedMemoryContext scope(0x4d);
     BSPointerHandleSmartPointer<RefManager> spref(hRef);
     TESNPC* pBaseNPC = pNPC;
-    if (spref.m_pObject && pBaseNPC)
+    if (spref.getPtr() && pBaseNPC)
     {
         if (!bGeneticsApplied)
         {
@@ -8064,7 +7983,7 @@ bool QueuedHead::TryCompleteTask()
         }
         return UpdateLoadState();
     }
-    return bCancelled || !spref.m_pObject;
+    return bCancelled || !spref.getPtr();
 }
 }   // namespace ns_QueuedHead_TryCompleteTask
 

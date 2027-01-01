@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSTESFormBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -30,13 +31,6 @@
 
 // @f4 0x1413edf80  game/script/bindings/BGSTESFormBindings.cpp:92
 namespace ns_GameScript_mem_Form_HasKeyword {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 
 namespace GameScript
@@ -233,13 +227,6 @@ bool mem_Form_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned int auiStackI
 
 // @f4 0x1413ee0d0  game/script/bindings/BGSTESFormBindings.cpp:114
 namespace ns_GameScript_mem_Form_HasKeywordInFormList {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 
 

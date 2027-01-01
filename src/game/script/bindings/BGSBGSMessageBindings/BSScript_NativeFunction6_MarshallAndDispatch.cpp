@@ -1,14 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 class BGSMessage;
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-    BSStringPool::Entry* pData;
-public:
-    explicit BSFixedString(const char*);
-    ~BSFixedString();
-    static const BSFixedString& QEmptyString();
-};
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 // Function-local static of QEmptyString bound by hand (guard, object, literal, atexit thunk).

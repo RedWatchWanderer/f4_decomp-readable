@@ -1,4 +1,5 @@
 // Functions of game/savegame/buffers/BGSLoadGameBuffer in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <stdint.h>
@@ -9,6 +10,7 @@
 #include "types/ScrapHeap.h"
 #include "layout/BGSLoadGameBuffer.h"
 #include "layout/BGSSaveLoadScrapBuffer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d069a0  game/savegame/buffers/BGSLoadGameBuffer.cpp:21
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -197,11 +199,6 @@ bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t*
 // @f4 0x140d06d40  game/savegame/buffers/BGSLoadGameBuffer.cpp:135
 namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedString {
 class BGSLoadGameBuffer;
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* source);
-};
 
 extern "C" void BGSLoadGameBuffer_LoadStringA_char(void* object, char* buffer);
 

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/WorkbenchMenuBase in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -32,6 +33,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x140be9ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -2185,108 +2188,20 @@ void *WorkbenchMenuBase::WorkbenchMenuBase_scalar_deleting_dtor(unsigned int fla
 }   // namespace ns_WorkbenchMenuBase_scalar_deleting_dtor
 
 // @f4 0x140beda10  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase {
-// BSTTuple<BGSPerk*,uint>
-struct BSTTupleBGSPerkUint {
-    BSTTupleBGSPerkUint(const BSTTupleBGSPerkUint& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint64_t value0;
-    uint32_t value1;
-};
-
-// BSTArray<BSTTuple<BGSPerk*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleBGSPerkUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTTupleBGSPerkUint&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSTTupleBGSPerkUintArray::Add(BSTTupleBGSPerkUint&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSPerkUint));
-    new (&static_cast<BSTTupleBGSPerkUint*>(data)[iindex]) BSTTupleBGSPerkUint(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase
+class BGSPerk;
+template unsigned int BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<BGSPerk*,unsigned int>&&);
 
 // @f4 0x140beda70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase_2 {
-// BSTTuple<BGSPerk*,uint>
-struct BSTTuple_BGSPerk_ptr_unsigned_int {
-    BSTTuple_BGSPerk_ptr_unsigned_int(const BSTTuple_BGSPerk_ptr_unsigned_int& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint32_t Second;
-};
-
-// BSTArray<BSTTuple<BGSPerk*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleBGSPerkUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_BGSPerk_ptr_unsigned_int& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSPerkUintArray::Add(const BSTTuple_BGSPerk_ptr_unsigned_int& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSPerk_ptr_unsigned_int));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSPerk_ptr_unsigned_int*>(data)[iindex]) BSTTuple_BGSPerk_ptr_unsigned_int(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Add_WorkbenchMenuBase_2
+class BGSPerk;
+template unsigned int BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSPerk*,unsigned int>&);
 
 // @f4 0x140bedad0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSPerk {
-uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_AddUninitialized_BGSPerk(char* self)
-{
-    struct Local20 {
-        char* f0;
-        char* f8;
-    };
-    Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x10);
-    return result2;
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSPerk
+class BGSPerk;
+template unsigned int BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bedb10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Clear {
-struct BSTTupleBGSPerkUint;  // BSTTuple<BGSPerk*,uint>
-
-// BSTArray<BSTTuple<BGSPerk*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleBGSPerkUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBGSPerkUintArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_Clear
+class BGSPerk;
+template void BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bedb80  bsmenu/InterfaceStrings.h:131
 extern int InterfaceStrings_QRobotModMenu_local_static_guard;
@@ -2307,62 +2222,12 @@ void* InterfaceStrings_QRobotModMenu()
 }
 
 // @f4 0x140bedc00  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BGSPerk {
-struct BSTTupleBGSPerkUint;  // BSTTuple<BGSPerk*,uint>
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BGSPerk*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleBGSPerkUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BSTTupleBGSPerkUintArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BGSPerk
+class BGSPerk;
+template bool BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140bedc40  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_SetSize {
-struct BSTTupleBGSPerkUint;  // BSTTuple<BGSPerk*,uint>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BGSPerk*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleBGSPerkUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBGSPerkUintArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSPerk*,uint>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSPerk_unsigned_int_BSTArrayHeapAllocator_SetSize
+class BGSPerk;
+template bool BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140bedcd0  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Swap {

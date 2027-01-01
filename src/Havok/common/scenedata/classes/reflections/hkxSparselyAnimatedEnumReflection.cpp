@@ -494,19 +494,6 @@ hkxSparselyAnimatedEnum* hkxSparselyAnimatedEnum_scalar_deleting_dtor(hkxSparsel
 
 // @f4 0x141ab8fb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate {
-// src: PC_PDB_2019 0x141ab8fb0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
-
 namespace hkxEnum
 {
 	struct Item
@@ -516,92 +503,22 @@ namespace hkxEnum
 		hkStringPtr m_name;
 		};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141ab8fb0
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkxEnum::Item>;
 }   // namespace ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate::hkxEnum::Item>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ab9040  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxEnum_Item_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141ab9040
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkxEnum { struct Item
 {
     uint64_t unk00;
     hkStringPtr m_string08;
 };
 }
-
-template void hkArrayBase<hkxEnum::Item>::clear();
 }   // namespace ns_hkArrayBase_hkxEnum_Item_clear
+template void hkArrayBase<ns_hkArrayBase_hkxEnum_Item_clear::hkxEnum::Item>::clear();
 
 // @f4 0x141ab90a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x141ab90a0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
 namespace hkxEnum
 {
 	struct Item
@@ -613,37 +530,8 @@ namespace hkxEnum
 		~Item() {}
 	};
 }
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141ab90a0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template hkArray<hkxEnum::Item, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate::hkxEnum::Item, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142aea820  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:112
 extern unsigned char hkxEnumClass_Members[];

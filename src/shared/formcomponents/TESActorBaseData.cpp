@@ -38,6 +38,7 @@
 #include "enums/PC_FACTION_FLAG.h"
 #include "types/TESActorBase.h"
 #include "layout/TESActorBaseData.h"
+#include "BSTArray.inl"
 
 class TESLevCharacter;
 
@@ -4149,24 +4150,11 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLevCharacter_Hash(Context* context,
 
 // @f4 0x14014c030  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct CALCED_OBJECT {
+    uint64_t f[11];   // size 0x58
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 88);
-}
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve::CALCED_OBJECT, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14014c0a0  gamebryo/corelibs/nimain/nitmapbase.inl:181
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_IsKeysEqual {
@@ -4493,23 +4481,7 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
 }
 
 // @f4 0x14014c4a0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14014c4f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {

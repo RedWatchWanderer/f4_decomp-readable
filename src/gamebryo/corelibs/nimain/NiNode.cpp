@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <string.h>
@@ -1336,14 +1337,6 @@ namespace ns_NiNode_UpdateDownwardPass {
 class NiNode;
 class NiTimeController;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
 class NiRTTI;
 class NiSwitchNode;
 
@@ -1384,15 +1377,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
 struct NiTransform
 {
     NiMatrix3 m_Rotate;
@@ -2926,18 +2910,6 @@ uint32_t NiAVObject::NiAVObject_GetSelectiveUpdateTransformsOverride() const
 // @f4 0x141b9a220  gamebryo/corelibs/nimain/NiTArray.inl:274
 namespace ns_NiTArray_InsertAt {
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-
-    T* m_pObject;
-};
-
-
 template <class T, class TAlloc>
 class NiTArray {
 public:
@@ -2966,7 +2938,7 @@ unsigned int NiAVObjectArray::InsertAt(unsigned int uiIndex, const NiPointer<NiA
     unsigned int uiSize = m_usSize;
     for (unsigned int i = uiSize; i > uiIndex; i--) {
         // Q14: the moved element is held through a raw pointer and an uncounted holder, so the release does not reload it.
-        NiAVObject* pObject = m_pBase[i - 1].m_pObject;
+        NiAVObject* pObject = m_pBase[i - 1];
         if (pObject)
             pObject->IncRefCount();
         NiAVObject* pHeld = pObject;

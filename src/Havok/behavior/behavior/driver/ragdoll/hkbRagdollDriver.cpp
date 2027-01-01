@@ -2388,54 +2388,16 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x1417026e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate {
 struct CandidatePoseInfo { const char* name; int type; const char* m_binding; float m_time; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo
-{
-    CandidatePoseInfo* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo::hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(CandidatePoseInfo));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_clearAndDeallocate::CandidatePoseInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417027b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaPoseMatchingUtility {
-struct hkArray_hkaPoseMatchingUtility_CandidatePoseInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct CandidatePoseInfo {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkaPoseMatchingUtility(hkArray_hkaPoseMatchingUtility_CandidatePoseInfo* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkaPoseMatchingUtility
+template void hkArray<ns_hkArray_clearAndDeallocate_hkaPoseMatchingUtility::CandidatePoseInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141702810  Havok/behavior/utilities/physics/interface/hkbRagdollInterface.inl:16
 namespace ns_hkbRagdollInterface_getBoneIndexOfRigidBody {

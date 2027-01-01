@@ -49,15 +49,6 @@ public:
 };
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
-
 template <class T> class NiPointer {
 public:
     NiPointer() : pObject(0) {}
@@ -946,12 +937,6 @@ class ActorState
     unsigned int nLifeState : 4;
 };
 
-// src: PC_PDB_2019 Actor
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-  public:
-    float GetFlightRadius() const;
-};
 
 // src: PC_PDB_2019 BSTArray
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase

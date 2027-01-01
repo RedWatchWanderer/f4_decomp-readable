@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ExamineConfirmMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -1587,12 +1588,6 @@ void ExamineConfirmMenu_InitData_dtor(char* self)
 
 // @f4 0x140b16e30
 namespace ns_ExamineConfirmMenu_InitDataBuild_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    void* pData;
-};
 
 class BSFixedStringCS
 {

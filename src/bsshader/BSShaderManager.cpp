@@ -1,4 +1,8 @@
 // Functions of bsshader/BSShaderManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
@@ -41,6 +45,7 @@
 #include "enums/BSResource.h"
 #include "types/BSEffectShaderProperty.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x1427d4dd0  bsshader/BSShaderManager.cpp:808
 namespace ns_BSShaderManager_GetShader {
@@ -2005,36 +2010,11 @@ int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject*
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor
 
 // @f4 0x1427d7f10  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_ctor
+template BSTArray<BSGeometry*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427d7f30  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_ctor
+class BSShaderTextureSet;
+template BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1427d7f50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_ctor {
@@ -2088,54 +2068,11 @@ Setting::Setting(void* apID, void* apString)
 }   // namespace ns_SettingT_INIPrefSettingCollection_ctor_BSShaderManager
 
 // @f4 0x1427d8260  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor {
-struct BSGeometry;  // BSGeometry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSGeometry*, BSTArrayHeapAllocator>
-struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSGeometryPtrArray::BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_dtor
+template BSTArray<BSGeometry*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1427d82a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSShaderTextureSetPtrArray::BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_dtor
+class BSShaderTextureSet;
+template BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1427d82e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_dtor {
@@ -2947,48 +2884,11 @@ void* ImageSpaceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ImageSpaceManager_scalar_deleting_dtor
 
 // @f4 0x1427d8e50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSGeometry_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGeometry_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSGeometry*, BSTArrayHeapAllocator>::Add(BSGeometry* const&);
 
 // @f4 0x1427d8eb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Add {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSShaderTextureSet* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSShaderTextureSetPtrArray::Add(BSShaderTextureSet* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSShaderTextureSet*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSShaderTextureSet**>(data)[iindex]) BSShaderTextureSet*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Add
+class BSShaderTextureSet;
+template unsigned int BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::Add(BSShaderTextureSet* const&);
 
 // @f4 0x1427d8f10  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Add {
@@ -3013,40 +2913,11 @@ uint32_t BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Add(PairArray*
 }   // namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Add
 
 // @f4 0x1427d8f70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_AddUninitialized {
-struct BSGeometry;  // BSGeometry
-
-// BSTArray<BSGeometry*, BSTArrayHeapAllocator>
-struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSGeometryPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSGeometry*));
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSGeometry*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427d8fb0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_AddUninitialized {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSShaderTextureSetPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSShaderTextureSet*));
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_AddUninitialized
+class BSShaderTextureSet;
+template unsigned int BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427d8ff0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSInstanceGroup {
@@ -3088,46 +2959,11 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry(ArrayAllocator*,
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTArray_BSGeometry
 
 // @f4 0x1427d9080  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Clear {
-struct BSGeometry;  // BSGeometry
-
-// BSTArray<BSGeometry*, BSTArrayHeapAllocator>
-struct BSGeometryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGeometryPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGeometry_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSGeometry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1427d90b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Clear {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSShaderTextureSetPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_Clear
+class BSShaderTextureSet;
+template void BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1427d90e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSInstanceGroup_BSTArrayHeapAllocator_Clear {
@@ -3209,12 +3045,9 @@ void BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry(void*, void* ap
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_BSGeometry
 
 // @f4 0x1427d9260  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BSShaderTextureSet_BSTArrayHeapAllocator_DestructItems
+class BSShaderTextureSet;
+template void BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1427d9270  bscore/BSTArray.inl:1452
 struct RefCounted

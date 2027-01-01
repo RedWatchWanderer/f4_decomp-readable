@@ -136,6 +136,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+#include "Actor.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1033,12 +1034,6 @@ class bhkNPCollisionObject
 {
 public:
 	static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* apObject);
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-	bhkCharacterController* GetCharController() const;
 };
 
 class BGSHavokSaveData

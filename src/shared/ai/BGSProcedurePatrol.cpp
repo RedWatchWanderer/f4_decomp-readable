@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedurePatrol in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
@@ -47,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
 class IProcedureTreeExecState;
 
@@ -2763,22 +2765,11 @@ uint32_t BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add_BGSProcedurePatrol
 
 // @f4 0x1406f1da0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathingLocation;  // BSPathingLocation
-class ScrapHeap;
-
-// BSTArray<BSPathingLocation, BSScrapArrayAllocator>
-struct BSPathingLocationArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingLocationArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(BSPathingLocation) */);
-}
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_AddUninitialized::BSPathingLocation, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1406f1de0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_Clear {
@@ -2893,24 +2884,11 @@ float PatrolRefData::GetTimeAtRef() {
 
 // @f4 0x1406f1ff0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSPathingLocation {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 48);
-}
 }   // namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_InitialReserve::BSPathingLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1406f2030  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedurePatrolParamTypes {

@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/MovementControllerNPC in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -58,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage.h"
 #include "layout/MovementControllerNPC.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -873,11 +876,6 @@ void MovementControllerNPC::SetCrippled(bool abCrippled)
 
 // @f4 0x140f28710  game/ai/movement/MovementControllerNPC.cpp:397
 namespace ns_MovementControllerNPC_OnMoveToHigh {
-// A shared configuration object.  src: reasoned name
-struct Actor {
-    char pad00[0x418];  // +0x000
-    void* pRace;     // +0x418
-};
 
 // The shared data block passed to the virtual calls.  src: reasoned name
 extern "C" char IMovementPlayerControls_TypeString[];
@@ -6691,40 +6689,19 @@ uint32_t BSTObjectArena_Add_IdleResultMovementData(BSTObjectArena* self, IdleRes
 
 // @f4 0x140f2e730  bscore/BSTArray.inl:731
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_AddUninitialized {
-struct OptWarpToMessage;  // OptWarpToMessage
-class ScrapHeap;
-
-// BSTArray<OptWarpToMessage, BSScrapArrayAllocator>
-struct OptWarpToMessageArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t OptWarpToMessageArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(OptWarpToMessage) */);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_AddUninitialized::OptWarpToMessage, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140f2e770  bscore/BSTArray.inl:731
 namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_AddUninitialized {
-struct OptWarpToMessage;  // OptWarpToMessage
-
-// BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>
-struct OptWarpToMessageArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t OptWarpToMessageArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(OptWarpToMessage) */);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_OptWarpToMessage_BSTArrayHeapAllocator_AddUninitialized::OptWarpToMessage, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f2e7b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -6934,13 +6911,6 @@ struct BSTObjectArenaScrapAlignAlloc {
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };
 
-// The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
 
 // Movement data of an idle result (0xe0 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
 struct IdleResultMovementData {
@@ -7725,37 +7695,11 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 
 // @f4 0x140f2f4e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve {
-// BSScrapArrayAllocator  // src: PDB 1.10.155
-class ScrapHeap;
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct OptWarpToMessageArrayFunctor
-{
-    const void* __vftable;
-    BSScrapArrayAllocator* pAllocator;
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// BSTArrayBase::InitialReserve  // src: PDB 1.10.155
-bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, OptWarpToMessageArrayFunctor* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
-
-// BSTArray<OptWarpToMessage, BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct OptWarpToMessageArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::InitialReserve  // src: PDB 1.10.155
-bool BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve(OptWarpToMessageArray* this_, unsigned int aiReserveSize)
-{
-    OptWarpToMessageArrayFunctor functor;
-    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.pAllocator = &this_->allocator;
-    return BSTArrayBase_InitialReserve(&this_->base, &functor, aiReserveSize, 0x40u);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_InitialReserve::OptWarpToMessage, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f2f520  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MovementMessage {
@@ -8705,23 +8649,11 @@ template class BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAl
 
 // @f4 0x140f30160  bscore/BSTArray.inl:451
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct OptWarpToMessage {
+    uint64_t f[8];   // size 0x40
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 64);
-}
 }   // namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_SetAllocSize::OptWarpToMessage, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f301a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_MovementMessage {

@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "layout/TESWorldSpace.h"
 #include "shared/loaded_cells.h"
@@ -41,6 +42,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "shared/GridArray.h"
 #include "enums/BSResource.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -11493,16 +11495,8 @@ void BSTSingletonSDMBase_InitSDM_TESWaterSystem()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_TESWaterSystem
 
 // @f4 0x14010a310  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_InitialReserve {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_TESObjectCELL_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_InitialReserve
+class TESObjectCELL;
+template bool BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14010a350  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_InitialReserve {
@@ -11526,28 +11520,8 @@ bool ScrapPointerArray::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_I
 }   // namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14010a390  bscore/BSTArray.inl:763
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* amValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** ploc = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (ploc != nullptr) {
-            *ploc = *amValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_Insert
+class TESObjectCELL;
+template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Insert(unsigned int, TESObjectCELL*&&);
 
 // @f4 0x14010a400  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_BSShaderData {

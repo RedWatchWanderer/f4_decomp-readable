@@ -28,6 +28,7 @@
 #include "NiAVObject.h"
 #include "types/BSLight.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NiPointer.h"
 
 // @f4 0x1427bb720  bsshader/BSShaderProperty.cpp:462
 namespace ns_BSShaderProperty_CreateClone {
@@ -1072,14 +1073,6 @@ public:
     virtual BSGeometry* AsGeometry();
 };
 
-template <class T> class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
-
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
@@ -1122,7 +1115,7 @@ template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
 class NiNode : public NiAVObject {
 public:
     unsigned int GetArrayCount() const { return m_kChildren.GetSize(); }
-    NiAVObject* GetAt(unsigned int index) const { return m_kChildren[index].get(); }
+    NiAVObject* GetAt(unsigned int index) const { return m_kChildren[index]; }
 
 private:
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
@@ -1147,7 +1140,7 @@ private:
 
 class BSGeometry : public NiAVObject {
 public:
-    BSShaderProperty* GetShaderProperty() const { return shaderProperty.get(); }
+    BSShaderProperty* GetShaderProperty() const { return shaderProperty; }
 
 private:
     NiBound modelBound;

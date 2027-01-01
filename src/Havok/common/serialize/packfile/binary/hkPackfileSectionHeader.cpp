@@ -185,53 +185,19 @@ namespace
 
 // @f4 0x1418e2220  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkResource_Export_expandOne {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+struct Export {
+    uint64_t f[2];   // size 0x10
 };
-
-hkVector4f& hkArrayBase_hkResource_Export_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArrayBase_hkResource_Export_expandOne
+template ns_hkArrayBase_hkResource_Export_expandOne::Export& hkArrayBase<ns_hkArrayBase_hkResource_Export_expandOne::Export>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1418e2270  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkResource_Import_expandOne {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+struct Import {
+    uint64_t f[2];   // size 0x10
 };
-
-hkVector4f& hkArrayBase_hkResource_Import_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArrayBase_hkResource_Import_expandOne
+template ns_hkArrayBase_hkResource_Import_expandOne::Import& hkArrayBase<ns_hkArrayBase_hkResource_Import_expandOne::Import>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1418e22c0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne {
@@ -250,35 +216,8 @@ public:
         void** location;
     };
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1418e22c0
-template <>
-hkResource::Export& hkArray<hkResource::Export, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkResource::Export));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne::hkResource::Export& hkArray<ns_hkArray_hkResource_Export_hkContainerHeapAllocator_expandOne::hkResource::Export, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1418e2310  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkResource_Import_hkContainerHeapAllocator_expandOne {
@@ -297,32 +236,5 @@ public:
         void** location;
     };
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1418e2310
-template <>
-hkResource::Import& hkArray<hkResource::Import, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkResource::Import));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkResource_Import_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkResource_Import_hkContainerHeapAllocator_expandOne::hkResource::Import& hkArray<ns_hkArray_hkResource_Import_hkContainerHeapAllocator_expandOne::hkResource::Import, hkContainerHeapAllocator>::expandOne();

@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -640,12 +641,6 @@ void ExtraCulledBone::AddCulledBone(const BSFixedString& arCulledBoneC, const BS
 // @f4 0x1400b7980  shared/extradata/ExtraDataObjects.cpp:388
 namespace ns_ExtraCulledBone_RemoveCulledBone {
 // src: PC_PDB_2019 0x1400b7980
-
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 template <class T1, class T2>
 class BSTTuple
@@ -8619,15 +8614,6 @@ struct BREADCRUMB_STATE
     uint32_t unk00;   // 00
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 extern NiPoint3 NiPoint3_ZERO;
 
 class ExtraFollowerSwimBreadcrumbs : public BSExtraData
@@ -11089,21 +11075,6 @@ void DataItem::FadeOut()
 namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (NiPoint4)
 class __declspec(align(16)) NiPoint4
@@ -11152,15 +11123,6 @@ namespace bhkUtilFunctions
 int GetCollisionObjectIndexInSceneGraph(NiAVObject* apRoot, bhkNPCollisionObject* apCollisionObject, bool abArg3,
                                         bool abArg4, bool abArg5);
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 class TESForm
@@ -11392,7 +11354,7 @@ public:
         bool GetArrowIndex(NiAVObject* apRoot3D, uint16_t& arIndex) const
         {
             bool bfound = false;
-            if (spArrow3D.m_pObject && apRoot3D) {
+            if (spArrow3D.getPtr() && apRoot3D) {
                 const int iindex = GetCollisionObjectIndexInSceneGraph(
                     apRoot3D, bhkUtilFunctions::FindFirstCollisionObject((NiAVObject*)spArrow3D->m_pkParent), true,
                     true, true);
@@ -11430,7 +11392,7 @@ void ExtraAttachedArrows3D::DataItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     if (pSource) {
         uint16_t usindex;
         bool bdataOK = false;
-        if (spArrow3D.m_pObject) {
+        if (spArrow3D.getPtr()) {
             NiAVObject* proot3D = GetCurrent3D(apSaveGameBuffer->GetActor());
             bdataOK = GetArrowIndex(proot3D, usindex);
         }
@@ -11999,14 +11961,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -12548,11 +12502,6 @@ extern uint8_t ExtraGroupConstraint_vftable;
 
 void BSFixedString_ctor_2(void* destination, const void* source);
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 struct NiPoint3
 {
     uint32_t x;
@@ -12676,14 +12625,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     return ref;
 }
 
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -13454,15 +13395,6 @@ void ExtraMagicCaster_dtor(ExtraMagicCaster* apThis)
 
 // @f4 0x1400c4bf0  shared/extradata/ExtraDataObjects.cpp:5585
 namespace ns_ExtraBendableSplineParams_ctor {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -13547,14 +13479,6 @@ struct BSTArray {
     BSTArrayBase base;
 };
 
-// A point or a direction in 3D.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The point (0, 0, 0).  src: reasoned (.data)
 extern NiPoint3 NiPoint3_ZERO;

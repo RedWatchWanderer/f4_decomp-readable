@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/BGSIdleCollection in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <DirectXMath.h>
 #include <xmmintrin.h>
@@ -16,6 +17,7 @@
 #include "BSScrapArray.h"
 #include "types/ScrapHeap.h"
 #include "enums/BGSIdleCollection_PICK_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x14013fdb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
@@ -487,54 +489,12 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
 }
 
 // @f4 0x140140e40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection
+class TESIdleForm;
+template unsigned int BSTArray<TESIdleForm*, BSScrapArrayAllocator>::Add(TESIdleForm* const&);
 
 // @f4 0x140140ea0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSIdleCollection
+class TESIdleForm;
+template unsigned int BSTArray<TESIdleForm*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1429aab70  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSIdleCollection {

@@ -352,7 +352,6 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 
 // @f4 0x140756d80  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:380
 namespace ns_NavMeshObstacleManager_ClearAllObstacles {
-template <class T> struct NiPointer;
 class BSNavmeshObstacleData;
 class NavMeshObstacleManager;
 class ObstacleTaskData;
@@ -375,13 +374,6 @@ extern unsigned __declspec(thread) etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 class BSNavmeshObstacleData : public NiRefObject {};
-template <class T> struct NiPointer {
-  T *ptr;
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 typedef const bhkNPCollisionObject *CollisionPtr;
 struct ClearObstaclesFtor {
   void operator()(unsigned key,
@@ -391,7 +383,7 @@ struct ClearObstaclesFtor {
 };
 template <class T, class Entry>
 static inline void ClearSlot(NiPointer<T> &p, Entry &entry) {
-  T *object = p.ptr;
+  T *object = p;
   entry.next = 0;
   if (object)
     object->DecRefCount();
@@ -1290,29 +1282,6 @@ bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRef, NiPo
 namespace ns_NavMeshObstacleManager_AddObstaclesFor3D {
 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -1406,7 +1375,7 @@ bool NavMeshObstacleManager::AddObstaclesFor3D(NiAVObject* ap3D, NiPointer<BSNav
                 spObstacle->spUnknown18 = 0;
                 spObstacle->iUnknown118 = -1;
                 spObstacle->fUnknown11C = 1.0f;
-                UpdateObstacleData(spObstacle.m_pObject);
+                UpdateObstacleData(spObstacle);
                 BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->AddObstacleToUpdateList(spObstacle->pCollisionObject);
             }
         }
@@ -3301,15 +3270,6 @@ class NiNode;
 class NiTimeController;
 struct NiRTTI;
 
-// src: RTTI for the scene graph smart pointer.
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -3923,14 +3883,6 @@ public:
     BSDynamicTriShape* sp3DNode;
 };
 
-// src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The obstacles placed by one reference.  src: PC_PDB_2019 BSNavmeshReferenceObstacleArray
 class BSNavmeshReferenceObstacleArray : public NiRefObject {
@@ -3987,7 +3939,7 @@ NavMeshObstacleManager::Unknown_Result NavMeshObstacleManager::Unknown_Lambda::N
             __this->GetTaskForNavMesh(pNavInfo)->AddOperation(spObstacle, OBSTACLE_TASK_LEAVE_NAVMESH);
         }
         spObstacle->Navmeshes.Free();
-        UpdateObstacleData(spObstacle.m_pObject);
+        UpdateObstacleData(spObstacle);
         GetNavMeshListForObstacle(spObstacle, *navmeshesA);
         for (auto& spNavMesh : *navmeshesA) {
             __this->GetTaskForNavMesh(spNavMesh->navmesh.QNavmeshInfo())->AddOperation(spObstacle, OBSTACLE_TASK_ENTER_NAVMESH);
@@ -4371,20 +4323,6 @@ int32_t NavMeshObstacleManager_lambda_8bb11850_operator_call(void* self, void* a
 // @f4 0x14075e9c0  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator {
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_pObject) {
-			m_pObject->DecRefCount();
-		}
-	}
-
-	T* m_pObject;
-};
-
 class BSNavmeshObstacleData;
 
 // A BSTArray of NiPointer<BSNavmeshObstacleData>: data, capacity, then the array base holding the size.
@@ -4404,7 +4342,7 @@ public:
 	{
 		unsigned int result = 0xFFFFFFFF;
 		for (unsigned int i = 0; i < m_size && result == 0xFFFFFFFF; ++i) {
-			if (m_allocator.m_data[i].m_pObject == a_object.m_pObject) {
+			if (m_allocator.m_data[i] == a_object) {
 				result = i;
 			}
 		}
@@ -5132,14 +5070,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -5206,7 +5136,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObs
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -5259,14 +5189,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -5333,7 +5255,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObs
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }

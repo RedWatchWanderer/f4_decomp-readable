@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptNativeFunction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -309,10 +310,6 @@ void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(layout::NF_util
 
 // @f4 0x14270d970  bsscript/BSScriptNativeFunction.cpp:165
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction {
-class BSFixedString {
-public:
-    void* pData;
-};
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* source);
@@ -383,9 +380,6 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
 
 // @f4 0x14270da50  bsscript/BSScriptNativeFunction.cpp:184
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2 {
-struct BSFixedString {
-    void* pData;
-};
 
 struct VDescTable {
     uint64_t pEntries;

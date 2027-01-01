@@ -1,4 +1,5 @@
 // Functions of game/ai/TESActionData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
@@ -6,17 +7,13 @@
 #include <intrin.h>
 #include "types/BGSAction.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f1e760  game/ai/TESActionData.cpp:58
 namespace ns_TESActionData_CreateCopy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString&);
-    const char* text;
-};
 class ActionInput {
 public:
     virtual ~ActionInput();

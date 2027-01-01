@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDCrosshair in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTEventSink.h"
 #include "Scaleform_GFx_Value.h"
@@ -28,6 +29,8 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1353,124 +1356,22 @@ void* HUDCrosshair_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDCrosshair_scalar_deleting_dtor
 
 // @f4 0x140a25e10  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDRolloverIsCrime>* const&);
 
 // @f4 0x140a25e70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_HUDRolloverIsCrime {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDRolloverIsCrime(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_HUDRolloverIsCrime
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>* const&);
 
 // @f4 0x140a25ed0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDRolloverIsCrime {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTEventSink_HUDRolloverIsCrime(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_HUDRolloverIsCrime
+template unsigned int BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a25f10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverIsCrime {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverIsCrime(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_HUDRolloverIsCrime
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a25f50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkHUDRolloverIsCrime;  // BSTEventSink<HUDRolloverIsCrime>
-
-// BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>
-struct BSTEventSinkHUDRolloverIsCrimePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkHUDRolloverIsCrimePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a25f80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_HUDRolloverIsCrime {
-struct BSTEventSinkBSTValueRequestEventHUDRolloverIsCrime;  // BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventHUDRolloverIsCrimePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventHUDRolloverIsCrimePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_HUDRolloverIsCrime
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a25fb0  bscore/BSTValueEvent.h:238
 namespace ns_BSTValueEventSink_HUDRolloverIsCrime_CopyEventData {
@@ -1707,32 +1608,10 @@ void BSTGlobalEvent_EventSourceBSTValueRequestEventHUDRolloverIsCrimeSDMBase::Ki
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_HUDRolloverIsCrime
 
 // @f4 0x140a261e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_MoveItems {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_MoveItems(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_HUDRolloverIsCrime_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a26210  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_HUDRolloverIsCrime {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_HUDRolloverIsCrime(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_HUDRolloverIsCrime
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a26240  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverIsCrime_Notify {
@@ -2020,247 +1899,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRollove
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverIsCrime
 
 // @f4 0x140a26740  bscore/bstevent.h:131
-namespace ns_BSTEventSource_HUDRolloverIsCrime_RegisterSink {
-// A list of pointers held in the engine's growable array.
-struct EntryList
-{
-    BSTArrayHeapAllocator storage;   // 00
-    BSTArrayBase base;               // 10
-};
-
-// Keeps pointers in three lists behind a spin lock: the active list, the
-// alternate list used while the flag is set, and the list of pending entries.
-struct BSTEventSource_HUDRolloverIsCrime
-{
-    BSSpinLock mLock;         // 00
-    EntryList current;       // 08
-    EntryList alternate;     // 20
-    EntryList pPendingUnregistersA;       // 38
-    uint8_t cNotifying;    // 50
-};
-
-// Waits for the lock and takes it.
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
-
-void BSTEventSource_HUDRolloverIsCrime_RegisterSink(BSTEventSource_HUDRolloverIsCrime* queue, void* pSink)
-{
-    if (!pSink)
-        return;
-
-    BSSpinLock_Lock(&queue->mLock, 0);
-    if (queue->cNotifying > 0)
-    {
-        EntryList* list = &queue->alternate;
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
-        {
-            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
-                index = i;
-        }
-        if (index == (uint32_t)-1)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&list->storage);
-            index = list->base.AddUninitialized(allocator, list->storage.capacity, sizeof(void*));
-            if (index != (uint32_t)-1)
-            {
-                void** slot = static_cast<void**>(list->storage.data) + index;
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        EntryList* list = &queue->current;
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < list->base.size && index == (uint32_t)-1; ++i)
-        {
-            if (static_cast<void* const*>(list->storage.data)[i] == pSink)
-                index = i;
-        }
-        if (index == (uint32_t)-1)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&list->storage);
-            index = list->base.AddUninitialized(allocator, list->storage.capacity, sizeof(void*));
-            if (index != (uint32_t)-1)
-            {
-                void** slot = static_cast<void**>(list->storage.data) + index;
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-
-    EntryList& pending = queue->pPendingUnregistersA;
-    uint32_t pendingCount = pending.base.size;
-    uint32_t pendingIndex = (uint32_t)-1;
-    for (uint32_t i = 0; i < pendingCount && pendingIndex == (uint32_t)-1; ++i)
-    {
-        if (static_cast<void* const*>(pending.storage.data)[i] == pSink)
-            pendingIndex = i;
-    }
-    if (pendingIndex != (uint32_t)-1)
-    {
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        uint32_t count = tail < 1 ? tail : 1;
-        pending.base.MoveItems(pending.storage.data, pendingIndex,
-            pending.base.size - count, count, sizeof(void*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = queue->mLock.lockCount;
-    if (lockCount - 1 == 0)
-    {
-        queue->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&queue->mLock.lockCount, 0, lockCount);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&queue->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_HUDRolloverIsCrime_RegisterSink
+template void BSTEventSource<HUDRolloverIsCrime>::RegisterSink(BSTEventSink<HUDRolloverIsCrime>*);
 
 // @f4 0x140a268f0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime {
-void BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime
+template void BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a26950  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_HUDRolloverIsCrime(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a269b0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_HUDRolloverIsCrime_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDRolloverIsCrime(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_HUDRolloverIsCrime_UnregisterSink
+template void BSTEventSource<HUDRolloverIsCrime>::UnregisterSink(BSTEventSink<HUDRolloverIsCrime>*);
 
 // @f4 0x142a79620  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCrosshair {

@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSAIWorldLocationCell in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -160,21 +162,6 @@ bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
 
 // @f4 0x1400073c0  shared/ai/BGSAIWorldLocationCell.cpp:95
 namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation {
-
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 class BGSWorldLocation
 {

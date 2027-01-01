@@ -3141,113 +3141,20 @@ hknpHeightFieldShape* hknpHeightFieldShape_scalar_deleting_dtor(hknpHeightFieldS
 
 // @f4 0x1414f8f20  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkGeometry_Triangle_expandOne {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-class hkMemoryAllocator;
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-struct hkVector4f {
+struct Triangle {
     float x;
     float y;
     float z;
     float w;
 };
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkGeometry_Triangle_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_expandOne
+template ns_hkArrayBase_hkGeometry_Triangle_expandOne::Triangle& hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_expandOne::Triangle>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1414f8f70  Havok/common/base/container/array/hkarray.inl:361
-namespace ns_hkArrayBase_hkVector4f_expandOne {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-class hkMemoryAllocator;
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-struct hkVector4f {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkVector4f_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkVector4f_expandOne
+template hkVector4f& hkArrayBase<hkVector4f>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1414f8fc0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_unsigned_int_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x1414f8fc0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<unsigned int>::_pushBack(hkMemoryAllocator& alloc, unsigned int const& t);
-}   // namespace ns_hkArrayBase_unsigned_int_pushBack
+template void hkArrayBase<unsigned int>::_pushBack(hkMemoryAllocator&, const unsigned int&);
 
 // @f4 0x1414f9010  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.inl:49
 namespace ns_hknpTriangleShape_setVertices_hknpHeightFieldShape {
@@ -4553,88 +4460,11 @@ public:
         int m_material;
     };
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1414faa30
-template <>
-hkGeometry::Triangle& hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkGeometry::Triangle));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_expandOne::hkGeometry::Triangle& hkArray<ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_expandOne::hkGeometry::Triangle, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1414faa80  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandOne {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1414faa80
-template <>
-hkVector4f& hkArray<hkVector4f, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkVector4f));
-    return m_data[m_size++];
-}
-}   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_expandOne
+template hkVector4f& hkArray<hkVector4f, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1414faad0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:634
 #pragma push_macro("HK_FORCE_INLINE")
@@ -5192,82 +5022,7 @@ void hkString::memSet16(void* dst, const void* value, int numQuads)
 }   // namespace ns_hkString_memSet16
 
 // @f4 0x1414fdda0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x1414fdda0
-    void pushBack(const T& e)
-    {
-        this->_pushBack(Allocator::get(this), e);
-    }
-};
-
-template void hkArray<unsigned int, hkContainerHeapAllocator>::pushBack(unsigned int const& e);
-}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_pushBack
+template void hkArray<unsigned int, hkContainerHeapAllocator>::pushBack(const unsigned int&);
 
 // @f4 0x1414fddf0  Havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.inl:669
 namespace ns_hknpHeightFieldShapeUtils_HeightCacheT_3_put {

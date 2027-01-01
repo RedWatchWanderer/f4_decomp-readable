@@ -21,6 +21,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
+#include "BSFixedString.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -557,10 +558,6 @@ struct Unknown_Allocator {
 struct Unknown_Functor {
     const void* const* vtable;
     Unknown_Allocator* allocator;
-};
-
-struct BSFixedString {
-    void* pData;
 };
 
 void BSFixedString_ctor_3(BSFixedString* field, BSFixedString* other) throw();

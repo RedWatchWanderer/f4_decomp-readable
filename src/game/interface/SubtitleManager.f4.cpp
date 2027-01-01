@@ -31,6 +31,7 @@
 #include "types/HUDSubtitleDisplayData.h"
 #include "types/SubtitleInfo.h"
 #include "types/HUDSubtitleDisplayEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x1412b2f70  game/interface/SubtitleManager.cpp:39
 namespace ns_SubtitleManager_ShowSubtitle {
@@ -664,16 +665,6 @@ namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf {
 
 
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
-
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
@@ -709,7 +700,7 @@ struct HideSubtitlePredicate {
         if (!abRemove) {
             NiPointer<TESObjectREFR> speaker;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hSpeaker, speaker);
-            abRemove = !speaker.m_pObject;
+            abRemove = !speaker;
         }
         return BSContainer::kContinue;
     }

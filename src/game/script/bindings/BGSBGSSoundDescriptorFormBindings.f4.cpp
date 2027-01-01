@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSBGSSoundDescriptorFormBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -19,15 +20,6 @@
 
 // @f4 0x14144d480  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:33
 namespace ns_GameScript_mem_Sound_Play {
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 namespace BSScript
 {

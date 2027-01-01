@@ -761,7 +761,6 @@ bool ReferenceEffect::GetAttached() const
 
 // @f4 0x140c7c710  game/magic/ReferenceEffect.cpp:385
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
-class Actor;
 
 
 class NiAVObject
@@ -973,12 +972,6 @@ public:
     unsigned char cFormType;               // +0x1a
     char pad1b[0xd0 - 0x1b];
     NiPoint3 kPosition;                    // +0xd0
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    float GetHeight() const;
 };
 
 class ReferenceEffect

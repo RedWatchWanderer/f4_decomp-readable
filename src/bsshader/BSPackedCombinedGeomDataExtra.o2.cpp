@@ -1,4 +1,5 @@
 // Functions of bsshader/BSPackedCombinedGeomDataExtra in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "MemoryManager.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include "BSScrapArray.h"
+#include "BSTArray.inl"
 
 // @f4 0x1428490d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_GeomData {
@@ -101,20 +103,11 @@ unsigned int BSTArray<BSPackedCombinedGeomDataExtra::GeomData, BSTAlignedHeapArr
 
 // @f4 0x142849180  bscore/BSTArray.inl:616
 namespace ns_BSTArray_Add_ShapeData {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_Add_BSPackedCombinedGeomDataExtra();
+struct ShapeData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_Add_BSPackedCombinedGeomDataExtra()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 40);
-}
 }   // namespace ns_BSTArray_Add_ShapeData
+template unsigned int BSTArray<ns_BSTArray_Add_ShapeData::ShapeData, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x142849250  bscore/BSTArray.inl:714
 namespace ns_BSTArray_bool_BSScrapArrayAllocator_AddN {
@@ -151,57 +144,19 @@ template uint32_t BSTArray<bool, BSScrapArrayAllocator>::AddN(const bool&, uint3
 
 // @f4 0x142849340  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ShapeData {
-struct BSPackedCombinedGeomDataExtra_ShapeData;  // BSPackedCombinedGeomDataExtra::ShapeData
-
-// BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>
-struct BSPackedCombinedGeomDataExtra_ShapeDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ShapeData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPackedCombinedGeomDataExtra_ShapeDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSPackedCombinedGeomDataExtra::ShapeData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_ShapeData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_ShapeData::ShapeData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142849d30  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra(uint32_t count);
+struct ShapeData {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142849db0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_bool_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_bool_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 1);
-}
-}   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<bool, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

@@ -1844,66 +1844,19 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419e4630  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4630)
-
-
-struct Elem {
+struct SortData16 {
     uint32_t f;
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate::SortData16>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419e4690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4690)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct hkAabb24_16_24_WithKey {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate::hkAabb24_16_24_WithKey>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419e4750  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SortData16 {
@@ -1922,41 +1875,11 @@ template struct hkArray<Elem>;
 
 // @f4 0x1419e47b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey {
-// src: PC_PDB_2019 0x140060630 (twin 0x1419e47b0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct hkAabb24_16_24_WithKey {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey
+template void hkArray<ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey::hkAabb24_16_24_WithKey, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419e4b40  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:209
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collide_hk1AxisSweep16_2 {

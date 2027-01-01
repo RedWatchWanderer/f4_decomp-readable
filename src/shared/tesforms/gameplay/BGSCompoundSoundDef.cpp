@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSCompoundSoundDef in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -29,6 +30,7 @@
 #include "types/BGSSoundCategory.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402cdff0  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:189
 namespace ns_BGSCompoundSoundDef_ctor {
@@ -2902,22 +2904,11 @@ uint32_t BSTArray_BSAudioMonitor_Request_BSTSmallArrayHeapAllocator_24_Add_BGSCo
 
 // @f4 0x1402d0320  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSISoundDescriptor {
-struct BSISoundDescriptor_Resolution;  // BSISoundDescriptor::Resolution
-class ScrapHeap;
-
-// BSTArray<BSISoundDescriptor::Resolution, BSScrapArrayAllocator>
-struct BSISoundDescriptor_ResolutionArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Resolution {
+    uint64_t f[11];   // size 0x58
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSISoundDescriptor_ResolutionArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 88  /* sizeof(BSISoundDescriptor::Resolution) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSISoundDescriptor
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSISoundDescriptor::Resolution, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402d0360  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSAudioMonitor {

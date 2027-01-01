@@ -1,4 +1,6 @@
 // Functions of game/ai/detection/DetectionState in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -275,17 +277,6 @@ struct BGSSaveGameBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 
 void BGSSaveGameBuffer_SaveData_NiMatrix3(BGSSaveGameBuffer*, const void*, uint32_t, uint32_t);
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& source) : x(source.x), y(source.y), z(source.z) {}
-    NiPoint3& operator=(const NiPoint3& source) {
-        x = source.x;
-        y = source.y;
-        z = source.z;
-        return *this;
-    }
-};
 
 struct BGSSaveGameBuffer {
     void* unknown00;

@@ -19,6 +19,7 @@
 #include "TESObjectREFR.h"
 #include "shared/BSTAtomicValue.h"
 #include "shared/BGSLocalizedString.h"
+#include "NiPointer.h"
 
 class NiNode;
 class NiTimeController;
@@ -44,12 +45,6 @@ public:
 extern "C" __int64 BSTreeNodeUtils_kTreeAnimationTimer;   // src: reasoned (start time of this frame's tree update)
 extern "C" __int64 BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime;   // src: reasoned (time budget of the tree update)
 
-// src: PC_PDB_2019 NiPointer<NiTimeController>
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiObject
 // src: PC_PDB_2019 NiObjectNET

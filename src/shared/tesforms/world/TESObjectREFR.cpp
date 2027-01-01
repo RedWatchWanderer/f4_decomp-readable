@@ -8470,11 +8470,6 @@ public:
   char pad08[0x120 - 8];
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
-
 template <class T> struct NiTObjectArray {
   void *vtbl;
   T *m_pBase;
@@ -8585,7 +8580,7 @@ void TESObjectREFR::ShowDefaultOffAddonLights(NiNode *apNode, bool abShow, bool 
     }
   }
   for (unsigned int n = 0; n < apNode->m_kChildren.GetSize(); ++n) {
-    NiAVObject *pobj = apNode->m_kChildren.GetAt(n).m_pObject;
+    NiAVObject *pobj = apNode->m_kChildren.GetAt(n);
     if (pobj) {
       NiNode *pnode = pobj->IsNode();
       if (pnode)

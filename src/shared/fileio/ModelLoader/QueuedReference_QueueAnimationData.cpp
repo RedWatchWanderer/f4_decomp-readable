@@ -11,6 +11,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/SubgraphIdentifier.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "NiPointer.h"
 
 // The thread-local memory context the game switches around allocations.
 extern __declspec(thread) unsigned etMemContextS;
@@ -197,11 +198,6 @@ class BipedAnim {
     static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-};
-
 class QueuedModel : public QueuedFile {
     char pad60[0xd8 - 0x60];
 };
@@ -251,7 +247,7 @@ static __forceinline Actor *AsActor(TESObjectREFR *ref) {
 // src: PC_PDB_2019 0x1400e2a30
 void QueuedReference::QueueAnimationData(const NiPointer<TESObjectREFR> &aspHolder, bool abSetCallback) {
     MemoryContext context(0x73);
-    if (!aspHolder.m_pObject)
+    if (!aspHolder)
         return;
     if (ProjectToLoadA[0].GetLength() == 0)
         return;
@@ -270,7 +266,7 @@ void QueuedReference::QueueAnimationData(const NiPointer<TESObjectREFR> &aspHold
             new (slot) BSFixedString(pProject);
     }
 
-    TESObjectREFR *holder = aspHolder.m_pObject;
+    TESObjectREFR *holder = aspHolder;
     const ReferenceVirtuals &methods = **reinterpret_cast<const ReferenceVirtuals *const *>(holder);
     BipedPtr spBiped;
     spBiped.Attach(methods.GetBiped(holder).pPtr);
@@ -285,7 +281,7 @@ void QueuedReference::QueueAnimationData(const NiPointer<TESObjectREFR> &aspHold
                                                             fixedStringProject))
             bQueuedAnimations = true;
 
-        Actor *pActor = AsActor(aspHolder.m_pObject);
+        Actor *pActor = AsActor(aspHolder);
         if (pActor) {
             SubgraphIdentifier identifier;
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);

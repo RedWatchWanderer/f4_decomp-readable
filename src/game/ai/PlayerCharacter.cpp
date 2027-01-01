@@ -4943,15 +4943,6 @@ namespace ns_PlayerCharacter_Generate1stTo3rdBoneMap {
 
 class NiNode;
 
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
-
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -4995,7 +4986,7 @@ public:
     BSContainer::ForEachResult ForEachChild(const Func& visit) const {
         auto result = BSContainer::ForEachResult::kContinue;
         for (uint32_t index = 0; result == BSContainer::ForEachResult::kContinue && index < m_kChildren.m_usSize; ++index) {
-            NiAVObject* child = m_kChildren.m_pBase[index].get();
+            NiAVObject* child = m_kChildren.m_pBase[index].getPtr();
             if (child) {
                 result = visit(child);
             }
@@ -5045,7 +5036,7 @@ private:
 // src: PC_PDB_2019 (symbol name)
 void PlayerCharacter::Generate1stTo3rdBoneMap(NiAVObject* ap3rdAV, BSFlattenedBoneTree* ap1stBoneTree,
     BSFlattenedBoneTree* ap3rdBoneTree, NiAVObject* apNeckAV) {
-    if (ap3rdAV->m_spCollisionObject.get() && ap3rdAV != apNeckAV) {
+    if (ap3rdAV->m_spCollisionObject.getPtr() && ap3rdAV != apNeckAV) {
         const int i3rdIndex = ap3rdBoneTree->GetBoneIndex(ap3rdAV->GetName());
         const int i1stIndex = ap1stBoneTree->GetBoneIndex(ap3rdAV->GetName());
         if (i3rdIndex >= 0 && i3rdIndex < ap3rdBoneTree->iBoneCount &&
@@ -9941,13 +9932,6 @@ public:
   char worldState[0xb0];
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-};
-
 class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiPointer<NiAVObject>> m_children;
@@ -9955,7 +9939,7 @@ public:
     static_assert(offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
     static_assert(offsetof(NiNode, m_children.m_pBase) == 0x128, "children");
     static_assert(offsetof(NiNode, m_children.m_usSize) == 0x132, "child count");
-    return m_children.m_usSize > i ? m_children.m_pBase[i].m_pObject : 0;
+    return m_children.m_usSize > i ? m_children.m_pBase[i].getPtr() : 0;
   }
 };
 
@@ -13903,14 +13887,9 @@ TESObjectREFR* PlayerCharacter::GetBumpedRef()
 
 // @f4 0x140eb1fa0  game/ai/PlayerCharacter.cpp:11008
 namespace ns_PlayerCharacter_GetBumpedActor {
-class Actor;
 class PlayerCharacter;
 class TESObjectREFR;
 class bhkCharacterController;
-class Actor {
-public:
-    bhkCharacterController * GetCharController() const;
-};
 class PlayerCharacter {
 public:
     Actor * GetBumpedActor();
@@ -17853,29 +17832,6 @@ struct BSHandleRefObject {
   volatile long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -17920,14 +17876,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 
 template <class T, class Manager>
@@ -17941,12 +17897,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
@@ -18390,7 +18346,6 @@ namespace ns_PlayerCharacter_SetEscaping {
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
-class Actor;
 class BGSStoryEventManager;
 class PlayerCharacter;
 class ProcessLists;
@@ -18400,10 +18355,6 @@ namespace SendHUDMessage { void ShowHUDMessage(char const *, char const *, bool,
 class AIProcess {
 public:
     void SetEndAlarm(bool);
-};
-class Actor {
-public:
-    Actor * IsInCombatWithGuard();
 };
 class BGSStoryEventManager {
     friend class PlayerCharacter;
@@ -18500,29 +18451,6 @@ struct BSHandleRefObject {
   volatile long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -18558,12 +18486,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut.getPtr() != 0;
 }
 
 template <class Interface>
@@ -20333,12 +20261,6 @@ int PlayerCharacter::PlayerCharacter_GetOwnerFactionFriendshipValue(TESFaction* 
 // @f4 0x140eb7620  game/ai/PlayerCharacter.cpp:15103
 namespace ns_PlayerCharacter_IsFriendAnOwner {
 struct TESNPC;
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct PlayerCharacter
 {
@@ -24370,20 +24292,6 @@ public:
     unsigned char unknown028[0xf8];
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    ~NiPointer();
-
-    operator T*() const;
-    T* operator->() const;
-
-    T* m_pObject;
-};
 
 template <class T> class NiTNewInterface;
 
@@ -24420,7 +24328,7 @@ class NiNode : public NiAVObject
 {
 public:
     unsigned int GetChildCount() const { return m_kChildren.m_usESize; }
-    NiAVObject* GetAt(unsigned int i) const { return m_kChildren.m_pBase[i].m_pObject; }
+    NiAVObject* GetAt(unsigned int i) const { return m_kChildren.m_pBase[i].getPtr(); }
     NiAVObject* GetAtChecked(unsigned int i) const { if (m_kChildren.m_usSize <= i) return 0; return GetAt(i); }
 
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
@@ -25346,15 +25254,6 @@ public:
 class NiLight : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& o) : m_pObject(o.m_pObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
-    ~NiPointer() { if (m_pObject && _InterlockedDecrement(&m_pObject->m_uiRefCount) == 0) m_pObject->DeleteThis(); }
-    bool operator==(const NiPointer& o) const { return m_pObject == o.m_pObject; }
-    T* m_pObject;
-};
-
 template <class A, class B>
 struct BSTTuple {
     BSTTuple(const A& a, const B& b) : first(a), second(b) {}
@@ -25387,14 +25286,14 @@ public:
 // src: PC_PDB_2019 0x140ebaca0
 void PlayerCharacter::RemovePlayerLight(const NiPointer<NiLight>& aspLight, bool abFirstPerson)
 {
-    NiLight* light = aspLight.m_pObject;
+    NiLight* light = aspLight.getPtr();
     if (light)
         _InterlockedIncrement(&light->m_uiRefCount);
     BSTArray<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator>* arr = &PlayerLights;
     uint32_t idx = 0xffffffff;
     for (uint32_t i = 0; i < arr->size && idx == 0xffffffff; ++i) {
         BSTTuple<NiPointer<NiLight>, bool>* e = (BSTTuple<NiPointer<NiLight>, bool>*)arr->data + i;
-        if (e->first.m_pObject == light && e->second == abFirstPerson)
+        if (e->first.getPtr() == light && e->second == abFirstPerson)
             idx = i;
     }
     if (idx != 0xffffffff)
@@ -26207,43 +26106,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() throw() { Release(m_pObject); }
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(TObject* apObject) throw()
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>

@@ -107,37 +107,12 @@ int hkDataArrayImpl::getUnderlyingIntegerSize() const
 }   // namespace ns_hkDataArrayImpl_getUnderlyingIntegerSize
 
 // @f4 0x1417d4cd0  Havok/common/base/container/pointermap/hkpointermap.h:257
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue {
-struct MapStorage
-{
-    uint8_t unknown000[0x8];
-    int32_t value;
-    uint8_t unknown00c[0x4];
-};
-
-struct hkPointerMap_hkDataClassDict_ptr_int
-{
-    MapStorage* m_map_m_elem;
-};
-
-int32_t hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue(const hkPointerMap_hkDataClassDict_ptr_int* object, int32_t i)
-{
-    return object->m_map_m_elem[i].value;
-}
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue
+class hkDataClassDict;
+template int hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::getValue(Dummy*) const;
 
 // @f4 0x1417d4ce0  Havok/common/base/container/pointermap/hkpointermap.h:257
-namespace ns_hkPointerMap_getValue {
-struct hkPointerMap
-{
-    void** m_map_m_elem;
-};
-
-void* hkPointerMap_getValue(hkPointerMap* table, int i)
-{
-    return table->m_map_m_elem[i * 2 + 1];
-}
-}   // namespace ns_hkPointerMap_getValue
+class hkDataClassDict;
+template hkPointerMap<hkDataArrayImpl*,int,hkContainerHeapAllocator>*hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::getValue(Dummy*) const;
 
 // @f4 0x1417d4cf0  Havok/common/serialize/util/hkserializemultimap.h:50
 namespace ns_hkSerializeMultiMap_getValue_hkDataObjectDict_2 {
@@ -1350,196 +1325,14 @@ bool* hkTypeManager_Type_isVoid(const int* value, bool* result)
 }
 
 // @f4 0x1417d5640  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkDataClassDict_hkContainerHeapAllocator_pushBack
+class hkDataClassDict;
+template void hkArray<hkDataClassDict*, hkContainerHeapAllocator>::pushBack(hkDataClassDict* const&);
 
 // @f4 0x1417d56a0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataObjectDict_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkDataObjectDict_hkContainerHeapAllocator_pushBack
+template void hkArray<hkDataObjectDict*, hkContainerHeapAllocator>::pushBack(hkDataObjectDict* const&);
 
 // @f4 0x1417d5700  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerTempAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkDataObjectImpl_hkContainerTempAllocator_pushBack
+template void hkArray<hkDataObjectImpl*, hkContainerTempAllocator>::pushBack(hkDataObjectImpl* const&);
 
 // @f4 0x1417d57a0  Havok/common/base/container/pointermap/hkpointermap.h:209
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
@@ -2613,67 +2406,18 @@ void BasicArrayImplementation::Reserve(int n)
 }   // namespace ns_BasicArrayImplementation_hkDataObjectImpl_reserve
 
 // @f4 0x1417d6530  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_reserve {
-extern "C" extern const void* hkContainerTempAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkDataClassImpl_ptr_hkContainerTempAllocator { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkDataClassImpl_hkContainerTempAllocator_reserve(hkArray_hkDataClassImpl_ptr_hkContainerTempAllocator* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerTempAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
-}   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_reserve
+template hkResult hkArray<hkDataClassImpl*, hkContainerTempAllocator>::reserve(int);
 
 // @f4 0x1417d6590  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve {
-struct ArrayAllocator;
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkResult
-{
-    enum Status { Success, Failure };
-    Status m_enum;
-};
-
-struct ArrayRecord
+struct Member
 {
     uintptr_t key;
     void* value;
     void* context;
 };
-
-struct hkArray_hkDataClass_Cinfo_Member
-{
-    ArrayRecord* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator, hkArray_hkDataClass_Cinfo_Member* array,
-                   int32_t capacity, int32_t elementSize);
-
-hkResult* hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve(hkArray_hkDataClass_Cinfo_Member* array, hkResult* result, int32_t size)
-{
-    const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < size)
-    {
-        const int32_t doubledCapacity = capacity * 2;
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, array,
-                       size < doubledCapacity ? doubledCapacity : size,
-                       sizeof(ArrayRecord));
-    }
-    else
-    {
-        result->m_enum = hkResult::Success;
-    }
-    return result;
-}
 }   // namespace ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAllocator_reserve::Member, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1417d65f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1824
 namespace ns_ArrayOfTuplesImplementation_reserve {
@@ -6056,23 +5800,8 @@ void hkDataArrayImpl_setString()
 }
 
 // @f4 0x1417d8060  Havok/common/base/container/pointermap/hkpointermap.h:263
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue {
-// src: reasoned; a 16-byte entry (pointer, then a 64-bit value)
-struct hkMapBase_Pair {
-    void* key;    // 00
-    long long val;  // 08
-};
-
-struct hkPointerMap_hkDataClassDict_ptr_int {
-    hkMapBase_Pair* m_map_m_elem;  // 00
-};
-
-// src: reasoned; stores the value of entry i. Name unknown.
-void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue(hkPointerMap_hkDataClassDict_ptr_int* array, int i, int val)
-{
-    array->m_map_m_elem[i].val = val;
-}
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue
+class hkDataClassDict;
+template void hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::setValue(Dummy*, int);
 
 // @f4 0x1417d8080  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1990
 namespace ns_VecArrayImplementation_setVec {

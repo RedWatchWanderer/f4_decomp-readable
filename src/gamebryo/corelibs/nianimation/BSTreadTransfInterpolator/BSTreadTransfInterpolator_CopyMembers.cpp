@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include "shared/NiQuaternion.h"
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140042ee0: the engine's global array allocation over its memory manager.
 inline void* operator new[](unsigned __int64 apSize)
@@ -34,17 +36,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class, the member, the destructor, the assignment and its parameter; a private stand-in of the
-// flag-only kit header)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& aRhs);
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (class, members)

@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/character/BGSBodyPart in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESForm.h"
@@ -27,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "NiPoint3.h"
 #include "shared/BGSPreloadable.h"
 
 // @f4 0x14055b7d0  bsmain/BSModelDB.h:365
@@ -122,17 +126,6 @@ bool BGSBodyPart_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
 
 // @f4 0x14055b970  shared/tesforms/character/BGSBodyPart.cpp:74
 namespace ns_PART_DATA_Initialize {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -314,11 +307,6 @@ void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
 
 // @f4 0x14055c1b0  shared/tesforms/character/BGSBodyPart.cpp:185
 namespace ns_BGSBodyPart_dtor {
-// src: RTTI
-struct BSFixedString {
-    ~BSFixedString();
-    uint64_t pData;
-};
 
 void TESModel_dtor(void* obj);
 void BSFixedStringCS_dtor(void* obj);

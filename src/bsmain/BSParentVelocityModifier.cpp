@@ -1,4 +1,5 @@
 // Functions of bsmain/BSParentVelocityModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -17,6 +18,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiRTTI.h"
 #include "types/BSParentVelocityModifier.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cfbeb0  bsmain/BSParentVelocityModifier.cpp:151
 namespace ns_BSParentVelocityModifier_CreateClone {
@@ -229,20 +231,6 @@ extern const unsigned char BSParentVelocityModifier_vftable[];     // BSParentVe
 
 void NiPSysModifier_ctor(void* object);               // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
 
-struct NiPoint3                                 // src: PDB 1.10.155
-{
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 extern const NiPoint3 NiPoint3_ZERO;            // NiPoint3::ZERO  // src: PDB 1.10.155
 
 struct BSParentVelocityModifier                 // src: PDB 1.10.155
@@ -273,15 +261,6 @@ BSParentVelocityModifier* BSParentVelocityModifier_ctor(BSParentVelocityModifier
 
 // @f4 0x141cfc170  bsmain/BSParentVelocityModifier.cpp:47
 namespace ns_BSParentVelocityModifier_ctor_char {
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-	BSFixedString(const char* string) throw();
-	~BSFixedString() throw();
-
-	const char* data;
-};
 
 // Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
 class NiPSysModifier_ctor_BSFixedString_

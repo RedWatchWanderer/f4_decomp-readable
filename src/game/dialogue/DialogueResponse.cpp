@@ -1,4 +1,5 @@
 // Functions of game/dialogue/DialogueResponse in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -203,14 +204,6 @@ class TESIdleForm : public TESForm
 // src: symbol map (AssignStringHandle)
 void** AssignStringHandle(void** apHandle, const char* apString);
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019
 class BSFixedStringCS

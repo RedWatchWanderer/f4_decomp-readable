@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/BGSExplosion in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -14,14 +15,10 @@
 #include "enums/ENUM_LOD_MULT.h"
 #include "NiRefObject.h"
 #include "enums/SOUND_LEVEL.h"
+#include "NiPoint3.h"
 
 // @f4 0x1402ed140  shared/tesforms/objects/BGSExplosion.cpp:158
 namespace ns_BGSExplosion_ctor {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-    float x, y, z;
-};
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 

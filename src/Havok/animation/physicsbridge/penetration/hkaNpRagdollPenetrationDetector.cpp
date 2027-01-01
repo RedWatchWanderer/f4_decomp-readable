@@ -308,31 +308,11 @@ void* hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector_scalar_de
 
 // @f4 0x141e1a4d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141e1a4d0)
-
-
-struct Elem {
+struct BonePenetrationStatus {
     uint32_t f;
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus::BonePenetrationStatus>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e1a530  Havok/common/base/container/array/hkarray.inl:274
 struct Object
@@ -399,65 +379,6 @@ HashSlot* hkArrayBase_reserve_hkaNpRagdollPenetrationDetector(hkArrayBase* table
 
 // @f4 0x141e1a5f0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector {
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copy-constructs n elements from tcopy (the non-POD path).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T(tcopy);
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, filling new ones with a copy of fill.
-    // src: PC_PDB_2019 0x141e1a5f0
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-    {
-        _reserve(alloc, n);
-        const int numToAdd = n - m_size;
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, numToAdd, fill);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 class hkaNpRagdollPenetrationDetector
 {
 public:
@@ -466,9 +387,8 @@ public:
         HK_NOP = 0
     };
 };
-
-template void hkArrayBase<hkaNpRagdollPenetrationDetector::BonePenetrationStatus>::_setSize(hkMemoryAllocator& alloc, int n, hkaNpRagdollPenetrationDetector::BonePenetrationStatus const& fill);
 }   // namespace ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector
+template void hkArrayBase<ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector::BonePenetrationStatus>::_setSize(hkMemoryAllocator&, int, const ns_hkArrayBase_setSize_hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector::BonePenetrationStatus&);
 
 // @f4 0x141e1a690  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BonePenetrationStatus {
@@ -487,13 +407,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x141e1a710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaNpRagdollPenetrationDetector {
-extern char hkContainerHeapAllocator_s_alloc[];   // hkContainerHeapAllocator::s_alloc
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);
-};
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return *reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc); }
-};
 class hkVector4f {
 public:
     __m128 m_quad;
@@ -507,46 +420,12 @@ public:
         hkVector4f m_penetrationNormal;   // 20
     };
 };
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    void pushBack(const T& e);
-};
-
 typedef hkaNpRagdollPenetrationDetector::BonePenetration BonePenetration;
-
-// src: PC_PDB_2019 0x141e1a710
-template <>
-void hkArray<BonePenetration, hkContainerHeapAllocator>::pushBack(const BonePenetration& e) {
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::get(), this, sizeof(BonePenetration));
-    new (m_data + m_size) BonePenetration(e);
-    m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hkaNpRagdollPenetrationDetector
+template void hkArray<ns_hkArray_pushBack_hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector::BonePenetration, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector::BonePenetration&);
 
 // @f4 0x141e1a780  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hkaNpRagdollPenetrationDetector {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct hkResult
-{
-    int m_value;
-};
-
-extern hkResult hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator& alloc, void* array, int minCapacity, int elementSize);
-
 class hkaNpRagdollPenetrationDetector
 {
 public:
@@ -555,42 +434,5 @@ public:
         HK_NOP
     };
 };
-
-template <class T, class A>
-class hkArray
-{
-public:
-    void setSize(int size, const T& fill);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141e1a780
-template <>
-void hkArray<hkaNpRagdollPenetrationDetector::BonePenetrationStatus, hkContainerHeapAllocator>::setSize(int size, const hkaNpRagdollPenetrationDetector::BonePenetrationStatus& fill)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < size)
-    {
-        int doubled = capacity + capacity;
-        hkResult result;
-        hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, this, size < doubled ? doubled : size, 4);
-    }
-    int count = size - m_size;
-    __int64 remaining = count;
-    hkaNpRagdollPenetrationDetector::BonePenetrationStatus* dst = m_data + m_size;
-    if (count > 0)
-    {
-        do
-        {
-            if (dst)
-                *dst = fill;
-            ++dst;
-            --remaining;
-        } while (remaining);
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hkaNpRagdollPenetrationDetector
+template void hkArray<ns_hkArray_setSize_hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector::BonePenetrationStatus, hkContainerHeapAllocator>::setSize(int, const ns_hkArray_setSize_hkaNpRagdollPenetrationDetector::hkaNpRagdollPenetrationDetector::BonePenetrationStatus&);

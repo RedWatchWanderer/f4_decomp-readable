@@ -1,4 +1,8 @@
 // Functions of shared/distantterrain/BGSTerrainManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -35,6 +39,7 @@
 #include "layout/TES.h"
 #include "layout/TESObjectCELL.h"
 #include "MemoryManager.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -369,12 +374,6 @@ struct BGSTerrainManager {
     uint8_t unk18[0x14];
     uint32_t iTreeLevel;
     void UpdateTreeLOD(TESObjectCELL* apUpdateCell);
-};
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
 };
 
 struct Local {
@@ -2001,56 +2000,14 @@ void BSResource_EntryBucketQueue_Process_lambda_ea97aef0(BSResource_EntryBucketQ
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_ea97aef0
 
 // @f4 0x1407c44b0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_ctor
+class BGSQueuedTerrainUpdate;
+template BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407c44d0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1407c4530  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_BGSTerrainManager {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_BGSTerrainManager(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_ctor_BGSTerrainManager
+template BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1407c4590
 namespace ns_BGSTerrainUpdateManager_ctor {
@@ -2067,54 +2024,11 @@ BGSTerrainUpdateManager* BGSTerrainUpdateManager_ctor(BGSTerrainUpdateManager* s
 }   // namespace ns_BGSTerrainUpdateManager_ctor
 
 // @f4 0x1407c45c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_dtor {
-struct BGSQueuedTerrainUpdate;  // BGSQueuedTerrainUpdate
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>
-struct BGSQueuedTerrainUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSQueuedTerrainUpdatePtrArray::BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_dtor
+class BGSQueuedTerrainUpdate;
+template BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1407c4600  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_dtor {
-struct BGSTerrainNode;  // BGSTerrainNode
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>
-struct BGSTerrainNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSTerrainNodePtrArray::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1407c4660
 namespace ns_BGSTerrainUpdateManager_dtor {
@@ -2213,109 +2127,20 @@ void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BSDistantObjectInstanceRenderer_scalar_deleting_dtor
 
 // @f4 0x1407c4850  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::Add(BGSTerrainNode* const&);
 
 // @f4 0x1407c48b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSTerrainNode;  // BGSTerrainNode
-
-// BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>
-struct BGSTerrainNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerrainNodePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSTerrainNode*));
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407c48f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Clear {
-struct BGSQueuedTerrainUpdate;  // BGSQueuedTerrainUpdate
-
-// BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>
-struct BGSQueuedTerrainUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSQueuedTerrainUpdatePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Clear
+class BGSQueuedTerrainUpdate;
+template void BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407c4920  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Clear {
-struct BGSTerrainNode;  // BGSTerrainNode
-
-// BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>
-struct BGSTerrainNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTerrainNodePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407c4a10  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1407c4a50  bsshader/BSDistantObjectInstanceRenderer.h:49
 namespace ns_BSDistantObjectInstanceRenderer_KillSDM {
@@ -2343,39 +2168,10 @@ void BSDistantObjectInstanceRenderer_KillSDM(void)
 }   // namespace ns_BSDistantObjectInstanceRenderer_KillSDM
 
 // @f4 0x1407c4ab0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_MoveItems {
-struct BGSTerrainNode;  // BGSTerrainNode
-
-// BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>
-struct BGSTerrainNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSTerrainNodePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSTerrainNode*));
-}
-}   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407c4b30  bscore/BSTArray.inl:1040
-void BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1407c4b90  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveAt {
@@ -2468,19 +2264,7 @@ ArrayIterator BSTArray_BGSTerrainNode_ptr::BSTArray_BGSTerrainNode_BSTArrayHeapA
 }   // namespace ns_BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1407c4cc0  bscore/BSTArray.inl:1146
-void BSTArray_BGSTerrainNode_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142a67350  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTerrainManager {

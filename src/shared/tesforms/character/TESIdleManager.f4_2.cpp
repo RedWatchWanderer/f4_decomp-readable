@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESIdleManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -13,6 +14,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSAction.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405aa120  shared/tesforms/character/TESIdleManager.cpp:77
 namespace ns_TESIdleManager_ctor {
@@ -172,14 +174,6 @@ TESIdleManager::~TESIdleManager()
 
 // @f4 0x1405aad20  shared/tesforms/character/TESIdleManager.cpp:480
 namespace ns_TESIdleManager_GetIdleAnimRootOverrides {
-// The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];

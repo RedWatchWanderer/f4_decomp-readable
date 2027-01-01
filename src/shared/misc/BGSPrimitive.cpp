@@ -429,15 +429,6 @@ void BGSPrimitiveSphere::SetColor(const NiColorA& color)
 
 // @f4 0x1401bcb90  shared/misc/BGSPrimitive.cpp:568
 namespace ns_BGSPrimitiveSphere_IsInside {
-// A point in the primitive's local space.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    float SquaredLength() const { return x * x + y * y + z * z; }
-};
 
 // Sphere-shaped primitive of a placed object.  src: RTTI
 class BGSPrimitiveSphere
@@ -454,7 +445,7 @@ public:
 // True when the local point lies strictly inside the sphere.
 bool BGSPrimitiveSphere::IsInside(const NiPoint3& aPoint) const
 {
-    return Radii_x * Radii_x > aPoint.SquaredLength();
+    return Radii_x * Radii_x > aPoint.SqrLength();
 }
 }   // namespace ns_BGSPrimitiveSphere_IsInside
 

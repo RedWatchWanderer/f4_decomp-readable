@@ -212,53 +212,6 @@ template void ConstructInPlace<hkxVertexBuffer>(void*);
 // @f4 0x141ab5910  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne {
 typedef unsigned short hkUint16;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // src: PC_PDB_2019 0x141ab5910
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-// The default channel name string (in the game's read-only data).
-
 class hkxVertexDescription
 {
 public:
@@ -287,65 +240,12 @@ public:
         hkStringPtr                m_channelID;
     };
 };
-
-template hkxVertexDescription::ElementDecl& hkArrayBase<hkxVertexDescription::ElementDecl>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne
+template ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne::hkxVertexDescription::ElementDecl& hkArrayBase<ns_hkArrayBase_hkxVertexDescription_ElementDecl_expandOne::hkxVertexDescription::ElementDecl>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141ab5a00  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkxVertexDescription {
 typedef unsigned short hkUint16;
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-// The default channel name string (in the game's read-only data).
-
 class hkxVertexDescription
 {
 public:
@@ -374,34 +274,5 @@ public:
         hkStringPtr                m_channelID;
     };
 };
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141ab5a00
-    T& expandOne()
-    {
-        return this->_expandOne(Allocator::get(this));
-    }
-};
-
-template hkxVertexDescription::ElementDecl& hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_expandOne_hkxVertexDescription
+template ns_hkArray_expandOne_hkxVertexDescription::hkxVertexDescription::ElementDecl& hkArray<ns_hkArray_expandOne_hkxVertexDescription::hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::expandOne();

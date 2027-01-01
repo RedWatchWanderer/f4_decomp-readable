@@ -321,41 +321,7 @@ void hkStatisticsProcess_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x141a90750  Havok/common/base/container/array/hkarray.inl:583
-namespace ns_hkArray_char_hkContainerHeapAllocator_operator_assign {
-
-extern "C" {
-    extern char hkContainerHeapAllocator_s_alloc[];
-}
-
-struct hkArray {
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141a90750
-hkArray& hkArray::operator=(const hkArray& a) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < a.m_size) {
-        if (m_capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, cap * (int)sizeof(void*));
-        }
-        int req = a.m_size * (int)sizeof(void*);
-        m_data = (void**)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(req);
-        m_capacityAndFlags = req / (int)sizeof(void*);
-    }
-    int n = a.m_size;
-    m_size = n;
-    void** dst = m_data;
-    void** src = a.m_data;
-    for (int i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return *this;
-}
-}   // namespace ns_hkArray_char_hkContainerHeapAllocator_operator_assign
+template hkArray<char const*,hkContainerHeapAllocator>& hkArray<char const*, hkContainerHeapAllocator>::operator=(const hkArray<char const*,hkContainerHeapAllocator>&);
 
 // @f4 0x141a90810
 namespace ns_hkMonitorStreamStringMap_StringMap_scalar_deleting_dtor {
@@ -431,47 +397,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a908c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate {
-// src: PC_PDB_2019 0x141a908c0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct GlobalFixup {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate::GlobalFixup>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a90910  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate {
-// src: PC_PDB_2019 0x141a90910
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
-
 namespace hkMonitorStreamStringMap
 {
 	struct StringMap
@@ -481,34 +414,8 @@ namespace hkMonitorStreamStringMap
 		hkStringPtr m_name;
 		};
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141a90910
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkMonitorStreamStringMap::StringMap>;
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate::hkMonitorStreamStringMap::StringMap>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a909a0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne {
@@ -546,7 +453,6 @@ StringMap* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(hkArrayBase_
 
 // @f4 0x141a90a10  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear {
-
 // One entry of the monitor stream string map: a key and its display string.
 struct hkMonitorStreamStringMap
 {
@@ -556,34 +462,8 @@ struct hkMonitorStreamStringMap
         hkStringPtr m_value;
     };
 };
-
-// Fixed-capacity array: element pointer, live count and capacity/flags word.
-template <typename T>
-class hkArrayBase
-{
-public:
-    void clear();
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys the live elements from the last one down to the first, then marks the array empty.
-// src: PC_PDB_2019 0x141a90a10
-template <typename T>
-void hkArrayBase<T>::clear()
-{
-    T* elements = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-    {
-        elements[i].~T();
-    }
-    m_size = 0;
-}
-
-template void hkArrayBase<hkMonitorStreamStringMap::StringMap>::clear();
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear
+template void hkArrayBase<ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear::hkMonitorStreamStringMap::StringMap>::clear();
 
 // @f4 0x141a90a70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_GlobalFixup {
@@ -601,99 +481,19 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a90ad0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap {
-// src: PC_PDB_2019 0x141a90ad0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class Elem
+class StringMap
 {
 public:
 	char m_head[8];
 	hkStringPtr m_member;
 
-	~Elem() {}
+	~StringMap() {}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141a90ad0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap
+template void hkArray<ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap::StringMap, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a90b90  Havok/common/base/container/array/hkarray.inl:119
-namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess {
-// src: PC_PDB_2019 0x141a90b90
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void bufFree(void* p, int32_t numBytes);
-};
-
-struct hkArrayBase {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
-    uint32_t capFlags = self->m_capacityAndFlags;
-    int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < a.m_size) {
-        if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.bufFree(self->m_data, cap * 8);
-        }
-        int32_t req = a.m_size * 8;
-        self->m_data = static_cast<void**>(alloc.bufAlloc(req));
-        self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
-    }
-    int32_t n = a.m_size;
-    self->m_size = n;
-    void** dst = self->m_data;
-    void* const* src = a.m_data;
-    for (int32_t i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return self;
-}
-}   // namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess
+template hkArrayBase<char const*>& hkArrayBase<char const*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<char const*>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141a90c50  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkMonitorStreamStringMap {

@@ -1,4 +1,5 @@
 // Functions of game/misc/JobListManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -6,6 +7,7 @@
 #include "shared/BSTIteratorBase.h"
 #include "BSTSingletonSDM.h"
 #include "types/BSThread.h"
+#include "BSFixedString.h"
 
 // @f4 0x140cbc250  game/misc/JobListManager.cpp:1732
 namespace ns_JobListManager_Init {
@@ -35,15 +37,6 @@ static inline void HeapFree(void* memory)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 

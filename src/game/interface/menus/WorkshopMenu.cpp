@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/WorkshopMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -62,6 +63,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_TESForm.h"
+#include "BSTArray.inl"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -272,10 +274,6 @@ struct WorkshopAutoLock {
     }
 };
 
-// src: reasoned layout from this function: the event (its source first)
-struct BSFixedString {
-    void* pData;   // 00
-};
 
 // src: RTTI (.?AVWorkshopMenu@@); fields from this function
 struct WorkshopMenu {
@@ -7552,37 +7550,7 @@ extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acqu
 }   // namespace ns_BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acquire_TESForm
 
 // @f4 0x140bff8c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSPerk_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BGSPerk*, BSScrapArrayAllocator>::Add(BGSPerk* const&);
 
 // @f4 0x140bff9f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask {
@@ -7648,23 +7616,7 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 }   // namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask
 
 // @f4 0x140bffa80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_AddUninitialized {
-struct BGSPerk;  // BGSPerk
-class ScrapHeap;
-
-// BSTArray<BGSPerk*, BSScrapArrayAllocator>
-struct BGSPerkPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSPerkPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSPerk*));
-}
-}   // namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSPerk*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140bffac0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DisplayItemModel {
@@ -7720,30 +7672,7 @@ void WorkshopMenuGeometry_BackgroundTaskFinishedLoading_Owner::WorkshopMenuGeome
 }
 
 // @f4 0x140bffb60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSPerk_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSPerk_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Clear
+template void BSTArray<BGSPerk*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140bffb90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_DisplayItemModel {

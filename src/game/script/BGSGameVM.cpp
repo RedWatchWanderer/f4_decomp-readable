@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include <intrin.h>
@@ -68,6 +69,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableKernel_BSFixedString_ErrorLogger.h"
 #include "layout/std_unique_ptr_BSTObjectArena_StringTableScrapPage.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace GameScript { struct StatsEvent; }
@@ -13443,59 +13445,12 @@ void* BSScript_Internal_ReadableStringTable_StringEntry_scalar_deleting_dtor(voi
 }   // namespace ns_BSScript_Internal_ReadableStringTable_StringEntry_scalar_deleting_dtor
 
 // @f4 0x141380df0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Add {
-struct ScriptValue;
-struct ScriptValueArray;
-extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-struct ArrayAllocator
-{
-    const void* dispatch;
-    ScriptValueArray* array;
-
-    explicit ArrayAllocator(ScriptValueArray* owner) : dispatch(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), array(owner) {}
-};
-
-uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ArrayAllocator* allocator, uint32_t capacity, uint32_t elementSize);
-
-struct ScriptValueArray
-{
-    ScriptValue** entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t count;
-
-    uint32_t BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Add(ScriptValue* const& value);
-};
-
-uint32_t ScriptValueArray::BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Add(ScriptValue* const& aValue)
-{
-    const uint32_t available = capacity;
-    ArrayAllocator allocator(this);
-    const uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, available, sizeof(*entries));
-    if (iindex != UINT32_MAX)
-        new (entries + iindex) ScriptValue*(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Add
+namespace GameScript { struct StatsEvent; }
+template unsigned int BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<GameScript::StatsEvent>* const&);
 
 // @f4 0x141380e50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_GameScript_StatsEvent {
-struct BSTEventSinkGameScript_StatsEvent;  // BSTEventSink<GameScript::StatsEvent>
-
-// BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkGameScript_StatsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkGameScript_StatsEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkGameScript_StatsEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_GameScript_StatsEvent
+namespace GameScript { struct StatsEvent; }
+template unsigned int BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141380e90  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_ErrorLogger {
@@ -13661,25 +13616,8 @@ bool BaseCallbackAdapter_CanSave()
 }
 
 // @f4 0x141381050  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkGameScript_StatsEvent;  // BSTEventSink<GameScript::StatsEvent>
-
-// BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkGameScript_StatsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkGameScript_StatsEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_GameScript_StatsEvent_BSTArrayHeapAllocator_Clear
+namespace GameScript { struct StatsEvent; }
+template void BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141381080  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ReadableStringTable {
@@ -14770,10 +14708,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_GetErrorMsg(Messag
 
 // @f4 0x141382070  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -16062,20 +15996,8 @@ void GameScript_WaitEventHandlerSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_WaitEventHandler
 
 // @f4 0x141382c50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_GameScript_StatsEvent {
-struct BSTEventSinkGameScript_StatsEvent;  // BSTEventSink<GameScript::StatsEvent>
-
-// BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkGameScript_StatsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkGameScript_StatsEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkGameScript_StatsEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_GameScript_StatsEvent
+namespace GameScript { struct StatsEvent; }
+template void BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141382c80  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
@@ -16559,18 +16481,5 @@ uintptr_t BSTScatterTableKernel_Remove_ErrorLogger(void* self, void* apTable, vo
 }   // namespace ns_BSTScatterTableKernel_Remove_ErrorLogger
 
 // @f4 0x141383860  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_GameScript_StatsEvent {
-void BSTArray_RemoveFast_GameScript_StatsEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_GameScript_StatsEvent
+namespace GameScript { struct StatsEvent; }
+template void BSTArray<BSTEventSink<GameScript::StatsEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);

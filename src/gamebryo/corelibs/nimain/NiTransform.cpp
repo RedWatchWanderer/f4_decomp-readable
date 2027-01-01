@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiTransform in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <windows.h>
@@ -13,19 +14,6 @@
 
 // @f4 0x141b8fdd0  gamebryo/corelibs/nimain/NiTransform.cpp:38
 namespace ns_NiTransform_MakeIdentity {
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPt)
-    {
-        x = arPt.x;
-        y = arPt.y;
-        z = arPt.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 

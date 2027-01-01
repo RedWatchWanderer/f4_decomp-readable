@@ -1396,10 +1396,6 @@ public:
     char cData08[0x48 - 8];
 };
 
-// src: PC_PDB_2019 (Actor: its IAnimationGraphManagerHolder at 0x48)
-class Actor : public TESObjectREFRHead, public IAnimationGraphManagerHolder
-{
-};
 
 // The absolute value of a float.
 inline float NiAbs(float afValue)

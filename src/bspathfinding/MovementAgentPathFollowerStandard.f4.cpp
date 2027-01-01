@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementAgentPathFollowerStandard in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -27,20 +29,13 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/MovementAgent.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "BSFixedString.h"
 
 // @f4 0x142504a60  bspathfinding/MovementAgentPathFollowerStandard.cpp:497
 namespace ns_MovementAgentPathFollowerStandard_UpdateSmallDelta_MovementPlannerUpdateDataSmallDelta {
 // MovementAgentPathFollowerStandard::UpdateSmallDelta: per-frame path following update.
 // Locks the agent, projects the actor onto the path, then steps the path follower
 // state machine until the current state stays active or a terminal state is reached.
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 class NiPoint3A {
 public:
@@ -2326,13 +2321,6 @@ struct IdleMovementData
     uint8_t movementData[208];
 };
 
-struct BSFixedString
-{
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
-
 struct IdleResultMovementData : IdleMovementData
 {
     BSFixedString idleName;
@@ -2361,11 +2349,6 @@ PathIdleData::PathIdleData()
 
 // @f4 0x142b3ae40  bspathfinding/MovementAgentPathFollowerStandard.cpp:280
 namespace ns_init_autoRegisterMovementAgentPathFollowerStandard {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);

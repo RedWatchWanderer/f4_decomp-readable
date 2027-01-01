@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementError in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -12,6 +14,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSPathingStreamWrite.h"
 #include "types/MovementErrorTracker.h"
+#include "BSTArray.inl"
 
 // @f4 0x14256a6c0  bspathfinding/MovementError.cpp:37
 namespace ns_MovementErrorTracker_ctor {
@@ -583,50 +586,22 @@ uint32_t InsertHeapArrayValueOfSize34(uint8_t* fields, const void* value) {
 
 // @f4 0x14256b7d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_AddUninitialized {
-struct MovementErrorFrame;  // MovementErrorFrame
-
-// BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>
-struct MovementErrorFrameArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MovementErrorFrame {
+    uint32_t f[13];   // size 0x34
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t MovementErrorFrameArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 52  /* sizeof(MovementErrorFrame) */);
-}
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_AddUninitialized::MovementErrorFrame, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14256b810  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Clear {
-struct MovementErrorFrame;  // MovementErrorFrame
-
-// BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>
-struct MovementErrorFrameArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct MovementErrorFrame {
+    uint32_t f[13];   // size 0x34
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void MovementErrorFrameArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_Clear::MovementErrorFrame, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14256b840  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_ConstructDefaultItems {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
 struct MovementErrorFrame {
@@ -724,22 +699,11 @@ extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRea
 
 // @f4 0x14256ba60  bscore/BSTArray.inl:451
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct MovementErrorFrame {
+    uint32_t f[13];   // size 0x34
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 52);
-}
 }   // namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetAllocSize::MovementErrorFrame, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14256baa0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize {

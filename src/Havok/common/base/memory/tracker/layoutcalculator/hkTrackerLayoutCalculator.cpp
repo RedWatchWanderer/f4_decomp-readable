@@ -2386,65 +2386,8 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkTrackerTypeLayout_scalar_deleting_dtor
 
 // @f4 0x141ac04c0  Havok/common/base/container/array/hkarray.inl:406
-namespace ns_hkArrayBase_hkTrackerLayoutBlock_append {
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    template<typename T>
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-};
-
 struct hkTrackerLayoutBlock;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // src: PC_PDB_2019 0x141ac04c0
-    void _append(hkMemoryAllocator& alloc, const T* a, int numtoinsert)
-    {
-        const int newsize = m_size + numtoinsert;
-        if (newsize > getCapacity())
-        {
-            _reserve(alloc, newsize);
-        }
-        hkArrayUtil::copy<T>(m_data + m_size, a, numtoinsert);
-        m_size = newsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<const hkTrackerLayoutBlock*>::_append(hkMemoryAllocator& alloc, const hkTrackerLayoutBlock* const* a, int numtoinsert);
-}   // namespace ns_hkArrayBase_hkTrackerLayoutBlock_append
+template void hkArrayBase<hkTrackerLayoutBlock const*>::_append(hkMemoryAllocator&, const hkTrackerLayoutBlock* const*, int);
 
 // @f4 0x141ac0560  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate {
@@ -2504,43 +2447,14 @@ void hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate(ValueBuffer* buffer, hk
 
 // @f4 0x141ac0620  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141ac0620)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct Member {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate::Member>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ac0680  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne {
-struct LocalEntryArray;
-
 struct Member
 {
     uint64_t m_type;
@@ -2548,67 +2462,11 @@ struct Member
     uint64_t m_name;
     uint64_t unk18;
 };
-
-struct hkArrayBase_hkTrackerTypeLayout_Member
-{
-    Member* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserveMore(void*, LocalEntryArray*, uint32_t);
-
-Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(hkArrayBase_hkTrackerTypeLayout_Member* array, void* alloc)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, reinterpret_cast<LocalEntryArray*>(array), 0x20);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne
+template ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne::Member& hkArrayBase<ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne::Member>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141ac06e0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_void_pushBack_hkTrackerLayoutCalculator {
-
-// src: PC_PDB_2019 (hkArrayUtil::_reserveMore)
-struct hkArrayUtil
-{
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-// Copy-constructs n elements in place (Havok's hkArrayUtil::construct).
-template <class T>
-inline void hkConstructElements(T* p, int n, const T& t)
-{
-	for (int i = 0; i < n; ++i)
-		p[i] = t;
-}
-
-// src: PC_PDB_2019 (hkArrayBase<T>: data, size, capacity and flags)
-template <class T>
-class hkArrayBase
-{
-public:
-	enum { CAPACITY_MASK = 0x3fffffff };
-
-	void _pushBack(hkMemoryAllocator& alloc, const T& e);
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141ac06e0
-template <class T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-	if (m_size == (m_capacityAndFlags & CAPACITY_MASK))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	hkConstructElements(m_data + m_size, 1, t);
-	m_size++;
-}
-
-template void hkArrayBase<const void*>::_pushBack(hkMemoryAllocator& alloc, const void* const& e);
-}   // namespace ns_hkArrayBase_void_pushBack_hkTrackerLayoutCalculator
+template void hkArrayBase<void const*>::_pushBack(hkMemoryAllocator&, const void* const&);
 
 // @f4 0x141ac0730  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_reserve {
@@ -2641,41 +2499,8 @@ HashSlot* hkArrayBase_hkMemoryTracker_TypeDefinition_reserve(hkArrayBase_hkMemor
 }   // namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_reserve
 
 // @f4 0x141ac0780  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkTrackerLayoutBlock_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
-};
-
-struct hkArrayBase_hkTrackerLayoutBlock_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkTrackerLayoutBlock_reserve(hkArrayBase_hkTrackerLayoutBlock_ptr* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArrayBase_hkTrackerLayoutBlock_reserve
+struct hkTrackerLayoutBlock;
+template hkResult hkArrayBase<hkTrackerLayoutBlock const*>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ac07d0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_setSize {
@@ -2790,73 +2615,16 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMemoryTracker
 
 // @f4 0x141ac09b0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac09b0)
-
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_hkTrackerLayoutBlock_hkContainerTempAllocator_clearAndDeallocate
+struct hkTrackerLayoutBlock;
+template void hkArray<hkTrackerLayoutBlock const*, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141ac0a10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout {
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac0a10)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct Member {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout
+template void hkArray<ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout::Member, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ac0a70  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne {
@@ -2867,26 +2635,8 @@ struct Member
     uint64_t m_name;
     uint64_t unk18;
 };
-
-struct hkArray_hkTrackerTypeLayout_Member
-{
-    Member* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lock, hkArray_hkTrackerTypeLayout_Member* array, uint32_t count);
-
-Member* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(hkArray_hkTrackerTypeLayout_Member* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne::Member& hkArray<ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne::Member, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141ac0c40  Havok/common/base/container/pointermap/hkpointermap.h:179
 struct Object;
@@ -2998,68 +2748,7 @@ void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* 
 }
 
 // @f4 0x141ac0d90  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkTrackerLayoutCalculator {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_void_hkContainerHeapAllocator_pushBack_hkTrackerLayoutCalculator
+template void hkArray<void const*, hkContainerHeapAllocator>::pushBack(const void* const&);
 
 // @f4 0x141ac0df0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMemoryTracker_TypeDefinition_hkContainerHeapAllocator_setSize {

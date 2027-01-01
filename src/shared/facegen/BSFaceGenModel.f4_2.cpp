@@ -7,29 +7,10 @@
 #include "BSNonReentrantSpinLock.h"
 #include "types/TESModel.h"
 #include "types/TESModelTri.h"
+#include "NiPointer.h"
 
 // @f4 0x14067ef30  shared/facegen/BSFaceGenModel.cpp:236
 namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh {
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            T* old = m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -126,10 +107,10 @@ public:
 bool BSFaceGenModel::ApplyMorphToExistingMesh(const BSFixedString& arMorphName, TESModelTri* apMorphs, NiPointer<BSTriShape>& aspReturnMesh, float afAmount, bool abApplyToBase)
 {
     BSTSmartPointer<BSFaceGenDB::TRI::TriData> sptri; bool bappliedMorph = false;
-    BSFaceGenDB::TRI::DBTraits::ArgsType args(aspReturnMesh.m_pObject->uiNumVertices);
+    BSFaceGenDB::TRI::DBTraits::ArgsType args(aspReturnMesh->uiNumVertices);
     if (BSFaceGenDB::TRI::Demand(apMorphs->GetModel(), sptri, args) == BSResource::kNone) {
-        spMeshData->spMorphData = sptri->spMorphData.m_pObject;
-         bappliedMorph = sptri->spMorphData->ApplyDynamicMorph(arMorphName, aspReturnMesh.m_pObject, afAmount, abApplyToBase);
+        spMeshData->spMorphData = sptri->spMorphData.getPtr();
+         bappliedMorph = sptri->spMorphData->ApplyDynamicMorph(arMorphName, aspReturnMesh.getPtr(), afAmount, abApplyToBase);
     }
     BSFixedString_dtor(&args.WrinkleMapPath);
     return bappliedMorph;

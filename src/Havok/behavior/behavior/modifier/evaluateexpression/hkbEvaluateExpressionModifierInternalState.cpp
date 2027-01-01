@@ -168,19 +168,6 @@ void* hkbEvaluateExpressionModifierInternalState::operator new(size_t nbytes) {
 
 // @f4 0x141fcb7d0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifier {
-struct hkResult
-{
-    hkResult() throw() {}
-    int m_enum;
-};
-
-class hkMemoryAllocator;
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
 struct hkbEvaluateExpressionModifier
 {
     struct InternalExpressionData
@@ -189,129 +176,15 @@ struct hkbEvaluateExpressionModifier
         uint8_t m_wasTrueInPreviousFrame;
     };
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    T* m_data;              // 0x00
-    int m_size;             // 0x08
-    int m_capacityAndFlags; // 0x0c
-};
-
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141fcb7d0
-template <>
-hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>&
-hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::operator=(const hkArray& a)
-{
-    typedef hkbEvaluateExpressionModifier::InternalExpressionData T;
-    const int n = a.m_size;
-    const int common = n > this->m_size ? this->m_size : n;
-    this->_reserve(hkContainerHeapAllocator_s_alloc, n);
-    const T* src = a.m_data;
-    T* dst = this->m_data;
-    for (int i = 0; i < common; ++i)
-        dst[i] = src[i];
-    const T* srcTail = a.m_data + common;
-    T* tail = this->m_data + common;
-    const int rest = n - common;
-    for (int i = 0; i < rest; ++i) {
-        T* p = &tail[i];
-        if (p)
-            *p = srcTail[i];
-    }
-    this->m_size = n;
-    return *this;
-}
 }   // namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifier
+template hkArray<ns_hkArray_operator_assign_hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier::InternalExpressionData,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier::InternalExpressionData,hkContainerHeapAllocator>&);
 
 // @f4 0x141fcb8e0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_copyFromArray {
-// src: PDB 1.10.155
-
-struct hkResult {
-    int m_enum;
-    hkResult(int e) : m_enum(e) {}
-};
-
-struct hkTrait {
-    template <bool B> struct TraitBool {};
-};
-
-
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-
 struct hkbEvaluateExpressionModifier {
     struct InternalExpressionData {
         uint16_t v;
     };
 };
-
-template <class T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    __forceinline void _reserve(hkMemoryAllocator& alloc, int n) {
-        int cap = getCapacity();
-        if (cap < n) {
-            int cap2 = 2 * cap;
-            int req = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, req, sizeof(T));
-        }
-    }
-    hkArrayBase<T>& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTrait::TraitBool<false>);
-};
-
-template <>
-hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>& hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbEvaluateExpressionModifier::InternalExpressionData>& a,
-    hkTrait::TraitBool<false>)
-{
-    int newSize = a.m_size;
-    int minSize = (newSize > m_size) ? m_size : newSize;
-    _reserve(alloc, newSize);
-    const hkbEvaluateExpressionModifier::InternalExpressionData* src = a.m_data;
-    hkbEvaluateExpressionModifier::InternalExpressionData* dst = m_data;
-    for (int i = 0; i < minSize; ++i) {
-        dst[i] = src[i];
-    }
-    const hkbEvaluateExpressionModifier::InternalExpressionData* src2 = a.m_data + minSize;
-    hkbEvaluateExpressionModifier::InternalExpressionData* dst2 = m_data + minSize;
-    int rem = newSize - minSize;
-    for (int i = 0; i < rem; ++i) {
-        ::new (dst2 + i) hkbEvaluateExpressionModifier::InternalExpressionData(src2[i]);
-    }
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_copyFromArray
+template hkArrayBase<ns_hkArrayBase_copyFromArray::hkbEvaluateExpressionModifier::InternalExpressionData>& hkArrayBase<ns_hkArrayBase_copyFromArray::hkbEvaluateExpressionModifier::InternalExpressionData>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_copyFromArray::hkbEvaluateExpressionModifier::InternalExpressionData>&, hkTrait::TraitBool<0>);

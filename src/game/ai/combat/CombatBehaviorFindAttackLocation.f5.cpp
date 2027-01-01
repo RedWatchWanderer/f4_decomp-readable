@@ -35,32 +35,6 @@
 namespace ns_CombatBehaviorFindAttackLocation_Enter {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const { return m_pObject; }
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   TESForm *GetSpace() const;
@@ -88,10 +62,6 @@ public:
   virtual void DoGetMovementHeight();
   virtual void DoGetMovementPitch();
   virtual float DoGetLookingHeight() const;
-};
-class Actor : public TESObjectREFR, public IMovementState {
-public:
-  float GetRadius() const;
 };
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -123,7 +93,7 @@ public:
       }
     } else
       spSmartPointerOut = 0;
-    return spSmartPointerOut.m_pObject != 0;
+    return spSmartPointerOut != 0;
   }
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -139,7 +109,7 @@ struct CombatHandlePtr_Actor {
   explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, spObject);
-      pObject = spObject.m_pObject;
+      pObject = spObject;
     } else {
       pObject = source.direct;
     }
@@ -392,7 +362,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     CombatRange maximumRange(0.0f, pController->pCombatInventory->GetMaxRange());
     CombatRange optimalRange(0.0f, Min(pController->pCombatInventory->GetClampedOptimalMaxRange(),
                                        pController->pCombatInventory->GetMaxRange()));
-    CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAim.m_pObject, optimalRange, maximumRange);
+    CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(spAim, optimalRange, maximumRange);
     CombatPathDestinationLocation findAttackLocationDestination(targetLocation, sptarget.pObject->GetSpace(),
                                                                 CombatPath_SMALL_RADIUS);
     CombatFlagsT<__int64> parameters;
@@ -402,7 +372,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
         CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(spattacker.pObject, PathRequest(findAttackLocationGoal, CombatPathingSearchPolicyStandard()),
                       findAttackLocationDestination, parameters);
     spPath = pPath;
-    CombatPath *pCurrentPath = spPath.m_pObject;
+    CombatPath *pCurrentPath = spPath;
     CombatPath_SetSearchRadius(pCurrentPath, CombatAIFormulas::CalcFindAttackLocationSearchDistance(spattacker.pObject));
     spPath->GetPathingRequest()->Flags |= 0x10;
     float fAvoidCost = fCombatFindAttackLocationAvoidTargetCost.uValue.f;
@@ -417,7 +387,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     CheckLOSTimer.fStartTime = AITimer_fTimer;
     CheckLOSTimer.fTargetTime = fInterval;
   }
-  if (!spPath.m_pObject) {
+  if (!spPath) {
     CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
     pThread->SetFailed(true);
     pThread->Ascend();

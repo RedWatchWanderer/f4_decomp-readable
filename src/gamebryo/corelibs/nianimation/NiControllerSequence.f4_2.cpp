@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerSequence in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -26,13 +27,6 @@
 
 // @f4 0x141c121f0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2492
 namespace ns_NiControllerSequence_LoadBinary {
-class BSFixedString {
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 template <class T>
 class NiPointer {
@@ -287,62 +281,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        T* pOld = m_pObject;
-        T* pNew = rhs.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            T* pOld = m_pObject;
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
-
 class NiControllerSequence;
 
 template<class T>
@@ -386,7 +324,7 @@ void NiControllerSequence::CreateSequenceFromFile(const NiStream& kStream,
         return;
     }
 
-    NiObject* pkObject = kStream.GetTopObjects().m_pBase[uiIndex].m_pObject;
+    NiObject* pkObject = kStream.GetTopObjects().m_pBase[uiIndex];
     NiControllerSequence* pkSequence;
     if (!pkObject)
         pkSequence = 0;

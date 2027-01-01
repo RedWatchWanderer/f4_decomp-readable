@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/MuzzleFlash in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -25,6 +26,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x140fc6da0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MuzzleFlash_lambda_3917b636_operator_call {
@@ -536,14 +538,6 @@ void MuzzleFlash::MuzzleFlash_AttachLight(SpawnParent*)
 
 // @f4 0x140fc7a30  game/ai/combat/MuzzleFlash.cpp:342
 namespace ns_MuzzleFlash_UpdateLight {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 struct NiLight;
 

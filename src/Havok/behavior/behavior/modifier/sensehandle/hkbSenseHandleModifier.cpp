@@ -852,9 +852,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ef5760  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clearAndDeallocate {
-
-
-
 class hkbSenseHandleModifier {
 public:
     struct Range {
@@ -864,32 +861,8 @@ public:
         uint64_t m_unk18;
     };
 };
-
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    static __forceinline void destruct(T* p, int n) {
-        for (int64_t i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141ef5760
-template <>
-void hkArrayBase<hkbSenseHandleModifier::Range>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    destruct(m_data, m_size);
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkbSenseHandleModifier::Range));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbSenseHandleModifier_Range_clearAndDeallocate::hkbSenseHandleModifier::Range>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ef5840  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
@@ -921,78 +894,15 @@ HashSlot* hkArrayBase_hkbSenseHandleModifier_Range_reserve(HashTable* table, Has
 
 // @f4 0x141ef5890  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clear {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-namespace hkArrayUtil
-{
-    // (Havok declares this HK_FORCE_INLINE.)
-    template<typename T>
-    __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Destroys the elements.
-    // src: PC_PDB_2019 0x141ef5890
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    // src: PC_PDB_2019 0x141ef5890
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
 class hkbEventBase
 {
 public:
     int                       m_id;
     hkRefPtr<hkbEventPayload> m_payload;
 };
-
 class hkbEventProperty : public hkbEventBase
 {
 };
-
 class hkbSenseHandleModifier
 {
 public:
@@ -1004,33 +914,14 @@ public:
         hkBool           m_ignoreHandle;
     };
 };
-
-template void hkArrayBase<hkbSenseHandleModifier::Range>::clear();
 }   // namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_clear
+template void hkArrayBase<ns_hkArrayBase_hkbSenseHandleModifier_Range_clear::hkbSenseHandleModifier::Range>::clear();
 
 // @f4 0x141ef5940  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbSenseHandleModifier {
-struct hkMemoryAllocator;
-
-struct hkMemoryAllocatorVtbl
-{
-    void* slots[4];
-    void (*bufFree)(hkMemoryAllocator* self, void* p, int numBytes);   // 0x20
-};
-
-struct hkMemoryAllocator
-{
-    hkMemoryAllocatorVtbl* vtbl;
-    void bufFree(void* p, int numBytes) { vtbl->bufFree(this, p, numBytes); }
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
 class hkxMaterial : public hkReferencedObject
 {
 };
-
 struct Range
 {
     ~Range()
@@ -1043,30 +934,8 @@ struct Range
     hkxMaterial* m_pntr;    // 0x08
     char pad10[0x20 - 0x10];
 };
-
-struct hkArray
-{
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void hkArray_clearAndDeallocate_hkbSenseHandleModifier();
-
-    Range* m_data;   // 0x00
-    int m_size;                     // 0x08
-    int m_capacityAndFlags;         // 0x0C
-};
-
-void hkArray::hkArray_clearAndDeallocate_hkbSenseHandleModifier()
-{
-    Range* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-        data[i].~Range();
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        hkContainerHeapAllocator_s_alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * 32);
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbSenseHandleModifier
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbSenseHandleModifier::Range, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ef5a10  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbSenseHandleModifier_Range_copy {

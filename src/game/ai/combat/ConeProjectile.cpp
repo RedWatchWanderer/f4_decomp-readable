@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/ConeProjectile in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -49,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/hknpBodyId.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -386,14 +390,6 @@ void ConeProjectile_Process3D(int64_t *self)
 // @f4 0x140fa7cd0  game/ai/combat/ConeProjectile.cpp:583
 namespace ns_ConeProjectile_SaveGame {
 class BGSSaveFormBuffer;
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1320,32 +1316,7 @@ void* ScalarDeletingDestructor(ConeProjectile* object, unsigned int flags)
 }   // namespace ns_ConeProjectile_scalar_deleting_dtor
 
 // @f4 0x140fa99d0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile {
-// hknpBodyId
-struct HknpBodyId {
-    HknpBodyId(const HknpBodyId& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
-};
-
-// BSTArray<hknpBodyId, BSTArrayHeapAllocator>
-struct HknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(HknpBodyId&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t HknpBodyIdArray::Add(HknpBodyId&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HknpBodyId));
-    new (&static_cast<HknpBodyId*>(data)[iindex]) HknpBodyId(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile
+template unsigned int BSTArray<hknpBodyId, BSTArrayHeapAllocator>::Add(hknpBodyId&&);
 
 // @f4 0x142ab4a90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile {

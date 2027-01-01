@@ -1,4 +1,5 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -69,6 +70,7 @@
 #include "enums/TESWorldSpace_PARENT_USE_FLAG.h"
 #include "types/BSMsgDialogSystemUtility.h"
 #include "layout/BSEventFlag.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSFootstepEvent;
@@ -12061,50 +12063,11 @@ VMInitThread* VMInitThread_scalar_deleting_dtor(VMInitThread* worker, uint32_t d
 }   // namespace ns_VMInitThread_scalar_deleting_dtor
 
 // @f4 0x140d4ace0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSFootstepEvent>* const&);
 
 // @f4 0x140d4ad40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add
+namespace MainStatus { struct StageEvent; }
+template unsigned int BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MainStatus::StageEvent>* const&);
 
 // @f4 0x140d4ada0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTPoint2_int_BSTPointDefaultOps_int_BSScrapArrayAllocator_Add {
@@ -12174,19 +12137,4 @@ int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2(void*
 }
 
 // @f4 0x140d4ae90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSFootstepEvent {
-struct BSTEventSinkBGSFootstepEvent;  // BSTEventSink<BGSFootstepEvent>
-
-// BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSFootstepEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBGSFootstepEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSFootstepEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSFootstepEvent
+template unsigned int BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::AddUninitialized();

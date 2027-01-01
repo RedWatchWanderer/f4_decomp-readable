@@ -366,41 +366,6 @@ class CombatBehaviorThread;
 class CombatBehaviorController;
 class CombatProjectileAimController;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
-
 struct BSHandleEntry1188c90
 {
     unsigned int uiFlags;
@@ -435,7 +400,7 @@ public:
         {
             arSmartPointerOut = 0;
         }
-        return arSmartPointerOut.getPtr() != 0;
+        return arSmartPointerOut != 0;
     }
 };
 

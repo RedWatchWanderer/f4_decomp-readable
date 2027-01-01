@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
@@ -829,15 +830,6 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-// src: RTTI
-class BSFixedString
-{
-public:
-	BSFixedString(const char* string) throw();
-	~BSFixedString() throw();
-
-	const char* data;
-};
 
 // Stand-in for a stored BSFixedString; its assignment is BSFixedString_operator_assign.
 class StoredName_BSFixedString_operator_assign
@@ -13831,13 +13823,6 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 
 // @f4 0x1405e7940  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_47d8dd0d {
-// An element of the list: a flags word at +0x10.
-struct TESForm
-{
-	void*     unk00;    // 00
-	void*     SourceFiles;    // 08
-	uint32_t  iFormFlags;  // 10
-};
 
 class BGSSaveLoadGame;
 extern BGSSaveLoadGame* pSaveLoadGame;
@@ -13992,13 +13977,6 @@ uint32_t BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259(ItemArr
 
 // @f4 0x1405e7ad0  bscore/BSTArray.h:700
 namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_64fa20a5 {
-// An element of the list: a flags word at +0x10.
-struct TESForm
-{
-	void*     unk00;    // 00
-	void*     SourceFiles;    // 08
-	uint32_t  iFormFlags;  // 10
-};
 
 class BGSSaveLoadGame;
 extern BGSSaveLoadGame* pSaveLoadGame;

@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptMenuEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -923,17 +924,6 @@ namespace ns_GameScript_MenuEventHandler_DumpEventInformationToLog {
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
-
-
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -2070,14 +2060,6 @@ namespace BSStringPool
 class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry; assignment bound in the symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arRHS);
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

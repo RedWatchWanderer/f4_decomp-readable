@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
@@ -25,6 +26,7 @@
 #include "TESObjectREFR.h"
 #include "types/BaseExtraList.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "BSFixedString.h"
 
 // @f4 0x14131bee0  game/script/BGSGameScriptObjectBindPolicy.cpp:639
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
@@ -1238,12 +1240,6 @@ void GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl()
 // @f4 0x14131d590  game/script/BGSGameScriptObjectBindPolicy.cpp:1221
 namespace ns_GameScript_ObjectBindPolicy_ConvertProperties_BSTSmartPointer {
 extern __declspec(thread) unsigned etMemContextS;
-class BSFixedString {
-  const char *pData;
-
-public:
-  ~BSFixedString();
-};
 namespace BSScript {
 class Variable {
 public:
@@ -1418,13 +1414,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -1540,15 +1529,6 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
 // @f4 0x14131e510  game/script/BGSGameScriptObjectBindPolicy.cpp:1351
 namespace ns_GameScript_ObjectBindPolicy_ReadTopicInfoFragmentExtraInfo {
 extern __declspec(thread) uint32_t etMemContextS;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 struct MemoryContextScope
 {
@@ -1724,13 +1704,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -1903,13 +1876,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -2057,14 +2023,6 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41e60; src: PDB 1.10.155 (class, the member, the constructor and the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (struct, the member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -2380,13 +2338,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -2488,16 +2439,6 @@ void GameScript::ObjectBindPolicy::ReadTerminalFragmentExtraInfo(unsigned int au
 // @f4 0x14131f2f0  game/script/BGSGameScriptObjectBindPolicy.cpp:176
 namespace ns_GameScript_ConvertPropertyFunctor_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-    const char* QString() const;
-    void* pData;
-};
 
 namespace BSContainer
 {
@@ -2985,18 +2926,6 @@ int BindPropertyArrayElement(PropertyArrayBinding* binding, void* aElementValue)
 
 // @f4 0x141320c20  game/script/BGSGameScriptObjectBindPolicy.cpp:472
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_cf21a741_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString() { BSFixedString_ctor(); }
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-
-    void BSFixedString_ctor();
-    const char* QString() const;
-
-    void* pData;
-};
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
@@ -3121,17 +3050,6 @@ namespace ns_BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call {
 // in Game/Script/BGSGameScriptObjectBindPolicy.cpp
 // Builds the "script object attached to" message and stores it in the result string.
 
-// The engine's fixed string (one data pointer).
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    BSFixedString& operator=(const char* str);
-
-private:
-    void* pData;
-};
 
 // The engine's printf-style message builder.
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -3263,18 +3181,6 @@ void BGSGameScriptObjectBindPolicy_lambda_9ca7a24b_operator_call(BindState* stat
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_ed07b502_operator_call {
 // Real name (PC_PDB_2019 0x141321000): <lambda_ed07b502b210e8c707dedb26a94ba3a4>::operator()
 // in Game/Script/BGSGameScriptObjectBindPolicy.cpp; the lambda body is written as a functor struct.
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    void* data;
-};
-
 
 struct FixedLengthMemoryManagementPol_512
 {
@@ -3550,11 +3456,6 @@ namespace ns_BSTArray_DestructItems_BSScript_BoundScript {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:

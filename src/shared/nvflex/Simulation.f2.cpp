@@ -1,4 +1,5 @@
 // Functions of shared/nvflex/Simulation in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -13,6 +14,7 @@
 #include <new>
 #include "types/TESObjectCELL.h"
 #include "types/NiCamera.h"
+#include "NiPointer.h"
 
 // @f4 0x14026c370  shared/nvflex/simulation.cpp:514
 namespace ns_NVFlex_Simulation_step {
@@ -29,19 +31,6 @@ struct FlexExtSmoothTimeStepper {
     mData[slot] = dt < mMaxDt ? dt : mMaxDt;
     ++mCount;
   }
-};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3 operator+(const NiPoint3 &a) const {
-    return NiPoint3(x + a.x, y + a.y, z + a.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &a) const {
-    return NiPoint3(x - a.x, y - a.y, z - a.z);
-  }
-  NiPoint3 operator*(float a) const { return NiPoint3(x * a, y * a, z * a); }
 };
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -178,36 +167,6 @@ namespace ns_NVFlex_Simulation_updateInstances {
 // src: PC_PDB_2019 0x14026ca90 (function name, parameter name)
 // Layouts and names from the PDB are tagged below; the other stand-ins say which parts are ours.
 
-// src: PDB 1.10.155 (member, the default constructor and the destructor); a private stand-in until include/ has it
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        if (ptr.m_pObject)
-            ptr.m_pObject->IncRefCount();
-        m_pObject = ptr.m_pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (ptr.m_pObject)
-            ptr.m_pObject->IncRefCount();
-        if (m_pObject)
-            m_pObject->DecRefCount();
-        m_pObject = ptr.m_pObject;
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct NiUpdateData;
 
@@ -563,7 +522,7 @@ namespace NVFlex
 // src: PC_PDB_2019 0x14026ca90
 void Simulation::updateInstances(float dt)
 {
-    renderer.m_pObject->BeginUpdateDebris(0);
+    renderer->BeginUpdateDebris(0);
 
     float maxDistSq = killRadius * killRadius;   // Q14: the squared kill radius, kept for the bytes (the PDB lists no such local)
     int maxActiveParticles = static_cast<int>(static_cast<float>(maxParticles) * 0.9f);   // Q14: the active-particle ceiling for keeping instances, kept for the bytes (the PDB lists no such local)
@@ -584,7 +543,7 @@ void Simulation::updateInstances(float dt)
                 {
                     NiPoint3 newTranslation = rigidTranslations[i];   // Q14: the rigid translation for this instance, kept for the bytes (the PDB lists no such local)
                     NiQuaternion newRotation(rigidRotations[i].w, rigidRotations[i].x, rigidRotations[i].y, rigidRotations[i].z);
-                    NiAVObject* node = instances[i].node.m_pObject;   // Q14: the instance's render node, kept for the bytes (the PDB lists no such local)
+                    NiAVObject* node = instances[i].node;   // Q14: the instance's render node, kept for the bytes (the PDB lists no such local)
                     NiPoint3 oldPos = node->m_kLocal.m_Translate;   // Q14: the node's previous position, kept for the bytes (the PDB lists no such local)
                     NiMatrix3 newRotationMat;
                     newRotation.ToRotation(newRotationMat);
@@ -604,10 +563,10 @@ void Simulation::updateInstances(float dt)
                         inst.translation = newTranslation;
                         // Q14: the rotation is stored through a temporary quaternion, so its four loads come first.
                         inst.rotation = Quaternion(newRotation.m_fX, newRotation.m_fY, newRotation.m_fZ, newRotation.m_fW);
-                        inst.node.m_pObject->SetLocalTranslate(newTranslation);
-                        inst.node.m_pObject->SetLocalRotate(newRotationMat);
+                        inst.node->SetLocalTranslate(newTranslation);
+                        inst.node->SetLocalRotate(newRotationMat);
                         NiUpdateData updateData;
-                        inst.node.m_pObject->UpdateTransformAndBounds(updateData);
+                        inst.node->UpdateTransformAndBounds(updateData);
                     }
 
                     // Q14: the history arrays are compacted only when the instance itself moved.
@@ -629,7 +588,7 @@ void Simulation::updateInstances(float dt)
                 }
             }
         }
-        renderer.m_pObject->RemoveDebris(instances[i].node.m_pObject);
+        renderer->RemoveDebris(instances[i].node);
         numActive -= instances[i].debris->asset->mNumParticles;
     }
 
@@ -638,7 +597,7 @@ void Simulation::updateInstances(float dt)
     rigidRotationsNext.SetSize(keptNext);
     rigidTranslationsNext.SetSize(keptNext);
     instances.SetSize(compactIdx);
-    renderer.m_pObject->EndUpdateDebris(0);
+    renderer->EndUpdateDebris(0);
 }
 
 }   // namespace NVFlex

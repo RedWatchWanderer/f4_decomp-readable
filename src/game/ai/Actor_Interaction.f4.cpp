@@ -176,7 +176,6 @@ class TESBoundObject;
 class TESContainer;
 class TESFaction;
 class TESFile;
-class TESForm;
 class TESModel;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -312,65 +311,7 @@ public:
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten
 // bits of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because
 // the shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the
-// game's own copies have them
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { m_pObject = Acquire(apObject); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* apObject) const { return m_pObject != apObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;  // 00
-};
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge); the bodies as the game's own
 // copies of the 21 / 5 instance have them; a private stand-in because the shared header declares none of the three
@@ -664,101 +605,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 7 to 73 (overload groups in descending slot order), the overrides declared, parameter names, static members, the size, 0x20, gaps named by their offset)
-class TESForm : public BaseFormComponent
-{
-public:
-    struct AllFormsByEditorID;
-    struct InitItemFunctor;
-
-    TESForm(const TESForm&);
-    TESForm();
-    TESForm& operator=(const TESForm&);
-
-    virtual ~TESForm();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile* apFile);
-    virtual TESForm* CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* apCopyMap);
-    virtual bool AddChange(int aiChangeFlags);
-    virtual void RemoveChange(int aiChangeFlags);
-    virtual bool FindInFileFast(TESFile*);
-    virtual bool CheckSaveGame(BGSSaveFormBuffer*) const;
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    virtual void InitLoadGame(BGSLoadFormBuffer*);
-    virtual void FinishLoadGame(BGSLoadFormBuffer*);
-    virtual void Revert(BGSLoadFormBuffer*);
-    virtual void InitItemImpl();
-    virtual TESFile* GetRevertFile() const;
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual ENUM_FORM_ID GetSavedFormType() const;
-    virtual void GetFormDetailedString(char* apDest, unsigned int auiSize) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable(const TBO_InstanceData*) const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool IsHeadtrackMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool QHasCurrents() const;
-    virtual bool GetObstacle() const;
-    virtual bool QIsLODLandObject() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetOnLocalMap(bool abVal);
-    virtual bool GetIgnoredBySandbox() const;
-    virtual void SetDelete(bool abDeleted);
-    virtual void SetAltered(bool abAltered);
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound(TESFile*);
-    virtual void SavePreviewTransform(CHUNK_ID);
-    virtual void LoadPreviewTransform(TESFile*);
-    virtual bool IsBoundObject() const;
-    virtual bool IsObject() const;
-    virtual bool IsMagicItem() const;
-    virtual bool IsWater() const;
-    virtual TESObjectREFR* IsReference();
-    virtual const TESObjectREFR* IsReference() const;
-    virtual unsigned int GetRefCount() const;
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& aSubTag) const;
-    virtual void Copy(TESForm* apCopy);
-    virtual bool BelongsInGroup(FORM*, bool, bool);
-    virtual void CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup);
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char* GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char*);
-    virtual bool IsParentForm();
-    virtual bool IsParentFormTree();
-    virtual bool IsFormTypeChild(unsigned char);
-    virtual bool LoopingActivate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef);
-    virtual bool Activate(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int);
-    virtual void SetFormID(unsigned int aiID, bool abUpdateFile);
-    virtual const char* GetObjectTypeName() const;
-    virtual bool QAvailableInGame() const;
-    virtual BGSMod::Template::Items* GetObjectTemplate();
-    virtual BGSPreviewTransform* GetPreviewTransform();
-    virtual BGSSoundTagComponent* GetSoundTagComponent();
-    virtual unsigned int GetFilledSlots() const;
-    virtual unsigned int GetFilledSlotsImpl() const;
-    virtual float GetDesirability(TBO_InstanceData*, const TESForm*) const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static TESForm::InitItemFunctor InitItemFunc;
-    static bool bFormIDsBashed;
-    static BSReadWriteLock AllFormsMapLock;
-    static BSTHashMap<unsigned int, TESForm*, BSTDefaultScatterTable>* pAllForms;
-    static BSReadWriteLock AllFormsEditorIDMapLock;
-    static TESForm::AllFormsByEditorID* pAllFormsByEditorID;
-    static unsigned int iTotalFormCount;
-    static const unsigned int uiTypeID;
-    static void* pFormBuffer;
-    static unsigned int iBufferSize;
-    static bool bOptimizingESM;
-
-    unsigned char unknown008[0x18];
-};
 
 
 // src: PDB 1.10.155 (bases, the destructor, the constructors, the copy assignment, virtual slots 74 to 197 (overload groups in descending slot order), parameter names, static members, the size, 0x110, gaps named by their offset)
@@ -2743,38 +2589,6 @@ public:
     bool IsPassengerOnMount() const;
 };
 
-// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>
@@ -2820,16 +2634,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = rEntry.spPointer.m_pObject;
+        spSmartPointerOut = rEntry.spPointer;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 // Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
@@ -2842,15 +2656,15 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
         spSmartPointerOut = nullptr;
     }
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 // A NiPointer that takes its object from a handle.  src: PC_PDB_2019 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor,HandleManager> >

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorChargingMovement in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <cstring>
@@ -52,6 +53,8 @@
 #include "shared/CombatPathingGoalPolicyWithdraw.h"
 #include "types/CombatBehaviorThread.h"
 #include "layout/BGSSaveGameBuffer.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14087b390  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -612,12 +615,6 @@ public:
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 typedef CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatSharedObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -751,10 +748,10 @@ void CombatSharedPathT<CombatCoveredPath>::SaveGame(BGSSaveGameBuffer* apSaveGam
     PathingStreamSaveGame stream(apSaveGameBuffer);
     BSPathingStreamWrite& writer = stream;
     writer.DoWritePathingSolution(spPath);
-    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath.m_pObject);
-    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest.m_pObject);
+    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath);
+    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest);
     const BSTArray<ActorHandle>* partners = &PartnerArray;
     const uint32_t saveGameArrayCount = partners ? PartnerArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
@@ -916,12 +913,6 @@ public:
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 typedef CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatSharedObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -1048,10 +1039,10 @@ void CombatSharedPathT<CombatPath>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
     PathingStreamSaveGame stream(apSaveGameBuffer);
     BSPathingStreamWrite& writer = stream;
     writer.DoWritePathingSolution(spPath);
-    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath.m_pObject);
-    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath.m_pObject);
-    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest.m_pObject);
+    CombatObjectSaved::Save(apSaveGameBuffer, spMeetPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerPath);
+    CombatObjectSaved::Save(apSaveGameBuffer, spPartnerFollowPath);
+    CombatSharedObjectSaved::SavePointer(apSaveGameBuffer, spMovementRequest);
     const BSTArray<ActorHandle>* partners = &PartnerArray;
     const uint32_t saveGameArrayCount = partners ? PartnerArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
@@ -1519,22 +1510,11 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
 
 // @f4 0x14087d190  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize {
-// A BSTArray on the engine heap (allocator first, then the count).
-struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
+struct CombatNavmeshSearchNode {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity,
-                   uint32_t count, uint32_t itemSize);  // sets the capacity for count items
-
-// src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
-// 0x28-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize(HeapArrayForResize* array, uint32_t aiAllocSize)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_SetAllocSize(&(*array), allocator, capacity, aiAllocSize, 0x28);
-}
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_SetAllocSize::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14087d210  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTSmallArray_CombatDelegateBase_2_BSTScatterTableHeapAllocator {

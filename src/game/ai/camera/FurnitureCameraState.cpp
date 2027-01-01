@@ -1,4 +1,6 @@
 // Functions of game/ai/camera/FurnitureCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -662,20 +664,6 @@ extern "C" void FurnitureCameraState_GetTranslation(Object* self, void* arTransl
 
 // @f4 0x141246e10  game/ai/camera/FurnitureCameraState.cpp:312
 namespace ns_FurnitureCameraState_SetFurniture {
-class NiPoint3 {
-public:
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 extern "C" const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 extern SettingT<INISettingCollection> fFurnitureCameraZoom_G;

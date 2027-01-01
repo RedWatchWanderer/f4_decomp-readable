@@ -903,22 +903,6 @@ layout::BSPointerHandle_TESObjectREFR* BSPointerHandle_operator_assign(layout::B
 
 // @f4 0x14000a360  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSHandleRefObject_operator_assign {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 class BSHandleRefObjectPtr
 {

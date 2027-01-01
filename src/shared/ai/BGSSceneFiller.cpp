@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSSceneFiller in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -10,6 +11,7 @@
 #include "BSTSingletonSDM.h"
 #include "fields/BGSSceneFillerSingleton.h"
 #include "types/BGSSceneFillerData.h"
+#include "BSTArray.inl"
 
 // @f4 0x140029e50  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -469,25 +471,7 @@ template unsigned int RemoveAllEqual<BGSSceneFillerData, BGSSceneFillerData::Mat
 }   // namespace ns_RemoveAllEqual_BGSSceneFillerData
 
 // @f4 0x14002a810  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear {
-struct BGSSceneFillerData;  // BGSSceneFillerData
-
-// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
-struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSceneFillerDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14002a840  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -524,9 +508,7 @@ void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(
 
 // @f4 0x14002a880  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14002a890  game/ai/AITimer.h:78
 struct Object;
@@ -559,39 +541,10 @@ struct Obj {
 unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_uFlags >> 21) & 1; }
 
 // @f4 0x14002a8e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems {
-struct BGSSceneFillerData;  // BGSSceneFillerData
-
-// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
-struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSSceneFillerDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 12  /* sizeof(BGSSceneFillerData) */);
-}
-}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14002a910  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove {
-struct Array12 : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == array->size) {
-        if (array->data)
-            array->size = 0;
-    } else {
-        array->MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
-                         array->size - aiIndex - aiHowMany, 12);
-        array->size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14002a970  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {

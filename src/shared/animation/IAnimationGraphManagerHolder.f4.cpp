@@ -1,4 +1,5 @@
 // Functions of shared/animation/IAnimationGraphManagerHolder in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1019,12 +1020,6 @@ bool IAnimationGraphManagerLoadingTask::AttemptForceProcess()
 
 // @f4 0x14081ea20  shared/animation/IAnimationGraphManagerHolder.cpp:765
 namespace ns_IAnimationGraphManagerLoadingTask_DoRequestHandles {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BShkbHkxDB {
     class QueuedHandles;
@@ -1191,12 +1186,6 @@ void BSAnimationGraphManager::TargetFunc(AnimationSystemUtils_SetGraphVariableFu
 
 // @f4 0x14081f9e0  shared/animation/IAnimationGraphManagerHolder.cpp:657
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariableHelper_float {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 class NiRefObject {
 public:
@@ -1253,13 +1242,6 @@ bool IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_SetGraphVariable
 
 // @f4 0x14081fa80  shared/animation/IAnimationGraphManagerHolder.cpp:657
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 class BSAnimationGraphManager {
 public:
@@ -1329,15 +1311,6 @@ namespace ns_IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion {
 // src: PC_PDB_2019 0x14081fb30
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& rhs);
-    ~BSFixedString();
-    const char* pData;
-};
-
-
 namespace AnimationSystemUtils {
 template <class T> struct SetGraphVariableFunctor
 {
@@ -1400,14 +1373,6 @@ template bool IAnimationGraphManagerHolder::SetGraphVariableHelper<NiQuaternion>
 
 // @f4 0x14081fbe0  shared/animation/IAnimationGraphManagerHolder.cpp:657
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariableHelper_bool {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& source);
-    ~BSFixedString();
-private:
-    const char* pData;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy>
 class BSTSmartPointer

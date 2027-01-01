@@ -1,4 +1,6 @@
 // Functions of shared/magic/MagicSystem in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
@@ -19,6 +21,7 @@
 #include "enums/MagicSystem_School.h"
 #include "layout/BGSEquipSlot.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
+#include "BSTArray.inl"
 
 class ActorValueInfo;
 class EffectSetting;
@@ -861,33 +864,12 @@ void* FixedStrings_QRightMagicNode()
 }   // namespace ns_FixedStrings_QRightMagicNode
 
 // @f4 0x14007c720  bscore/BSTArray.inl:276
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
+class BGSEquipSlot;
+template BSTArrayConstIterator<BGSEquipSlot*> BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x14007c740  bscore/BSTArray.inl:297
-struct S740 { void** data; char pad[8]; uint32_t iSize; };
-
-void** BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end(S740* self, void** out)
-{
-    uint32_t n = self->iSize;
-    if (n == 0) { *out = 0; return out; }
-    *out = self->data + n;
-    return out;
-}
+class BGSEquipSlot;
+template BSTArrayConstIterator<BGSEquipSlot*> BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1429a4400  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicSystem {

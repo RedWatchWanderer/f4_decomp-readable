@@ -1193,118 +1193,30 @@ template struct hkArray<Elem>;
 
 // @f4 0x141faaf80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicRotation {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141faaf80)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct DynamicRotation {
     uint32_t f;
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicRotation
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_DynamicRotation::DynamicRotation>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141faafe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar {
-// src: PC_PDB_2019 0x141faafe0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct DynamicScalar {
+    uint64_t f[6];   // size 0x30
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_DynamicScalar::DynamicScalar>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab030  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab030)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct Range {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate::Range>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab090  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_StaticRotation {
-// src: PC_PDB_2019 0x141fab090
-// hkArrayBase<hkaQuantizedAnimationBuilder::StaticRotation>::_clearAndDeallocate
-// Frees the array's element storage through the allocator it is given and resets the array.
-
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-	virtual void* blockAlloc(int numBytes);
-	virtual void blockFree(void* p, int numBytes);
-	virtual void* bufAlloc(int& reqNumBytesInOut);
-	virtual void bufFree(void* p, int numBytes);
-};
-
 class hkaQuantizedAnimationBuilder
 {
 public:
@@ -1315,163 +1227,36 @@ public:
 		float m_max[4];   // 0x10
 	};
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-	T* m_data;                // 0x0
-	int m_size;               // 0x8
-	int m_capacityAndFlags;   // 0xc
-};
-
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	int capacityAndFlags = m_capacityAndFlags;
-	m_size = 0;
-	if (capacityAndFlags >= 0)
-	{
-		alloc.bufFree(m_data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = (int)0x80000000;
-}
-
-template class hkArrayBase<hkaQuantizedAnimationBuilder::StaticRotation>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_StaticRotation
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_StaticRotation::hkaQuantizedAnimationBuilder::StaticRotation>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab0f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab0f0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct StaticScalar {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate::StaticScalar>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab150  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab150)
-
-
-struct Elem {
+struct TrackCompressionParams {
     uint64_t f[2];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation::TrackCompressionParams>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab1b0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicRotation_pushBack {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
-// src: PC_PDB_2019 0x1414e11e0 (the real name: void hkArrayBase<struct hknpMotionId>::_pushBack(class hkMemoryAllocator &,struct hknpMotionId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
-
-struct hknpMotionId
+struct DynamicRotation
 {
     uint8_t unknown000[0x4];
 };
-
-class hkMemoryAllocator;
-
-namespace hkTrait
-{
-    struct TypeIsClass
-    {
-    };
-}
-
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);
-
-    template <typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy, hkTrait::TypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T(tcopy);
-        }
-    }
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// hkArrayBase<T>::_pushBack (src: PC_PDB_2019 0x1414e11e0); f4check binds no target at this address under the map's name, so the function keeps its placeholder.
-template <typename T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-    if (m_size == getCapacity())
-    {
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-    }
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t, hkTrait::TypeIsClass());
-    m_size++;
-}
-
-template void hkArrayBase<hknpMotionId>::_pushBack(hkMemoryAllocator& alloc, const hknpMotionId& t);
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicRotation_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicRotation_pushBack::DynamicRotation>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicRotation_pushBack::DynamicRotation&);
 
 // @f4 0x141fab210  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack {
-
 namespace hkaQuantizedAnimationBuilder
 {
     struct DynamicScalar
@@ -1481,441 +1266,88 @@ namespace hkaQuantizedAnimationBuilder
         uint16_t m_boneElement;
     };
 }
-
-template <class T>
-class hkArrayBase
-{
-public:
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-
-// src: PC_PDB_2019 0x141fab210
-void hkArrayBase<hkaQuantizedAnimationBuilder::DynamicScalar>::_pushBack(hkMemoryAllocator& alloc, const hkaQuantizedAnimationBuilder::DynamicScalar& t)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(alloc, this, 0x30);
-    }
-
-    hkaQuantizedAnimationBuilder::DynamicScalar* slot = m_data + m_size;
-    if (slot != 0)
-    {
-        slot->m_range[0] = t.m_range[0];
-        slot->m_range[1] = t.m_range[1];
-        __m128 value = _mm_load_ps((const float*)((const uint8_t*)&t + 0x20));
-        _mm_store_ps((float*)((uint8_t*)slot + 0x20), value);
-    }
-
-    ++m_size;
-}
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack::hkaQuantizedAnimationBuilder::DynamicScalar>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaQuantizedAnimationBuilder_DynamicScalar_pushBack::hkaQuantizedAnimationBuilder::DynamicScalar&);
 
 // @f4 0x141fab280  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack {
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
-
-
-struct hkArrayUtilBase {};
-
 struct StaticRotation
 {
     __m128 m_value;
     __m128 unk10;
 };
-
-struct hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation
-{
-    StaticRotation* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation* array, hkMemoryAllocator& alloc, const StaticRotation* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(alloc, array, 0x20);
-
-    StaticRotation* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_value = t->m_value;
-        slot->unk10 = t->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack::StaticRotation>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack::StaticRotation&);
 
 // @f4 0x141fab2e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack {
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
-
-
-struct hkArrayUtilBase {};
-
 struct StaticScalar
 {
     __m128 m_value;
     __m128 unk10;
 };
-
-struct hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar
-{
-    StaticScalar* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar* array, hkMemoryAllocator& alloc, const StaticScalar* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(alloc, array, 0x20);
-
-    StaticScalar* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_value = t->m_value;
-        slot->unk10 = t->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack::StaticScalar>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack::StaticScalar&);
 
 // @f4 0x141fab3d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_DynamicRotation {
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab3d0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct DynamicRotation {
     uint32_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicRotation
+template void hkArray<ns_hkArray_clearAndDeallocate_DynamicRotation::DynamicRotation, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab430  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_DynamicScalar {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141fab430)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct DynamicScalar {
     uint64_t f[6];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicScalar
+template void hkArray<ns_hkArray_clearAndDeallocate_DynamicScalar::DynamicScalar, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab490  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range {
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab490)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct Range {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range
+template void hkArray<ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range::Range, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab4f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_StaticRotation {
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab4f0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct StaticRotation {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_StaticRotation
+template void hkArray<ns_hkArray_clearAndDeallocate_StaticRotation::StaticRotation, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab550  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_StaticScalar {
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab550)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct StaticScalar {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_StaticScalar
+template void hkArray<ns_hkArray_clearAndDeallocate_StaticScalar::StaticScalar, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab5b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation {
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab5b0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct TrackCompressionParams {
     uint64_t f[2];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation
+template void hkArray<ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab6e0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_DynamicRotation {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl,
-// Common/Base/Container/hkContainerAllocators.h
-// src: PC_PDB_2019 0x1414e2750 (the real name: void hkArray<struct hknpMotionId,struct hkContainerTempAllocator>::pushBack(struct hknpMotionId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
-
-struct hknpMotionId
+struct DynamicRotation
 {
     uint8_t unknown000[0x4];
 };
-
-class hkMemoryAllocator;
-
-namespace hkTrait
-{
-    struct TypeIsClass
-    {
-    };
-}
-
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);
-
-    template <typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy, hkTrait::TypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T(tcopy);
-        }
-    }
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-    if (m_size == getCapacity())
-    {
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-    }
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t, hkTrait::TypeIsClass());
-    m_size++;
-}
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerTempAllocator
-{
-    hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    typedef Allocator AllocatorType;
-
-    void pushBack(const T& e);
-};
-
-// hkArray<T, Allocator>::pushBack (src: PC_PDB_2019 0x1414e2750); f4check binds no target at this address under the map's name, so the function keeps its placeholder.
-template <typename T, typename Allocator>
-void hkArray<T, Allocator>::pushBack(const T& e)
-{
-    hkArrayBase<T>::_pushBack(AllocatorType().get(this), e);
-}
-
-template void hkArray<hknpMotionId, hkContainerTempAllocator>::pushBack(const hknpMotionId& e);
 }   // namespace ns_hkArray_pushBack_DynamicRotation
+template void hkArray<ns_hkArray_pushBack_DynamicRotation::DynamicRotation, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_DynamicRotation::DynamicRotation&);
 
 // @f4 0x141fab740  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_DynamicScalar {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
 class hkaQuantizedAnimationBuilder
 {
 public:
@@ -1924,98 +1356,25 @@ public:
         uint8_t m_data[0x30];
     };
 };
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void pushBack(const Element& e);
-};
-
-// src: PC_PDB_2019 0x141fab740
-template <>
-void hkArray<hkaQuantizedAnimationBuilder::DynamicScalar, hkContainerHeapAllocator>::pushBack(const hkaQuantizedAnimationBuilder::DynamicScalar& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkaQuantizedAnimationBuilder::DynamicScalar));
-    }
-    new (m_data + m_size) hkaQuantizedAnimationBuilder::DynamicScalar(e);
-    ++m_size;
-}
 }   // namespace ns_hkArray_pushBack_DynamicScalar
+template void hkArray<ns_hkArray_pushBack_DynamicScalar::hkaQuantizedAnimationBuilder::DynamicScalar, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_DynamicScalar::hkaQuantizedAnimationBuilder::DynamicScalar&);
 
 // @f4 0x141fab7b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_StaticRotation {
-// addr: 0x1418a60a0
-// src: reasoned from Havok hkArray pushBack of a 32-byte element
-
 struct StaticRotation
 {
     __m128 m_value;
     __m128 unk10;
 };
-
-struct hkArray_hkaQuantizedAnimationBuilder_StaticRotation
-{
-    StaticRotation* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_pushBack_StaticRotation(hkArray_hkaQuantizedAnimationBuilder_StaticRotation* array, const StaticRotation* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    StaticRotation* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_value = e->m_value;
-        slot->unk10 = e->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_pushBack_StaticRotation
+template void hkArray<ns_hkArray_pushBack_StaticRotation::StaticRotation, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_StaticRotation::StaticRotation&);
 
 // @f4 0x141fab810  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_StaticScalar {
-// addr: 0x1418a60a0
-// src: reasoned from Havok hkArray pushBack of a 32-byte element
-
 struct StaticScalar
 {
     __m128 m_value;
     __m128 unk10;
 };
-
-struct hkArray_hkaQuantizedAnimationBuilder_StaticScalar
-{
-    StaticScalar* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_pushBack_StaticScalar(hkArray_hkaQuantizedAnimationBuilder_StaticScalar* array, const StaticScalar* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    StaticScalar* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_value = e->m_value;
-        slot->unk10 = e->unk10;
-    }
-
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_pushBack_StaticScalar
+template void hkArray<ns_hkArray_pushBack_StaticScalar::StaticScalar, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_StaticScalar::StaticScalar&);

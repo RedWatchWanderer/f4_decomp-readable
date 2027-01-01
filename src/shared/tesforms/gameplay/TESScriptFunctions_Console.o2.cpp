@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include <stdint.h>
@@ -623,14 +624,6 @@ bool Script_ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters
 namespace ns_Script_StopPapyrusScriptProfile {
 void* memset_2(void* dest, int value, unsigned __int64 count) throw();
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 namespace GameScript
 {
@@ -2617,18 +2610,6 @@ namespace ns_MakeSubstringMatch {
 // src: PC_PDB_2019 0x140532d60
 
 
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* QString() const;
-    BSFixedString& operator=(const char* apString);
-
-private:
-    void* pData;                            // 0x00
-};
-
-
 template <class T, unsigned int Size, class Policy>
 class BSStringT : public Policy
 {
@@ -3640,74 +3621,6 @@ namespace ns_TESScriptFunctions_Console_lambda_8698aa50_operator_call {
 // Closure body: the first time it runs, prints "<index> - <name> (<form id>)" for the captured form to the console,
 // using the form's full name when it has one and its editor name otherwise.
 
-class TESForm  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual uint32_t GetFullNameLength();   // slot 57
-	virtual const char* GetFullName();      // slot 58
-
-	uint64_t SourceFiles_pArray;   // 08
-	uint32_t iFormFlags;   // 10
-	uint32_t iFormID;  // 14
-};
-
 const char* TESFullName_GetFullName_TESForm(TESForm* a_form);  // editor name
 
 
@@ -3737,8 +3650,8 @@ void PrintFormOnce::TESScriptFunctions_Console_lambda_8698aa50_operator_call()
 		return;
 	*headerPrinted = true;
 	const char* name;
-	if ((*pbaseObject)->GetFullNameLength())
-		name = (*pbaseObject)->GetFullName();
+	if ((*pbaseObject)->GetFormEditorIDLength())
+		name = (*pbaseObject)->GetFormEditorID();
 	else
 		name = TESFullName_GetFullName_TESForm(*pbaseObject);
 	BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u - %s (%08X)", arStack->uiCount, name, (*pbaseObject)->iFormID);
@@ -5257,16 +5170,6 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
 // @f4 0x140536060  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18848
 namespace ns_TESScriptFunctions_Console_lambda_20265e55_operator_call {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint32_t QLength() const;
-    const char* QString() const;
-
-    const char* pData;
-};
 
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
@@ -10170,17 +10073,6 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_1b052bf3(FixedSt
 
 // @f4 0x14053dd80  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSInputEnableManager {
-// src: PC_PDB_2019 callee symbols
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
-
-private:
-    const char* data;  // src: reasoned name for the interned string pointer
-};
 
 // src: PC_PDB_2019 callee symbols
 
@@ -10567,13 +10459,6 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
 const char* BSstristr_BGSModelMaterialSwap(const char* apString, const char* apSubString);   // BSstristr
 
 struct NiNode
@@ -10589,7 +10474,7 @@ struct FindNodeLambda
 
     BSContainer::ForEachResult operator()(NiNode* const& arpNode) const
     {
-        if (BSstristr_BGSModelMaterialSwap(arpNode->name.BSFixedString_QString(), pName))
+        if (BSstristr_BGSModelMaterialSwap(arpNode->name.QString(), pName))
             rpFound = arpNode;
         return rpFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
@@ -16273,11 +16158,6 @@ struct ObjectRef {
     }
 };
 
-struct BSFixedString {
-    void* pData;
-    BSFixedString(const BSFixedString& other) throw() { BSFixedString_ctor_2(this, &other); }
-};
-
 namespace {
 struct SetPapyrusVarFunctor {
     ObjectRef object;
@@ -17029,11 +16909,6 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140548690  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
 // src: reasoned — constructs a copied fixed-string name and associated pointer.
 struct NamedPointerRecord {
   BSFixedString name;

@@ -215,24 +215,14 @@ float CombatPathingGoalPolicyRetreat::GetHeuristic(const CombatNavmeshSearchNode
 
 // @f4 0x1411fc370  game/ai/combat/CombatPathUtilities.cpp:607
 namespace ns_CombatPathUtilities_lambda_3d75c1ac_operator_call {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-  float squared() const { return dot(*this); }
-};
 
 struct PathLine {
   NiPoint3 origin, direction;
   float lengthSquared;
   PathLine(const NiPoint3 &a, const NiPoint3 &b)
-      : origin(a), direction(b - a), lengthSquared(direction.squared()) {}
+      : origin(a), direction(b - a), lengthSquared(direction.SqrLength()) {}
   float project(const NiPoint3 &point) const {
-    return direction.dot(point - origin) / lengthSquared;
+    return direction.Dot(point - origin) / lengthSquared;
   }
 };
 struct CombatPathingSolution_Segment {
@@ -299,7 +289,7 @@ int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, cons
   if (t >= 0.0f) {
     NiPoint3 closestPoint =
         t >= 1.0f ? b : visitor.curve.CombatPathingSolution_FindClosestPoint(arPathSegment, visitor.query);
-    float fdistanceSquared = (closestPoint - visitor.query).squared();
+    float fdistanceSquared = (closestPoint - visitor.query).SqrLength();
     if (fdistanceSquared < visitor.limit) {
       PathHit hit(closestPoint, fdistanceSquared);
       PathHits &hits = visitor.hits;
@@ -314,7 +304,7 @@ int CombatPathUtilities_lambda_3d75c1ac_operator_call(PathVisitor &visitor, cons
     }
   } else {
     if (arPathSegment.fPosition > 0.0f) {
-      float d = (a - visitor.query).squared();
+      float d = (a - visitor.query).SqrLength();
       visitor.limit = visitor.limit < d ? visitor.limit : d;
     }
   }
@@ -847,7 +837,6 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFollow_CombatPathingSea
 
 // @f4 0x14121baa0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -906,7 +895,6 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x14121bbf0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };

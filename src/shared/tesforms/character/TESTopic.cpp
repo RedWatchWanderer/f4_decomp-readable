@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESTopic in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
@@ -62,6 +63,7 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140618860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -2714,25 +2716,7 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESTopic_scalar_deleting_dtor
 
 // @f4 0x14061dad0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db30  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add {
@@ -2839,22 +2823,7 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
 // @f4 0x14061dcd0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_TESTopicInfo_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14061dd10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVStorage {
@@ -3289,28 +3258,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESTopic_Hash(Context* context, Key** 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESTopic_Hash
 
 // @f4 0x14061e340  bscore/BSTArray.inl:745
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Insert
+template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Insert(unsigned int, DialogueResponse* const&);
 
 // @f4 0x14061e3b0  game/dialogue/DialogueItem.h:72
 namespace ns_DialogueItem_InsertResponse {
@@ -3343,24 +3291,7 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
 }   // namespace ns_DialogueItem_InsertResponse
 
 // @f4 0x14061e410  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x14061e4d0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopic_uint {

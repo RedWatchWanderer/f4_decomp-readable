@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSPreviewTransform.h"
+#include "NiPointer.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -204,27 +205,6 @@ public:
     void RemoveReference(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, PROCESS_TYPE aeType);   // 0x140f03950
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // 0x0
-};
-
 extern TESObjectCELL* pLastLoadedCell;   // the cell being searched for an unloaded reference
 extern TESWorldSpace* pLastLoadedWorld;   // the worldspace being searched for an unloaded reference
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstance
@@ -290,10 +270,10 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
         TESForm* pref = TESForm::GetFormByNumericID(arData.iRefID);
         arspOutRef = pref ? pref->IsReference() : 0;
     }
-    if (arspOutRef.m_pObject)
+    if (arspOutRef)
     {
-        arspOutRef.m_pObject->InitItem();
-        TESForm* pForm = arspOutRef.m_pObject;
+        arspOutRef->InitItem();
+        TESForm* pForm = arspOutRef;
         Actor* pActor = pForm->cFormType == ACHR_ID ? static_cast<Actor*>(pForm) : 0;
         if (pActor)
         {

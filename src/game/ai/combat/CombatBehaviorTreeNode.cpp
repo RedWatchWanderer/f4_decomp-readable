@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorTreeNode in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -941,13 +942,6 @@ struct DeletingMember
     virtual ~DeletingMember();
 };
 
-// src: RTTI
-class BSFixedString
-{
-public:
-    uint64_t pData;
-    ~BSFixedString();
-};
 
 struct CombatBehaviorTreeNode
 {

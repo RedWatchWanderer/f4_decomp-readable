@@ -1,4 +1,8 @@
 // Functions of game/ai/combat/CombatBehaviorTree in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -14,6 +18,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410c9390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorTree_lambda_3917b636_operator_call {
@@ -388,20 +393,7 @@ bool CombatBehaviorTree_lambda_765e1562_helper_func_cdecl(ManagedObject* const& 
 }   // namespace ns_CombatBehaviorTree_lambda_765e1562_helper_func_cdecl
 
 // @f4 0x1410c9b90  bscore/BSTArray.inl:43
-namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_ctor
+template BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1410c9bb0  game/ai/combat/CombatBehaviorTreeNode.h:308
 namespace ns_CombatBehaviorTreeLinkNode_ctor {
@@ -546,43 +538,10 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeRootNode* object, unsigned int 
 }   // namespace ns_CombatBehaviorTreeRootNode_scalar_deleting_dtor
 
 // @f4 0x1410c9dc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Add {
-struct CombatBehaviorTreeNode;  // CombatBehaviorTreeNode
-
-// BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>
-struct CombatBehaviorTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(CombatBehaviorTreeNode* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t CombatBehaviorTreeNodePtrArray::Add(CombatBehaviorTreeNode* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(CombatBehaviorTreeNode*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<CombatBehaviorTreeNode**>(data)[iindex]) CombatBehaviorTreeNode*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::Add(CombatBehaviorTreeNode* const&);
 
 // @f4 0x1410c9e20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_AddUninitialized {
-struct CombatBehaviorTreeNode;  // CombatBehaviorTreeNode
-
-// BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>
-struct CombatBehaviorTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatBehaviorTreeNodePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(CombatBehaviorTreeNode*));
-}
-}   // namespace ns_BSTArray_CombatBehaviorTreeNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<CombatBehaviorTreeNode*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142abc030  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTree {

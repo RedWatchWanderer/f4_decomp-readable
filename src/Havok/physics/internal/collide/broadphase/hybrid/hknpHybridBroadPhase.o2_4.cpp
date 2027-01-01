@@ -9,112 +9,17 @@
 
 // @f4 0x14179f0b0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
-struct Elem {
+struct BuildWorkStruct {
     uint8_t unk00[24];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x14179f0b0
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve
+template hkResult hkArray<ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_reserve::BuildWorkStruct, hkContainerTempAllocator>::reserve(int);
 
 // @f4 0x14179f110  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
-};
-
-struct hkArray_hknpBodyId_hkContainerTempAllocator
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint32_t hkContainerTempAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
-
-hkResult* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(hkArray_hknpBodyId_hkContainerTempAllocator* table, hkResult* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerTempAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), size, 4);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_reserve
+template hkResult hkArray<hknpBodyId, hkContainerTempAllocator>::reserve(int);
 
 // @f4 0x14179f280  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_int_hkContainerTempAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[4];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x14179f280
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_int_hkContainerTempAllocator_setSize
+template void hkArray<int, hkContainerTempAllocator>::setSize(int);
 
 // @f4 0x14179f2e0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator {
@@ -182,35 +87,11 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 
 // @f4 0x14179f3a0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct SortData32 {
     uint8_t unk00[8];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x14179f3a0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize::SortData32, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x14179f9d0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:2110
 namespace ns_ClosestPointVisitor_visit {

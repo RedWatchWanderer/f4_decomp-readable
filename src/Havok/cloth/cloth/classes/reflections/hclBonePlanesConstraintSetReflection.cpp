@@ -191,25 +191,11 @@ void Array::hkArrayBase_hclBonePlanesConstraintSet_BonePlane_clearAndDeallocate(
 
 // @f4 0x141df5dc0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet {
-struct hkArray_hclBonePlanesConstraintSet_BonePlane {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct BonePlane {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclBonePlanesConstraintSet(hkArray_hclBonePlanesConstraintSet_BonePlane* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBonePlanesConstraintSet::BonePlane, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0b2b0  Havok/cloth/cloth/classes/reflections/hclBonePlanesConstraintSetReflection.cpp:60
 extern unsigned char hclBonePlanesConstraintSet_BonePlaneClass_Members[];

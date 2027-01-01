@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureEscort in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -45,6 +46,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1633,7 +1635,6 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
 
 // @f4 0x1406d08c0  shared/ai/BGSProcedureEscort.cpp:1450
 namespace ns_BGSProcedureEscortExecState_InitLoadGame {
-class Actor;
 
 
 struct BGSLoadFormData {
@@ -1650,12 +1651,6 @@ public:
     BGSLoadFormData formData;
     char pad28[0x20 - sizeof(BGSLoadFormData)];
     uint16_t usFlags;
-};
-
-class Actor {
-public:
-    char pad00[0x300];
-    AIProcess* pCurrentProcess;
 };
 
 struct BSPointerHandle {
@@ -2457,32 +2452,7 @@ void* BGSProcedureEscortExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BGSProcedureEscortExecState_scalar_deleting_dtor
 
 // @f4 0x1406d16c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_Add_BGSProcedureEscort {
-// BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
-struct BSPointerHandleActorBSUntypedPointerHandle215 {
-    BSPointerHandleActorBSUntypedPointerHandle215(const BSPointerHandleActorBSUntypedPointerHandle215& other)
-    {
-        value0 = other.value0;
-    }
-
-    uint32_t value0;
-};
-
-// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSPointerHandleActorBSUntypedPointerHandle215&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSPointerHandleActorBSUntypedPointerHandle215Array::Add(BSPointerHandleActorBSUntypedPointerHandle215&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPointerHandleActorBSUntypedPointerHandle215));
-    new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[iindex]) BSPointerHandleActorBSUntypedPointerHandle215(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BGSProcedureEscort
+template unsigned int BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x1406d17e0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")

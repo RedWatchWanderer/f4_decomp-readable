@@ -17,6 +17,7 @@
 #include "types/NiNode.h"
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
+#include "NiPointer.h"
 
 // @f4 0x141c49640  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:136
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,15 +25,6 @@ namespace ns_BSRotAccumTransfInterpolator_Update_NiQuatTransform {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 0x141c49640
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-
 
 class NiQuaternion
 {
@@ -217,12 +209,12 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
     }
 
     unsigned int uiTempLast;
-    if (m_spData.m_pObject)
+    if (m_spData)
     {
         unsigned int uiNumKeys;
         NiAnimationKey::KeyType eTransType;
         unsigned char ucSize;
-        NiPosKey* pkTransKeys = m_spData.m_pObject->GetPosAnim(uiNumKeys, eTransType, ucSize);
+        NiPosKey* pkTransKeys = m_spData->GetPosAnim(uiNumKeys, eTransType, ucSize);
         if (uiNumKeys > 0)
         {
             uiTempLast = m_usLastTransIdx;
@@ -231,12 +223,12 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
         }
     }
 
-    if (m_spData.m_pObject)
+    if (m_spData)
     {
         unsigned int uiNumKeys;
         NiAnimationKey::KeyType eRotType;
         unsigned char ucSize;
-        NiRotKey* pkRotKeys = m_spData.m_pObject->GetRotAnim(uiNumKeys, eRotType, ucSize);
+        NiRotKey* pkRotKeys = m_spData->GetRotAnim(uiNumKeys, eRotType, ucSize);
         if (uiNumKeys > 0)
         {
             uiTempLast = m_usLastRotIdx;
@@ -260,12 +252,12 @@ bool BSRotAccumTransfInterpolator::Update(float afTime, NiObjectNET* apInterpTar
         }
     }
 
-    if (m_spData.m_pObject)
+    if (m_spData)
     {
         unsigned int uiNumKeys;
         NiAnimationKey::KeyType eScaleType;
         unsigned char ucSize;
-        NiFloatKey* pkScaleKeys = m_spData.m_pObject->GetScaleAnim(uiNumKeys, eScaleType, ucSize);
+        NiFloatKey* pkScaleKeys = m_spData->GetScaleAnim(uiNumKeys, eScaleType, ucSize);
         if (uiNumKeys > 0)
         {
             uiTempLast = m_usLastScaleIdx;

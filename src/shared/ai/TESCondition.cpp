@@ -151,19 +151,6 @@ layout::ConditionCheckParams* InitializeFieldsFromArgumentAt0And8And10And18And20
 namespace ns_ConditionCheckParams_InitFromForm {
 // Finds the quest that owns a dialogue info, quest, package or scene, and caches it with one of its fields.
 
-struct TESForm
-{
-    void* vtable;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
-
 struct TESQuest : TESForm
 {
     uint64_t unk020;

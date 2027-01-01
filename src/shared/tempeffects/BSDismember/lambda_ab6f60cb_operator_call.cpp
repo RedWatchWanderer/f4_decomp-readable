@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiBound.h"
 #include "shared/NiTFlags.h"
+#include "NiPointer.h"
 // src: PDB 1.10.155 0x1402b3b00 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types; template parameter names are ours; bytes no member names are gaps named by their offset)
 class BSCombinedTriShape;
@@ -51,7 +52,6 @@ namespace BSGraphics
     class IndexBuffer;
 }
 class BSGeometrySegmentSharedData;
-template <class T> class NiPointer;
 template <class T> class BSTSmartPointerIntrusiveRefCount;
 class NiExtraDataContainer;
 class NiProperty;
@@ -61,19 +61,6 @@ namespace BSSkin
     class Instance;
 }
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<BSGeometrySegmentData> (the parameter names are ours), the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>&);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-
-    T0* m_pObject;
-};
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
 // src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
 class NiObjectNET : public NiObject
@@ -456,7 +443,7 @@ BSVisit::BSVisitControl lambda_ab6f60cbc39b9cd0dc5a8242edfda9a3::operator()(NiAV
                 return BSVisit::Continue;
             if (bfoundOldSeveredLimbObjects)
                 return BSVisit::Continue;
-            if (!pshape->spSkinInstance.m_pObject)
+            if (!pshape->spSkinInstance)
                 return BSVisit::Continue;
             // Q14: the shape's segment data, kept for the bytes (the PDB lists no such local)
             BSGeometrySegmentData* pseg = pshape->GetSegmentData();

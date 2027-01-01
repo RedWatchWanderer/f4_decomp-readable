@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -47,6 +48,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -3478,11 +3480,6 @@ namespace BShkbUtils
     bool IsGraphInTransition(const hkbCharacter& arCharacter);
 }
 
-struct BSFixedString
-{
-    void* pData;
-};
-
 class BShkbAnimationGraph
 {
 public:
@@ -3968,19 +3965,11 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
 
 // @f4 0x140806200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils {
-// A BSTArray of 0x20-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray20 : public BSScrapArrayAllocator, public BSTArrayBase {
+struct UtilsClipData {
+    uint64_t f[4];   // size 0x20
 };
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x20-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_AnimationSystemUtils(ScrapArray20* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x20);
-}
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSystemUtils
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140806240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized {

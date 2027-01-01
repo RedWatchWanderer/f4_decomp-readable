@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbSaveLoadUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
@@ -14,6 +15,7 @@
 #include "shared/BSStaticStringT.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 // @f4 0x14172faa0  bsanimation/BShkbSaveLoadUtils.cpp:1099
 namespace ns_ValidateTransitionIndex {
@@ -1305,17 +1307,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(const char* text);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
 class hkbBehaviorGraph;
 class hkbCharacter;
 
@@ -1522,14 +1513,6 @@ namespace ns_BSTObjectArena_Add_BShkbSaveLoadUtils {
 // returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
-
 template <class T1, class T2>
 struct BSTTuple
 {
@@ -1567,14 +1550,6 @@ namespace ns_BSTObjectArena_Add_ClipGeneratorSaveData {
 // BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>>::Add: reserves a slot,
 // copy-constructs the element into it and returns the new element's index.
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 namespace BShkbUtils
 {
@@ -1625,14 +1600,6 @@ namespace ns_BSTObjectArena_Add_SavedLookAtModifierData {
 // BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>>::Add: reserves a slot,
 // copy-constructs the element into it and returns the new element's index.
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 namespace BShkbUtils
 {
@@ -1700,14 +1667,6 @@ namespace ns_BSTObjectArena_Add_SavedPoseMatchingGenData {
 // copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
-
 namespace BShkbUtils
 {
 struct ClipGeneratorSaveData
@@ -1753,12 +1712,6 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchin
 
 // @f4 0x141733ab0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSFixedString_bool {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    const char* pString;
-};
 
 template <class K, class V>
 struct BSTTuple

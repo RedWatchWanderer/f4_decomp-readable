@@ -2234,26 +2234,6 @@ namespace ns_RemoveAllEqual_TESObjectREFR {
 
 
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, GetSmartPointer with its parameters)
 template <class T, class Manager>
@@ -2284,7 +2264,7 @@ public:
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahRef);
         TESObjectREFR* pRefr = 0; // Q14: the referenced object when it is an actor reference, kept for the bytes (the PDB lists no such local); without pRefr and bRemove, returning the direct logical test, 313 B against 323 B
         if (spref)
-            pRefr = spref->cFormType == 0x41 ? spref.m_pObject : 0;
+            pRefr = spref->cFormType == 0x41 ? spref.getPtr() : 0;
         bool bRemove; // Q14: whether this element is removed, kept for the bytes (the PDB lists no such local); without it, returning the pointer test directly, 317 B against 323 B
         if (pRefr)
             bRemove = false;

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSTArray.h"
@@ -1263,12 +1264,6 @@ namespace ns_LooksMenu_AdvanceMovie {
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSStringPool::Entry *pData;
-};
 
 
 namespace BSGraphics {
@@ -2075,15 +2070,6 @@ enum Axis : int;
 struct Group;
 }
 
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apStr);
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    void* pData;
-};
-
 void* AllocateDefaultAlignedBytes(size_t aSize);
 
 namespace Scaleform {
@@ -2567,12 +2553,6 @@ public:
     void QueueLooksMenuPick();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
@@ -2711,11 +2691,11 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 MenuObj.SetMember("isFemale", Scaleform::GFx::Value(LooksMenu_uiSelectedCharacter == 1));
                 uint32_t presetCount = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pCharacterPresetsA ? LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pCharacterPresetsA->size : 0;
                 MenuObj.SetMember("characterPresetCount", Scaleform::GFx::Value(presetCount));
-                if (spLookTarget.m_pObject != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter] != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
-                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor(), spLookTarget.m_pObject);
+                if (spLookTarget != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter] != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
+                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor(), spLookTarget);
                 }
                 if (LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess != nullptr) {
-                    LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), spMirrorTarget.m_pObject);
+                    LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), spMirrorTarget);
                 }
                 Scaleform::GFx::Value dirty;
                 MenuObj.GetMember("dirty", &dirty);

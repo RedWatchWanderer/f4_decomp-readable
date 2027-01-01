@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include "NiRefObject.h"
@@ -82,6 +83,7 @@
 #include "layout/BSTScatterTableEntry_unsigned_int64.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "layout/TES.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSSaveLoadFileEntry;
@@ -5720,9 +5722,6 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
 
 // @f4 0x140cf62a0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSFixedString_NoOpPreviousValueFunctor {
-struct BSFixedString {
-    uint64_t pData;
-};
 
 extern "C" {
 void BSFixedString_ctor_2(BSFixedString* dst, const BSFixedString* src);
@@ -7918,67 +7917,10 @@ int BSprintf(const char* apFormat, ...)
 }   // namespace ns_BSprintf
 
 // @f4 0x140cf92a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Clear {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSaveLoadFileEntryPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cf92d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Clear {
-
-
-// The first base of bhkCharProxyController; it is not identified yet.
-class Unknown_Base
-{
-public:
-    virtual ~Unknown_Base();
-    uint64_t unk08;
-};
-
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Clear(bool freeMemory);
-};
-
-// Destroys every element, optionally frees the block, and empties the array.
-// src: PC_PDB_2019 0x140cf92d0
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::Clear(bool abFreeMemory)
-{
-    T* items = static_cast<T*>(this->data);
-    if (items) {
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; ++i) {
-            items[i].~T();
-        }
-        if (abFreeMemory) {
-            this->Deallocate();
-        }
-        size = 0;
-    }
-}
-
 template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::Clear(bool);
-}   // namespace ns_BSTArray_NiPointer_bhkCharProxyController_BSScrapArrayAllocator_Clear
 
 // @f4 0x140cf9350  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Clear {
@@ -8181,25 +8123,7 @@ void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAlloca
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x140cf9710  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController {
-
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(uint32_t first, uint32_t count);
-};
-
-// src: PC_PDB_2019 0x140cf9710
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-{
-    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
-        ploc->~T();
-}
-
-template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::DestructItems(uint32_t, uint32_t);
-}   // namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController
+template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140cf9760  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_DestructItems {
@@ -8680,48 +8604,10 @@ void Array::BSTArray_InitialReserve_BSStringT_char_1_DynamicMemoryManagementPol_
 }   // namespace ns_BSTArray_InitialReserve_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
 
 // @f4 0x140cfa950  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert {
-// Array object: the allocator (block pointer and capacity) followed by the element count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* block, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert(ItemArray* array, uint32_t aiIndex, void* const* aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->allocator.data, array->allocator.capacity, aiIndex, sizeof(void*));
-    if (bres) {
-        void** element = static_cast<void**>(array->allocator.data) + aiIndex;
-        if (element != nullptr) {
-            *element = *aValue;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Insert
+template bool BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Insert(unsigned int, BGSSaveLoadFileEntry* const&);
 
 // @f4 0x140cfaa60  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140cfaaa0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSStringT {
@@ -8810,20 +8696,7 @@ void Data::LoadGame()
 }   // namespace ns_LoadGameJob_Data_LoadGame
 
 // @f4 0x140cfabc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_MoveItems {
-struct BGSSaveLoadFileEntry;  // BGSSaveLoadFileEntry
-
-// BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>
-struct BGSSaveLoadFileEntryPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSSaveLoadFileEntryPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSSaveLoadFileEntry*));
-}
-}   // namespace ns_BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140cfabf0  bscore/bstlocklessqueue.h:289
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
@@ -9657,23 +9530,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release(Bo
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_BoundScript_Release
 
 // @f4 0x140cfbb00  bscore/BSTArray.inl:1040
-void BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140cfbb60  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_uint64_BSFixedString {

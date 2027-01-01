@@ -1,4 +1,7 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -14,56 +17,10 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/IPathBuilderTracker.h"
+#include "NiPoint3.h"
 
 // @f4 0x1425266f0  bspathfinding/BSPathBuilder.cpp:2377
 namespace ns_BSPathBuilder_FindClosestOpenEdge {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& point) {
-        x += point.x;
-        y += point.y;
-        z += point.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale) {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& point) const {
-        NiPoint3 difference;
-        difference.x = x - point.x;
-        difference.y = y - point.y;
-        difference.z = z - point.z;
-        return difference;
-    }
-
-    NiPoint3 operator*(float scale) const {
-        NiPoint3 product;
-        product.x = x * scale;
-        product.y = y * scale;
-        product.z = z * scale;
-        return product;
-    }
-
-    float SqrLength() const { return x * x + y * y + z * z; }
-
-    float x, y, z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 

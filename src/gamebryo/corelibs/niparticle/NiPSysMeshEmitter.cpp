@@ -1,4 +1,8 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysMeshEmitter in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -30,6 +34,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiBinaryExtraData.h"
 #include "types/NiPSysEmitter.h"
+#include "BSTArray.inl"
 
 // @f4 0x141c588d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:591
 namespace ns_NiPSysMeshEmitter_CreateClone {
@@ -902,24 +907,7 @@ void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
 
 // @f4 0x141c5b000  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_ctor {
-// Constructor helper calls.  src: PDB 1.10.155
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>
-// constructor: initializes the allocator base and the element-count base.  src: PDB 1.10.155
-struct FloatArrayArray {
-    BSTArrayHeapAllocator allocator; // offset 0
-    BSTArrayBase base;               // offset 0x10
-};
-
-FloatArrayArray* BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_ctor(FloatArrayArray* self) {
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141c5b050  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_ctor {
@@ -1039,38 +1027,7 @@ NiTObjectArray_NiPointer_NiGeometry* ConstructNiTObjectArray_NiPointer_NiGeometr
 }   // namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor
 
 // @f4 0x141c5b1b0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_dtor {
-// One BSTArray as laid out in memory: the heap block, then the element count.
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys an array whose elements are themselves arrays.
-void BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_dtor(ArrayStorage* array)
-{
-    ArrayStorage* items = static_cast<ArrayStorage*>(array->allocator.data);
-    if (items) {
-        uint32_t count = array->base.size;
-        for (uint32_t i = 0; i < count; ++i) {
-            ArrayStorage* item = &items[i];
-            if (item->allocator.data) {
-                item->allocator.Deallocate();
-                item->base.size = 0;
-            }
-            BSTArrayBase_dtor(&item->base);
-            BSTArrayHeapAllocator_dtor(&item->allocator);
-        }
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-}   // namespace ns_BSTArray_BSTArray_float_BSTArrayHeapAllocator_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141c5b2f0
 namespace ns_NiPSysMeshEmitter_dtor {
@@ -1226,12 +1183,6 @@ struct BSTriShape
     volatile long m_uiRefCount;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
 struct NiPointerArrayCookie
 {
     int count;
@@ -1270,12 +1221,12 @@ void* DestroyBSTriShapePointers(NiPointer<BSTriShape>* self, unsigned int flags)
         int count = header->count;
         NiPointer<BSTriShape>* p = self + count;
         while (--count >= 0)
-            Release((--p)->m_pObject);
+            Release((--p)->getPtr());
         if (flags & 1)
             MemoryManager::FreeBlock(header);
         return header;
     }
-    Release(self->m_pObject);
+    Release(self->getPtr());
     if (flags & 1)
         MemoryManager::FreeBlock(self);
     return self;
@@ -1653,45 +1604,10 @@ unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometr
 }   // namespace ns_NiTArray_AddFirstEmpty_NiGeometry
 
 // @f4 0x141c5bca0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_float {
-// A BSTArray laid out as its heap block followed by the array base.
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys every inner array, frees the outer storage when asked to and empties it.
-void BSTArray_Clear_float(Array* array, bool abFreeMemory)
-{
-    Array* inner = static_cast<Array*>(array->allocator.data);
-    if (inner) {
-        uint32_t count = array->base.size;
-        for (uint32_t i = 0; i < count; ++i) {
-            if (inner->allocator.data) {
-                inner->allocator.Deallocate();
-                inner->base.size = 0;
-            }
-            BSTArrayBase_dtor(&inner->base);
-            BSTArrayHeapAllocator_dtor(&inner->allocator);
-            ++inner;
-        }
-        if (abFreeMemory)
-            array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_float
+template void BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141c5bd30  bscore/BSTArray.inl:1313
-namespace ns_BSTArray_ConstructDefaultItems_float {
-struct ArraySlot24 { char bytes[0x18]; };
-void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
-struct BSTArray_BSTArray_float_BSTArrayHeapAllocator { ArraySlot24* pBuffer; void ConstructRange(uint32_t index, uint32_t count); };
-void BSTArray_BSTArray_float_BSTArrayHeapAllocator::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
-}   // namespace ns_BSTArray_ConstructDefaultItems_float
+template void BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x141c5bd80  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:73
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
@@ -1790,43 +1706,7 @@ void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
 }   // namespace ns_NiTNewInterface_NiPointer_NiGeometry_Deallocate
 
 // @f4 0x141c5bf10  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_float {
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct InnerArray
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void Destroy()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-
-struct InnerArrayArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    void BSTArray_DestructItems_float(uint32_t index, uint32_t count);
-};
-
-// Destroys count inner arrays starting at index.
-void InnerArrayArray::BSTArray_DestructItems_float(uint32_t aiStartIndex, uint32_t aiCount)
-{
-    InnerArray* ploc = static_cast<InnerArray*>(data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        ploc->Destroy();
-        ++ploc;
-    }
-}
-}   // namespace ns_BSTArray_DestructItems_float
+template void BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141c5bfb0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:32
 namespace ns_NiPSysMeshEmitter_GetRTTI {
@@ -2203,92 +2083,7 @@ uint32_t NiTArray_SetAtGrow_NiGeometry(NiTArray* object, uint32_t uiIndex, void*
 }   // namespace ns_NiTArray_SetAtGrow_NiGeometry
 
 // @f4 0x141c5c290  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_float {
-// src: PC_PDB_2019 0x141c5c290 (Gamebryo/CoreLibs/NiParticle/NiPSysMeshEmitter.cpp)
-// BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::SetSize: size 0 destroys every element;
-// growing past the capacity allocates or reallocates (returning false when that fails), then constructs the new
-// elements; shrinking destroys the extra ones.
-
-// BSTArrayBase::~BSTArrayBase / BSTArrayHeapAllocator::~BSTArrayHeapAllocator (not declared by the shared header yet).
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-
-// BSTArrayHeapAllocator::Allocate / Reallocate (bound members; the shared header does not declare them yet).
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uint32_t auiFrontCount,
-    uint32_t auiShiftCount, uint32_t auiBackCount, uint32_t auiItemSize);
-
-// BSTArray<float, BSTArrayHeapAllocator> (the element; only its destructor is used here)
-class NiPSysFloatArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    ~NiPSysFloatArray()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-// BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>
-class NiPSysFloatArrayArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    bool BSTArray_SetSize_float(uint32_t aiNewSize);
-
-    // ConstructDefaultItems / DestructItems
-    void BSTArray_ConstructDefaultItems_float(uint32_t auiStart, uint32_t auiCount);
-    void BSTArray_DestructItems_float(uint32_t auiStart, uint32_t auiCount);
-};
-
-bool NiPSysFloatArrayArray::BSTArray_SetSize_float(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        NiPSysFloatArray* pData = (NiPSysFloatArray*)data;
-        if (pData)
-        {
-            uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i)
-                pData[i].~NiPSysFloatArray();
-            size = 0;
-        }
-    }
-    else if (aiNewSize == size)
-    {
-        bres = true;
-    }
-    else
-    {
-        uint32_t uiCapacity = capacity;
-        if (aiNewSize > uiCapacity)
-        {
-            if (uiCapacity == 0)
-                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(NiPSysFloatArray));
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(NiPSysFloatArray));
-            if (bres)
-                BSTArray_ConstructDefaultItems_float(size, aiNewSize - size);
-        }
-        else if (aiNewSize < size)
-        {
-            BSTArray_DestructItems_float(aiNewSize, size - aiNewSize);
-        }
-        else
-        {
-            BSTArray_ConstructDefaultItems_float(size, aiNewSize - size);
-        }
-    }
-    if (bres)
-        size = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_float
+template bool BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142af2400  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:33
 namespace ns_init_NiPSysMeshEmitter_ms_RTTI {

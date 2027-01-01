@@ -72,13 +72,6 @@ class TESAmmo;
 class TESObjectWEAP;
 class BGSProjectile;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;   // 0x0
-};
-
-
 // Instance data shared by object instances; intrusively reference counted (count at 0x08).
 class TBO_InstanceData
 {
@@ -192,7 +185,7 @@ public:
 // src: PC_PDB_2019 0x140fe0090
 void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bool abMelee)
 {
-    if (aspObject.m_pObject != nullptr)
+    if (aspObject != nullptr)
     {
         float x = arActor.data.Location.x;   // src: PDB 1.10.155
         float y = arActor.data.Location.y;   // src: PDB 1.10.155
@@ -204,7 +197,7 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
             if (phead != nullptr)
                 z = phead->m_kWorld.m_Translate.z;
             else
-                z = aspObject.m_pObject->m_kWorld.m_Translate.z;   // src: PDB 1.10.155
+                z = aspObject->m_kWorld.m_Translate.z;   // src: PDB 1.10.155
         }
         else
         {
@@ -217,9 +210,9 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
             z = weaponPosition->z;
         }
         NiPoint3 aimVec;
-        float dz = aspObject.m_pObject->m_kWorld.m_Translate.z - z;
-        float dy = aspObject.m_pObject->m_kWorld.m_Translate.y - y;
-        float dx = aspObject.m_pObject->m_kWorld.m_Translate.x - x;
+        float dz = aspObject->m_kWorld.m_Translate.z - z;
+        float dy = aspObject->m_kWorld.m_Translate.y - y;
+        float dx = aspObject->m_kWorld.m_Translate.x - x;
         aimVec.x = dx;
         aimVec.y = dy;
         aimVec.z = dz;
@@ -227,7 +220,7 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
         if (&arActor == TESObjectREFR_pPlayerRefr)
         {
             BGSObjectInstanceT<TESObjectWEAP> weap;
-            Actor_GetCurrentWeapon(pPlayer.m_pObject, &weap, BGSEquipIndex_DEFAULT);
+            Actor_GetCurrentWeapon(pPlayer, &weap, BGSEquipIndex_DEFAULT);
             if (weap.pObject != nullptr)
             {
                 const TESObjectWEAP::InstanceData* pWeaponData = static_cast<const TESObjectWEAP::InstanceData*>(weap.spInstanceData.pPtr);
@@ -2490,10 +2483,6 @@ class TESObjectWEAP {
     InstanceData WeaponData;
 };
 
-template <class T> class NiPointer {
-  public:
-    T* m_pObject;
-};
 template <class T, template <class> class Mgr> class BSTSmartPointer {
   public:
     T* pPtr;
@@ -2634,7 +2623,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
     float introTime = 0.0f;
     float fdynamicTime = 0.0f;
     float outroTime = 0.0f;
-    if (pCamera && spCameraCommand && ActionPoints_IsAttackAction(spCameraCommand->eAction) && aspVATSAttacker.m_pObject &&
+    if (pCamera && spCameraCommand && ActionPoints_IsAttackAction(spCameraCommand->eAction) && aspVATSAttacker &&
         aspCommand.pPtr) {
         if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_SHOOT) {
             if (ActionPoints_IsMeleeAttackAction(spCameraCommand->eAction))
@@ -2652,7 +2641,7 @@ void VATSCameraContext::GetDynamicCameraTimes(
                     introTime = 0.0f;
             }
             CurrentWeapon weapon;
-            Actor_GetCurrentWeapon(aspVATSAttacker.m_pObject, &weapon, BGSEquipIndex_DEFAULT);
+            Actor_GetCurrentWeapon(aspVATSAttacker, &weapon, BGSEquipIndex_DEFAULT);
             if (fNextHitFrameSec != FLT_MAX) {
                 BSSimpleList<BGSCameraShot*>* pNode = pCameraList;
                 if (pCamera) {
@@ -2706,15 +2695,15 @@ void VATSCameraContext::GetDynamicCameraTimes(
                     fdynamicTime = fVATSAttackTimeSecMin_uValue_str;
             }
         } else if (pCamera->Data.eCameraAction == ::BGSCameraShot::CA_FLY) {
-            if (aspFirstProjectile.m_pObject && aspVATSTarget.m_pObject && aspCommand->spAimAtObj.m_pObject) {
-                float speed = aspFirstProjectile.m_pObject->GetSpeed();
+            if (aspFirstProjectile && aspVATSTarget && aspCommand->spAimAtObj) {
+                float speed = aspFirstProjectile->GetSpeed();
                 float timeScale = pCamera->Data.fGlobalTimeMult * pCamera->Data.fPlayerTimeMult;
                 if (speed > 0.0f && timeScale > 0.0f) {
                     timeScale *= speed;
                     __declspec(align(16)) NiPoint3A targetPos(
-                        aspCommand->spAimAtObj.m_pObject->m_kWorld.m_Translate);
+                        aspCommand->spAimAtObj->m_kWorld.m_Translate);
                     __m128 vDelta =
-                        _mm_sub_ps(aspFirstProjectile.m_pObject->data.Location, _mm_load_ps(&targetPos.x));
+                        _mm_sub_ps(aspFirstProjectile->data.Location, _mm_load_ps(&targetPos.x));
                     introTime = _mm_cvtss_f32(Length(vDelta)) / timeScale;
                 }
                 float maxTime = pCamera->Data.fMaxTime;

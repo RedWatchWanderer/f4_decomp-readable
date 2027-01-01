@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationFileManagerSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -379,13 +380,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-
-    BSStringPool::Entry* pData;
-};
-
 namespace BSResource {
     // A loaded resource: the low 16 bits of the word at +8 count its handles; the word at +0xa is set while it is
     // tracked.
@@ -581,13 +575,6 @@ void GetBindingWithTriggersAtIndex(unsigned int auiIndex,
 // @f4 0x1416a80e0  bsanimation/AnimationFileManagerSingleton.cpp:346
 namespace ns_GetHandleAndNameAtIndex {
 // src: PC_PDB_2019 0x1416a80e0
-
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& other);
-    void* pData;
-};
-
 
 class BSAutoReadLock {
 public:
@@ -801,13 +788,6 @@ struct Unknown_Functor {
 class Unknown_Entry;
 class hkbAnimationBindingWithTriggers;
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& aRHS);
-
-    const char* pData;
-};
 
 // A handle to a loaded animation resource; copying it hands the entry over and empties the source.
 // src: PC_PDB_2019 (BSResource::RHandleType<BSResource::Entry<BSAnimationDBData*,...>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >)
@@ -1389,7 +1369,6 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_c6e46cb0d47
 
 // @f4 0x1416a9390  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_LoadingIdleAnimData {
-class BSFixedString { public: const char* pData; BSFixedString(); BSFixedString& operator=(const BSFixedString&); };
 
 
 struct Entry;
@@ -1586,13 +1565,6 @@ template void BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::ConstructIte
 
 // @f4 0x1416a95d0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_LoadedIdleAnimData {
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString(const BSFixedString& a_rhs);
-
-	const char* pData;  // 00
-};
 
 
 struct OwnedPointer
@@ -1952,10 +1924,6 @@ void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 
 // @f4 0x1416aa090
 namespace ns_LoadedIdleAnimData_dtor {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
 
 
 namespace BShkbHkxDB { struct DBTraits {}; }

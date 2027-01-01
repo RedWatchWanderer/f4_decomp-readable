@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -713,12 +714,6 @@ void NiControllerManager_RemoveSequence(void* self, NiControllerSequence* pkSequ
 
 // @f4 0x141c0d9a0  gamebryo/corelibs/nianimation/NiControllerManager.cpp:289
 namespace ns_NiControllerManager_RemoveAllSequences {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 
 template <class T>
@@ -5485,18 +5480,11 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, uint64_t value, unsigned int seed);
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* data;
-};
-
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     static size_t Hash(const BSFixedString& key) {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         return hash;
     }
 };

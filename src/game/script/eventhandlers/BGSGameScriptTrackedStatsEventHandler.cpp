@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1378,12 +1379,6 @@ extern "C" void BGSGameScriptTrackedStatsEventHandler_lambda_a46d6316_operator_c
 // @f4 0x141476080  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:409
 namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_1a42f860_operator_call {
 struct lambda_1a42f860 { const char* apLinePrefix; };   // the members used here
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024

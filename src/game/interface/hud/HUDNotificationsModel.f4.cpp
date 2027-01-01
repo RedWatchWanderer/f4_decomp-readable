@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDNotificationsModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -392,13 +393,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The case-sensitive pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS destructor)
 class BSFixedStringCS {
@@ -514,13 +508,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The case-sensitive pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS destructor)
 class BSFixedStringCS {
@@ -1692,13 +1679,6 @@ void BSTArrayBase_dtor(void* arrayBase);
 void BSTArrayHeapAllocator_dtor(void* arrayAllocator);
 
 // A reference-counted string the game keeps in a fixed-string cache.
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;                    // 0x00
-};
 
 // A fixed string whose text carries its code page in a tag.
 class BSFixedStringCS
@@ -1938,14 +1918,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -2080,14 +2052,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 template <class Event>
 class BSTEventSink
@@ -3019,14 +2983,6 @@ struct BSTValueRequestEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 template <>
 struct BSTValueEventValue<HUDQuestVaultBoySwfName> {
     typedef BSFixedString Type;  // src: reasoned (copied and destroyed as a BSFixedString)
@@ -3155,14 +3111,6 @@ struct BSTValueRequestEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 template <>
 struct BSTValueEventValue<HUDTutorialTextEvent> {
     typedef BSFixedString Type;  // src: reasoned (copied and destroyed as a BSFixedString)
@@ -3556,20 +3504,6 @@ struct BSTOptional {
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 template <>
 struct BSTValueEventValue<HUDQuestVaultBoySwfName> {
     typedef BSFixedString Type;  // src: reasoned (copied and destroyed as a BSFixedString)

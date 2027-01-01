@@ -1,4 +1,5 @@
 // Functions of game/ai/animation/BGSAnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -618,15 +619,6 @@ public:
 };
 
 namespace BSStringPool { struct Entry; }
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 
 // Field names and types from PC_PDB_2019; the constructor form is a guess (the holder pointer is stored as its id).

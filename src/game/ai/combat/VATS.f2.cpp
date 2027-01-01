@@ -736,12 +736,6 @@ void BSTArrayBase_dtor(BSTArrayBase* self) throw();
 class BSStringPool { public: struct Entry; };
 
 template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
-template <class T>
 class BSTSmartPointer
 {
 public:
@@ -842,7 +836,7 @@ bool GetTimesForClipFromEventOnActor(const NiPointer<Actor>& arActor, const BSFi
     float feventTime = 3.402823466e+38f;
     float fcurrentTime = 3.402823466e+38f;
     BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-    if (arActor.m_pObject->animationGraphHolder.GetAnimationGraphManagerImpl(spgraphManager))
+    if (arActor->animationGraphHolder.GetAnimationGraphManagerImpl(spgraphManager))
     {
         BSScrapArray<AnimationSystemUtils::UtilsClipData> rclipDataA;
         if (AnimationSystemUtils::GetClipInfo(*spgraphManager, -1, rclipDataA)
@@ -1202,13 +1196,6 @@ extern "C" {
 }
 
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
 namespace VATSUtils {
     void ApplyPathStraightLine(NiPointer<Actor> const& attacker,
                                NiPointer<TESObjectREFR> const& target,
@@ -1231,17 +1218,17 @@ void VATSUtils::MoveToPathPosition(
     }
     else
     {
-        if (aspVATSAttacker.m_pObject && aspTargetRef.m_pObject)
+        if (aspVATSAttacker && aspTargetRef)
         {
-            ((Actor *)aspVATSAttacker.m_pObject)->SetPosition(*(const NiPoint3 *)&VATSUtils_DeferredPathLoc, true);
-            aspVATSAttacker.m_pObject->SetHeading(aspTargetRef.m_pObject);
-            aspVATSAttacker.m_pObject->SettleActorAtLocation();
+            ((Actor *)aspVATSAttacker)->SetPosition(*(const NiPoint3 *)&VATSUtils_DeferredPathLoc, true);
+            aspVATSAttacker->SetHeading(aspTargetRef);
+            aspVATSAttacker->SettleActorAtLocation();
         }
 
         VATSUtils_DeferredPathLoc = NiPoint3_INFINITY_POINT3;
     }
 
-    ((Actor *)aspVATSAttacker.m_pObject)->Update3DPosition(true);
+    ((Actor *)aspVATSAttacker)->Update3DPosition(true);
 }
 }   // namespace ns_VATSUtils_MoveToPathPosition
 

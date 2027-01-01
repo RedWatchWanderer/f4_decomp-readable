@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/StaticAvoidNodeManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -29,6 +31,7 @@
 #include "types/StaticAvoidNode.h"
 #include "types/ScrapHeap.h"
 #include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f4d2e0  game/ai/movement/StaticAvoidNodeManager.cpp:43
 namespace ns_StaticAvoidNodeManager_ctor {
@@ -673,20 +676,6 @@ void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t aiS
 
 // @f4 0x140f4e310  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_StaticAvoidNode {
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct StaticAvoidNode
 {
@@ -1212,115 +1201,16 @@ StaticAvoidNodeManager* StaticAvoidNodeManager_ScalarDeletingDestructor(StaticAv
 }   // namespace ns_StaticAvoidNodeManager_scalar_deleting_dtor
 
 // @f4 0x140f4f1c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Add {
-// StaticAvoidNode
-struct StaticAvoidNode {
-    StaticAvoidNode(const StaticAvoidNode& other)
-    {
-        Location_x = other.Location_x;
-        Location_y = other.Location_y;
-        Location_z = other.Location_z;
-        fRadius = other.fRadius;
-        uiFlags = other.uiFlags;
-    }
-
-    float Location_x;
-    float Location_y;
-    float Location_z;
-    float fRadius;
-    uint32_t uiFlags;
-};
-
-// BSTArray<StaticAvoidNode, BSScrapArrayAllocator>
-struct StaticAvoidNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const StaticAvoidNode& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t StaticAvoidNodeArrayScrap::Add(const StaticAvoidNode& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(StaticAvoidNode));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<StaticAvoidNode*>(data)[iindex]) StaticAvoidNode(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::Add(const StaticAvoidNode&);
 
 // @f4 0x140f4f250  bscore/BSTArray.inl:584
-struct ArrayRecord
-{
-    float Location_x;
-    float Location_y;
-    float Location_z;
-    float fRadius;
-    uint32_t uiFlags;
-};
-
-struct RecordArray
-{
-    BSTArrayHeapAllocator storage;
-    BSTArrayBase count;
-
-    uint32_t BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Add(const ArrayRecord& record);
-};
-
-uint32_t RecordArray::BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Add(const ArrayRecord& record)
-{
-    const uint32_t capacity = storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&storage);
-    const uint32_t iindex = count.AddUninitialized(functor, capacity, sizeof(ArrayRecord));
-    if (iindex != uint32_t(-1)) {
-        ArrayRecord* slot = static_cast<ArrayRecord*>(storage.data) + iindex;
-        if (slot) {
-            slot->Location_x = record.Location_x;
-            slot->Location_y = record.Location_y;
-            slot->Location_z = record.Location_z;
-            slot->fRadius = record.fRadius;
-            slot->uiFlags = record.uiFlags;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Add(const StaticAvoidNode&);
 
 // @f4 0x140f4f2d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 20);
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140f4f310  bscore/BSTArray.inl:731
-namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_AddUninitialized {
-struct StaticAvoidNode;  // StaticAvoidNode
-
-// BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>
-struct StaticAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t StaticAvoidNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(StaticAvoidNode) */);
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f4f350  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray {
@@ -1344,49 +1234,10 @@ void* BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray(ArrayAllocator*
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StaticAvoidNodeArray
 
 // @f4 0x140f4f420  bscore/BSTArray.inl:1188
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_Clear(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
+template void BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140f4f450  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Clear {
-struct StaticAvoidNode;  // StaticAvoidNode
-
-// BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>
-struct StaticAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void StaticAvoidNodeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f4f4e0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_StaticAvoidNodeArray {
@@ -1549,9 +1400,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_BSNavmeshInfo_Hash(Context* context, K
 
 // @f4 0x140f4f830  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize14(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(reinterpret_cast<BSTArrayHeapAllocator*>(array)->data, aiDestIndex, aiSrcIndex, aiCount, 0x14);
-}
+template void BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f4f860  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -1682,23 +1531,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_StaticAvoidNodeArray() {
 }   // namespace ns_BSTScatterTableBase_Rehash_StaticAvoidNodeArray
 
 // @f4 0x140f4f9a0  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove {
-struct BSTArray_StaticAvoidNode { void* pBuffer; };   // the members used here
-
-void BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove(BSTArray_StaticAvoidNode* self, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    BSTArray_StaticAvoidNode* raw = self;
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x10);
-    if (aiHowMany == base->size) {
-        if (raw->pBuffer != nullptr) {
-            base->size = 0;
-        }
-    } else {
-        base->MoveItems(raw->pBuffer, aiIndex, aiIndex + aiHowMany, base->size - aiIndex - aiHowMany, 0x14);
-        base->size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Remove
+template void BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140f4fa00  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_StaticAvoidNodeArray {
@@ -1785,25 +1618,7 @@ void BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray(LookupOwner* self, co
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray
 
 // @f4 0x140f4faf0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 20);
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f4fb40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator {
@@ -1873,44 +1688,7 @@ void BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatter
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSNavmeshInfo_StaticAvoidNodeArray_BSTScatterTableHeapAllocator
 
 // @f4 0x140f4fd20  bscore/BSTArray.inl:380
-namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetSize {
-struct StaticAvoidNode;  // StaticAvoidNode
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<StaticAvoidNode, BSScrapArrayAllocator>
-struct StaticAvoidNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool StaticAvoidNodeArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 20  /* sizeof(StaticAvoidNode) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 20  /* sizeof(StaticAvoidNode) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetSize
+template bool BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142ab16c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_StaticAvoidNodeManager {

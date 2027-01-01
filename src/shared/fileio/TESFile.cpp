@@ -1,4 +1,8 @@
 // Functions of shared/fileio/TESFile in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -49,6 +53,7 @@
 #include "layout/BSFile.h"
 #include "layout/BSTScatterTableBase_unsigned_int_ENUM_FORM_ID.h"
 #include "layout/TESFile.h"
+#include "BSTArray.inl"
 
 // @f4 0x14012d650  shared/fileio/TESFile.cpp:4365
 namespace ns_TESPageCache_ctor {
@@ -2600,12 +2605,6 @@ extern uint32_t formEnumString_2_iFormString;
 extern uint32_t NiFile_ms_iSeekSet;
 
 
-class TESForm
-{
-public:
-    static void ChunkIDToString(CHUNK_ID id, char* buffer, uint32_t bufferSize);
-};
-
 class BSFile
 {
 public:
@@ -2968,87 +2967,11 @@ TES_RETURN_CODE TESFile::StartForm(TESForm* apForm)
 // @f4 0x140131cd0  shared/fileio/TESFile.cpp:2538
 namespace ns_TESFile_LoadForm {
 struct TESFile;
-struct TESForm;
 
 bool TESFile_ReadFormHeader(TESFile* file);
 void TESFile_ReadChunkHeader(TESFile* file);
 uint32_t TESForm_GetFormTypeFromFormString(uint32_t formTypeCode);
 void TESForm_SetFile(TESForm* form, TESFile* file);
-
-struct TESForm {  // src: RTTI
-    virtual void vfunc00() = 0;
-    virtual void GetFormComponentType() = 0;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent() = 0;
-    virtual void vfunc05() = 0;
-    virtual void vfunc06() = 0;
-    virtual void InitializeData() = 0;
-    virtual void ClearData() = 0;
-    virtual void Load() = 0;
-    virtual void LoadPartial() = 0;
-    virtual void LoadEdit() = 0;
-    virtual void CreateDuplicateForm() = 0;
-    virtual void AddChange() = 0;
-    virtual void RemoveChange() = 0;
-    virtual void FindInFileFast() = 0;
-    virtual void CheckSaveGame() = 0;
-    virtual void SaveGame() = 0;
-    virtual void LoadGame() = 0;
-    virtual void InitLoadGame() = 0;
-    virtual void FinishLoadGame() = 0;
-    virtual void Revert() = 0;
-    virtual void InitItemImpl() = 0;
-    virtual void GetRevertFile() = 0;
-    virtual void GetDescriptionOwnerFile() = 0;
-    virtual void GetSavedFormType() = 0;
-    virtual void GetFormDetailedString() = 0;
-    virtual void GetKnown() = 0;
-    virtual void GetRandomAnim() = 0;
-    virtual void GetPlayable() = 0;
-    virtual void IsHeadingMarker() = 0;
-    virtual void IsHeadtrackMarker() = 0;
-    virtual void GetDangerous() = 0;
-    virtual void QHasCurrents() = 0;
-    virtual void GetObstacle() = 0;
-    virtual void QIsLODLandObject() = 0;
-    virtual void GetOnLocalMap() = 0;
-    virtual void GetMustUpdate() = 0;
-    virtual void SetOnLocalMap() = 0;
-    virtual void GetIgnoredBySandbox() = 0;
-    virtual void SetDelete() = 0;
-    virtual void SetAltered() = 0;
-    virtual void SaveObjectBound() = 0;
-    virtual void LoadObjectBound() = 0;
-    virtual void SavePreviewTransform() = 0;
-    virtual void LoadPreviewTransform() = 0;
-    virtual void IsBoundObject() = 0;
-    virtual void IsObject() = 0;
-    virtual void IsMagicItem() = 0;
-    virtual void IsWater() = 0;
-    virtual void vfunc50() = 0;
-    virtual void vfunc51() = 0;
-    virtual void GetRefCount() = 0;
-    virtual void GetTextForParsedSubTag() = 0;
-    virtual void Copy() = 0;
-    virtual void BelongsInGroup() = 0;
-    virtual void CreateGroupData() = 0;
-    virtual void GetFormEditorIDLength() = 0;
-    virtual void GetFormEditorID() = 0;
-    virtual void SetFormEditorID() = 0;
-    virtual void IsParentForm() = 0;
-    virtual void IsParentFormTree() = 0;
-    virtual void IsFormTypeChild() = 0;
-    virtual void LoopingActivate() = 0;
-    virtual void Activate() = 0;
-    virtual void SetFormID(uint32_t formID, bool generateID) = 0;
-
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
@@ -4075,10 +3998,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1401541f0
-class TESForm {
-public:
-    static bool IsDefaultForm(unsigned int formID);
-};
 
 // src: PC_PDB_2019. Field names describe the serialized record header.
 struct FORM {
@@ -5506,17 +5425,11 @@ void BSTScatterTableBase_SetAtImpl_uint_ENUM_FORM_ID_BSTScatterTableKernel(BSTSc
 
 // @f4 0x140134270  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_ctor::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1401344c0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor {
@@ -5746,28 +5659,11 @@ void BSSimpleList_FORM_GROUP_dtor(ListNode* list)
 
 // @f4 0x140134820  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_dtor {
-struct TESFile_InteriorCellOffsetDataStruct;  // TESFile::InteriorCellOffsetDataStruct
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>
-struct TESFile_InteriorCellOffsetDataStructArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESFile_InteriorCellOffsetDataStructArray::BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_dtor::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1401348e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint_TESFile {
@@ -6283,30 +6179,11 @@ void* BSFile_PageCache_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x1401350a0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add {
-// TESFile::InteriorCellOffsetDataStruct
 struct InteriorCellOffsetDataStruct {
-    uint32_t uiCellID;
-    uint32_t uiTempOffset;
-    uint32_t uiInteriorOffset;
+    uint32_t f[3];   // size 0xc
 };
-
-// BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>
-struct TESFile_InteriorCellOffsetDataStructArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const InteriorCellOffsetDataStruct& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t TESFile_InteriorCellOffsetDataStructArray::Add(const InteriorCellOffsetDataStruct& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(InteriorCellOffsetDataStruct));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<InteriorCellOffsetDataStruct*>(data)[iindex]) InteriorCellOffsetDataStruct(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::Add(const ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add::InteriorCellOffsetDataStruct&);
 
 // @f4 0x140135120  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_FORM_GROUP_AddHead {
@@ -6454,20 +6331,11 @@ void BSSimpleList_ULARGE_INTEGER_ptr::BSSimpleList_ULARGE_INTEGER_AddTail(void* 
 
 // @f4 0x140135360  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InteriorCellOffsetDataStruct {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_TESFile();
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_TESFile()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 12);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InteriorCellOffsetDataStruct
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InteriorCellOffsetDataStruct::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401353a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_TESFile_BSTScatterTableDefaultKVStorage {
@@ -6581,24 +6449,11 @@ extern "C" int BSFileTimeToLocalSystemTime(_SYSTEMTIME& arSystemTime, const _FIL
 
 // @f4 0x1401354c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESFile {
-struct TESFile_InteriorCellOffsetDataStruct;  // TESFile::InteriorCellOffsetDataStruct
-
-// BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>
-struct TESFile_InteriorCellOffsetDataStructArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESFile_InteriorCellOffsetDataStructArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_TESFile
+template void BSTArray<ns_BSTArray_Clear_TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140135530  gamebryo/corelibs/nimain/nitmapbase.inl:197
 namespace ns_NiTMapBase_ClearValue_uint_TESFile {
@@ -8061,22 +7916,11 @@ bool BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_ENUM_FORM_ID(const uint
 
 // @f4 0x140136a40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_TESFile {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_TESFile(uint32_t count);
+struct InteriorCellOffsetDataStruct {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_TESFile(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_SetAllocSize_TESFile
+template bool BSTArray<ns_BSTArray_SetAllocSize_TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140136aa0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESFile_BSTScatterTableHeapAllocator {

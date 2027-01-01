@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSCreationClubManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -39,6 +40,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "enums/BSPlatform.h"
 #include "enums/bnet_Language.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425c3fb0  bsplatform/BSCreationClubManager.cpp:69
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
@@ -305,11 +307,6 @@ struct CallbackBind : public MidCallback {
         pObj = obj;
         pHandler = handler;
     }
-};
-
-struct BSFixedString {
-    const char* pData;
-    BSFixedString() { BSFixedString_ctor(this); }
 };
 
 struct BSAsyncRequestBase {
@@ -7943,15 +7940,6 @@ namespace ns_BSPlatform_BSAsyncRequest_ctor_uint {
 extern "C" __declspec(dllimport) __int64 __cdecl _Xtime_get_ticks();
 
 
-class BSFixedString
-{
-public:
-	BSFixedString();
-	~BSFixedString();
-
-	const char* pData;
-};
-
 namespace bnet
 {
 	class AsyncOperationProxy
@@ -8649,12 +8637,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_uint {
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
 namespace bnet {
 enum BNetError { BNetErrorNone };
 namespace _impl {
@@ -8718,12 +8700,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSTArray_BSCreation {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };
@@ -8789,12 +8765,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSCreation {
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
-
 namespace bnet {
 enum BNetError { BNetErrorNone };
 namespace _impl {
@@ -8858,12 +8828,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_int {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };

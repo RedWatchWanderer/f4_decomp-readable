@@ -996,56 +996,6 @@ class Entry;
 }
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = m_pObject;
-        if (previous != other.m_pObject) {
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
-
-
 template <class K, class V, class Storage>
 struct BSTScatterTableEntry {
     bool IsEmpty() const { return !next; }
@@ -1212,10 +1162,10 @@ bool BGSAttackDataMap::GetBestAttackData(NiPointer<BGSAttackData>& arspAttackDat
             spdata = it.entry->second;
         ++it;
 
-        if (!arspAttackData.m_pObject || spdata->data.fDamageMult > arspAttackData->data.fDamageMult)
+        if (!arspAttackData || spdata->data.fDamageMult > arspAttackData->data.fDamageMult)
             arspAttackData = spdata;
     }
-    return arspAttackData.m_pObject != 0;
+    return arspAttackData != 0;
 }
 }   // namespace ns_BGSAttackDataMap_GetBestAttackData
 

@@ -1,4 +1,5 @@
 // Functions of bsgraphics/BSGraphicsState in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -20,6 +21,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/NiCamera.h"
 #include "layout/BSTArray_CameraStateData.h"
+#include "BSFixedString.h"
 
 // @f4 0x141d21220  bsgraphics/BSGraphicsState.cpp:108
 namespace ns_BSGraphics_State_ctor {
@@ -929,17 +931,6 @@ int32_t BSGraphicsState_lambda_899f2f99_operator_call(void** owner)
 namespace ns_BSGraphics_CreateDefaultTexture {
 // Creates a small texture filled with a solid colour, random grey noise or caller-supplied values.
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41d40
-    BSFixedString(const char* text);
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019
 class MemoryManager

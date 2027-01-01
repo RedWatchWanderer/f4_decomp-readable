@@ -1,4 +1,8 @@
 // Functions of bsscript/BSScriptArray in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,6 +16,7 @@
 #include "shared/StringHandle.h"
 #include "shared/FixedString.h"
 #include "BSScript_IVirtualMachine.h"
+#include "BSTArray.inl"
 
 // @f4 0x142718050  bsscript/BSScriptArray.cpp:30
 namespace ns_BSScript_Array_dtor {
@@ -831,21 +836,11 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 
 // @f4 0x142719290  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x10);
-    return fields;
-}
+struct Variable {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor_uint::Variable, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x142719320  bsscript/BSScriptErrorLogger.h:159
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_ctor {
@@ -1046,21 +1041,11 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_2f5407eb(void** self, uint32_t f
 
 // @f4 0x1427196b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddUninitialized {
-struct BSScript_Variable;  // BSScript::Variable
-
-// BSTArray<BSScript::Variable, BSTArrayHeapAllocator>
-struct BSScript_VariableArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_VariableArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::Variable) */);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_AddUninitialized::Variable, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427196f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Clear {
@@ -1130,7 +1115,6 @@ void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_DestructItems(BSTArray_BSS
 // @f4 0x1427197b0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg {
 struct Object;
-struct BSFixedString;
 struct Object3;
 struct IVMSaveLoadInterface;
 struct Object5;
@@ -1141,11 +1125,6 @@ struct Object
     uint8_t pad0[0x8];
     Object3* Functor; // +0x8
     void* sCachedValue; // +0x10
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 struct Object3
@@ -1222,7 +1201,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
 // @f4 0x142719870  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg {
 struct Object;
-struct BSFixedString;
 struct Object3;
 struct IVMSaveLoadInterface;
 struct Object5;
@@ -1232,11 +1210,6 @@ struct Object
     uint8_t pad0[0x8];
     Object3* Functor; // +0x8
     void* sCachedValue; // +0x10
-};
-
-struct BSFixedString
-{
-    void* pData; // +0x0
 };
 
 struct Object3
@@ -1307,23 +1280,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
 
 // @f4 0x142719930  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+struct Variable {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_InitialReserve::Variable, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142719970  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_2f5407eb {

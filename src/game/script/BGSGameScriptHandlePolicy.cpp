@@ -1,4 +1,8 @@
 // Functions of game/script/BGSGameScriptHandlePolicy in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
@@ -55,6 +59,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -3563,26 +3568,7 @@ bool BSTScatterTableBase::SetAtImpl(unsigned __int64* aKey, bool* aValue, void* 
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_bool_BSTScatterTableKernel
 
 // @f4 0x1412e6a50  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSInputEnableLayer
+template BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412e6d20  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint64_bool {

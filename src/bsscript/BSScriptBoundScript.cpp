@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptBoundScript in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -29,6 +30,7 @@
 #include "layout/BSTBTreePolicy_EntryAccum.h"
 #include "layout/BSTScatterTableEntry_BSFixedString_SimpleValue.h"
 #include "layout/BoundScript_SimpleValue.h"
+#include "BSTArray.inl"
 
 // @f4 0x1426fd2f0  bsscript/BSScriptBoundScript.cpp:120
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -2566,22 +2568,11 @@ void* BSScript_StructElement_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427012b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PropertySetting {
-struct BSScript_BoundScript_PropertySetting;  // BSScript::BoundScript::PropertySetting
-class ScrapHeap;
-
-// BSTArray<BSScript::BoundScript::PropertySetting, BSScrapArrayAllocator>
-struct BSScript_BoundScript_PropertySettingArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct PropertySetting {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_BoundScript_PropertySettingArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSScript::BoundScript::PropertySetting) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_PropertySetting
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_PropertySetting::PropertySetting, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1427012f0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSFixedString_BSTScrapSet {
@@ -2862,25 +2853,11 @@ void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWh
 
 // @f4 0x1427015f0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_PropertySetting {
-// BSTArray_InitialReserve_PropertySetting: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 32-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_PropertySetting(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct PropertySetting {
+    uint64_t f[4];   // size 0x20
 };
-
-void Array::BSTArray_InitialReserve_PropertySetting(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_InitialReserve_PropertySetting
+template bool BSTArray<ns_BSTArray_InitialReserve_PropertySetting::PropertySetting, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142701630  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.

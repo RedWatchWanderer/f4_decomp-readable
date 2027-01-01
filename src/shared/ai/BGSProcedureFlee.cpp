@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureFlee in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -1475,13 +1477,6 @@ void BGSProcedureFleeExecState_CleanUp(BGSProcedureFleeExecState* object, Actor*
 
 // @f4 0x1406d4f50  shared/ai/BGSProcedureFlee.cpp:1073
 namespace ns_BGSProcedureFleeExecState_SaveGame {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1584,14 +1579,6 @@ public:
 // src: RTTI (PathingRequest)
 class PathingRequest : public BSPathingRequest
 {
-};
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
 };
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)

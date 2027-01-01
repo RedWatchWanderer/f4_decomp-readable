@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
@@ -59,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/PipboyPrimitiveValue_unsigned_int.h"
+#include "BSTArray.inl"
 
 // @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -4826,25 +4828,8 @@ void BSTArray_int_BSTSmallArrayHeapAllocator_48::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_Clear
 
 // @f4 0x141274cb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_FavoriteMgr_Events {
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEvent;  // BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>
-
-// BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkFavoriteMgr_Events_ComponentFavoriteEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_FavoriteMgr_Events
+namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
+template void BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141274e10  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSConstructibleObject_BSTSetKeyValuePolicy {

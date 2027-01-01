@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDCompass in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -30,6 +31,8 @@
 #include "types/HUDMarkerData.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -2401,80 +2404,15 @@ Node* PowerArmorHUDCompass_scalar_deleting_dtor(Node* node, uint32_t deletionFla
 }
 
 // @f4 0x140a1f500  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_ShowingLongSubtitleEvent {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_ShowingLongSubtitleEvent(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_ShowingLongSubtitleEvent
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>* const&);
 
 // @f4 0x140a1f560  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ShowingLongSubtitleEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_ShowingLongSubtitleEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ShowingLongSubtitleEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingLongSubtitleEvent>* const&);
 
 // @f4 0x140a1f5c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Add
+class HUDCompassMarker;
+template unsigned int BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::Add(HUDCompassMarker*&&);
 
 // @f4 0x140a1f620  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Add {
@@ -2527,68 +2465,18 @@ int BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Add(BSTObjectArena_
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Add
 
 // @f4 0x140a1f6b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingLongSubtitleEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingLongSubtitleEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ShowingLongSubtitleEvent
+template<class T0> class BSTValueRequestEvent;
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a1f6f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingLongSubtitleEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
-// through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTEventSink_ShowingLongSubtitleEvent(PointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ShowingLongSubtitleEvent
+template unsigned int BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a1f730  bscore/BSTArray.inl:731
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_HUDCompassMarker_BSScrapArrayAllocator_AddUninitialized(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_AddUninitialized
+class HUDCompassMarker;
+template unsigned int BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140a1f770  bscore/BSTArray.inl:731
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDCompass {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDCompass(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDCompass
+template unsigned int BSTArray<HUDMarkerData const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140a1f7b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDCompassDirectionMarker {
@@ -2731,94 +2619,18 @@ EntryIterator BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48::BSTObjec
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Begin
 
 // @f4 0x140a1f910  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingLongSubtitleEvent {
-struct BSTEventSinkBSTValueRequestEventShowingLongSubtitleEvent;  // BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventShowingLongSubtitleEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventShowingLongSubtitleEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_ShowingLongSubtitleEvent
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a1f940  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTEventSink_ShowingLongSubtitleEvent {
-struct BSTEventSinkShowingLongSubtitleEvent;  // BSTEventSink<ShowingLongSubtitleEvent>
-
-// BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkShowingLongSubtitleEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkShowingLongSubtitleEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTEventSink_ShowingLongSubtitleEvent
+template void BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a1f970  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Clear
+class HUDCompassMarker;
+template void BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140a1f9a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDCompass {
-struct BSTArray_HUDMarkerData_ptr_BSScrapArrayAllocator {
-    uint64_t pScrapHeap;
-    void* pBuffer;
-    uint64_t unk10;
-    uint32_t iSize;
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_HUDMarkerData_ptr_BSScrapArrayAllocator* buffer);
-
-// Empties the buffer when it holds data; frees the block too when release is set.
-void BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDCompass(BSTArray_HUDMarkerData_ptr_BSScrapArrayAllocator* buffer, bool abFreeMemory) {
-    if (buffer->pBuffer) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(buffer);
-        }
-        buffer->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDCompass
+template void BSTArray<HUDMarkerData const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140a1f9d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDCompassDirectionMarker {
@@ -3145,38 +2957,11 @@ bool BSTValueEventSink_ShowingLongSubtitleEvent_HasValueAndValueIs(ValueEventSin
 }   // namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_HasValueAndValueIs
 
 // @f4 0x140a1fee0  bscore/BSTArray.inl:1486
-extern "C" {
-void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-}
-
-
-// BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve: grow a BSTArray using a scrap-array allocator functor.
-void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_InitialReserve(BSScrapArrayAllocator* self, uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(self);
-    BSTArrayBase_InitialReserve((char*)self + 0x18, &functor, count, 8);
-}
+class HUDCompassMarker;
+template bool BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a1ff20  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDCompass {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDCompass(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDCompass(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_InitialReserve_HUDCompass
+template bool BSTArray<HUDMarkerData const*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140a1ff60  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_HUDCompassDirectionMarker {
@@ -3321,46 +3106,15 @@ void BSTGlobalEvent_EventSourceShowingLongSubtitleEventSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ShowingLongSubtitleEvent
 
 // @f4 0x140a200b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingLongSubtitleEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_BSTValueRequestEvent_ShowingLongSubtitleEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ShowingLongSubtitleEvent
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a200e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingLongSubtitleEvent {
-// A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
-struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
-// destIndex inside the block.
-void BSTArray_MoveItems_BSTEventSink_ShowingLongSubtitleEvent(PointerArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(void*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ShowingLongSubtitleEvent
+template void BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a20110  bscore/BSTArray.inl:1478
-// src: reasoned name. A scrap-heap array, seen as its allocator and base parts.
-struct ScrapArrayParts {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-// src: reasoned name (BSTArray<T>::MoveItems for 8-byte items, one instance of the template). Moves count items
-// within the array's block.
-void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_MoveItems(ScrapArrayParts* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->base.MoveItems(array->allocator.data, aiDestIndex, aiSrcIndex, aiCount, 8);
-}
+class HUDCompassMarker;
+template void BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140a20140  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingLongSubtitleEvent_Notify {
@@ -3633,127 +3387,11 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent >::Pro
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ProcessEvent
 
 // @f4 0x140a206b0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ShowingLongSubtitleEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_ShowingLongSubtitleEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ShowingLongSubtitleEvent_RegisterSink(BSTEventSource_ShowingLongSubtitleEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    uint32_t count = source->mLock.lockCount;
-    if (count - 1 == 0)
-    {
-        source->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&source->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_ShowingLongSubtitleEvent_RegisterSink
+template void BSTEventSource<ShowingLongSubtitleEvent>::RegisterSink(BSTEventSink<ShowingLongSubtitleEvent>*);
 
 // @f4 0x140a20860  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Remove {
-// A dynamic array of pointers: the heap block followed by the element count.
-struct PointerArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase base;
-};
-
-// An object whose array of pointers starts after one word.
-struct ArrayOwner
-{
-    void* pScrapHeap;
-    PointerArray array;
-};
-
-// Removes count elements starting at first, shifting the rest down.
-void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Remove(ArrayOwner* owner, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    PointerArray* array = &owner->array;
-    if (aiHowMany == array->base.size)
-    {
-        if (array->data != 0)
-            array->base.size = 0;
-    }
-    else
-    {
-        array->base.MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
-                              array->base.size - aiIndex - aiHowMany, 8);
-        array->base.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_Remove
+class HUDCompassMarker;
+template void BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140a208d0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveAt {
@@ -3815,36 +3453,11 @@ template BSTArrayIterator<HUDCompassMarker*> BSTArray<HUDCompassMarker*, BSScrap
 }   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveAt
 
 // @f4 0x140a20970  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingLongSubtitleEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template<class T0> class BSTValueRequestEvent;
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a209d0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingLongSubtitleEvent {
-void BSTArray_RemoveFast_BSTEventSink_ShowingLongSubtitleEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ShowingLongSubtitleEvent
+template void BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a20a30  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator {
@@ -3888,26 +3501,8 @@ MarkerIterator MarkerArray::RemoveFast(MarkerIterator aWhere)
 }   // namespace ns_BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140a20ac0  bscore/BSTArray.inl:1146
-struct BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_Array {
-    void* pScrapHeap;
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast(uint32_t index, uint32_t count);
-};
-
-// Removes a range of eight-byte items by moving the trailing items down over it.
-void BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast_Array::BSTArray_HUDCompassMarker_BSScrapArrayAllocator_RemoveFast(uint32_t index, uint32_t count)
-{
-    uint32_t moved = count;
-    uint32_t size = base.size;
-    uint32_t tail = size - index - count;
-    if (tail < count) {
-        moved = tail;
-    }
-    base.MoveItems(allocator.data, index, size - moved, moved, 8);
-    base.size -= count;
-}
+class HUDCompassMarker;
+template void BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a20b20  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_RemoveHeadPage {
@@ -4012,112 +3607,7 @@ void* PoolAlloc(BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48* pool)
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaScrapAlloc_48_Reserve
 
 // @f4 0x140a20c40  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ShowingLongSubtitleEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTEventSink_ShowingLongSubtitleEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_ShowingLongSubtitleEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ShowingLongSubtitleEvent_UnregisterSink
+template void BSTEventSource<ShowingLongSubtitleEvent>::UnregisterSink(BSTEventSink<ShowingLongSubtitleEvent>*);
 
 // @f4 0x140a20ec0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_begin {

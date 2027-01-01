@@ -79,6 +79,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x141d23a20  bsgraphics/BSGraphicsUtility.cpp:102
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -993,7 +994,6 @@ void BSGraphics_Utility_CopyNiColorToFloat(Value* afConstant, const Value* aNewV
 
 // @f4 0x141d28150  bsgraphics/BSGraphicsUtility.cpp:1399
 namespace ns_BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape {
-template <class T> class NiPointer;
 class BSDynamicTriShape;
 class BSGeometry;
 class BSTriShape;
@@ -1062,21 +1062,6 @@ class NiCollisionObject : public NiObject {
 public:
   NiAVObject *m_pkSceneObject;
   virtual void SetSceneGraphObject(NiAVObject *);
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer &operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 class NiObjectNET : public NiObject {
 public:
@@ -1171,9 +1156,9 @@ public:
   }
   __forceinline void SetCollisionObject(NiCollisionObject *object) {
     m_spCollisionObject = object;
-    if (m_spCollisionObject.m_pObject &&
-        m_spCollisionObject.m_pObject->m_pkSceneObject != this)
-      m_spCollisionObject.m_pObject->SetSceneGraphObject(this);
+    if (m_spCollisionObject &&
+        m_spCollisionObject->m_pkSceneObject != this)
+      m_spCollisionObject->SetSceneGraphObject(this);
   }
 };
 class __declspec(align(16)) BSTriShape : public BSGeometry {
@@ -1234,11 +1219,11 @@ BSDynamicTriShape *
 ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
                                      NiDefaultAVObjectPalette *apObjectPal) {
   BSDynamicTriShape *pgeom = 0;
-  if (apTriShape->spShaderProperty.m_pObject) {
+  if (apTriShape->spShaderProperty) {
     NiBinaryExtraData *vertices = static_cast<NiBinaryExtraData *>(
         apTriShape->GetExtraData(BSDynPosData_TagS));
     if (vertices) {
-      BSShaderProperty *pprop = apTriShape->spShaderProperty.m_pObject;
+      BSShaderProperty *pprop = apTriShape->spShaderProperty;
       bool preserveAttribute8 = pprop && pprop->GetFlag(17) > 0;
       unsigned uidynamicSize = apTriShape->GetVertexCount() * 12;
       pgeom = new BSDynamicTriShape(apTriShape->GetVertexDesc(),
@@ -1256,11 +1241,11 @@ ConvertBSTriShapeToBSDynamicTriShape(BSTriShape *apTriShape,
       BSGeometry_SetRendererData(pgeom, BSGraphics_gRenderer.ConvertTriShapeToDynamicTriShape(
                                renderer, apTriShape->GetVertexCount()));
       pgeom->AttachProperty(apTriShape->spAlphaProperty);
-      pgeom->SetShaderProperty(apTriShape->spShaderProperty.m_pObject);
+      pgeom->SetShaderProperty(apTriShape->spShaderProperty);
       pgeom->SetSegmentData(apTriShape->GetSegmentData());
       pgeom->CopyTransforms(apTriShape);
       NiObjectNET_SetName(pgeom, static_cast<BSFixedString &&>(apTriShape->m_kName));
-      pgeom->SetCollisionObject(apTriShape->m_spCollisionObject.m_pObject);
+      pgeom->SetCollisionObject(apTriShape->m_spCollisionObject);
       pgeom->m_uFlags = apTriShape->m_uFlags;
       pgeom->SetSkinInstance(apTriShape->spSkinInstance);
       CopyExtraData copy = {pgeom};
@@ -2122,15 +2107,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the allocator base's members, its constructor, destructor, Deallocate and buffer accessors)
 class BSTAlignedHeapArrayAllocatorBase
@@ -5932,40 +5908,7 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 }
 
 // @f4 0x141d2f720  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility {
-// src: PDB 1.10.155
-
-class BSTriShape;
-
-extern "C" void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern "C" void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-struct LocalFunctor {
-    void* vftable;
-    BSScrapArrayAllocator* allocator;
-    __forceinline LocalFunctor(BSScrapArrayAllocator* a) : vftable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable), allocator(a) {}
-    __forceinline ~LocalFunctor() { vftable = BSTArrayBase_IAllocatorFunctor_vftable; }
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item);
-};
-
-template <>
-uint32_t BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const& aValue) {
-    uint32_t iindex;
-    {
-        LocalFunctor func(this);
-        iindex = AddUninitialized(*reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), capacity, sizeof(BSTriShape*));
-    }
-    if (iindex != 0xffffffffu) {
-        ::new (static_cast<BSTriShape**>(data) + iindex) BSTriShape*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Add_BSGraphicsUtility
+template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const&);
 
 // @f4 0x141d2f790  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add {

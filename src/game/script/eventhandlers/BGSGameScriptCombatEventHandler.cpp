@@ -19467,10 +19467,6 @@ bool BSTScatterTableBase_GetAtImpl_RadiationDamageRegistrationList(BSTScatterTab
 
 // @f4 0x141302950  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -19520,10 +19516,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_06ae5809_GetErrorMsg(Cached
 
 // @f4 0x141302a20  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_12ff1bd3_GetErrorMsg {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* pData;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;

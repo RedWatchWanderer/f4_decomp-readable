@@ -1,4 +1,9 @@
 // Functions of shared/misc/BGSInventoryInterface in the original source (src: PDB 1.10.155).
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <xmmintrin.h>
@@ -27,6 +32,8 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/InventoryInterface_Handle.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x1401a3380  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1573,338 +1580,60 @@ bool IsInArray_BSTEventSink_InventoryInterface_FavoriteChangedEvent(BSTEventSink
 }   // namespace ns_IsInArray_BSTEventSink_InventoryInterface_FavoriteChangedEvent
 
 // @f4 0x1401a4db0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_FavoriteChangedEvent {
-struct BSTEventSinkInventoryInterface_FavoriteChangedEvent;  // BSTEventSink<InventoryInterface::FavoriteChangedEvent>
-
-// BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_FavoriteChangedEvent(BSTEventSinkInventoryInterface_FavoriteChangedEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::BSTArray_Add_FavoriteChangedEvent(BSTEventSinkInventoryInterface_FavoriteChangedEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkInventoryInterface_FavoriteChangedEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkInventoryInterface_FavoriteChangedEvent**>(data)[iindex]) BSTEventSinkInventoryInterface_FavoriteChangedEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_FavoriteChangedEvent
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InventoryInterface::FavoriteChangedEvent>* const&);
 
 // @f4 0x1401a4e10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_FavoriteChangedEvent {
-struct BSTEventSinkInventoryInterface_FavoriteChangedEvent;  // BSTEventSink<InventoryInterface::FavoriteChangedEvent>
-
-// BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkInventoryInterface_FavoriteChangedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_FavoriteChangedEvent
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401a4e50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSInventoryInterface {
-struct BGSInventoryInterface_Agent;  // BGSInventoryInterface::Agent
-
-// BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>
-struct BGSInventoryInterface_AgentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Agent {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSInventoryInterface_AgentArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BGSInventoryInterface::Agent) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSInventoryInterface
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401a4e90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_FavoriteChangedEvent {
-struct BSTEventSinkInventoryInterface_FavoriteChangedEvent;  // BSTEventSink<InventoryInterface::FavoriteChangedEvent>
-
-// BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_FavoriteChangedEvent
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template void BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401a4ec0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Clear {
-struct BGSInventoryInterface_Agent;  // BGSInventoryInterface::Agent
-
-// BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>
-struct BGSInventoryInterface_AgentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Agent {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSInventoryInterface_AgentArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Clear::Agent, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1401a4f50  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_FavoriteChangedEvent {
-struct BSTEventSinkInventoryInterface_FavoriteChangedEvent;  // BSTEventSink<InventoryInterface::FavoriteChangedEvent>
-
-// BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkInventoryInterface_FavoriteChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_FavoriteChangedEvent
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template void BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401a4f80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_MoveItems {
-struct BGSInventoryInterface_Agent;  // BGSInventoryInterface::Agent
-
-// BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>
-struct BGSInventoryInterface_AgentArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct Agent {
+    uint32_t f[3];   // size 0xc
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSInventoryInterface_AgentArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 12  /* sizeof(BGSInventoryInterface::Agent) */);
-}
 }   // namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_MoveItems::Agent, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1401a4fd0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_InventoryInterface_FavoriteChangedEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InventoryInterface_FavoriteChangedEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_InventoryInterface_FavoriteChangedEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InventoryInterface_FavoriteChangedEvent::BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template void BSTEventSource<InventoryInterface::FavoriteChangedEvent>::Notify(const InventoryInterface::FavoriteChangedEvent&);
 
 // @f4 0x1401a5350  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Remove {
-void BSTArrayBase_MoveItems( void* base, void* data, uint32_t dstIndex, uint32_t srcIndex, uint32_t count, uint32_t elemSize );
-
-struct Entry12 // src: reasoned
-{
-    uint32_t uiHandleID;
-    uint32_t hItemOwner;
-    uint32_t unk08;
+struct Agent {
+    uint32_t f[3];   // size 0xc
 };
-
-
-struct BSTArrayHeapAllocator12 // src: reasoned
-{
-    Entry12* data;
-    uint32_t capacity;
-};
-
-struct Array12 : BSTArrayHeapAllocator12 // src: reasoned
-{
-    BSTArrayBase base;
-
-    void BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Remove( uint32_t pos, uint32_t count );
-};
-
-void Array12::BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Remove( uint32_t aiIndex, uint32_t aiHowMany )
-{
-    if ( aiHowMany == base.size )
-    {
-        if ( data != nullptr )
-        {
-            base.size = 0;
-        }
-    }
-    else
-    {
-        BSTArrayBase_MoveItems( &base, data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, sizeof( Entry12 ) );
-        base.size -= aiHowMany;
-    }
-}
 }   // namespace ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_Remove::Agent, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1401a53b0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_FavoriteChangedEvent {
-struct BSTEventSinkInventoryInterface_FavoriteChangedEvent;  // BSTEventSink<InventoryInterface::FavoriteChangedEvent>
-
-// BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_FavoriteChangedEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkInventoryInterface_FavoriteChangedEventPtrArray::BSTArray_RemoveFast_FavoriteChangedEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkInventoryInterface_FavoriteChangedEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_FavoriteChangedEvent
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template void BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1401a5410  shared/misc/BGSInventoryItem.h:299
 // Always false (a trivial override).
@@ -1990,22 +1719,8 @@ void SetPlayerHasTakenStackFunctor::SetPlayerHasTakenStackFunctor_WriteDataImpl(
 }   // namespace ns_SetPlayerHasTakenStackFunctor_WriteDataImpl
 
 // @f4 0x1401a5490  bscore/BSTArray.inl:286
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner_1401a5490 {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_begin_InventoryInterface(Owner_1401a5490* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*> BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x1401a54b0  bscore/BSTArray.inl:286
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
@@ -2026,19 +1741,8 @@ void* BSTArray_BGSInventoryInterface_Agent_BSTArrayHeapAllocator_begin(Owner_140
 }
 
 // @f4 0x1401a54d0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_FavoriteChangedEvent(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*> BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1401a5500  bscore/BSTArray.inl:308
 struct Object;

@@ -1,4 +1,5 @@
 // Functions of shared/havok/BGSMotorAction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
@@ -230,12 +231,6 @@ struct BSTDerivedCreator {
 // BSFixedString::BSFixedString  // src: modding community (Buffout 4 PDB)
 void BSFixedString_ctor(void* string);
 
-// A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSFixedString {
-    BSFixedString() { BSFixedString_ctor(this); }
-
-    const char* pData;
-};
 
 // An action run when an object is set up.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class InitActionI {
@@ -455,21 +450,6 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 // @f4 0x14005b030  shared/havok/BGSMotorAction.cpp:292
 namespace ns_BGSMotorAction_FanMotor_Remove {
 
-template <typename T>
-struct NiPointer
-{
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-};
-
 struct BSFlattenedBoneRef
 {
     NiPointer<NiAVObject> spBaseObj;
@@ -531,9 +511,9 @@ BGSMotorAction::Errors BGSMotorAction::FanMotor::Remove(TESObjectREFR& arReferen
             BSFlattenedBoneRef refData;
             if (BSFlattenedBoneTree_GetBoneByName(pobject, Target, refData))
             {
-                if (refData.spBaseObj.m_pObject)
+                if (refData.spBaseObj)
                 {
-                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBaseObj.m_pObject);
+                    bhkNPCollisionObject* pCol = bhkNPCollisionObject_GetbhkNPCollisionObject(refData.spBaseObj);
                     if (pCol)
                     {
                         hknpBSWorld* pWorld = bhkNPCollisionObject_AccessWorld(pCol);

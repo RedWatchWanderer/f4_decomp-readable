@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatMathUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
@@ -848,18 +850,6 @@ float CalculateDistanceDispatcher<SweptSphere, SweptAABB>::CalculateDistance(
 
 // @f4 0x14099c920  game/ai/combat/CombatMathUtilities.cpp:2094
 namespace ns_CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Sphere_Box_5 {
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-	NiPoint3 operator+(const NiPoint3& a_other) const { return NiPoint3(x + a_other.x, y + a_other.y, z + a_other.z); }
-	NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
-	float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 // A line segment: start, direction (end - start) and the direction's squared length.
 struct CombatMathUtilities_LineSegment

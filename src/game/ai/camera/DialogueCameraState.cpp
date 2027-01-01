@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/DialogueCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <xmmintrin.h>
@@ -1872,15 +1873,6 @@ template <class T> struct CameraPointer {
       if (previous)
         previous->release();
     }
-  }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;

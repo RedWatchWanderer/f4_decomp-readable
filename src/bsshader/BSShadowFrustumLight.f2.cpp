@@ -1,4 +1,5 @@
 // Functions of bsshader/BSShadowFrustumLight in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
@@ -24,6 +25,7 @@
 #include "types/NiNode.h"
 #include "types/NiPlane.h"
 #include "types/NiFrustumPlanes.h"
+#include "NiPoint3.h"
 
 // @f4 0x1428d9280  bsshader/BSShadowFrustumLight.cpp:30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -370,15 +372,6 @@ BSShadowFrustumLight::BSShadowFrustumLight(float afXFOV, float afYFOV, float afF
 namespace ns_BSShadowFrustumLight_UpdateCamerasI {
 extern "C" float powf(float, float);
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiPoint4 {
   float x, y, z, w;
   void Set(float a, float b, float c, float d) {

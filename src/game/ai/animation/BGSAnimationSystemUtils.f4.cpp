@@ -2587,13 +2587,6 @@ ForEachResult LocalLambda::operator()(const BGSBehaviorRootData* arRootData) con
 namespace ns_BGSAnimationSystemUtils_lambda_d31be99f_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
-
 class BSTSmallArrayHeapAllocatorCore {
 public:
     void Deallocate();
@@ -3675,17 +3668,6 @@ enum SEX {
 };
 
 enum IO_TASK_PRIORITY {
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& aOther);
-    BSFixedString(BSFixedString&& aOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
 };
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(struct SubgraphIdentifier* aIdentifier);   // SubgraphIdentifier::SubgraphIdentifier

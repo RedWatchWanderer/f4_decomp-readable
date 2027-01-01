@@ -439,130 +439,32 @@ hknpNarrowPhaseWriters::~hknpNarrowPhaseWriters() // src: PC_PDB_2019 0x1418fb64
 
 // @f4 0x1418fb790  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct ExistingPairsSubTask {
+    uint64_t f[4];   // size 0x20
 };
-
-struct hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve::ExistingPairsSubTask>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418fb7e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct ThreadOutput {
+    uint64_t f[226];   // size 0x710
 };
-
-struct hkArrayBase_hknpNarrowPhaseTask_ThreadOutput
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(hkArrayBase_hknpNarrowPhaseTask_ThreadOutput* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x710);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve::ThreadOutput>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418fb830  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize {
 extern "C" void hknpNarrowPhaseTask_ThreadOutput_dtor(void*);
 extern "C" void hknpNarrowPhaseTask_ThreadOutput_ctor(void*);
-hkResult hkArrayUtil_reserve(hkMemoryAllocator& a, void* arr, int reqElem, int sizeElem);
-
 struct ThreadOutput
 {
     uint8_t data[0x710];
     ThreadOutput() { hknpNarrowPhaseTask_ThreadOutput_ctor(this); }
     ~ThreadOutput() { hknpNarrowPhaseTask_ThreadOutput_dtor(this); }
 };
-
-struct hkArrayBase_hknpNarrowPhaseTask_ThreadOutput
-{
-    ThreadOutput* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize(hkMemoryAllocator& alloc, int n);
-};
-
-static inline void destruct(ThreadOutput* t, int n)
-{
-    for (int i = n - 1; i >= 0; --i)
-    {
-        t[i].~ThreadOutput();
-    }
-}
-
-static inline void construct(ThreadOutput* t, int n)
-{
-    for (int i = 0; i < n; ++i)
-    {
-        new (&t[i]) ThreadOutput();
-    }
-}
-
-void hkArrayBase_hknpNarrowPhaseTask_ThreadOutput::hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize(hkMemoryAllocator& alloc, int n)
-{
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n)
-    {
-        int cap2 = cap * 2;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil_reserve(alloc, this, newCap, sizeof(ThreadOutput));
-    }
-    destruct(m_data + n, m_size - n);
-    construct(m_data + m_size, n - m_size);
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize::ThreadOutput>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418fb970  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:150
 namespace ns_hknpNarrowPhaseTask_createSubTasksForExistingPairs {
@@ -1610,36 +1512,8 @@ void hknpNarrowPhaseTask::processNewPairSubTask(
 
 // @f4 0x1418fc7b0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ExistingPairsSubTask {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct ExistingPairsSubTask {
     uint8_t unk00[32];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x1418fc7b0
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_reserve_ExistingPairsSubTask
+template hkResult hkArray<ns_hkArray_reserve_ExistingPairsSubTask::ExistingPairsSubTask, hkContainerHeapAllocator>::reserve(int);

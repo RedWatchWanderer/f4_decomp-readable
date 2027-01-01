@@ -19,6 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "Actor.h"
 
 // @f4 0x140c57f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandEffect_lambda_3917b636_operator_call {
@@ -104,14 +105,6 @@ public:
     BSPointerHandle() {}
     H handle;
 };
-
-class Actor
-{
-public:
-    char pad0[0x28];
-    uint32_t m_uiRefCount;
-};
-
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {

@@ -1259,28 +1259,11 @@ char** hkMemHeapBufAlloc_unsigned_int64(int& reqInOut)
 
 // @f4 0x14193c810  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+struct Alloc {
+    uint64_t f[2];   // size 0x10
 };
-
-hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne
+template ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne::Alloc& hkArrayBase<ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne::Alloc>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14193c860  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne {
@@ -1291,24 +1274,8 @@ struct PointerInfo
     uint64_t m_addr;
     uint64_t unk18;
 };
-
-struct hkArrayBase_hkDataObjectToNative_PointerInfo
-{
-    PointerInfo* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkDataObjectToNative_PointerInfo* array, uint32_t itemSize);
-
-PointerInfo* hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne(hkArrayBase_hkDataObjectToNative_PointerInfo* array, void* alloc)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 0x20);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne
+template ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne::PointerInfo& hkArrayBase<ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne::PointerInfo>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14193c8b0  Havok/common/serialize/data/util/hkDataObjectToNative.h:88
 namespace ns_hkDataObjectToNative_CopyInfoOut_addAlloc {
@@ -1491,9 +1458,6 @@ void CopyInfoOut::addVariant(const hkDataObject& obj, hkVariant* addr, unsigned 
 
 // @f4 0x14193cc10  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne {
-extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
-
-
 struct hkDataObjectToNative
 {
     struct Alloc
@@ -1502,31 +1466,11 @@ struct hkDataObjectToNative
         int m_size;
     };
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-    T& expandOne();
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x14193cc10
-template <>
-hkDataObjectToNative::Alloc& hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(*(hkMemoryAllocator*)&hkContainerTempAllocator_s_alloc, this, sizeof(hkDataObjectToNative::Alloc));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne
+template ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne::hkDataObjectToNative::Alloc& hkArray<ns_hkArray_hkDataObjectToNative_Alloc_hkContainerTempAllocator_expandOne::hkDataObjectToNative::Alloc, hkContainerTempAllocator>::expandOne();
 
 // @f4 0x14193cc60  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkDataObjectToNative {
-struct EntryArray;
-
 struct PointerInfo
 {
     uint64_t m_handle_p0;
@@ -1534,25 +1478,8 @@ struct PointerInfo
     uint64_t m_addr;
     uint64_t unk18;
 };
-
-struct hkArray
-{
-    PointerInfo* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerTempAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
-
-PointerInfo* hkArray_expandOne_hkDataObjectToNative(hkArray* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (EntryArray*)array, 0x20);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArray_expandOne_hkDataObjectToNative
+template ns_hkArray_expandOne_hkDataObjectToNative::PointerInfo& hkArray<ns_hkArray_expandOne_hkDataObjectToNative::PointerInfo, hkContainerTempAllocator>::expandOne();
 
 // @f4 0x14193cce0  Havok/common/serialize/data/hkDataObject.inl:297
 namespace ns_hkDataObject_Value_isSet {

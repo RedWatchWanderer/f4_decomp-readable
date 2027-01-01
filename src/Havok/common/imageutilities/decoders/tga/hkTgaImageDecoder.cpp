@@ -128,64 +128,20 @@ void hkImage_Descriptor_dtor(Descriptor* buffer)
 
 // @f4 0x1420384d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x1420384d0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct ChannelInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate::ChannelInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x142038520  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne {
-
-
-struct Quad
+struct ChannelInfo
 {
 	char m_pad[12];
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<Quad>;
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_expandOne
+template ns_hkArrayBase_hkImage_ChannelInfo_expandOne::ChannelInfo& hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_expandOne::ChannelInfo>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x142038580  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_clearAndDeallocate {
@@ -203,29 +159,9 @@ template struct hkArray<Elem>;
 
 // @f4 0x1420385e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne {
-// addr: 0x1414b88f0
-// src: reasoned
-
 struct ChannelInfo
 {
     float v[3];
 };
-
-struct hkArray_hkImage_ChannelInfo
-{
-    ChannelInfo* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
-
-ChannelInfo* hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne(hkArray_hkImage_ChannelInfo* array)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ChannelInfo));
-    return &array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne::ChannelInfo& hkArray<ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne::ChannelInfo, hkContainerHeapAllocator>::expandOne();

@@ -947,21 +947,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkaMirroredSkeleton_scalar_deleting_dtor
 
 // @f4 0x141988670  Havok/common/base/container/array/hkarray.inl:65
-namespace ns_hkArrayBase_unsigned_int_reserveExactly {
-// src: placeholder name hkArrayBase_unsigned_int_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayBase_unsigned_int {
-    void *m_data; int m_size; int m_capacityAndFlags;
-    hkResult hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &allocator, int numElem);
-};
-hkResult hkArrayBase_unsigned_int::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &alloc, int n)
-{
-    if ((m_capacityAndFlags & 0x3fffffff) < n)
-        return hkArrayUtil::_reserve(alloc, this, n, 4);
-    return hkResult(0);
-}
-}   // namespace ns_hkArrayBase_unsigned_int_reserveExactly
+template hkResult hkArrayBase<unsigned int>::_reserveExactly(hkMemoryAllocator&, int);
 
 // @f4 0x1419886c0  Havok/common/base/container/array/hkarray.inl:65
 struct HashTable
@@ -1033,64 +1019,7 @@ template hkResult hkStringMap<ConstCharPtr, hkContainerHeapAllocator>::get(const
 }   // namespace ns_hkStringMap_char_hkContainerHeapAllocator_get
 
 // @f4 0x1419887a0  Havok/common/base/container/array/hkarray.h:347
-namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserveExactly {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    hkResult reserveExactly(int size);
-};
-
-// src: PC_PDB_2019 0x1419887a0
-template <>
-hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserveExactly(int size)
-{
-    const int capacityMask = 0x3fffffff;
-    if ((m_capacityAndFlags & capacityMask) < size)
-        return hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, size, sizeof(unsigned int));
-    return HK_SUCCESS;
-}
-}   // namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_reserveExactly
+template hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserveExactly(int);
 
 // @f4 0x1419887f0  Havok/common/base/container/array/hkarray.h:347
-namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_reserveExactly {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    hkResult reserveExactly(int size);
-};
-
-// src: PC_PDB_2019 0x1419887f0
-template <>
-hkResult hkArray<hkQsTransformf, hkContainerHeapAllocator>::reserveExactly(int size)
-{
-    if ((m_capacityAndFlags & 0x3fffffff) < size)
-        return hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, size, sizeof(hkQsTransformf));
-    return HK_SUCCESS;
-}
-}   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_reserveExactly
+template hkResult hkArray<hkQsTransformf, hkContainerHeapAllocator>::reserveExactly(int);

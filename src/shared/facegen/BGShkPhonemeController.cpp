@@ -25,6 +25,7 @@
 #include "types/NiRTTI.h"
 #include "BSTSingletonImplicit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPointer.h"
 
 // @f4 0x140666780  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGShkPhonemeController_lambda_3917b636_operator_call {
@@ -169,27 +170,6 @@ class NiAVObject : public NiObject  // src: PDB 1.10.155
 public:
 };
 
-template <class T>
-class NiPointer  // src: CommonLibF4
-{
-public:
-    T* m_pObject;
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
-
 class BShkNonTransformController  // src: PDB 1.10.155
 {
 public:
@@ -232,7 +212,7 @@ bool BGShkPhonemeController::FindTarget(const char* apName, NiAVObject* apRoot)
     if (bres)
     {
         iTargetState = -1;
-        bres = NiObject::IsKindOf(&BSFaceGenNiNode_ms_RTTI, spTarget.m_pObject);
+        bres = NiObject::IsKindOf(&BSFaceGenNiNode_ms_RTTI, spTarget);
         if (!bres)
             spTarget = 0;
     }

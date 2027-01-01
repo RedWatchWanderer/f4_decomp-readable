@@ -1,4 +1,5 @@
 // Functions of shared/havok/HavokStream in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -39,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/hkMap_unsigned_int64.h"
+#include "BSFixedString.h"
 
 // @f4 0x140633160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1359,14 +1361,6 @@ namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call {
 // src: PC_PDB_2019 0x140634ae0
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* pData;
-};
-
-
 class BGSCollisionLayer : public TESForm
 {
 public:
@@ -2063,20 +2057,11 @@ void hknpModifier::cacheReactivatedCallback(
 
 // @f4 0x1406354b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_HavokError_hkFileLine_clear {
-// hkArrayBase_HavokError_hkFileLine_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_HavokError_hkFileLine {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_HavokError_hkFileLine_clear();
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-
-void hkArrayBase_HavokError_hkFileLine::hkArrayBase_HavokError_hkFileLine_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_clear
+template void hkArrayBase<ns_hkArrayBase_HavokError_hkFileLine_clear::hkFileLine>::clear();
 
 // @f4 0x1406354c0  Havok/common/base/container/pointermap/hkpointermap.h:281
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_clear {
@@ -2091,25 +2076,11 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_clear(void)
 
 // @f4 0x1406354d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_HavokError {
-struct hkArray_HavokError_hkFileLine {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_HavokError(hkArray_HavokError_hkFileLine* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_HavokError
+template void hkArray<ns_hkArray_clearAndDeallocate_HavokError::hkFileLine, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140635530  shared/havok/HavokError.h:375
 namespace ns_HavokError_disableReport {
@@ -2233,16 +2204,11 @@ void hkStreamWriter::flush() {}
 
 // @f4 0x140635780  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity {
-struct hkArrayBase_HavokError_hkFileLine {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t hkArrayBase_HavokError_hkFileLine_getCapacity(hkArrayBase_HavokError_hkFileLine* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity
+template int hkArrayBase<ns_hkArrayBase_HavokError_hkFileLine_getCapacity::hkFileLine>::getCapacity() const;
 
 // @f4 0x140635790  shared/havok/RagdollFurnitureListener.h:31
 namespace ns_RagdollFurnitureModifier_getEnabledFunctions {
@@ -2749,28 +2715,8 @@ struct hkFileLine
 {
     uint8_t data[0x10];
 };
-
-struct hkArray_HavokError_hkFileLine
-{
-    hkFileLine* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* source, hkArray_HavokError_hkFileLine* array, int entrySize);
-
-void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(hkArray_HavokError_hkFileLine* array, const hkFileLine* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkFileLine));
-    hkFileLine* entry = array->m_data + array->m_size;
-    if (entry)
-        *entry = *e;
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack::hkFileLine, hkContainerHeapAllocator>::pushBack(const ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack::hkFileLine&);
 
 // @f4 0x140635bd0  Havok/common/base/container/pointermap/hkpointermap.h:209
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove {

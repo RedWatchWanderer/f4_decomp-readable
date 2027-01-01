@@ -1,4 +1,5 @@
 // Functions of shared/magic/MagicItem in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/NiNode.h"
 #include "types/EffectItem.h"
+#include "BSFixedString.h"
 
 // @f4 0x140077740  shared/magic/MagicItem.cpp:106
 namespace ns_MagicItem_dtor {
@@ -857,11 +859,6 @@ namespace AnimationSystemUtils
 
 // @f4 0x14007afa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSModelDB_48 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 
@@ -968,11 +965,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
 // @f4 0x14007b0c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSModelDB_2 {
 namespace BSModelDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;

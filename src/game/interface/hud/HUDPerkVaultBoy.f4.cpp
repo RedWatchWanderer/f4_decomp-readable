@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDPerkVaultBoy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <type_traits>
@@ -16,10 +17,10 @@
 #include "types/BGSPerk.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDPerkVaultBoySwfDisplayEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a76600  game/interface/hud/HUDPerkVaultBoy.cpp:37
 namespace ns_HUDPerkVaultBoy_dtor {
-class BSFixedString {const char* data;public:~BSFixedString();};
 struct HUDPerkVaultBoyData {
     BSFixedString SwfName;
     const BGSSoundDescriptorForm* pSoundForm;
@@ -256,16 +257,6 @@ struct Params {
 } // namespace GFx
 } // namespace Scaleform
 
-class BSFixedString {
-public:
-    BSFixedString() {}
-    BSFixedString(const char* value);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString() {}
-
-    const char* data;
-};
-
 struct FixedStringStorage {
     uint64_t pData;
 };
@@ -346,7 +337,7 @@ void HUDPerkVaultBoy::onLastFrame(const Scaleform::GFx::FunctionHandler::Params&
 
     if (curPerkSwfEvent.OptionalValue_hasValue)
     {
-        if (reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.pData)->data == reinterpret_cast<BSFixedString*>(&swfName.pData)->data)
+        if (reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.pData)->pData == reinterpret_cast<BSFixedString*>(&swfName.pData)->pData)
         {
             QueueUnloadSwfAfterFadeOut = true;
             HUDComponentBase_DisableWidgetDisplay(this);
@@ -924,14 +915,6 @@ class HUDPerkVaultBoySwfDisplayEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 // The value of HUDPerkVaultBoySwfDisplayEvent: a string, an 8-byte value and three bytes.  src: modding community
 // (Buffout 4 PDB, name); layout src: reasoned (copied as a BSFixedString, a qword and three bytes)
@@ -1137,15 +1120,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
-
-
 struct HUDPerkVaultBoyData {
     BSFixedString SwfName;
     const BGSSoundDescriptorForm* pSoundForm;
@@ -1273,14 +1247,6 @@ class HUDPerkVaultBoySwfDisplayEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 // The value of HUDPerkVaultBoySwfDisplayEvent: a string, an 8-byte value and three bytes.  src: modding community
 // (Buffout 4 PDB, name); layout src: reasoned (copied as a BSFixedString, a qword and three bytes)
@@ -1325,14 +1291,6 @@ BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData BSTValueEve
 
 // @f4 0x140a794a0  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_HUDPerkVaultBoyData_Create {
-// The engine's fixed string.  src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString const& other);
-    void* pData;
-};
 
 // The perk Vault-Boy data.  src: PC_PDB_2019
 struct HUDPerkVaultBoyData

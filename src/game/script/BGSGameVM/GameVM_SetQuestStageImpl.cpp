@@ -1,21 +1,15 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <functional>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool { class Entry; }
 namespace BSScript { class Variable; class IVirtualMachine; class BoundScript; class IStackCallbackFunctor; }
 
 class GameVM;
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 template<class T> class BSScrapArray;
 

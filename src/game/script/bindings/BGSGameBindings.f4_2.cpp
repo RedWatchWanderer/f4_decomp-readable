@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSGameBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -11,6 +12,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413c05f0  game/script/bindings/BGSGameBindings.cpp:348
 namespace ns_GameScript_st_Game_FindClosestReferenceOfAnyTypeInList {
@@ -66,14 +68,6 @@ public:
 
 
 
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;
@@ -365,14 +359,6 @@ public:
 
 
 
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESFileArray;

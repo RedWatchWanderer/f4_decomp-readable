@@ -1,25 +1,14 @@
 // src: PC_PDB_2019 0x140975d90
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include <math.h>
 #include "BSTArray.h"
+#include "NiPoint3.h"
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
-
-class NiPoint3
-{
-public:
-	float x;
-	float y;
-	float z;
-
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
-	NiPoint3& operator=(const NiPoint3& a) { z = a.z; y = a.y; x = a.x; return *this; }
-	NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-	NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-	float Dot(const NiPoint3& a) const { return x * a.x + y * a.y + z * a.z; }
-	float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 void BSTArrayBase_ctor(BSTArrayBase* apThis);
 void BSTArrayBase_dtor(BSTArrayBase* apThis);

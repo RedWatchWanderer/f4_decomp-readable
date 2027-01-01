@@ -90,6 +90,7 @@
 #include "layout/CombatPathingSearchPolicyStandard.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_CombatCoverSearch.h"
+#include "NiPointer.h"
 
 // @f4 0x14113a520  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorFlee_lambda_3763db3e_ctor {
@@ -11772,16 +11773,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFlee_Comba
 // the triangle index from the copy after the virtual QNavmeshID call.
 
 template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
-
-template <class T>
 class BSTSmartPointer
 {
 public:
@@ -11962,16 +11953,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFlee_Comba
 // The start node is built in `node` (flags first) and copied; the copy is what goes to the key, the
 // out-of-line heuristic and AddNode, so the copy's stores follow the member order and the key reloads
 // the triangle index from the copy after the virtual QNavmeshID call.
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T>
 class BSTSmartPointer

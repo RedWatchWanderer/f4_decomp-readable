@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiLight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -11,6 +13,7 @@
 #include "Setting.h"
 #include "shared/NiColor.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bb57d0  gamebryo/corelibs/nimain/NiLight.cpp:65
 namespace ns_NiLight_CopyMembers {
@@ -249,17 +252,6 @@ protected:
 struct NiColor {
     float r, g, b;
     NiColor() : r(0.0f), g(0.0f), b(0.0f) {}
-};
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
 };
 
 extern const NiPoint3 NiPoint3_ZERO;

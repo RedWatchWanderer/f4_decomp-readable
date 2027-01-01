@@ -66,6 +66,8 @@
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
+#include "BSTArray.inl"
+#include "BSHandleRefObject.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2991,17 +2993,6 @@ public:
   BSPointerHandle(const H &aHandle) : H(aHandle) {}
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -3052,7 +3043,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -12344,36 +12335,7 @@ extern "C" SpellDispelData* MagicTarget_SpellDispelData_scalar_deleting_dtor(Spe
 }   // namespace ns_MagicTarget_SpellDispelData_scalar_deleting_dtor
 
 // @f4 0x140c72b00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_ActiveEffect_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ActiveEffect*, BSScrapArrayAllocator>::Add(ActiveEffect* const&);
 
 // @f4 0x140c72b60  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_ActiveEffect {
@@ -12404,67 +12366,13 @@ uint32_t BSTArray_Add_ActiveEffect(CountedArray* array, Counted** aValue) {
 }   // namespace ns_BSTArray_Add_ActiveEffect
 
 // @f4 0x140c72bf0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_AddUninitialized {
-struct ActiveEffect;  // ActiveEffect
-class ScrapHeap;
-
-// BSTArray<ActiveEffect*, BSScrapArrayAllocator>
-struct ActiveEffectPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ActiveEffectPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ActiveEffect*));
-}
-}   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ActiveEffect*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140c72c30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ActiveEffect {
-struct BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>
-
-// BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
-struct BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_ActiveEffect
+template unsigned int BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c72c70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear
+template void BSTArray<ActiveEffect*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140c72ca0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ActiveEffect {
@@ -12579,25 +12487,7 @@ bool EffectSetting::HasConditions() { return Conditions != 0; }
 }   // namespace ns_EffectSetting_HasConditions
 
 // @f4 0x140c72de0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_ActiveEffect_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_ActiveEffect_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ActiveEffect*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140c72e20  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Insert_ActiveEffect {
@@ -12646,24 +12536,7 @@ bool ActiveEffectArray::BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const BST
 }   // namespace ns_BSTArray_Insert_ActiveEffect
 
 // @f4 0x140c72ea0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_ActiveEffect {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_ActiveEffect(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_ActiveEffect(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_ActiveEffect
+template bool BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140c72ee0  shared/magic/EnchantmentItem.h:66
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -12720,20 +12593,7 @@ bool MagicTarget::MagicTargetIsActor()
 
 
 // @f4 0x140c72f70  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ActiveEffect {
-struct BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>
-
-// BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
-struct BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_ActiveEffect
+template void BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c73040  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_ActiveEffect {

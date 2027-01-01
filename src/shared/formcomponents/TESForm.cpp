@@ -397,74 +397,6 @@ void TESForm_ClearData()
 
 // @f4 0x140152230  shared/formcomponents/TESForm.cpp:766
 namespace ns_TESForm_ClearDataComponent {
-class TESForm;
-
-class TESForm
-{
-
-public:
-	virtual void V0();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void V5();
-	virtual void V6();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void V50();
-	virtual void V51();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual void GetFormEditorIDLength();
-	virtual void GetFormEditorID();
-	virtual void SetFormEditorID(void*);
-};
-
 
 void TESForm_ClearDataComponent(TESForm* apThis)
 {
@@ -3675,11 +3607,6 @@ void* TESForm::GetFormComponent(uint32_t auiComponentType, void* request)
 namespace ns_TESForm_GetFormComponent_2 {
 // addr: 0x140154b60
 // src: reasoned name
-
-struct TESForm {
-    char pad[0x1a];
-    uint8_t cFormType;
-};
 
 #ifdef __clang__
 // The original tail call returns the component pointer in the full RAX.

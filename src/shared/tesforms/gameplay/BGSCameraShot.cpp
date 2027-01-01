@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSCameraShot in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
@@ -593,10 +594,6 @@ struct NiBound {
   }
 };
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
-struct BSFixedString {
-  const char *pData;
-  const char *BSFixedString_QString() const;
-};
 struct CameraTransform {
   char transformState[0xd0];
   NiPoint3 direction;
@@ -687,8 +684,8 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
       NiBound nodeBound;
       char nodeName[260];
       FormatTextBuffer(nodeName, sizeof(nodeName), "Don't follow target, '%s'",
-                       apTarget->m_kName.BSFixedString_QString()
-                           ? apTarget->m_kName.BSFixedString_QString()
+                       apTarget->m_kName.QString()
+                           ? apTarget->m_kName.QString()
                            : "NO NAME");
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

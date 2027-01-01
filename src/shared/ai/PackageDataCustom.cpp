@@ -1,4 +1,5 @@
 // Functions of shared/ai/PackageDataCustom in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
@@ -2704,13 +2705,6 @@ void BSTSmartPointer_dtor_BGSPackageDataNameMap(RefCountedBlock** slot)
 
 // @f4 0x1407223b0
 namespace ns_BGSPackageDataNameMap_dtor {
-// src: symbol map (??1BSFixedString@@QEAA@XZ)
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 class BSTArrayHeapAllocator_dtor_ : public BSTArrayHeapAllocator
 {

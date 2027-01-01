@@ -1,9 +1,11 @@
 // Functions of gamebryo/corelibs/nimain/NiTexture in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ba4b90  gamebryo/corelibs/nimain/NiTexture.cpp:74
 namespace ns_NiTexture_Create_BSFixedString {
@@ -51,16 +53,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource
 {
@@ -203,17 +195,6 @@ private:
 
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> ResourceStreamPtr;
 
-// src: PC_PDB_2019 constructor, destructor and assignment signatures.
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(char const* text);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString const& other);
-
-private:
-    char const* pData; // src: reasoned name for the interned string pointer.
-};
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;

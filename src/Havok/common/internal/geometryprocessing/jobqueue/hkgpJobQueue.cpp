@@ -576,115 +576,15 @@ void hkArrayBase_hkThread_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloca
 
 // @f4 0x1419eee30  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpJobQueue_IJob_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 namespace hkgpJobQueue { struct IJob; }
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x1419eee30
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkgpJobQueue::IJob*>::_pushBack(hkMemoryAllocator& alloc, hkgpJobQueue::IJob* const& t);
 }   // namespace ns_hkArrayBase_hkgpJobQueue_IJob_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkgpJobQueue_IJob_pushBack::hkgpJobQueue::IJob*>::_pushBack(hkMemoryAllocator&, ns_hkArrayBase_hkgpJobQueue_IJob_pushBack::hkgpJobQueue::IJob* const&);
 
 // @f4 0x1419eee80  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkThread_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
-};
-
-struct hkArrayBase_hkThread_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkThread_reserve(hkArrayBase_hkThread_ptr* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
-}   // namespace ns_hkArrayBase_hkThread_reserve
+template hkResult hkArrayBase<hkThread*>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1419eeed0  Havok/common/base/container/array/hkarray.inl:319
-namespace ns_hkArrayBase_hkThread_setSize {
-
-
-template <class T> struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n, T const& fill);
-};
-
-// src: PC_PDB_2019 0x1419eeed0
-template <>
-void hkArrayBase<hkThread*>::_setSize(hkMemoryAllocator& alloc, int n, hkThread* const& fill)
-{
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int grown = cap * 2;
-        hkResult r = hkArrayUtil::_reserve(alloc, this, n < grown ? grown : n, 8);
-    }
-    int count = n - m_size;
-    hkThread** p = m_data + m_size;
-    for (int i = 0; i < count; i++)
-        p[i] = fill;
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkThread_setSize
+template void hkArrayBase<hkThread*>::_setSize(hkMemoryAllocator&, int, hkThread* const&);
 
 // @f4 0x1419eef90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_clearAndDeallocate {
@@ -779,51 +679,4 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_hkgpJobQueue_IJob_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1419ef150  Havok/common/base/container/array/hkarray.h:349
-namespace ns_hkArray_hkThread_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator;
-
-struct hkArrayUtil
-{
-	static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
-
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <class T, class Allocator> class hkArray
-{
-public:
-	enum { CAPACITY_MASK = 0x3FFFFFFF };
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-	void reserve(int n)
-	{
-		const int capacity = getCapacity();
-		if (capacity < n) {
-			const int cap2 = 2 * capacity;
-			const int newSize = (n < cap2) ? cap2 : n;
-			hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-		}
-	}
-	void setSize(int size, const T& fill);
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419ef150
-template <>
-void hkArray<hkThread*, hkContainerHeapAllocator>::setSize(int size, hkThread* const& fill)
-{
-	reserve(size);
-	const int numToAdd = size - m_size;
-	hkThread** dst = m_data + m_size;
-	for (int i = 0; i < numToAdd; ++i)
-		dst[i] = fill;
-	m_size = size;
-}
-}   // namespace ns_hkArray_hkThread_hkContainerHeapAllocator_setSize
+template void hkArray<hkThread*, hkContainerHeapAllocator>::setSize(int, hkThread* const&);

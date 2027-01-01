@@ -1,9 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <utility>
 #include <new>
 #include <intrin.h>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 
 namespace BSScript
@@ -22,15 +24,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // the reference-counted target of a VMReference
 class IVirtualMachine

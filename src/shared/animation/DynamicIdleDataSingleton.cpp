@@ -1,4 +1,9 @@
 // Functions of shared/animation/DynamicIdleDataSingleton in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
@@ -33,6 +38,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTArray_BSFixedString_BSScrapArrayAllocator.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x1400376e0  bsmain/BSModelDB.h:365
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -1184,43 +1191,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicId
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTArray_DynamicIdleDataSingleton
 
 // @f4 0x140038a00  bscore/BSScrapArray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_BSFixedString_ctor_DynamicIdleDataSingleton {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSFixedString_ctor_DynamicIdleDataSingleton(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSScrapArray_BSFixedString_ctor_DynamicIdleDataSingleton
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSScrapArray<BSFixedString>::BSScrapArray(unsigned int);
 
 // @f4 0x140038a70  bscore/bsstring.h:957
 namespace ns_BSStaticStringT_260_ctor_char {
@@ -1256,56 +1227,14 @@ void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSing
 
 // @f4 0x140038b10  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_DynamicIdleDataSingletonHelper {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_DynamicIdleDataSingletonHelper(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct FileInfo {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_ctor_DynamicIdleDataSingletonHelper
+template BSTArray<ns_BSTArray_ctor_DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140038b30  bscore/BSTArray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_DynamicIdleDataSingleton {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_DynamicIdleDataSingleton(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ctor_DynamicIdleDataSingleton
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSTArray<BSFixedString, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140038c50  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor {
@@ -2076,20 +2005,11 @@ void DynamicIdleDataSingletonHelper::AddFilesToLookup(BSTObjectArena_BSFixedStri
 
 // @f4 0x140039dd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper {
-struct BSTArray_DynamicIdleDataSingletonHelper_FileInfo {
-    uint64_t pBuffer;
-    uint32_t iAllocSize;
-    uint32_t f12;
-    BSTArrayBase array;
+struct FileInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper(BSTArray_DynamicIdleDataSingletonHelper_FileInfo* self)
-{
-    uint32_t count = self->iAllocSize;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    return self->array.AddUninitialized(f, count, 0x10);
-}
 }   // namespace ns_BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140039e10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DynamicIdleDataSingletonHelper {
@@ -2686,16 +2606,7 @@ void BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingletonHelper()
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_DynamicIdleDataSingletonHelper
 
 // @f4 0x14003a970  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve {
-
-void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-void BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve(void* self, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
-    BSTArrayBase_InitialReserve((char*)self + 0x18, &functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSFixedString, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14003a9d0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_DynamicIdleDataSingletonHelper {
@@ -2735,19 +2646,7 @@ void DynamicIdleDataSingletonHelperSingleton::KillSDM()
 }
 
 // @f4 0x14003aa30  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems {
-struct BSTArray_BSFixedString_BSScrapArrayAllocator {
-    char pad8[8];
-    void* pBuffer;
-    char pad10[8];
-    BSTArrayBase base;
-};
-
-void BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems(BSTArray_BSFixedString_BSScrapArrayAllocator* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    self->base.MoveItems(self->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 8);
-}
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_MoveItems
+template void BSTArray<BSFixedString, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14003aa60  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DynamicIdleDataSingletonHelper {

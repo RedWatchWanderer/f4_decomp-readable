@@ -292,25 +292,11 @@ void Array::hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& a
 
 // @f4 0x141dfce20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator {
-struct hkArray_hclMoveParticlesOperator_VertexParticlePair {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct VertexParticlePair {
+    uint32_t f[1];   // size 0x4
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclMoveParticlesOperator(hkArray_hclMoveParticlesOperator_VertexParticlePair* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 4);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator
+template void hkArray<ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0ccd0  Havok/cloth/cloth/classes/reflections/hclMoveParticlesOperatorReflection.cpp:120
 namespace ns_init_hclMoveParticlesOperatorClass {

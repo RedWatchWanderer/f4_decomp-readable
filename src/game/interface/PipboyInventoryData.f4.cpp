@@ -3609,9 +3609,6 @@ struct PipboyString : PipboyValue {
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue);
-struct BSFixedString {
-  const char *pData;
-};
 struct MemberMapStorage {
   struct Entry {
     BSFixedString key;

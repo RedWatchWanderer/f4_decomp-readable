@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSQuestInstanceText in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -517,15 +518,6 @@ uint32_t QuestInstanceDataCollectFunc_operator_call_TESGlobal(uint8_t *self,uint
 namespace ns_InstanceDataParserFunc_GetRelationshipText {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSFixedString: the interned string and its out-of-line members)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>)

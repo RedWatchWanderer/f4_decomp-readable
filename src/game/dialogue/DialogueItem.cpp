@@ -1,4 +1,8 @@
 // Functions of game/dialogue/DialogueItem in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -21,6 +25,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1019,43 +1024,10 @@ int32_t Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse(BSTArray_Di
 }   // namespace ns_Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse
 
 // @f4 0x140ca16a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_DialogueResponse_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_ctor
+template BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ca16e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_dtor {
-struct DialogueResponse;  // DialogueResponse
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<DialogueResponse*, BSTArrayHeapAllocator>
-struct DialogueResponsePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_DialogueResponse_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void DialogueResponsePtrArray::BSTArray_DialogueResponse_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_dtor
+template BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140ca1740
 extern "C" {
@@ -1121,101 +1093,16 @@ void* DialogueResponse_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 }
 
 // @f4 0x140ca1890  bscore/BSTArray.inl:584
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Add(DialogueResponse* const&);
 
 // @f4 0x140ca18f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_AddUninitialized {
-struct DialogueResponse;  // DialogueResponse
-
-// BSTArray<DialogueResponse*, BSTArrayHeapAllocator>
-struct DialogueResponsePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t DialogueResponsePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(DialogueResponse*));
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ca1930  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Clear {
-struct DialogueResponse;  // DialogueResponse
-
-// BSTArray<DialogueResponse*, BSTArrayHeapAllocator>
-struct DialogueResponsePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DialogueResponsePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_Clear
+template void BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140ca1980  bscore/BSTArray.inl:380
-namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_DialogueResponse_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142a9a820  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueItem {

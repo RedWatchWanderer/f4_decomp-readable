@@ -617,12 +617,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
 class __declspec(align(16)) NiPoint4
 {
 public:
@@ -785,7 +779,7 @@ extern NiPoint3 NiPoint3_ZERO;
 void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short ausNewParticle, NiPoint3* apVerts)
 {
     NiPSysMeshUpdateModifier::Initialize(apData, ausNewParticle, apVerts);
-    NiAVObject* pmesh = static_cast<NiMeshPSysData*>(apData)->m_spParticleMeshes.m_pObject->m_kChildren.m_pBase[ausNewParticle].m_pObject;
+    NiAVObject* pmesh = static_cast<NiMeshPSysData*>(apData)->m_spParticleMeshes->m_kChildren.m_pBase[ausNewParticle].getPtr();
     const NiPoint3& velocity = apData->m_pkParticleInfo[ausNewParticle].m_kVelocity;
     pmesh->m_kLocal.m_Translate = apVerts[ausNewParticle];
     pmesh->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
@@ -793,8 +787,8 @@ void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short au
     linearVelocity.x = velocity.x;
     linearVelocity.y = velocity.y;
     linearVelocity.z = velocity.z;
-    if (spRotationModifier.m_pObject)
-        spRotationModifier.m_pObject->Initialize(apData, ausNewParticle, apVerts);
+    if (spRotationModifier)
+        spRotationModifier->Initialize(apData, ausNewParticle, apVerts);
     NiPoint3 angularVelocity;
     if (apData->rotationAxes && apData->m_pfRotationSpeeds)
     {

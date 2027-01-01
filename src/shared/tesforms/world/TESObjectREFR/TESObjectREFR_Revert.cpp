@@ -22,6 +22,7 @@
 #include "shared/BGSNavmeshableObject.h"
 #include "types/BGSInventoryItem.h"
 #include "types/BGSForcedLocRefType.h"
+#include "NiPointer.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -157,12 +158,6 @@ public:
     void ForceChange(int aiChangeFlags);   // src: PC_PDB_2019 0x140152980
 };
 
-// src: PC_PDB_2019 NiPointer<NiAVObject> (size 0x8)
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 LOADED_REF_DATA (shared/tesforms/world/tesobjectrefr.h:326, size 0x28)
 struct LOADED_REF_DATA
@@ -674,7 +669,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     bool workshopLight = IsBaseFormType(0x22) && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
     if (apLoadGameBuffer->iOldChangeFlags.iFlags & (bactor ? 0xa6061b40 : 0xa6021f40))
         spExtraList.pPtr->Revert(apLoadGameBuffer);
-    if (bHealthChanged && GetFormFlag(24) && (pLoadedData ? pLoadedData->m_spData3D.m_pObject : 0) != 0) {
+    if (bHealthChanged && GetFormFlag(24) && (pLoadedData ? pLoadedData->m_spData3D.getPtr() : 0) != 0) {
         BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm::GetDestructionForm(data.pObjectReference);   // src: reasoned (local name)
         if (pdestruct && pdestruct->UpdateCurrentDamageStage(this, true))
             UpdateAddonNodeSounds(false);

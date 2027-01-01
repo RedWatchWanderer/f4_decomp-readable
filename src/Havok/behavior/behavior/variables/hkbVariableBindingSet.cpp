@@ -809,57 +809,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbVariableBindingSet_scalar_deleting_dtor
 
 // @f4 0x1419b6b20  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clearAndDeallocate {
-// src: PC_PDB_2019 0x1419b6b20
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
-namespace hkbVariableBindingSet
-{
-	struct Binding
-	{
-		hkStringPtr m_memberPath;
-		char m_pad[32];
-
-		~Binding() {}
-	};
-}
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1419b6b20
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<hkbVariableBindingSet::Binding>;
-}   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clearAndDeallocate
+template void hkArrayBase<hkbVariableBindingSet::Binding>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b6bb0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack {
@@ -935,154 +885,13 @@ void hkArrayBase_hkbVariableBindingSet_Binding_pushBack(hkArrayBase_hkbVariableB
 }   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_pushBack
 
 // @f4 0x1419b6c60  Havok/common/base/container/array/hkarray.inl:90
-namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x1419b6c60
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkbVariableBindingSet { struct Binding
-{
-    hkStringPtr m_name;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-}
-
 template void hkArrayBase<hkbVariableBindingSet::Binding>::clear();
-}   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_clear
 
 // @f4 0x1419b6cb0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkbVariableBindingSet {
-struct hkMemoryAllocator;
-
-struct hkMemoryAllocatorVtbl
-{
-    void* slots[4];
-    void (*bufFree)(hkMemoryAllocator* self, void* p, int numBytes);   // 0x20
-};
-
-struct hkMemoryAllocator
-{
-    hkMemoryAllocatorVtbl* vtbl;
-    void bufFree(void* p, int numBytes) { vtbl->bufFree(this, p, numBytes); }
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Binding
-{
-    hkStringPtr m_memberPath;   // 0x00
-    char pad08[0x20];
-};
-
-struct hkArray_hkbVariableBindingSet_Binding
-{
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void hkArray_clearAndDeallocate_hkbVariableBindingSet();
-
-    Binding* m_data;  // 0x00
-    int m_size;                             // 0x08
-    int m_capacityAndFlags;                 // 0x0C
-};
-
-void hkArray_hkbVariableBindingSet_Binding::hkArray_clearAndDeallocate_hkbVariableBindingSet()
-{
-    Binding* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-        data[i].m_memberPath.~hkStringPtr();
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        hkContainerHeapAllocator_s_alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Binding));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArray_clearAndDeallocate_hkbVariableBindingSet
+template void hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419b6e00  Havok/common/base/container/array/hkarray.inl:202
-namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_removeAt {
-
-class hkbVariableBindingSet
-{
-public:
-    struct Binding
-    {
-        hkStringPtr m_memberPath;
-        uint64_t rest[4];
-    };
-};
-
-namespace hkMemUtil
-{
-    template <unsigned int ELEMENT_SIZE, unsigned int ALIGNMENT>
-    inline void memCpyOneAligned(void* dst, const void* src)
-    {
-        const uint64_t* s = static_cast<const uint64_t*>(src);
-        uint64_t* d = static_cast<uint64_t*>(dst);
-        int i = 0;
-        do { d[i] = s[i]; ++i; } while (i < int(ELEMENT_SIZE / sizeof(uint64_t)));
-    }
-}
-
-namespace hkArrayUtil
-{
-    template <typename T>
-    inline void destruct(T* t, int numElements)
-    {
-        for (int i = numElements - 1; i >= 0; i--)
-            t[i].~T();
-    }
-}
-
-template <class T>
-class hkArrayBase
-{
-public:
-    void removeAt(int index);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1419b6e00
-template <>
-void hkArrayBase<hkbVariableBindingSet::Binding>::removeAt(int index)
-{
-    hkArrayUtil::destruct<hkbVariableBindingSet::Binding>(m_data + index, 1);
-    m_size--;
-    if (m_size != index)
-        hkMemUtil::memCpyOneAligned<sizeof(hkbVariableBindingSet::Binding), 8>(m_data + index, m_data + m_size);
-}
-}   // namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_removeAt
+template void hkArrayBase<hkbVariableBindingSet::Binding>::removeAt(int);
 
 // @f4 0x1419b6e80  Havok/behavior/behavior/variables/hkbVariableBindingSet.inl:46
 namespace ns_hkbVariableBindingSet_removeBinding {

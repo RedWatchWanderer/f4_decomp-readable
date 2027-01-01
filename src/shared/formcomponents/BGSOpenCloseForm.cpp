@@ -50,6 +50,7 @@
 #include "enums/OBJECT_ACTION.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140142a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -713,15 +714,6 @@ private:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* get() const { return object; }
-
-private:
-    T* object;
-};
-
-template <class T>
 class NiTObjectArray {
 public:
     unsigned short GetSize() const { return m_usSize; }
@@ -783,7 +775,7 @@ bool BGSOpenCloseForm::HasOnlyOpenCloseAnims(TESObjectREFR* apRef)
                     const BSFixedString idleName = OpenCloseStringSC;
                     const BSFixedString openName = FixedStrings_strOpenString;
                     const BSFixedString closeName = FixedStrings_strCloseString;
-                    NiControllerSequence* pseq = sequences.GetAt(i).get();
+                    NiControllerSequence* pseq = sequences.GetAt(i);
                     if (pseq) {
                         const BSFixedString& name = pseq->GetName();
                         bonlyopenclose = name == openName || name == closeName || name == idleName;

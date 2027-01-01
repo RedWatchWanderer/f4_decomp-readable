@@ -1,4 +1,5 @@
 // Functions of game/magic/JetpackEffect in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "MemoryManager.h"
@@ -20,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c60640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -203,12 +205,6 @@ uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* ar
 
 // @f4 0x140c60d10  game/magic/JetpackEffect.cpp:257
 namespace ns_JetpackEffect_JetpackStop {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 class ActionInput {
 public:

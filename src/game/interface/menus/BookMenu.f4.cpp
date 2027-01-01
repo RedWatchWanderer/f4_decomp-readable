@@ -1,4 +1,7 @@
 // Functions of game/interface/menus/BookMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -70,13 +73,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* pData;
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
@@ -1110,18 +1106,6 @@ void BookMenu::AnimatePageFlip(bool abNextPage)
 namespace ns_BookMenu_PrepareBookText {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
-
-
 template <class T>
 class NiPointer
 {
@@ -1311,12 +1295,6 @@ void BookMenu::PrepareBookText(char* astrBookText, unsigned __int64 auiStrLength
 
 // @f4 0x141259250  game/interface/menus/BookMenu.cpp:228
 namespace ns_BookMenu_LoadBook {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float vx, float vy, float vz) : x(vx), y(vy), z(vz) {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 &operator=(const NiPoint3 &other) { x=other.x; y=other.y; z=other.z; return *this; }
-};
 struct NiPoint4 {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {

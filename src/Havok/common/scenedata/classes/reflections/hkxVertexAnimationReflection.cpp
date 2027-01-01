@@ -451,8 +451,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a98e80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clearAndDeallocate {
-
-
 struct hkxVertexDescription
 {
     struct ElementDecl
@@ -464,94 +462,19 @@ struct hkxVertexDescription
         hkStringPtr m_channelID;
     };
 };
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
-
-// src: PC_PDB_2019 0x141a98e80
-template <>
-void hkArrayBase<hkxVertexDescription::ElementDecl>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    hkxVertexDescription::ElementDecl* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-        data[i].m_channelID.~hkStringPtr();
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkxVertexDescription::ElementDecl));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkxVertexDescription_ElementDecl_clearAndDeallocate::hkxVertexDescription::ElementDecl>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a98f10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a98f10)
-
-
-struct Elem {
+struct UsageMap {
     uint32_t f;
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate::UsageMap>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a98f70  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x141a98f70
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 namespace hkxVertexDescription { struct ElementDecl
 {
     uint64_t unk00;
@@ -559,64 +482,20 @@ namespace hkxVertexDescription { struct ElementDecl
     hkStringPtr m_string10;
 };
 }
-
-template void hkArrayBase<hkxVertexDescription::ElementDecl>::clear();
 }   // namespace ns_hkArrayBase_hkxVertexDescription_ElementDecl_clear
+template void hkArrayBase<ns_hkArrayBase_hkxVertexDescription_ElementDecl_clear::hkxVertexDescription::ElementDecl>::clear();
 
 // @f4 0x141a98fe0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkxVertexDescription {
-// src: PC_PDB_2019 0x141a98fe0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct ElementDecl
 {
 	char m_head[16];
 	hkStringPtr m_member;
 
-	~Elem() {}
+	~ElementDecl() {}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141a98fe0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_hkxVertexDescription
+template void hkArray<ns_hkArray_clearAndDeallocate_hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a99070  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_UsageMap {

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectREFR_ExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSSoundHandle.h"
@@ -6402,14 +6403,6 @@ class NiNode;
 class BSGeometry;
 
 template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
-
-template <class T>
 class NiTArray
 {
 public:
@@ -6480,7 +6473,7 @@ bool FindEmittanceProperty(NiAVObject* apObj)
         BSGeometry* pgeom = apObj->IsGeometry();
         if (pgeom)
         {
-            BSShaderProperty* pprop = pgeom->spShaderProperty.m_pObject;
+            BSShaderProperty* pprop = pgeom->spShaderProperty;
             if (pprop && (pprop->ulFlags & 0x20000000) > 0)
                 bResult = true;
         }
@@ -8269,11 +8262,6 @@ BSTScrapHashMap_TESObjectREFR_ptr_bool* BSTScrapHashMap_TESObjectREFR_ptr_bool::
 
 // @f4 0x140485f80  shared/extradata/ExtraDataObjects.h:3847
 namespace ns_ExtraAnimSounds_SoundData_ctor_BSFixedString {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
 // src: reasoned — constructs a tagged name/value record with a copied fixed
 // string.
 struct ExtraAnimSounds_SoundData {

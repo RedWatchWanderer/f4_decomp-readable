@@ -1,4 +1,5 @@
 // Functions of game/script/bindings/BGSTESObjectWEAPBindings in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -25,14 +26,6 @@
 
 // @f4 0x141446900  game/script/bindings/BGSTESObjectWEAPBindings.cpp:31
 namespace ns_GameScript_mem_Weapon_Fire {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 namespace BSScript
 {

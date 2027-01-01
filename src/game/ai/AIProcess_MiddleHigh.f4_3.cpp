@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimeStamp.h"
 #include "BSFaceGenAnimationData.h"
@@ -11,6 +12,7 @@
 #include "types/BGSAction.h"
 #include "types/BSFurnitureMarker.h"
 #include "types/MiddleLowProcessData.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e73480  game/ai/AIProcess_MiddleHigh.cpp:3121
 #pragma push_macro("DUMMY_VFUNC")
@@ -237,16 +239,6 @@ public:
     BGSAction* pActionGetUp;  // 478
 };
 
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 class ActionInput
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -46,43 +47,6 @@ public:
     }
 };
 
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : m_pObject(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = m_pObject;
-        if (previous != other.m_pObject) {
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator bool() const { return m_pObject != 0; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -463,7 +427,7 @@ void BGSLargeRefData::PromoteLargeRefsForCell(TESObjectCELL* apCell)
                 TESForm* pform = TESForm_GetFormByNumericID(uirefid);
                 NiPointer<TESObjectREFR> spref(pform ? pform->IsReference() : 0);
                 if (spref && spref->GetFlag3() && spref->GetParentCell() == pskycell) {
-                    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(spref.m_pObject, apCell);
+                    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(spref, apCell);
                     spref->pExtraList->AddLargeRefOwnerCell(apCell);
                 } else {
                     refdata.iRefID = uirefid;

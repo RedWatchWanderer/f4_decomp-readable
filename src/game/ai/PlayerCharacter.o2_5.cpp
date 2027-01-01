@@ -6814,12 +6814,6 @@ struct CodeValue
     uint8_t value;
 };
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct TargetHolder
 {
     uint8_t unknown000[0x28];
@@ -6883,12 +6877,6 @@ namespace ns_PlayerCharacter_lambda_8f0ff677_operator_call {
 struct CodeValue
 {
     uint8_t value;
-};
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
 };
 
 struct TargetHolder
@@ -10523,11 +10511,6 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_a9a889ce(Owner* o
 
 // @f4 0x140ece3f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c {
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem
 {
@@ -11552,13 +11535,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    char unk00[0x1a];
-    unsigned char cFormType;         // 1a
-};
 
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
@@ -11696,13 +11672,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    char unk00[0x1a];
-    unsigned char formType;         // 1a
-};
 
 
 // src: PC_PDB_2019 (EquippedItemData, reduced)
@@ -11768,7 +11737,7 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_bb364c99(const A
         EquippedItem* pEnd = !pArray->size ? 0 : static_cast<EquippedItem*>(pArray->data) + pArray->size;
         for (; pIter != pEnd; ++pIter)
         {
-            if (pIter->pItem->formType == aeFormType)
+            if (pIter->pItem->cFormType == aeFormType)
                 arFunctor(*pIter);
         }
     }
@@ -11780,10 +11749,6 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_bb364c99(const A
 
 // @f4 0x140ecfa80  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d835c3fd {
-struct TESForm {
-    char field_00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;

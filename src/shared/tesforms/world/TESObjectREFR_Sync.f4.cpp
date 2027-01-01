@@ -14,6 +14,7 @@
 #include "NiObjectNET.h"
 #include "types/NiUpdateData.h"
 #include "types/bhkNPCollisionObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140487670  shared/tesforms/world/TESObjectREFR_Sync.cpp:180
 namespace ns_TESObjectREFRSync_REFRSyncController_CreateClone {
@@ -62,13 +63,6 @@ public:
     void* pUnknown30;
     NiObjectNET* pUnknown38;
     NiTimeController* pUnknown40;
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
 };
 
 template <class T>

@@ -10162,12 +10162,6 @@ unsigned int TESObjectCELL::FindTeleportDoorsForLocation(const NiPoint3 &arLocat
 
 // @f4 0x1403bafb0  shared/tesforms/world/TESObjectCELL.cpp:6966
 namespace ns_TESObjectCELL_GetCOCPlacementInfo {
-// A three-component vector.  src: reasoned name
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // The sub-object the reference's position is read from.  src: reasoned name
 struct EXTERIOR_DATA {
@@ -11789,13 +11783,8 @@ void TESObjectCELL::TESObjectCELL_SetHasTempData(bool abVal)
 // @f4 0x1403be490  shared/tesforms/world/TESObjectCELL.cpp:8933
 namespace ns_TESObjectCELL_GetVisibilityFilename {
 class TESFile;
-class TESForm;
 class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESForm {
-public:
-    TESFile * GetFile(int);
-};
 class TESObjectCELL {
 public:
     void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;
@@ -14938,8 +14927,6 @@ struct TESObjectCELL {
     void* strFullName; void* f30; void* f38; void* f40; void* spExtraList;
 };
 
-struct NiPoint3 { float x; float y; float z; };
-
 NiPoint3* TESObjectCELL_GetAutoWaterLinearVelocity(TESObjectCELL* self, NiPoint3* out)
 {
     out->x = NiPoint3_ZERO;
@@ -14961,8 +14948,6 @@ struct TESObjectCELL {
     void* f00; void* SourceFiles; void* f10; void* f18; void* f20;
     void* strFullName; void* f30; void* f38; void* f40; void* spExtraList;
 };
-
-struct NiPoint3 { float x; float y; float z; };
 
 NiPoint3* TESObjectCELL_GetAutoWaterRotationalVelocity(TESObjectCELL* self, NiPoint3* out)
 {

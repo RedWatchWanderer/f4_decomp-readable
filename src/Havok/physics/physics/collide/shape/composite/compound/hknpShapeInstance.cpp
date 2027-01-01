@@ -297,26 +297,4 @@ void hknpShapeInstance::calculateAabb(hkAabb& aabbOut) const
 }   // namespace ns_hknpShapeInstance_calculateAabb
 
 // @f4 0x141659ea0  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hknpShape_operator_assign_hknpShapeInstance {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141659ea0
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hknpShape_operator_assign_hknpShapeInstance
+template void hkRefPtr<hknpShape const>::operator=(const hknpShape*);

@@ -1,4 +1,5 @@
 // Functions of game/ai/Interactions in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "MagicTarget.h"
@@ -25,6 +26,7 @@
 #include "types/BGSActionData.h"
 #include "types/TESActionData.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e93ae0  game/ai/Interactions.cpp:80
 namespace ns_MountInteraction_BeginInteractionImpl {
@@ -1117,13 +1119,6 @@ namespace ns_MountInteraction_SyncWithMount {
 // src: PC_PDB_2019 0x140e94430
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    void* pData;
-};
 
 class ExtraDataList;
 class BSAnimationGraphManager;

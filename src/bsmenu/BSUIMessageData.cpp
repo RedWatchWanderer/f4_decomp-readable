@@ -1,4 +1,5 @@
 // Functions of bsmenu/BSUIMessageData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <d3d11.h>
 #include "MemoryManager.h"
@@ -19,14 +20,6 @@ namespace ns_BSUIMessageData_SendUIMessage {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 enum UI_MESSAGE_TYPE {};
 
@@ -94,15 +87,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;   // 0x0
-};
-
 enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
@@ -167,15 +151,6 @@ namespace ns_BSUIMessageData_SendUIStringBoolMessage {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 enum UI_MESSAGE_TYPE {};
 
@@ -244,15 +219,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;   // 0x0
-};
-
 enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
@@ -314,14 +280,6 @@ void BSUIMessageData::SendUIStringUIntMessage(const BSFixedString& arMenuName, U
 
 // @f4 0x14204fa20  bsmenu/BSUIMessageData.cpp:88
 namespace ns_BSUIMessageData_SendUIStringFloatMessage {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-private:
-    const char* pData;
-};
 
 enum UI_MESSAGE_TYPE {};
 
@@ -417,14 +375,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
-
 enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
@@ -490,14 +440,6 @@ namespace ns_BSUIMessageData_SendUIPtrMessage {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 enum UI_MESSAGE_TYPE {};
 

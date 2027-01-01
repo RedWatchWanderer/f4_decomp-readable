@@ -122,14 +122,6 @@ public:
 class CombatObject : public NiRefObject {
 };
 
-// A point.  src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A BSTArray on the heap allocator.
 template <class T>
@@ -293,42 +285,6 @@ CombatCoverSearch::CombatCoverSearch(const CombatCoverSearchData& arSearchData)
 // @f4 0x14100ae70  game/ai/combat/CombatCoverUtilities.cpp:1034
 namespace ns_CombatCoverSearch_SetCoverLocation {
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* newObject)
-    {
-        T* oldObject = m_pObject;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            m_pObject = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;
-        T* newObject = other.m_pObject;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            m_pObject = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatCoverLocation : public NiRefObject {
@@ -426,7 +382,7 @@ public:
 void CombatCoverSearch::SetCoverLocation(const NiPointer<CombatCoverLocation>& arspCoverLocation)
 {
     eResult = 0x15;
-    CombatCoverLocation* cover = arspCoverLocation.m_pObject;
+    CombatCoverLocation* cover = arspCoverLocation.getPtr();
     const NiPoint3* point;
     switch (cover->eActorStance) {
     case 2:

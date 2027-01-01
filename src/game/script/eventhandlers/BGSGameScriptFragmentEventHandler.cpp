@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptFragmentEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -932,13 +933,6 @@ bool FragmentArgsLambda::BGSGameScriptFragmentEventHandler_lambda_2389b5b4_opera
 
 // @f4 0x1413098e0  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:383
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* pData;
-};
 
 
 struct BSStaticStringT_1024
@@ -1066,13 +1060,6 @@ public:
     unsigned int uiLength;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
-
 struct TESSceneEvent
 {
     unsigned int uiSceneFormID;
@@ -1162,10 +1149,6 @@ BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operat
 
 // @f4 0x141309b10  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:540
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-};
 
 struct TESTopicInfoEvent {
     char unknown0[0x10];

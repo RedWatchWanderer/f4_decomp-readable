@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiLight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
@@ -10,6 +13,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiPoint4.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bb59d0  gamebryo/corelibs/nimain/NiLight.cpp:118
 namespace ns_NiLight_IsEqual {
@@ -65,27 +69,6 @@ namespace ns_NiLight_UpdateWorldBound {
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
 // src: PDB 1.10.155 (members, the constructors and assignment it declares, operator==)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (constructors, assignment, the conversion to __m128, operator+, operator*)
 class __declspec(align(16)) NiPoint3A : public NiPoint3

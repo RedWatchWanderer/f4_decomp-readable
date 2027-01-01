@@ -12,6 +12,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSBoneLODSetting.h"
 #include "AIProcess.h"
+#include "NiPointer.h"
 
 namespace BSContainer
 {
@@ -231,13 +232,6 @@ class hkbEventPayload;
 class NiAVObject;
 class BShkbAnimationGraphSwapData;
 class bhkWorld;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple

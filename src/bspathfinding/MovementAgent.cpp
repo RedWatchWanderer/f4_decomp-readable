@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementAgent in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -541,13 +542,6 @@ extern "C" Result* BSTScatterTableEntry_ctor_uchar_BSFixedString(Result* self, u
 
 // @f4 0x1424e7440  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uchar_64 {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* pData;
-};
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage

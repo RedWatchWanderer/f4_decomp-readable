@@ -505,13 +505,6 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct StateData
 {
     NiPoint3 MovementDirectionEuler;

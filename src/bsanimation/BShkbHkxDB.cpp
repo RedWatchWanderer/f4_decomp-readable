@@ -3100,9 +3100,6 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor {
 // Reference-counted pointer member: its assignment operator keeps the count in
 // the header ahead of the pointee.
-struct BSFixedString {
-    void* pData;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* rhs);

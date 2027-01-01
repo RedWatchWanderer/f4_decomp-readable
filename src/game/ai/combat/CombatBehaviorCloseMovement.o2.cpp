@@ -17,16 +17,6 @@ namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyRetreat_Co
 // the triangle index from the copy after the virtual QNavmeshID call.
 
 template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
-
-template <class T>
 class BSTSmartPointer
 {
 public:

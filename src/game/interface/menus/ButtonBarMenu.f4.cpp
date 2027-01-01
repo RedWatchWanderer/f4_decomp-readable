@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ButtonBarMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
@@ -548,15 +549,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-    const char* pData;
-};
 
 // The engine's shared string that keeps case.  src: PC_PDB_2019 (class name)
 class BSFixedStringCS {
@@ -1543,19 +1535,6 @@ class SaveLoadMessageStringEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
@@ -1672,14 +1651,6 @@ class BSFixedStringCS
 {
 public:
     ~BSFixedStringCS();
-
-    const char* pString;
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
     const char* pString;
 };
@@ -1814,14 +1785,6 @@ class BSFixedStringCS {
 public:
     BSFixedStringCS(const BSFixedStringCS& a_other);
     ~BSFixedStringCS();
-
-    void* data;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
 
     void* data;
 };

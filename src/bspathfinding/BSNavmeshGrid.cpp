@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSNavmeshGrid in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include <string.h>
 #include "types/BSNavmeshGrid.h"
 #include "layout/BSTArray_unsigned_short.h"
+#include "BSTArray.inl"
 
 // @f4 0x14250c330  bspathfinding/BSNavmeshGrid.cpp:29
 // src: REASONED initializes the selected object fields to their observed default values.
@@ -677,25 +679,7 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor(Element
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor
 
 // @f4 0x14250e010  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_Add_ushort(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<BSTArray<unsigned short,BSTArrayHeapAllocator> const*, BSTArrayHeapAllocator>::Add(const BSTArray<unsigned short,BSTArrayHeapAllocator>*&&);
 
 // @f4 0x14250e070  bspathfinding/BSNavmeshGrid.cpp:191
 // A grid cell; the grid stores them 0x18 bytes apart.  src: reasoned name
@@ -744,39 +728,14 @@ void AddTriangleArray(CellList* self, Grid* grid, int x, int y)
 }
 
 // @f4 0x14250e0f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ushort {
-struct BSTArrayUshortBSTArrayHeapAllocator;  // BSTArray<ushort,BSTArrayHeapAllocator>
-
-// BSTArray<BSTArray<ushort,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>
-struct BSTArrayUshortBSTArrayHeapAllocatorPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArrayUshortBSTArrayHeapAllocatorPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTArrayUshortBSTArrayHeapAllocator*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ushort
+template unsigned int BSTArray<BSTArray<unsigned short,BSTArrayHeapAllocator> const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14250e140  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize2(layout::BSTArray_unsigned_short* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(array) + 0x18)->MoveItems(array->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 0x2);
-}
+template void BSTArray<unsigned short, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14250e170  bscore/BSTArray.inl:1146
-void BSTArray_unsigned_short_BSScrapArrayAllocator_RemoveFast(layout::BSTArray_unsigned_short* self, uint32_t index, uint32_t count)
-{
-    layout::BSTArray_unsigned_short* raw = self;
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(raw) + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(raw->pBuffer, index, base->size - moveCount, moveCount, 0x2);
-    base->size -= count;
-}
+template void BSTArray<unsigned short, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14250e200  bspathfinding/bspathingstreamhelper.h:226
 struct Stream;

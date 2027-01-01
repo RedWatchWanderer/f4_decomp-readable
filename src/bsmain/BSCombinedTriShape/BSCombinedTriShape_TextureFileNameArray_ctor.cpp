@@ -1,5 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -15,14 +17,6 @@ inline void* operator new[](size_t auiSize)
     return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
 }
 
-// src: PC_PDB_2019 (BSFixedString), 8 bytes
-class BSFixedString {
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-
-    void* pData;        // +0x00
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted {

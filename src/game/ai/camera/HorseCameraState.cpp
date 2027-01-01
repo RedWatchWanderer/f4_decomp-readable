@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/HorseCameraState in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x141247560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HorseCameraState_lambda_3917b636_operator_call {
@@ -1012,14 +1014,6 @@ public:
     long refCount;  // 0x08
 };
 
-// Interned engine string.
-struct BSFixedString
-{
-    const char* pData;
-
-    ~BSFixedString() { BSFixedString_dtor(this); }
-    static void BSFixedString_dtor(BSFixedString* string) throw();
-};
 
 // Receives input events.
 class BSInputEventUser

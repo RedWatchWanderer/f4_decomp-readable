@@ -15,6 +15,7 @@
 #include <cstddef>
 #include "shared/NiQuaternion.h"
 #include "types/NiCollisionObject.h"
+#include "NiPointer.h"
 
 extern NiPoint3 NiPoint3_ZERO;
 extern float fCameraRecoveryMult_G_uValue_str;
@@ -39,20 +40,6 @@ struct NiTransform {
     float m_fScale;
 };
 
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class NiAVObject {
 public:
@@ -237,11 +224,11 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     if (!pCamera->GetCameraTarget(sptarget))
         return;
 
-    Actor* pActor = sptarget.m_pObject;
+    Actor* pActor = sptarget.getPtr();
     bool inPowerArmor = PowerArmor::QActorInPowerArmor(*pActor);
 
-    float fYaw = sptarget.m_pObject->data.Angle.z;
-    NiPoint3 actorOrigin = sptarget.m_pObject->data.Location;
+    float fYaw = sptarget->data.Angle.z;
+    NiPoint3 actorOrigin = sptarget->data.Location;
     bhkWorld* pworld = 0;
     sideOffset = NiPoint3_ZERO;
     casterhalfPoint = sideOffset;
@@ -249,8 +236,8 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     actorRot.FromEulerAnglesZXY(fYaw, 0.0f, 0.0f);
 
     casterEndPos = actorOrigin;
-    float fEyeAdj = Actor_GetEyeLevel(sptarget.m_pObject) - fCameraHeightAdjust;
-    pActor = sptarget.m_pObject;
+    float fEyeAdj = Actor_GetEyeLevel(sptarget.getPtr()) - fCameraHeightAdjust;
+    pActor = sptarget.getPtr();
     casterEndPos.z += fEyeAdj;
     if (inPowerArmor)
         casterEndPos.z += f3rdPersonPowerArmorCameraAdjust_uValue_str;
@@ -262,13 +249,13 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
     _mm_store_ss(&defaultDistance, lenv);
 
     Actor* pChecked;
-    pChecked = (sptarget.m_pObject != 0) ? sptarget.m_pObject : pActor;
+    pChecked = (sptarget.getPtr() != 0) ? sptarget.getPtr() : pActor;
     TESObjectCELL* pCell2 = 0;
     if (pChecked && (pCell2 = pChecked->pParentCell)) pworld = pCell2->GetHavokWorld(); else pworld = 0;
 
     if (apTargetBone) {
-        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.m_Translate, pworld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.m_pObject));
-        SearchForClosestCollisionPoint(casterEndPos, sptarget.m_pObject->data.Angle, pworld, closestDistance, casterOrigin);
+        GetSideCastPosition(casterhalfPoint, casterEndPos, apTargetBone->m_kWorld.m_Translate, pworld, inPowerArmor, Actor_UseScreenSpaceMovement(sptarget.getPtr()));
+        SearchForClosestCollisionPoint(casterEndPos, sptarget->data.Angle, pworld, closestDistance, casterOrigin);
         CopyPoint(sideOffset, casterhalfPoint);
     }
 
@@ -313,7 +300,7 @@ void ThirdPersonState::HandleCameraCollision(NiAVObject* apTargetBone) {
 
         float threshold = inPowerArmor ? 60.0f : 40.0f;
         float measured = fabsf(VecDot(lookDir, NiPoint3_UNIT_Z)) * threshold + castLen;
-        if (!Actor_UseScreenSpaceMovement(sptarget.m_pObject) && measured < threshold) {
+        if (!Actor_UseScreenSpaceMovement(sptarget.getPtr()) && measured < threshold) {
             float remaining = threshold - measured;
             NiPoint3 planarDir(casterEndPos.x - Translation.x, casterEndPos.y - Translation.y, 0.0f);
             VecUnitize(planarDir);

@@ -711,14 +711,6 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
 
 // @f4 0x140284760  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:663
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle {
-struct NiPoint3;
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
-};
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;

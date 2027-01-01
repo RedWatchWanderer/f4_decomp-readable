@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PlayBinkMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <memory>
 #include <new>
@@ -25,12 +26,6 @@ extern __declspec(thread) int32_t etMemContextS;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-
-class BSFixedString {
-    const char* pData;
-public:
-    BSFixedString(const BSFixedString& source);
-};
 
 class UIMessage {
 protected:

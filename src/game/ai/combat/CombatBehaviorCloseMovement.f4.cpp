@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorCloseMovement in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1024,35 +1025,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& pointer) : m_pObject(pointer.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    NiPointer& operator=(T* object)
-    {
-        T* oldObject = m_pObject;
-        if (oldObject != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (oldObject)
-                oldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
-
-
 class TESObjectREFR {
 public:
     BGSWorldLocation GetWorldLocation() const;
@@ -1095,7 +1067,7 @@ public:
         if (lookup.handle.IsNull())
             return lookup.object;
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(lookup.handle, spObject);
-        return spObject.m_pObject;
+        return spObject;
     }
 
     NiPointer<T> spObject;
@@ -1115,14 +1087,14 @@ public:
     CombatHandlePtr<Actor> GetAttacker() const
     {
         ActorHandle handle = hAttacker;
-        Actor* cached = spCachedAttacker.m_pObject;
+        Actor* cached = spCachedAttacker;
         return CombatHandlePtr<Actor>(CombatHandlePtr<Actor>::Lookup(cached, cached ? BSUntypedPointerHandle_21_5_hNull : handle));
     }
 
     CombatHandlePtr<Actor>::Lookup GetTargetLookup() const
     {
         ActorHandle handle = hTarget;
-        Actor* cached = spCachedTarget.m_pObject;
+        Actor* cached = spCachedTarget;
         return CombatHandlePtr<Actor>::Lookup(cached, cached ? BSUntypedPointerHandle_21_5_hNull : handle);
     }
 
@@ -1370,7 +1342,7 @@ void CombatBehaviorSurround::Enter()
             spPath->Start();
         }
     }
-    if (!spPath.m_pObject) {
+    if (!spPath) {
         CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
         thread->SetFailed(true);
         thread->Ascend();
@@ -1380,41 +1352,6 @@ void CombatBehaviorSurround::Enter()
 
 // @f4 0x1410f90f0  game/ai/combat/CombatBehaviorCloseMovement.cpp:473
 namespace ns_CombatBehaviorFallback_Update {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
-
-template <class T>
-class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      m_pObject = apObject;
-      if (m_pObject)
-        m_pObject->IncRefCount();
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J>
 class BSUntypedPointerHandle {
@@ -1451,14 +1388,14 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 class TESForm {
@@ -1645,29 +1582,6 @@ void CombatBehaviorFallback::Update() {
 // @f4 0x1410f9900  game/ai/combat/CombatBehaviorCloseMovement.cpp:603
 namespace ns_CombatBehaviorFallbackToRanged_Update {
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      m_pObject = apObject;
-      if (m_pObject)
-        m_pObject->IncRefCount();
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -1708,15 +1622,15 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {};
@@ -2912,7 +2826,6 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pPtr; };
-class NiPoint3 { public: float x,y,z; NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {} };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;

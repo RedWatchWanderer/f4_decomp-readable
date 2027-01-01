@@ -182,34 +182,11 @@ void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffe
 
 // @f4 0x141def370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs {
-// src: PC_PDB_2019 0x140060630 (twin 0x141def370)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct BlockHeader {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs
+template void hkArray<ns_hkArray_clearAndDeallocate_hkcdStaticPvs::BlockHeader, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b05040  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:76
 extern const char hkcdStaticPvs_BlockHeaderClass_Members[];

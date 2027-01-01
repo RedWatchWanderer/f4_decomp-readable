@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorRangedGrenade in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -82,6 +84,8 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x140886e20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorRangedGrenade_lambda_3763db3e_ctor {
@@ -677,13 +681,6 @@ enum ATTACK_STATE_ENUM
     ATTACK_STATE_COUNT = 0x12
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // Combat handle with its cached smart pointer, raw pointer and original target.  // src: reasoned
 struct CombatHandlePtr
@@ -801,7 +798,7 @@ void CombatBehaviorGrenadeThrow::Update()
         CombatController* controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
 
         unsigned int iBitsLocal = controller->hAttacker.iBits;
-        Actor* attacker = controller->spCachedAttacker.m_pObject;
+        Actor* attacker = controller->spCachedAttacker.getPtr();
 
         unsigned int* selected = (unsigned int*)BSUntypedPointerHandle_21_5_hNull;
         if (attacker == nullptr)
@@ -4843,36 +4840,10 @@ void CombatSuppressiveFireRequest::CombatSuppressiveFireRequest_AddSuppressor(fl
 }   // namespace ns_CombatSuppressiveFireRequest_AddSuppressor
 
 // @f4 0x14088c310  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatController {
-// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_CombatController(HeapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatController
+template unsigned int BSTArray<BSTTuple<float,CombatController*>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14088c350  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_Actor_NiPoint3 {
-// A BSTArray of 0x18-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray18 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x18-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_Actor_NiPoint3(ScrapArray18* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x18);
-}
-}   // namespace ns_BSTArray_AddUninitialized_Actor_NiPoint3
+template unsigned int BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14088c390  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatBlackboardMemberBase_BSTScatterTableDefaultKVStorage {
@@ -5045,69 +5016,7 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_CombatBlackboardMemberBa
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatBlackboardMemberBase
 
 // @f4 0x14088c630  bscore/BSTArray.inl:1452
-class HandleReference
-{
-public:
-    virtual ~HandleReference();
-    virtual void DeleteThis() throw();
-
-    long references;
-};
-
-struct FormHeader
-{
-    void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t runtimeFlags;
-    uint8_t formType;
-};
-
-struct WorldReference
-{
-    FormHeader form;
-    HandleReference handle;
-};
-
-struct ReferenceEntry
-{
-    WorldReference* reference;
-
-    ~ReferenceEntry() throw()
-    {
-        WorldReference* object = reference;
-        if (object)
-        {
-            HandleReference* handle = &object->handle;
-            if (!(_InterlockedDecrement(&handle->references) & 0x3ff))
-                handle->DeleteThis();
-        }
-    }
-
-    void* owner;
-    uint64_t flags;
-};
-
-struct ReferenceArray
-{
-    void* pScrapHeap;
-    ReferenceEntry* pBuffer;
-};
-
-void BSTArray_DestructItems_Actor_NiPoint3(ReferenceArray* array, uint32_t first, uint32_t count)
-{
-    ReferenceEntry* ploc = array->pBuffer + first;
-    if (count != 0)
-    {
-        size_t remaining = count;
-        do
-        {
-            ploc->~ReferenceEntry();
-            ++ploc;
-        } while (--remaining != 0);
-    }
-}
+template void BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14088c6a0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextGrenade {
@@ -6487,25 +6396,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_CombatBlackboardMemberBase_Hash(void* 
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_CombatBlackboardMemberBase_Hash
 
 // @f4 0x14088d4c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_Actor_NiPoint3 {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_Actor_NiPoint3(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_Actor_NiPoint3(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
-}   // namespace ns_BSTArray_InitialReserve_Actor_NiPoint3
+template bool BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14088d520  game/ai/ActorState.h:123
 namespace ns_ActorState_IsInCover {
@@ -7634,61 +7525,10 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGrenadeThrowAtGroup
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGrenadeThrowAtGroup
 
 // @f4 0x14088e290  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin {
-
-extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_begin
+template BSTArrayIterator<BSTTuple<NiPointer<Actor>,NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::begin();
 
 // @f4 0x14088e2b0  bscore/BSTArray.inl:308
-namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end {
-// src: reasoned name. A 0x18-byte item.
-struct ScrapItem18 {
-    char bytes[0x18];
-};
-
-// src: reasoned name. The iterator handed back (one item pointer).
-struct ScrapItem18Iterator {
-    ScrapItem18* item;
-};
-
-// src: reasoned name (the class exists only to make the target a member). A scrap-heap array of 0x18-byte
-// items (block at +8, count at +0x18).
-class BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator {
-public:
-    ScrapItem18Iterator BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end();
-
-    void* pScrapHeap;          // 00
-    ScrapItem18* pBuffer;   // 08
-    uint32_t uiAllocSize;   // 10
-    uint32_t pad14;      // 14
-    uint32_t iSize;       // 18
-};
-
-// src: reasoned name (BSTArray<T>::end, one instance of the template). The iterator past the last item, or a
-// null one when the array is empty.
-ScrapItem18Iterator BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator::BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end()
-{
-    ScrapItem18Iterator result;
-    result.item = iSize == 0 ? 0 : pBuffer + iSize;
-    return result;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_end
+template BSTArrayIterator<BSTTuple<NiPointer<Actor>,NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::end();
 
 // @f4 0x142a715b0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade {

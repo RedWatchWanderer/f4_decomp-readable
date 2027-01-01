@@ -1,4 +1,5 @@
 // Functions of bsmain/BSParticleSystemManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -31,6 +32,7 @@
 #include "enums/BSVisit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cd5910  bsmain/BSModelDB.h:365
 struct PointerPair {
@@ -2056,13 +2058,6 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
 
 // @f4 0x141cd71a0  bsmain/BSParticleSystemManager.cpp:146
 namespace ns_CullChildMarkersFunctor_operator_call_BSParticleSystemManager {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct BSFixedString
-{
-    const char* pData;
-
-    const char* BSFixedString_QString() const;  // c_str
-};
 
 const char* BSstristr_BGSModelMaterialSwap(const char* text, const char* pattern);
 
@@ -2133,7 +2128,7 @@ struct MarkerVisitor
 uint32_t MarkerVisitor::CullChildMarkersFunctor_operator_call_BSParticleSystemManager(NiAVObject* apObject)
 {
     if (apObject) {
-        const char* name = apObject->m_kName.BSFixedString_QString();
+        const char* name = apObject->m_kName.QString();
         if (name && *name &&
             (BSstristr_BGSModelMaterialSwap(name, "EditorMarker") || BSstristr_BGSModelMaterialSwap(name, "LRTMarker") ||
              BSstristr_BGSModelMaterialSwap(name, "AnimInteractionMarker") || BSstristr_BGSModelMaterialSwap(name, "FurnitureMarker")))
@@ -2222,66 +2217,16 @@ void* BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor(void* apArg1, int a
 }   // namespace ns_BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor
 
 // @f4 0x141cd7380  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add { struct QueuedMPS; }   // BSParticleSystemManager::QueuedMPS
+template unsigned int BSTArray<ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add::QueuedMPS*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Add::QueuedMPS* const&);
 
 // @f4 0x141cd73f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSParticleSystemManager {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSParticleSystemManager_QueuedMPSPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSParticleSystemManager_QueuedMPS*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSParticleSystemManager
+namespace ns_BSTArray_AddUninitialized_BSParticleSystemManager { struct QueuedMPS; }   // BSParticleSystemManager::QueuedMPS
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141cd7430  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Clear {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSParticleSystemManager_QueuedMPSPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Clear { struct QueuedMPS; }   // BSParticleSystemManager::QueuedMPS
+template void BSTArray<ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_Clear::QueuedMPS*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cd7470  gamebryo/corelibs/nimain/NiParticles.h:39
 namespace ns_NiParticles_GetActiveVertexCount {
@@ -2438,20 +2383,8 @@ unsigned char NiParticleSystem_GetWorldSpace(void* self, void* a2)
 }
 
 // @f4 0x141cd7540  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSParticleSystemManager {
-struct BSParticleSystemManager_QueuedMPS;  // BSParticleSystemManager::QueuedMPS
-
-// BSTArray<BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>
-struct BSParticleSystemManager_QueuedMPSPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSParticleSystemManager_QueuedMPSPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSParticleSystemManager_QueuedMPS*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSParticleSystemManager
+namespace ns_BSTArray_MoveItems_BSParticleSystemManager { struct QueuedMPS; }   // BSParticleSystemManager::QueuedMPS
+template void BSTArray<ns_BSTArray_MoveItems_BSParticleSystemManager::QueuedMPS*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141cd75a0  bscore/BSTArray.inl:1146
 void BSTArray_RemoveFast_BSParticleSystemManager(void* storage, uint32_t first, uint32_t count)

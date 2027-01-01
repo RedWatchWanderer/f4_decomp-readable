@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAttackData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -141,12 +142,6 @@ public:
     NiRefObject() throw() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject() throw() {}
     unsigned refCount;
-};
-
-struct BSFixedString
-{
-    BSFixedString() throw();
-    void* pData;
 };
 
 struct Pair2 { Pair2() throw() : pWeaponEquipSlot(0), pRequiredEquipSlot(0) {} void* pWeaponEquipSlot; void* pRequiredEquipSlot; };

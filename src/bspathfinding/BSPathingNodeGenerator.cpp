@@ -653,7 +653,6 @@ namespace ns_BSTArray_Add_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation_
 struct Tag {};
 
 struct Object;
-struct NiPoint3;
 
 struct Object
 {
@@ -662,13 +661,6 @@ struct Object
     int m10;
     uint8_t pad14[0x4];
     unsigned char m18;
-};
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 struct StackObj20

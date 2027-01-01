@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -48,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -3211,21 +3213,11 @@ uint32_t BSTArray_EquippedItem::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(
 
 // @f4 0x140f014b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_AddUninitialized {
-struct EquippedItem;  // EquippedItem
-
-// BSTArray<EquippedItem, BSTArrayHeapAllocator>
-struct EquippedItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EquippedItem {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EquippedItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(EquippedItem) */);
-}
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_AddUninitialized::EquippedItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142aabd40  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat {

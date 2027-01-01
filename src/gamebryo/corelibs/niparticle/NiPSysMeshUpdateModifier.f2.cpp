@@ -6,6 +6,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiCamera.h"
 #include "types/NiParticleInfo.h"
+#include "NiPointer.h"
 
 // @f4 0x141c65940  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:41
 namespace ns_NiPSysMeshUpdateModifier_Update {
@@ -105,20 +106,11 @@ public:
     float m_fLocalScale;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiNode : public NiAVObject {
 public:
-    NiAVObject* GetAt(unsigned int uiIndex) const { return m_pkChildren[uiIndex].m_pObject; }
+    NiAVObject* GetAt(unsigned int uiIndex) const { return m_pkChildren[uiIndex]; }
 
     uint8_t unk70[0x128 - 0x70];
     NiPointer<NiAVObject>* m_pkChildren;

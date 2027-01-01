@@ -122,37 +122,12 @@ Owner_hclBufferUsageTracker_BufferTracker_dtor::~Owner_hclBufferUsageTracker_Buf
 
 // @f4 0x141fb1100  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize {
-struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 struct BufferTracker {char data[0x128];BufferTracker();void hclBufferUsageTracker_BufferTracker_dtor();~BufferTracker(){hclBufferUsageTracker_BufferTracker_dtor();}};
-struct hkArrayBase_hclBufferUsageTracker_BufferTracker;void hkArrayUtil_reserve(int*,Allocator*,hkArrayBase_hclBufferUsageTracker_BufferTracker*,int,int);
-struct hkArrayBase_hclBufferUsageTracker_BufferTracker {BufferTracker* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator*,int);};
-void hkArrayBase_hclBufferUsageTracker_BufferTracker::hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize(Allocator* alloc,int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,alloc,this,next,296);}int removed=m_size-n;BufferTracker* end=m_data+n;while(--removed>=0)end[removed].~BufferTracker();int added=n-m_size;BufferTracker* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)BufferTracker;m_size=n;}
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize
+template void hkArrayBase<ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_setSize::BufferTracker>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141fb12e0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hclBufferUsageTracker {
-
-class hkMemoryAllocator;
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
-    template <typename T>
-    static void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            t[i].~T();
-    }
-
-    template <typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            ::new ((t + i)) T;
-    }
-};
-
 struct hclBufferUsageTracker
 {
     struct BufferTracker
@@ -162,46 +137,5 @@ struct hclBufferUsageTracker
         char data[0x128];
     };
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    T* m_data;              // 0x00
-    int m_size;             // 0x08
-    int m_capacityAndFlags; // 0x0c
-};
-
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void setSize(int size);
-};
-
-// src: PC_PDB_2019 0x141fb12e0
-template <>
-void hkArray<hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::setSize(int size)
-{
-    this->_reserve(hkContainerHeapAllocator_s_alloc, size);
-    hkArrayUtil::destruct(this->m_data + size, this->m_size - size);
-    hkArrayUtil::construct(this->m_data + this->m_size, size - this->m_size);
-    this->m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hclBufferUsageTracker
+template void hkArray<ns_hkArray_setSize_hclBufferUsageTracker::hclBufferUsageTracker::BufferTracker, hkContainerHeapAllocator>::setSize(int);

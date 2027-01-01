@@ -1468,69 +1468,6 @@ void* TESForm_GetFormEditorID()
 namespace ns_TESForm_GetFormEditorIDLength {
 extern bool TESForm_GetFormEditorIDLength_bcheckingLength;
 
-class TESForm {
-public:
-    virtual void UnusedSlot0();
-    virtual void UnusedSlot1();
-    virtual void UnusedSlot2();
-    virtual void UnusedSlot3();
-    virtual void UnusedSlot4();
-    virtual void UnusedSlot5();
-    virtual void UnusedSlot6();
-    virtual void UnusedSlot7();
-    virtual void UnusedSlot8();
-    virtual void UnusedSlot9();
-    virtual void UnusedSlot10();
-    virtual void UnusedSlot11();
-    virtual void UnusedSlot12();
-    virtual void UnusedSlot13();
-    virtual void UnusedSlot14();
-    virtual void UnusedSlot15();
-    virtual void UnusedSlot16();
-    virtual void UnusedSlot17();
-    virtual void UnusedSlot18();
-    virtual void UnusedSlot19();
-    virtual void UnusedSlot20();
-    virtual void UnusedSlot21();
-    virtual void UnusedSlot22();
-    virtual void UnusedSlot23();
-    virtual void UnusedSlot24();
-    virtual void UnusedSlot25();
-    virtual void UnusedSlot26();
-    virtual void UnusedSlot27();
-    virtual void UnusedSlot28();
-    virtual void UnusedSlot29();
-    virtual void UnusedSlot30();
-    virtual void UnusedSlot31();
-    virtual void UnusedSlot32();
-    virtual void UnusedSlot33();
-    virtual void UnusedSlot34();
-    virtual void UnusedSlot35();
-    virtual void UnusedSlot36();
-    virtual void UnusedSlot37();
-    virtual void UnusedSlot38();
-    virtual void UnusedSlot39();
-    virtual void UnusedSlot40();
-    virtual void UnusedSlot41();
-    virtual void UnusedSlot42();
-    virtual void UnusedSlot43();
-    virtual void UnusedSlot44();
-    virtual void UnusedSlot45();
-    virtual void UnusedSlot46();
-    virtual void UnusedSlot47();
-    virtual void UnusedSlot48();
-    virtual void UnusedSlot49();
-    virtual void UnusedSlot50();
-    virtual void UnusedSlot51();
-    virtual void UnusedSlot52();
-    virtual void UnusedSlot53();
-    virtual void UnusedSlot54();
-    virtual void UnusedSlot55();
-    virtual void UnusedSlot56();
-    virtual void UnusedSlot57();
-    virtual const char* GetFormEditorID() const;
-};
-
 size_t TESForm_GetFormEditorIDLength(const TESForm* form) {
     if (!TESForm_GetFormEditorIDLength_bcheckingLength) {
         TESForm_GetFormEditorIDLength_bcheckingLength = true;
@@ -1829,13 +1766,6 @@ int TESObject_GetRefCount()
 
 // @f4 0x14006aeb0  shared/formcomponents/TESForm.h:475
 namespace ns_TESForm_GetSavedFormType {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 unsigned int TESForm_GetSavedFormType(const TESForm* self) {
     return self->cFormType;

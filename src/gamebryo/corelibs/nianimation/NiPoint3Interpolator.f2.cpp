@@ -171,21 +171,6 @@ bool NiPoint3Interpolator::GetChannelPosed(uint16_t usChannel) const
 namespace ns_NiPoint3Interpolator_Collapse {
 
 
-// src: PC_PDB_2019 (class name)
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-    bool operator==(const NiPoint3& kPt) const { return x == kPt.x && y == kPt.y && z == kPt.z; }
-    bool operator!=(const NiPoint3& kPt) const { return !(*this == kPt); }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (class names)
 class NiAnimationKey {

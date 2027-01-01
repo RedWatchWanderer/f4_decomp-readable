@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptAnimCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -245,14 +246,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-// A pooled string.  src: PC_PDB_2019 (layout), f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript {
 class IVirtualMachine;

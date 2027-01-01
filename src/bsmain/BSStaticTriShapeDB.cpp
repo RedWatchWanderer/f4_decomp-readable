@@ -1,4 +1,11 @@
 // Functions of bsmain/BSStaticTriShapeDB in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstring>
@@ -44,6 +51,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTBTreePolicy_Value_DataList.h"
 #include "layout/BSTSmartPointer_Stream.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -3681,26 +3690,8 @@ BSQueuedResourceCollection_BSStaticTriShapeDB* ConstructBSQueuedResourceCollecti
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSStaticTriShapeDB
 
 // @f4 0x141c86270  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_PSGRegisteredEvent {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_PSGRegisteredEvent(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_PSGRegisteredEvent
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141c86290  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSStaticTriShapeDB_48 {
@@ -3780,47 +3771,8 @@ uint64_t BSTBTreePolicy_ctor_BSSHA1(layout::BSTBTreePolicy_Value_DataList* self)
 }   // namespace ns_BSTBTreePolicy_ctor_BSSHA1
 
 // @f4 0x141c86390  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent::BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_ctor
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::BSTEventSource();
 
 // @f4 0x141c86400  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_BSSHA1 {
@@ -4935,29 +4887,8 @@ Owner::~Owner()
 }   // namespace ns_BSQueuedResourceCollection_dtor_BSStaticTriShapeDB
 
 // @f4 0x141c87370  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_PSGRegisteredEvent {
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent;  // BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_PSGRegisteredEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray::BSTArray_dtor_PSGRegisteredEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_PSGRegisteredEvent
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141c873b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSStaticTriShapeDB_48 {
@@ -5025,55 +4956,8 @@ void BSTBTreePolicy_dtor_BSSHA1(BSTBTreePolicy* thisPtr)
 }   // namespace ns_BSTBTreePolicy_dtor_BSSHA1
 
 // @f4 0x141c874b0
-namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent {
-    void* vtable;
-    ArrayStorage pSinksA;
-    ArrayStorage pPendingRegistersA;
-    ArrayStorage pPendingUnregistersA;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor(BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent* object) {
-    {
-        ArrayStorage& array = object->pPendingUnregistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pPendingRegistersA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->pSinksA;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_dtor
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::~BSTEventSource();
 
 // @f4 0x141c87560  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_Builder {
@@ -6439,25 +6323,9 @@ void BSResource_REntryCache_AcquireWriteCtrl_BSStaticTriShapeDB(Ctrl* apCtrl, BS
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSStaticTriShapeDB
 
 // @f4 0x141c88a50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PSGRegisteredEvent {
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent;  // BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray::Add(BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent**>(data)[iindex]) BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PSGRegisteredEvent
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template unsigned int BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>* const&);
 
 // @f4 0x141c88ab0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_BSStaticTriShapeDB_48 {
@@ -6563,22 +6431,9 @@ uint32_t BSTObjectArena_Add_CpuBuffer(PointerBlockPool* pool, void* const* arEle
 }   // namespace ns_BSTObjectArena_Add_CpuBuffer
 
 // @f4 0x141c88c00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PSGRegisteredEvent {
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent;  // BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PSGRegisteredEvent
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template unsigned int BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141c88c40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSStaticTriShapeDB_48 {
@@ -6716,25 +6571,9 @@ void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_CancelLoads
 
 // @f4 0x141c891f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PSGRegisteredEvent {
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent;  // BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PSGRegisteredEvent
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141c89300  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_Builder {
@@ -8853,20 +8692,9 @@ void BSResource_EntryDBBSStaticTriShapeDB_DBTraitsSDMBase::KillSDM()
 }
 
 // @f4 0x141c8aeb0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BSStaticTriShapeDB {
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent;  // BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>
-
-// BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BSStaticTriShapeDB
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141c8af60  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_BSSHA1 {
@@ -9019,146 +8847,8 @@ void BSResource_REntryCache_NoOpFunctor_BSStaticTriShapeDB()
 }   // namespace ns_BSResource_REntryCache_NoOpFunctor_BSStaticTriShapeDB
 
 // @f4 0x141c8b160  bscore/bstevent.h:207
-namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent::BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_Notify
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template void BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::Notify(const BSStaticTriShapeDB::PSGRegisteredEvent&);
 
 // @f4 0x141c8b460  bsmain/BSStaticTriShapeDB.cpp:368
 namespace ns_BSStaticTriShapeDB_Index_OnClearRegistry {
@@ -9535,91 +9225,13 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSStaticTriShapeDB
 
 // @f4 0x141c8be60  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_RegisterSink(BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_RegisterSink
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template void BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::RegisterSink(BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*);
 
 // @f4 0x141c8c020  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSStaticTriShapeDB {
-void BSTArray_RemoveFast_BSStaticTriShapeDB(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSStaticTriShapeDB
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141c8c080  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_Builder {
@@ -11004,78 +10616,8 @@ bool BSBTreeFile_PGFSEDL_TryReplaceAt_BSStaticTriShapeDB(Object* apNode, Object*
 }   // namespace ns_BSBTreeFile_PGFSEDL_TryReplaceAt_BSStaticTriShapeDB
 
 // @f4 0x141c8d3a0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_RemoveFast_BSStaticTriShapeDB(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink(BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_RemoveFast_BSStaticTriShapeDB(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_BSStaticTriShapeDB_PSGRegisteredEvent_UnregisterSink
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template void BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::UnregisterSink(BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*);
 
 // @f4 0x141c8d5a0  bsresource/BSResourceEntryDB.h:1377
 // Reports that no special handling is requested.
@@ -11085,40 +10627,14 @@ int BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_UserFlush()
 }
 
 // @f4 0x141c8d5b0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_BSStaticTriShapeDB {
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTEventSink_BSStaticTriShapeDB_PSGRegisteredEvent__ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_BSStaticTriShapeDB(BSTArray_BSTEventSink_BSStaticTriShapeDB_PSGRegisteredEvent__ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_BSStaticTriShapeDB
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template BSTArrayIterator<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*> BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x141c8d5d0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_BSStaticTriShapeDB(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template<class T0> class BSTEventSink;
+namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
+template BSTArrayIterator<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*> BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x141c8d600  bsmain/BSStaticTriShapeDB.cpp:459
 namespace ns_BSStaticTriShapeDB_CsgStream_zscrapAllocate {

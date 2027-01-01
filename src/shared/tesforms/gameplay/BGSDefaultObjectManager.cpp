@@ -1,4 +1,11 @@
 // Functions of shared/tesforms/gameplay/BGSDefaultObjectManager in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -12,6 +19,8 @@
 #include "BSTSingletonImplicit.h"
 #include "types/ScrapHeap.h"
 #include "ENUM_FORM_ID.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x1404a8e20  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:36
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
@@ -327,6 +336,8 @@ void BGSDefaultObjectManager::BGSDefaultObjectManager_InitItemImpl()
 // @f4 0x1404a92a0  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:29
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_DefaultObjectsReadyEvent_QEventSource {
+// plain data here: this function runs the constructors or destructors itself
+struct BSSpinLock { uint32_t owningThread; volatile uint32_t lockCount; };
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -492,141 +503,20 @@ bool IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event(BSTEventSinkDefaultOb
 }   // namespace ns_IsInArray_BSTEventSink_DefaultObjectsReadyEvent_Event
 
 // @f4 0x1404a94d0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_DefaultObjectsReadyEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_DefaultObjectsReadyEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_DefaultObjectsReadyEvent
+namespace DefaultObjectsReadyEvent { struct Event; }
+template BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404a9510  bscore/bstevent.h:126
-namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_DefaultObjectsReadyEvent_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_DefaultObjectsReadyEvent_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_DefaultObjectsReadyEvent_Event::BSTEventSource_DefaultObjectsReadyEvent_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_ctor
+namespace DefaultObjectsReadyEvent { struct Event; }
+template BSTEventSource<DefaultObjectsReadyEvent::Event>::BSTEventSource();
 
 // @f4 0x1404a9590  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_DefaultObjectsReadyEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::BSTArray_dtor_DefaultObjectsReadyEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_DefaultObjectsReadyEvent
+namespace DefaultObjectsReadyEvent { struct Event; }
+template BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404a95f0
-namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_dtor {
-struct DefaultObjectsReadyEvent_EventSink;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct DefaultObjectsReadyEvent_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<DefaultObjectsReadyEvent::Event>
-struct BSTEventSource_DefaultObjectsReadyEvent_Event {
-    BSSpinLock mLock;
-    DefaultObjectsReadyEvent_EventSinkPtrArray pSinksA;
-    DefaultObjectsReadyEvent_EventSinkPtrArray pPendingRegistersA;
-    DefaultObjectsReadyEvent_EventSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_DefaultObjectsReadyEvent_Event_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource_DefaultObjectsReadyEvent_Event::BSTEventSource_DefaultObjectsReadyEvent_Event_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_dtor
+namespace DefaultObjectsReadyEvent { struct Event; }
+template BSTEventSource<DefaultObjectsReadyEvent::Event>::~BSTEventSource();
 
 // @f4 0x1404a96f0
 namespace ns_BGSDefaultObjectManager_scalar_deleting_dtor {
@@ -652,430 +542,47 @@ void* DeleteBGSDefaultObjectManager(void* object, uint32_t flags) {
 }   // namespace ns_BGSDefaultObjectManager_scalar_deleting_dtor
 
 // @f4 0x1404a9750  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_DefaultObjectsReadyEvent {
-struct Item;
-
-// A BSTArray of item pointers: the heap block, its capacity and the element count.
-struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a pointer to the array; returns its index, or UINT32_MAX when no slot could be added.
-uint32_t BSTArray_Add_DefaultObjectsReadyEvent(ItemArray* array, Item* const& aValue)
-{
-    uint32_t iindex = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity,
-                                             sizeof(Item*));
-    if (iindex != UINT32_MAX)
-    {
-        Item** slot = static_cast<Item**>(array->data) + iindex;
-        if (slot)
-        {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DefaultObjectsReadyEvent::Event>* const&);
 
 // @f4 0x1404a97b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template unsigned int BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404a97f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404a9820  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_DefaultObjectsReadyEvent()
-{
-}
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1404a9830  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1404a9860  bscore/bstevent.h:207
-namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_DefaultObjectsReadyEvent_Event;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DefaultObjectsReadyEvent_Event* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_DefaultObjectsReadyEvent_Event {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DefaultObjectsReadyEvent_Event::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_Notify
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTEventSource<DefaultObjectsReadyEvent::Event>::Notify(const DefaultObjectsReadyEvent::Event&);
 
 // @f4 0x1404a9b60  bscore/bstevent.h:131
-namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink {
-struct TrackedObject;
-
-struct TrackedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_DefaultObjectsReadyEvent_Event {
-    BSSpinLock mLock;
-    TrackedObjectArray pSinksA;
-    TrackedObjectArray pPendingRegistersA;
-    TrackedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(BSTEventSource_DefaultObjectsReadyEvent_Event* sets, TrackedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&sets->mLock, NULL);
-
-    if (sets->cNotifying > 0) {
-        TrackedObjectArray& secondary = sets->pPendingRegistersA;
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < secondary.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<TrackedObject**>(secondary.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&secondary.allocator);
-            uint32_t slot = secondary.base.AddUninitialized(functor, secondary.allocator.capacity, sizeof(TrackedObject*));
-            if (slot != 0xFFFFFFFF) {
-                TrackedObject** entry = &static_cast<TrackedObject**>(secondary.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        TrackedObjectArray& primary = sets->pSinksA;
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < primary.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<TrackedObject**>(primary.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&primary.allocator);
-            uint32_t slot = primary.base.AddUninitialized(functor, primary.allocator.capacity, sizeof(TrackedObject*));
-            if (slot != 0xFFFFFFFF) {
-                TrackedObject** entry = &static_cast<TrackedObject**>(primary.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    }
-    TrackedObjectArray& removal = sets->pPendingUnregistersA;
-    uint32_t removeIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < removal.base.size && removeIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<TrackedObject**>(removal.allocator.data)[j] == pSink) {
-            removeIndex = j;
-        }
-    }
-    if (removeIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = removal.base.size - removeIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        removal.base.MoveItems(removal.allocator.data, removeIndex, removal.base.size - count, count, sizeof(TrackedObject*));
-        --removal.base.size;
-    }
-
-    uint32_t lockCount = sets->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        sets->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&sets->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&sets->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTEventSource<DefaultObjectsReadyEvent::Event>::RegisterSink(BSTEventSink<DefaultObjectsReadyEvent::Event>*);
 
 // @f4 0x1404a9d10  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent {
-struct BSTEventSinkDefaultObjectsReadyEvent_Event;  // BSTEventSink<DefaultObjectsReadyEvent::Event>
-
-// BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_DefaultObjectsReadyEvent(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkDefaultObjectsReadyEvent_EventPtrArray::BSTArray_RemoveFast_DefaultObjectsReadyEvent(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkDefaultObjectsReadyEvent_Event*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_DefaultObjectsReadyEvent
+template<class T0> class BSTEventSink;
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1404a9d70  bscore/bstevent.h:166
-namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_DefaultObjectsReadyEvent_Event {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_DefaultObjectsReadyEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(BSTEventSource_DefaultObjectsReadyEvent_Event* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_DefaultObjectsReadyEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink
+namespace DefaultObjectsReadyEvent { struct Event; }
+template void BSTEventSource<DefaultObjectsReadyEvent::Event>::UnregisterSink(BSTEventSink<DefaultObjectsReadyEvent::Event>*);
 
 // @f4 0x142b6b8a0
 namespace ns_atexit_DefaultObjectsReadyEvent_anonymous_namespace_QEventSource_evtSource {

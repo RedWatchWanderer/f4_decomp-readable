@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
@@ -26,6 +28,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "types/BGSProcedureHoldPositionExecState.h"
 #include "layout/BSTScatterTableKernel_BSFixedString_IBSTCreator_IProcedureTreeExecState.h"
+#include "BSTArray.inl"
 
 // @f4 0x1406be6b0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -3346,43 +3349,19 @@ bool BGSProcedureTreeBranch_Validate(const BGSProcedureTreeBranch*)
 
 // @f4 0x1406c0210  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BGSProcedureTreeSimultaneousExecState_ChildInfo {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-void* BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM(BSTArray_BGSProcedureTreeSimultaneousExecState_ChildInfo* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM
+template BSTArrayIterator<ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM::ChildInfo> BSTArray<ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM::ChildInfo, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x1406c0230  bscore/BSTArray.inl:276
 namespace ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2 {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BGSProcedureTreeSimultaneousExecState_ChildInfo {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-void* BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2(BSTArray_BGSProcedureTreeSimultaneousExecState_ChildInfo* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
 }   // namespace ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2
+template BSTArrayConstIterator<ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2::ChildInfo> BSTArray<ns_BSTArray_begin_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM_2::ChildInfo, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1406c0250  bscore/BSTArray.inl:308
 extern "C" uint64_t* BSTArray_end_BGSProcedureTreeSimultaneousExecState_ChildInfo_BGSPackageProcedureSDM(SourceStruct* self, uint64_t* dest) {

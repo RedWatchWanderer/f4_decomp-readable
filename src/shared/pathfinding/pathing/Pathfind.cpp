@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -85,6 +86,8 @@
 #include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
 #include "layout/PathingRequestClosePoint.h"
 #include "layout/PathingRequestSafeStraightLine.h"
+#include "BSTArray.inl"
+#include "TESForm.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1342,12 +1345,6 @@ bool Pathing_BuildLowStraightLinePath(Pathing* unused, BSPathingLocation& aOrigi
 namespace ns_Pathing_FindTeleportDoorsForLocation {
 void* TESWorldSpace_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
 void* TESObjectCELL_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
-
-class TESForm {
-public:
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 class Handler {
 public:
@@ -3427,16 +3424,6 @@ void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t aiStartIndex
 // @f4 0x14076dc00  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink {
 
-// A point in 3D space: three floats, copied member by member (members and the copy
-// constructor inferred; same shape as the confirmed Library claim on the 3-float point).
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-	float x;
-	float y;
-	float z;
-};
 
 // A door and where it teleports to, 24 bytes.  src: PC_PDB_2019 0x14076dc00
 struct TeleportLink {
@@ -7213,122 +7200,27 @@ void* PathingCoverLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 
 // @f4 0x140774360  bscore/BSTArray.inl:602
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-};
-
-unsigned int BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (v1)
-	{
-	v1->u0 = amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind
+template unsigned int BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::Add(TESObjectCELL*&&);
 
 // @f4 0x1407743c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind {
-// src: modding community (Buffout 4 PDB)
-class BSNavmeshInfo;
-
-class ScrapHeap;
-
-// BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
-struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(BSNavmeshInfo*&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSNavmeshInfoPtrArrayScrap::Add(BSNavmeshInfo*&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSNavmeshInfo*));
-    new (&static_cast<BSNavmeshInfo**>(data)[iindex]) BSNavmeshInfo*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind
+template unsigned int BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Add(const BSNavmeshInfo*&&);
 
 // @f4 0x140774420  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::Add(const BSNavmeshInfo*&&);
 
 // @f4 0x140774480  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add {
-
-// BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
-struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const ParentSpaceNode& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t ParentSpaceNodeArray::Add(const ParentSpaceNode& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ParentSpaceNode));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<ParentSpaceNode*>(data)[iindex]) ParentSpaceNode(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add::ParentSpaceNode, BSTArrayHeapAllocator>::Add(const ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add::ParentSpaceNode&);
 
 // @f4 0x140774500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Add {
 // addr: 0x140774500
 // src: public symbol PC_PDB_2019 0x140774500
 // BSTArray<TeleportLink,BSTArrayHeapAllocator>::Add(aValue)
-
-struct NiPoint3
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-
-    NiPoint3(const NiPoint3& arOther)
-        : x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
-    { }
-};
 
 struct TeleportLink
 {
@@ -7468,24 +7360,7 @@ uint32_t BSTObjectArena_Add_Pathfind(BSTObjectArena* object, RefCounted** arElem
 }   // namespace ns_BSTObjectArena_Add_Pathfind
 
 // @f4 0x1407746a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized_Pathfind {
-// Element type of the array; only its pointer is ever stored.
-struct BSNavmeshInfo;
-
-// A BSTArray of BSNavmeshInfo pointers: the heap block followed by the element count.
-struct BSNavmeshInfoArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized(BSNavmeshInfoArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BSNavmeshInfo*));
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized_Pathfind
+template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407746e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PathingCell {
@@ -7507,39 +7382,19 @@ uint32_t BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCoun
 
 // @f4 0x140774720  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized {
-struct ParentSpaceNode;  // ParentSpaceNode
-
-// BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
-struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ParentSpaceNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(ParentSpaceNode) */);
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized::ParentSpaceNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140774760  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized {
-struct TeleportLink;  // TeleportLink
-
-// BSTArray<TeleportLink, BSTArrayHeapAllocator>
-struct TeleportLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TeleportLink {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TeleportLinkArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(TeleportLink) */);
-}
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized::TeleportLink, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407747a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -7600,30 +7455,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PathingCellInfo(ArrayAllocator*, uin
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo
 
 // @f4 0x140774890  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear
+template void BSTArray<float, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1407748c0  bscore/BSTArray.inl:1188
 // BSTArray_Clear_PathingCell: empties a heap array of keyed entries: when it has a buffer, releases each entry's counted object
@@ -7680,55 +7512,19 @@ void KeyedEntryArray::BSTArray_Clear_PathingCell(bool release)
 
 // @f4 0x140774940  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear::BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140774970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140774a30  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo {
@@ -7965,25 +7761,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash(void* unused, con
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash
 
 // @f4 0x140774f50  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_float_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<float, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140774f90  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_uint64 {
@@ -8007,188 +7785,44 @@ void Array::BSTArray_InitialReserve_uint64(uint32_t aiReserveSize)
 
 // @f4 0x140774fd0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve::BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140775010  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140775050  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x4) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<float, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407750b0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable, addressed directly
-// (the checker compares resolved addresses).
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct Base {
-    uint32_t iSize;          // +0x00
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-class Cls {
-public:
-    void* pScrapHeap;            // +0x00
-    void* pBuffer;            // +0x08
-    void* unk10;            // +0x10
-    Base f18;      // +0x18
-
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3);
-};
-
-struct FunctorF {
-    void* vtbl;
-    void* owner;
-};
-
-extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
-
-void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    FunctorF functor;
-    functor.owner = this;
-    f18.iSize = 0;
-    functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool bres = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (bres && aiInitialSize != 0) {
-        f18.iSize = aiInitialSize;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup::BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x140775110  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayFor20ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x20) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
+};
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407751b0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_float_BSScrapArrayAllocator_Insert {
-// addr: 0x1407751b0
-// src: PC_PDB_2019 0x1407751b0
-// src: public symbol name BSTArray<float, BSScrapArrayAllocator>::Insert
-
-class BSScrapArrayAllocator;
-
-// BSTArrayBase::InsertUninitialized
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-struct BSTArray_float_BSScrapArrayAllocator
-{
-    bool BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiIndex, const float& aValue);
-
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    BSTArrayBase base;
-};
-
-bool BSTArray_float_BSScrapArrayAllocator::BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiIndex, const float& aValue)
-{
-    bool bres = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(float));
-    if (bres)
-        new (&static_cast<float*>(pBuffer)[aiIndex]) float(aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Insert
+template bool BSTArray<float, BSScrapArrayAllocator>::Insert(unsigned int, const float&);
 
 // @f4 0x140775220  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert {
-// The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* scrapHeap;      // 0x00
-    void* items;          // 0x08
-    uint32_t capacity;    // 0x10
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapArrayAllocatorFunctor;
-
-// The engine's array whose storage comes from a scrap heap.  src: reasoned name
-class ScrapArray : public BSScrapArrayAllocator {
-public:
-    BSTArrayBase base;    // 0x18
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-bool BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, void* const& aValue)
-{
-    ScrapArrayAllocatorFunctor allocator(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
-                                  array->capacity, aiIndex, sizeof(void*));
-    if (bres)
-    {
-        void** slot = static_cast<void**>(array->items) + aiIndex;
-        if (slot)
-            *slot = aValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Insert(unsigned int, const BSNavmeshInfo* const&);
 
 // @f4 0x1407752a0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert {
@@ -8230,70 +7864,18 @@ int BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert(BSTArray_PathingC
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert
 
 // @f4 0x140775330  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_float_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 4);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<float, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140775370  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407753b0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 0x68);
-    return callResult1;
-}
+struct PathingCoverLocation {
+    uint64_t f[13];   // size 0x68
+};
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized::PathingCoverLocation, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407753f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PathingCell {
@@ -8602,61 +8184,27 @@ void** BSTObjectArena_Reserve_BSNavmesh(BlockPool* pool)
 
 // @f4 0x140775a70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize::ParentSpaceNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140775ab0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct TeleportLink {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize::TeleportLink, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140775af0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct PathingCoverLocation {
+    uint64_t f[13];   // size 0x68
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 104);
-}
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize::PathingCoverLocation, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140775b50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2 {

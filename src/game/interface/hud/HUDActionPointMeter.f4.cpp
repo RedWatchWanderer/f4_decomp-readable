@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDActionPointMeter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -10,6 +11,7 @@
 #include "shared/ShowingWideSubtitleEvent.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a033f0  game/interface/hud/HUDActionPointMeter.cpp:34
 #pragma push_macro("SF_INLINE")
@@ -248,13 +250,6 @@ public:
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
 
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString& operator=(const char* text);
-    const char* pData;
-};
 
 class ActorValueInfo;
 // The actor value forms.  src: PC_PDB_2019 (class name); layout src: reasoned

@@ -1,4 +1,5 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "types/VatsEffectControl.h"
 #include "types/BSCullingProcess.h"
 #include "types/BSShaderManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x1412b6330  game/interface/UI3DSceneManager.cpp:222
 namespace ns_UI3DSceneManager_CreateUICamera {
@@ -129,11 +131,6 @@ public:
   char nodeData[0x224 - 8];
   unsigned char cSceneGraphIndex;
   char lighting[0x330 - 0x225];
-};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
 };
 class NiUpdateData {
 public:

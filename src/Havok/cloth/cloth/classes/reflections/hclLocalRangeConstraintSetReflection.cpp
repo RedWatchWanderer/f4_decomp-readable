@@ -242,43 +242,12 @@ void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator&
 
 // @f4 0x141dfc280  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet {
-// The Havok container heap allocator; slot 4 frees a buffer.
-struct hkMemoryAllocator {
-    virtual void Slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t bytes);
-};
-// The allocator instance (hkContainerHeapAllocator::s_alloc).
-extern char hkContainerHeapAllocator_s_alloc[];
-
 // A 16-byte element.
 struct LocalConstraint {
     float v[4];
 };
-
-// hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct hkArray_hclLocalRangeConstraintSet_LocalConstraint {
-    LocalConstraint* m_data;  // 00
-    int32_t m_size;         // 08
-    int32_t m_capacityAndFlags;     // 0C
-
-    void hkArray_clearAndDeallocate_hclLocalRangeConstraintSet();
-};
-
-// hkArray::clearAndDeallocate.
-void hkArray_hclLocalRangeConstraintSet_LocalConstraint::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
-    }
-    m_data = NULL;
-    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0c900  Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection.cpp:137
 extern unsigned char hclLocalRangeConstraintSetEnums[];

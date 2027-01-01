@@ -1,4 +1,5 @@
 // Functions of bsshader/visibility/BSDynamicObjectQueryManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -18,6 +19,7 @@
 #include "types/BSLight.h"
 #include "types/BSShaderPropertyLightData.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14286e550  bsshader/visibility/BSDynamicObjectQueryManager.cpp:215
 // mov byte ptr [rip -> BSDynamicObjectQueryManager_Enabled], cl. // src: reasoned name
@@ -2125,116 +2127,43 @@ void BSDynamicObjectQueryManager_JobData_dtor(uint8_t* self)
 
 // @f4 0x142870180  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add {
-struct QueryData
-{
-    uint64_t p3d;
-    uint64_t unk08;
-    uint64_t pOwner;
-    uint64_t unk18;
-    uint64_t unk20;
+struct QueryData {
+    uint64_t f[5];   // size 0x28
 };
-
-struct ScrapEntryArray : BSScrapArrayAllocator, BSTArrayBase
-{
-    uint32_t BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& item);
-};
-
-uint32_t ScrapEntryArray::BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add(const QueryData& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = AddUninitialized(functor, currentCapacity, sizeof(QueryData));
-    new (static_cast<QueryData*>(data) + iindex) QueryData(amValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add::QueryData, BSScrapArrayAllocator>::Add(ns_BSTArray_BSDynamicObjectQueryManager_QueryData_BSScrapArrayAllocator_Add::QueryData&&);
 
 // @f4 0x142870210  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSDynamicObjectQueryManager {
-struct BSDynamicObjectQueryManager_QueryData;  // BSDynamicObjectQueryManager::QueryData
-class ScrapHeap;
-
-// BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>
-struct BSDynamicObjectQueryManager_QueryDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct QueryData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSDynamicObjectQueryManager_QueryDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSDynamicObjectQueryManager::QueryData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSDynamicObjectQueryManager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x142870250  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Clear {
-struct BSPreCulledObjects_ObjectRecord;  // BSPreCulledObjects::ObjectRecord
-
-// BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>
-struct BSPreCulledObjects_ObjectRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ObjectRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPreCulledObjects_ObjectRecordArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Clear::ObjectRecord, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142870280  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSDynamicObjectQueryManager {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct QueryData {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void SetCurrentCamera(bool enable);
-};
-
-void NiCamera::SetCurrentCamera(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BSDynamicObjectQueryManager
+template void BSTArray<ns_BSTArray_Clear_BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1428702b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Clear {
-struct Umbra_Vector3;  // Umbra::Vector3
-
-// BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>
-struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void Umbra_Vector3Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_Clear::Vector3, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1428702e0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_AddFadeNodeToLightTask {
@@ -2514,27 +2443,30 @@ void PopFrontPage(BSTObjectArena* q, bool abFreeMemory)
 
 // @f4 0x142870660  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSPreCulledObjects {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSPreCulledObjects()
-{
-}
+struct ObjectRecord {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_DestructItems_BSPreCulledObjects
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142870670  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSDynamicObjectQueryManager {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSDynamicObjectQueryManager()
-{
-}
+struct QueryData {
+    uint64_t f[5];   // size 0x28
+};
 }   // namespace ns_BSTArray_DestructItems_BSDynamicObjectQueryManager
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_DestructItems_BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142870680  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems {
-// Does nothing (an empty override or callback).
-void BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems()
-{
-}
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
+};
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems
+// Does nothing (an empty override or callback).
+template void BSTArray<ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_DestructItems::Vector3, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142870690  bsshader/visibility/BSDynamicObjectQueryManager.cpp:46
 namespace ns_BSDynamicObjectQueryManager_AddFadeNodeToLightTask_Execute {
@@ -3049,65 +2981,27 @@ void JobData::Reset()
 
 // @f4 0x142870da0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSPreCulledObjects {
-struct BSPreCulledObjects_ObjectRecord;  // BSPreCulledObjects::ObjectRecord
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>
-struct BSPreCulledObjects_ObjectRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct ObjectRecord {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSPreCulledObjects_ObjectRecordArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSPreCulledObjects::ObjectRecord) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BSPreCulledObjects
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSPreCulledObjects::ObjectRecord, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142870de0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager {
-struct BSDynamicObjectQueryManager_QueryData;  // BSDynamicObjectQueryManager::QueryData
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>
-struct BSDynamicObjectQueryManager_QueryDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct QueryData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSDynamicObjectQueryManager_QueryDataArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 40  /* sizeof(BSDynamicObjectQueryManager::QueryData) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager
+template bool BSTArray<ns_BSTArray_SetAllocSize_BSDynamicObjectQueryManager::QueryData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142870e20  bscore/BSTArray.inl:451
 namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_SetAllocSize {
-struct Umbra_Vector3;  // Umbra::Vector3
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<Umbra::Vector3, BSTArrayHeapAllocator>
-struct Umbra_Vector3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct Vector3 {
+    uint32_t f[3];   // size 0xc
 };
-
-// Grows or shrinks the block to room for newSize items.
-void Umbra_Vector3Array::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 12  /* sizeof(Umbra::Vector3) */);
-}
 }   // namespace ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_Umbra_Vector3_BSTArrayHeapAllocator_SetAllocSize::Vector3, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142b4d250  bsshader/visibility/BSDynamicObjectQueryManager.cpp:204
 namespace ns_init_BSDynamicObjectQueryManager_Data {

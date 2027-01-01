@@ -1,29 +1,18 @@
 // Functions of game/ai/FaceEmotionalIdles in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
 #include "types/MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409c25f0  game/ai/FaceEmotionalIdles.cpp:567
 namespace ns_SetupStateMachineData {
 void* operator new[](size_t);
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    unsigned int QLength() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // Field names describe their uses in the file format.
 struct EmotionalStateData

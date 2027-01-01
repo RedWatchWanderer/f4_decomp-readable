@@ -288,26 +288,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkErrStream_scalar_deleting_dtor
 
 // @f4 0x1416de3c0  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkStreamWriter_setAndDontIncrementRefCount {
-
-struct Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x1416de3c0
-template <>
-void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkStreamWriter_setAndDontIncrementRefCount
+template void hkRefPtr<hkStreamWriter>::setAndDontIncrementRefCount(hkStreamWriter*);
 
 // @f4 0x142ae0c40  Havok/common/base/system/error/hkError.cpp:11
 extern "C" {

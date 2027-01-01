@@ -1,4 +1,6 @@
 // Functions of game/ai/camera/VATSCameraStates in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -8,6 +10,7 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "Actor.h"
+#include "NiPoint3.h"
 
 // @f4 0x14083ef60  game/ai/camera/VATSCameraStates.cpp:294
 namespace ns_VATSCamera_LookAtCameraState_ctor {
@@ -33,11 +36,6 @@ public:
     }
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct __declspec(align(16)) NiPoint4 { float x, y, z, w; };
 struct __declspec(align(16)) NiMatrix3 {
@@ -158,11 +156,6 @@ public:
     }
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct __declspec(align(16)) NiPoint4 { float x, y, z, w; };
 struct __declspec(align(16)) NiMatrix3 {

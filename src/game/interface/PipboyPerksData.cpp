@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyPerksData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -23,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTBTreePolicy_BGSPerk.h"
+#include "BSTArray.inl"
 
 // @f4 0x140c332f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyPerksData_lambda_3917b636_operator_call {
@@ -1263,45 +1265,12 @@ void* ScalarDeletingDestructor(PipboyPerksData* object, unsigned int flags)
 }   // namespace ns_PipboyPerksData_scalar_deleting_dtor
 
 // @f4 0x140c34a30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_Add_PipboyPerksData
+class BGSPerk;
+template unsigned int BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::Add(const BGSPerk* const&);
 
 // @f4 0x140c34aa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized_PipboyPerksData {
-struct BGSPerk;  // BGSPerk
-
-// BSTArray<BGSPerk*, BSTArrayHeapAllocator>
-struct BGSPerkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSPerkPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSPerk*));
-}
-}   // namespace ns_BSTArray_BGSPerk_BSTArrayHeapAllocator_AddUninitialized_PipboyPerksData
+class BGSPerk;
+template unsigned int BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140c34ae0  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSPerk {

@@ -16,6 +16,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1403e43c0 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
@@ -185,15 +186,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy<Key
 {
 };
 
-// src: PDB 1.10.155 (smart pointer over a reference-counted object; the queued node's first member, at offset 0)
-template <class TObject>
-class NiPointer
-{
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    TObject* m_pObject; // 0x00
-};
 
 // src: PDB 1.10.155 (class: the non-reentrant spin lock, its member at offset 0)
 class BSNonReentrantSpinLock

@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <type_traits>
@@ -10,6 +11,7 @@
 #include "types/NiParticleSystem.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c6b550  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:364
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -277,15 +279,6 @@ NiObject* NiPSysBoundUpdateModifier::CreateObject()
 
 // @f4 0x141c6b870  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:32
 namespace ns_NiPSysBoundUpdateModifier_ctor_char {
-// src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-	BSFixedString(const char* string) throw();
-	~BSFixedString() throw();
-
-	const char* data;
-};
 
 // Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
 class NiPSysModifier_ctor_BSFixedString_

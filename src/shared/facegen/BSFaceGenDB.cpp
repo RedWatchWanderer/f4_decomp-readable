@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -49,6 +50,7 @@
 #include "types/BSSafeSleep.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -7626,23 +7628,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_CancelLoads
 
 // @f4 0x140672510  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_short_BSTArrayHeapAllocator_Clear {
-// BSTArray<short, BSTArrayHeapAllocator>
-struct ShortArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ShortArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_Clear
+template void BSTArray<short, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140672540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear {
@@ -8527,10 +8513,6 @@ uint32_t BSResource_EntryDBBase_DemandEntry_CoordData(void* context, const char*
 
 // @f4 0x140673570  bsresource/BSResourceEntryDB.h:723
 namespace ns_BSResource_EntryDBBase_DemandEntry_TRI {
-// Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {

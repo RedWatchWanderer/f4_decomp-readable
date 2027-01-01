@@ -1,4 +1,8 @@
 // Functions of bsmenu/DebugText in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -15,6 +19,7 @@
 #include "shared/ListNode.h"
 #include "types/DebugText.h"
 #include "types/NiTimeController.h"
+#include "BSTArray.inl"
 
 // @f4 0x14211a970  bsmenu/DebugText.cpp:89
 namespace ns_DebugText_Instance {
@@ -922,29 +927,8 @@ PropertyRecordStorage* CopyPropertyRecordStorage(
 }
 
 // @f4 0x14211c500  bscore/BSTArray.inl:155
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor {
-struct DebugText_sPrintData;  // DebugText::sPrintData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<DebugText::sPrintData*, BSTArrayHeapAllocator>
-struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void DebugText_sPrintDataPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor { struct sPrintData; }   // DebugText::sPrintData
+template BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor::sPrintData*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14211c720
 namespace ns_DebugText_scalar_deleting_dtor {
@@ -1024,66 +1008,16 @@ void* ScalarDeletingDestructor(IDebugText* object, unsigned int flags)
 }   // namespace ns_IDebugText_scalar_deleting_dtor
 
 // @f4 0x14211c830  bscore/BSTArray.inl:584
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add { struct sPrintData; }   // DebugText::sPrintData
+template unsigned int BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add::sPrintData*, BSTArrayHeapAllocator>::Add(ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Add::sPrintData* const&);
 
 // @f4 0x14211c890  bscore/BSTArray.inl:731
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized {
-struct DebugText_sPrintData;  // DebugText::sPrintData
-
-// BSTArray<DebugText::sPrintData*, BSTArrayHeapAllocator>
-struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t DebugText_sPrintDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(DebugText_sPrintData*));
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized { struct sPrintData; }   // DebugText::sPrintData
+template unsigned int BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_AddUninitialized::sPrintData*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14211c8d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear {
-struct DebugText_sPrintData;  // DebugText::sPrintData
-
-// BSTArray<DebugText::sPrintData*, BSTArrayHeapAllocator>
-struct DebugText_sPrintDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void DebugText_sPrintDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear { struct sPrintData; }   // DebugText::sPrintData
+template void BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear::sPrintData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14211c900  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 class MemoryManager;

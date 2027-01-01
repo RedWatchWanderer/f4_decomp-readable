@@ -195,12 +195,6 @@ void DebrisInstanceGroup::Add(DebrisInstanceNode* instance) {
 // @f4 0x142835420  bsshader/DebrisInstanceGroup.cpp:125
 namespace ns_NVFlex_DebrisInstanceGroup_Remove {
 // src: PC_PDB_2019 0x142835420
-template <class T> class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase
 {
@@ -210,7 +204,7 @@ public:
         unsigned int uiIndex = (unsigned int)-1;
         for (unsigned int i = 0; i < size && uiIndex == (unsigned int)-1; ++i)
         {
-            if (((T*)this->data)[i].get() == arItem)
+            if (((T*)this->data)[i] == arItem)
                 uiIndex = i;
         }
         return uiIndex;

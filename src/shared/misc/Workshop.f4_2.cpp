@@ -1,4 +1,5 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -13,6 +14,7 @@
 #include "shared/hknpCollisionQueryContext.h"
 #include "shared/BSTArrayIteratorBase.h"
 #include "types/bhkNPCollisionObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140216f00  shared/misc/Workshop.cpp:11287
 namespace ns_Workshop_lambda_e30d1162_operator_call {
@@ -1188,12 +1190,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString() throw();
-};
-
 extern unsigned BSUntypedPointerHandle_21_5_hNull;   // the invalid handle value
 extern float Workshop_fWorkshopItemConnectPointQueryRadius_uValue_str;   // default snap point query radius (48)
 
@@ -1359,11 +1355,6 @@ namespace ns_BSTArray_DestructItems_BSConnectPoint {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 struct BSIntrusiveRefCounted { long refCount; };
 
 namespace BSConnectPoint {

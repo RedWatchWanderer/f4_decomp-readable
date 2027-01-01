@@ -281,84 +281,15 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 }   // namespace ns_hkRefPtr_hkxVertexBuffer_operator_assign
 
 // @f4 0x141a9b160  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_pushBack {
-
-
-
-template <typename T>
-class hkRefPtr
-{
-public:
-	T* m_pntr;
-
-	hkRefPtr& operator=(const hkRefPtr& rhs)
-	{
-		if (rhs.m_pntr)
-			rhs.m_pntr->addReference();
-		m_pntr = rhs.m_pntr;
-		return *this;
-	}
-};
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _pushBack(hkMemoryAllocator& alloc, const T& t);
-};
-
-template <typename T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T* p = &m_data[m_size];
-	if (p)
-		*p = t;
-	++m_size;
-}
-
-template class hkArrayBase<hkRefPtr<hkxIndexBuffer>>;
-}   // namespace ns_hkArrayBase_hkRefPtr_hkxIndexBuffer_pushBack
+template void hkArrayBase<hkRefPtr<hkxIndexBuffer> >::_pushBack(hkMemoryAllocator&, const hkRefPtr<hkxIndexBuffer>&);
 
 // @f4 0x141a9b1f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct hkMeshBoneIndexMapping {
     uint8_t unk00[16];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a9b1f0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkMeshBoneIndexMapping_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkMeshBoneIndexMapping_reserve::hkMeshBoneIndexMapping>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a9b240  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMeshBoneIndexMapping_setSize {
@@ -520,68 +451,7 @@ hkxVertexDescription::ElementDecl* hkxVertexDescription::getElementDecl(unsigned
 }
 
 // @f4 0x141a9b460  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_pushBack {
-
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
-
-class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-template <typename T>
-class hkRefPtr
-{
-public:
-	T* m_pntr;
-
-	hkRefPtr& operator=(const hkRefPtr& rhs)
-	{
-		if (rhs.m_pntr != 0)
-			rhs.m_pntr->addReference();
-		m_pntr = rhs.m_pntr;
-		return *this;
-	}
-};
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void pushBack(const T& t);
-};
-
-// src: PC_PDB_2019 0x141a9b460
-template <typename T, typename A>
-void hkArray<T, A>::pushBack(const T& e)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-	T* p = &m_data[m_size];
-	if (p)
-		*p = e;
-	++m_size;
-}
-
-template class hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>;
-}   // namespace ns_hkArray_hkRefPtr_hkxIndexBuffer_hkContainerHeapAllocator_pushBack
+template void hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::pushBack(const hkRefPtr<hkxIndexBuffer>&);
 
 // @f4 0x141a9b4f0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkMeshBoneIndexMapping_hkContainerHeapAllocator_setSize {

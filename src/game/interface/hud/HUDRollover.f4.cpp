@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDRollover in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -15,6 +16,7 @@
 #include "types/BSFixedStringCS.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDRolloverStateEvent.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ab1500  game/interface/hud/HUDRollover.cpp:33
 namespace ns_HUDRollover_ctor {
@@ -286,13 +288,6 @@ HUDRollover::HUDRollover(const Scaleform::GFx::Value& arFlashObject, const char*
 
 // @f4 0x140ab1820  game/interface/hud/HUDRollover.cpp:145
 namespace ns_HUDRollover_UpdateDisplayObject {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 class ShowRolloverParameters {
 public:
@@ -711,19 +706,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 
 // The value of HUDRolloverStateEvent: three strings and 16 bytes of plain data.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (three BSFixedString destroyed, 40 bytes before the flag)

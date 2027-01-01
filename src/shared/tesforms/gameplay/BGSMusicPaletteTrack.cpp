@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSMusicPaletteTrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <new>
@@ -18,6 +22,7 @@
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404b68f0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:101
 namespace ns_BGSMusicPaletteTrack_GetTrackTypeS {
@@ -888,43 +893,10 @@ MusicPaletteFactory* AutoRegisterFactory_ctor_BGSMusicPaletteTrack(MusicPaletteF
 }   // namespace ns_AutoRegisterFactory_ctor_BGSMusicPaletteTrack
 
 // @f4 0x1404b7720  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ctor
+template BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404b7920  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor {
-struct BSIMusicTrack;  // BSIMusicTrack
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>
-struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_dtor
+template BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404b79d0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSIMusicTrack {
@@ -1338,64 +1310,13 @@ void* BGSMusicPaletteTrack_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMusicPaletteTrack_scalar_deleting_dtor
 
 // @f4 0x1404b7e70  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::Add(BSIMusicTrack*&&);
 
 // @f4 0x1404b7ed0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_AddUninitialized {
-struct BSIMusicTrack;  // BSIMusicTrack
-
-// BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>
-struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSIMusicTrackPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSIMusicTrack*));
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404b7f20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Clear {
-struct BSIMusicTrack;  // BSIMusicTrack
-
-// BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>
-struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSIMusicTrackPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404b7f70  bssystem/bstcreatefactory.h:110
 class MemoryManager;
@@ -1456,9 +1377,7 @@ void BSTScatterTableKernel_DestructEntry_BSIMusicTrack(void* apEntry)
 
 // @f4 0x1404b8000  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1404b8010  bsmusic/BSIMusicTrack.h:82
 // Does nothing (an empty override or callback).
@@ -1689,20 +1608,7 @@ bool BSIMusicTrack_IsPlaying_Object::BSIMusicTrack_IsPlaying()
 }
 
 // @f4 0x1404b81f0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems {
-struct BSIMusicTrack;  // BSIMusicTrack
-
-// BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>
-struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSIMusicTrackPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSIMusicTrack*));
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1404b8220  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -1906,23 +1812,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(void* self)
 }   // namespace ns_BSTScatterTableBase_Rehash_BSIMusicTrack
 
 // @f4 0x1404b8450  bscore/BSTArray.inl:1040
-void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1404b84b0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveAt {
@@ -2009,23 +1899,7 @@ BSTArrayIterator_BSIMusicTrack_ptr PointerArray::BSTArray_BSIMusicTrack_BSTArray
 }   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x1404b85e0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint {
-struct BSIMusicTrack;  // BSIMusicTrack
-
-// BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>
-struct BSIMusicTrackPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSIMusicTrackPtrArray::BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSIMusicTrack*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_RemoveFast_uint
+template void BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1404b8650  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack_2 {

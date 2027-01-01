@@ -754,106 +754,31 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a8ea70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a8ea70)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-struct Elem {
+struct ObjectPair {
     uint64_t f[2];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate::ObjectPair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a8ead0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne {
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+struct ObjectPair {
+    uint64_t f[2];   // size 0x10
 };
-
-hkVector4f& hkArrayBase_hkInspectProcess_ObjectPair_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne
+template ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne::ObjectPair& hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne::ObjectPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a8eb50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkInspectProcess {
-// src: PC_PDB_2019 0x140060630 (twin 0x141a8eb50)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct ObjectPair {
     uint64_t f[2];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkInspectProcess
+template void hkArray<ns_hkArray_clearAndDeallocate_hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a8ebb0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne {
 class hkClass;
-
 class hkInspectProcess
 {
 public:
@@ -863,43 +788,8 @@ public:
         const hkClass* klass;
     };
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x141a8ebb0
-template <>
-hkInspectProcess::ObjectPair& hkArray<hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkInspectProcess::ObjectPair));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne::hkInspectProcess::ObjectPair& hkArray<ns_hkArray_hkInspectProcess_ObjectPair_hkContainerHeapAllocator_expandOne::hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141a8ec30  Havok/common/visualize/process/hkInspectProcess.h:37
 extern "C" int hkInspectProcess_m_tag;
@@ -917,19 +807,11 @@ int hkInspectProcess::getProcessTag()
 
 // @f4 0x141a8ec40  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize {
-// src: PC_PDB_2019 0x141a8ec40  int hkArrayBase<hkInspectProcess::ObjectPair>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
+struct ObjectPair {
+    uint64_t f[2];   // size 0x10
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize
+template int hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize::ObjectPair>::getSize() const;
 
 // @f4 0x141a8ec50  Havok/common/visualize/hkVisualDebugger.h:163
 struct Obj

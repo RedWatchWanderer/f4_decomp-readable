@@ -215,46 +215,12 @@ void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(All
 
 // @f4 0x141e024a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet {
-// hkArray_clearAndDeallocate_hclStandardLinkConstraintSet: empties a Havok-style array of 12-byte elements and frees the storage it owns to
-// the global allocator, leaving it empty and marked as not owning storage.
-
-class hkMemoryAllocator
-{
-public:
-    virtual void Unk_00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* a_block, int a_bytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
 struct Link
 {
     unsigned char pad00[0xc];
 };
-
-struct hkArray_hclStandardLinkConstraintSet_Link
-{
-    void hkArray_clearAndDeallocate_hclStandardLinkConstraintSet();
-
-    Link* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArray_hclStandardLinkConstraintSet_Link::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Link));
-    }
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0ebb0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetReflection.cpp:108
 extern unsigned char hclStandardLinkConstraintSetClass_Members[];

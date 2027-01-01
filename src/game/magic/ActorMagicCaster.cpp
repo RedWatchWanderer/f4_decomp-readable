@@ -600,13 +600,6 @@ namespace ns_ActorMagicCaster_FinishCastImpl {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-// src: RTTI (Actor)
-class Actor
-{
-public:
-    void Actor_SetWantCasting(uint32_t source, bool casting);   // sets whether the actor casts from a source
-    void SetDualCasting(bool dualCasting);                 // sets whether the actor dual casts
-};
 
 
 // src: RTTI (ActorMagicCaster; SimpleAnimationGraphManagerHolder at +0x48, BSTEventSink at +0x60)
@@ -627,7 +620,7 @@ void ActorMagicCaster::FinishCastImpl()
 {
     if (pCasterActor)
     {
-        pCasterActor->Actor_SetWantCasting(eCastingSource, false);
+        pCasterActor->SetWantCasting(eCastingSource, false);
         pCasterActor->SetDualCasting(false);
     }
     uiFlags &= ~3u;
@@ -2639,11 +2632,6 @@ void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
 // @f4 0x140c54420  game/magic/ActorMagicCaster.cpp:1651
 namespace ns_ActorMagicCaster_PrepareSound {
 class MagicItem;
-struct Actor
-{
-    char pad[0x3e8];
-    void* pSelectedSpell[4];
-};
 
 struct ActorMagicCaster
 {
