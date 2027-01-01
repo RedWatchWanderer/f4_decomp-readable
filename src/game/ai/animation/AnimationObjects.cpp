@@ -284,45 +284,41 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
 {
     uint64_t v0;
     uint64_t v1;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t3;
-    uint64_t t4;
     int32_t interlockedDecrement2;
     *(uint32_t*)(self + 0x1c) = *(uint32_t*)(a1 + 0x1c);
     *(uint64_t*)(self + 0x20) = *(uint64_t*)(a1 + 0x20);
-    t0 = *(uint64_t*)(self + 0x28);
-    t1 = *(uint64_t*)(a1 + 0x28);
-    if ((t0 != t1)) {
-        if ((t1 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+    uint64_t t0 = *(uint64_t*)(self + 0x28);
+    uint64_t t1 = *(uint64_t*)(a1 + 0x28);
+    if (t0 != t1) {
+        if (t1 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x28) = v0;
-        if ((t0 != (uint64_t)0)) {
+        if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    t3 = *(uint64_t*)(self + 0x30);
-    t4 = *(uint64_t*)(a1 + 0x30);
-    if ((t3 != t4)) {
-        if ((t4 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x30));
+    uint64_t t3 = *(uint64_t*)(self + 0x30);
+    uint64_t t4 = *(uint64_t*)(a1 + 0x30);
+    if (t3 != t4) {
+        if (t4 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x30));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x30) = v1;
-        if ((t3 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x30));
-            if ((interlockedDecrement2 == 0)) {
+        if (t3 != (uint64_t)0) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t3 + 0x30));
+            if (interlockedDecrement2 == 0) {
                 delete (QueuedAnimationObject *)t3;
             }
         }
     }
-    *(uint8_t*)(self + 0x40) = (uint8_t)*(uint8_t*)(a1 + 0x40);
+    *(self + 0x40) = *(a1 + 0x40);
     return self;
 }
 
@@ -400,7 +396,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -2250,7 +2246,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ani
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects
 
 // @f4 0x142be7e00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects()
 {
@@ -2258,7 +2254,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationOb
 
 // @f4 0x142be7e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects()
 {
@@ -2267,7 +2263,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObj
 
 // @f4 0x142be7e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects()
 {

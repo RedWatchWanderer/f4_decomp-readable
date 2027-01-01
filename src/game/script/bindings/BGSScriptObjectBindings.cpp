@@ -88,28 +88,37 @@ unsigned char BSScript_Variable_Cleanup(__int64);
 
 static inline void Help_1(__int64& v1069, __int64& v1060, __int64& v1023, __int64& v1005)
 {
-    v1069 = (__int64)((__int64)std_Func_impl_vftable_lambda_0b964dbe);
-    *(__int64*)((char*)(v1060)) = (__int64)(v1069);
-    *(__int64*)((char*)(v1060) + 8) = (__int64)(v1023);
-    *(__int64*)((char*)(v1060) + 16) = (__int64)(v1005);
+    v1069 = (__int64)std_Func_impl_vftable_lambda_0b964dbe;
+    *(__int64*)((char*)(v1060)) = v1069;
+    *(__int64*)((char*)(v1060) + 8) = v1023;
+    *(__int64*)((char*)(v1060) + 16) = v1005;
 }
 
 unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int auiStackID, __int64 apSelf, __int64 arg1, __int64 arg2)
 {
+    __int64 v1009;
     struct { __int64 q[4]; } lframe;
     __int64 v1005;
     unsigned int v1006;
     __int64 v1007;
+    __int64 v1008;
 
     __declspec(align(16)) int functionName;
     __int64 v1023;
+    __int64 v1024;
+    __int64 v1025;
+    __int64 v1039;
     __int64 threadScrapHeap;
+    unsigned int v1053;
     unsigned int v1054;
+    __int64 v1055;
     __int64 allocate;
     __int64 v1069;
+    __int64 v1070;
     __int64 v1084;
     __int64 v1085;
     __int64 v1086;
+    __int64 v1087;
     __int64 v1101;
     __int64 v1102;
     unsigned int decRef;
@@ -127,61 +136,70 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int a
     __int64 v1192;
     unsigned char cleanup;
     unsigned char v1209;
-    v1005 = (__int64)((__int64)(apVM));
-    v1006 = (unsigned int)((unsigned int)(auiStackID));
-    v1007 = (__int64)((__int64)&functionName);
-    functionName = (int)((int)0);
-    BSFixedString_ctor_2((__int64)(v1007), (__int64)(arg1));
-    v1023 = (__int64)((__int64)(arg2));
-    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-        MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer), (__int64)(MemoryManager_Instance_uiinitFence));
+    v1005 = apVM;
+    v1006 = (unsigned int)(auiStackID);
+    v1007 = (__int64)&functionName;
+    v1008 = arg1;
+    v1009 = apSelf;
+    functionName = 0;
+    BSFixedString_ctor_2(v1007, v1008);
+    v1023 = arg2;
+    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+        v1024 = (__int64)MemoryManager_Instance_uiinitFence;
+        v1025 = (__int64)MemoryManager_Instance_cbuffer;
+        MemoryManager_UpdateInitState(v1025, v1024);
     }
-    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(MemoryManager_Instance_cbuffer));
-    v1054 = (unsigned int)((unsigned int)((int)32) + (unsigned int)(-24));
-    allocate = (__int64)ScrapHeap_Allocate((__int64)(threadScrapHeap), (int)((int)(32)), (int)((int)(v1054)));
+    v1039 = (__int64)MemoryManager_Instance_cbuffer;
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(v1039);
+    v1053 = (unsigned int)(32);
+    v1054 = v1053 + (unsigned int)(-24);
+    v1055 = threadScrapHeap;
+    allocate = ScrapHeap_Allocate(v1055, (int)(v1053), (int)(v1054));
     if (allocate != (__int64)0) {
         Help_1(v1069, allocate, v1023, v1005);
     }
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(allocate);
-    arg2 = (__int64)(apSelf);
-    if ((__int64)((__int64)(apSelf)) != (__int64)0) {
-        BSScript_Object_IncRef((__int64)(apSelf));
+    *(__int64*)((char*)((__int64)&lframe) + 24) = allocate;
+    arg2 = v1009;
+    if (v1009 != (__int64)0) {
+        v1070 = v1009;
+        BSScript_Object_IncRef(v1070);
     }
-    v1084 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GameVM));
-    v1085 = (__int64)((__int64)&lframe);
-    v1086 = (__int64)((__int64)&functionName);
-    GameVM_CallMemberFunctionLatent((__int64)(v1084), (__int64)(&arg2), (__int64)(v1086), (__int64)(v1085), (int)((int)(v1006)));
-    v1101 = (__int64)((__int64)(arg2));
+    v1084 = *(__int64*)BSTSingletonSDMBase_pinstanceS_GameVM;
+    v1085 = (__int64)&lframe;
+    v1086 = (__int64)&functionName;
+    v1087 = (__int64)&arg2;
+    GameVM_CallMemberFunctionLatent(v1084, v1087, v1086, v1085, (int)(v1006));
+    v1101 = arg2;
     if (v1101 != (__int64)0) {
-        v1102 = (__int64)(v1101);
-        decRef = (int)BSScript_Object_DecRef((__int64)(v1102));
+        v1102 = v1101;
+        decRef = BSScript_Object_DecRef(v1102);
         if (decRef == (unsigned int)0) {
-            v1116 = (__int64)(v1101);
-            BSScript_Object_dtor((__int64)(v1116));
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                initFence = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1131 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1131), (__int64)(initFence));
+            v1116 = v1101;
+            BSScript_Object_dtor(v1116);
+            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                initFence = (__int64)MemoryManager_Instance_uiinitFence;
+                v1131 = (__int64)MemoryManager_Instance_cbuffer;
+                MemoryManager_UpdateInitState(v1131, initFence);
             }
-            v1145 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1146 = (unsigned int)((unsigned int)0);
-            v1147 = (__int64)(v1101);
-            MemoryManager_Deallocate((__int64)(v1145), (__int64)(v1147), (int)((int)(v1146)));
+            v1145 = (__int64)MemoryManager_Instance_cbuffer;
+            v1146 = (unsigned int)0;
+            v1147 = v1101;
+            MemoryManager_Deallocate(v1145, v1147, (int)(v1146));
         }
     }
-    v1161 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+    v1161 = *(__int64*)((char*)((__int64)&lframe) + 24);
     if (v1161 != (__int64)0) {
-        v1162 = (__int64)(*(__int64*)((char*)(v1161)));
-        v1163 = (__int64)((__int64)&lframe);
+        v1162 = *(__int64*)((char*)(v1161));
+        v1163 = (__int64)&lframe;
         v1164 = (unsigned char)(v1161 != v1163);
-        ((vc0*)(v1161))->s4((unsigned char)(v1164));
+        ((vc0*)(v1161))->s4(v1164);
     }
-    v1178 = (__int64)((__int64)&functionName);
-    BSFixedString_dtor((__int64)(v1178));
-    v1192 = (__int64)(v1023);
-    cleanup = (unsigned char)BSScript_Variable_Cleanup((__int64)(v1192));
-    v1209 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1209);
+    v1178 = (__int64)&functionName;
+    BSFixedString_dtor(v1178);
+    v1192 = v1023;
+    cleanup = BSScript_Variable_Cleanup(v1192);
+    v1209 = (unsigned char)1;
+    return v1209;
 }
 }   // namespace ns_GameScript_latentMem_ScriptObject_CallFunction
 
@@ -603,13 +621,12 @@ void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent(IVirtualMachin
     unsigned __int64 casterHandle;
     IObjectHandlePolicy *vmPolicy;
     ErrorLocals errorLocals;
-    unsigned __int64 emptyHandle;
     BSTSmartPointer_BSScript_Object apObject;
     int stackID = auiStackID;
     CombatEventHandler *instance;
     unsigned __int64 target;
 
-    emptyHandle = ((IObjectHandlePolicy *)BSScript_Object_pHandlePolicy)->EmptyHandle();
+    unsigned __int64 emptyHandle = ((IObjectHandlePolicy *)BSScript_Object_pHandlePolicy)->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != emptyHandle)
     {
         vmPolicy = apVM->GetObjectHandlePolicy();
@@ -832,18 +849,18 @@ static inline void FreeObject(Object* object)
 void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent(Object* apVM, uint32_t auiStackID, Object* apSelf, Object* arg1)
 {
     Object* vm = (Object*)BSScript_Object_pHandlePolicy;
-    uint64_t handle = (uint64_t)vm->EmptyHandle();
+    uint64_t handle = vm->EmptyHandle();
     uint64_t selfHandle = BSScript_Object_GetHandle(apSelf);
     if (selfHandle != handle)
     {
         Object* target = (Object*)apVM->GetObjectHandlePolicy();
-        handle = (uint64_t)target->EmptyHandle();
+        handle = target->EmptyHandle();
         if (arg1 != 0)
         {
             handle = BSScript_Object_GetHandle(arg1);
         }
         void* rcombatEventHandler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-        if (GameScript_CombatEventHandler_ValidRadiationDamageTarget(rcombatEventHandler, handle) != false)
+        if (GameScript_CombatEventHandler_ValidRadiationDamageTarget(rcombatEventHandler, handle))
         {
             Object* updateTarget = apSelf;
             if (apSelf != 0)
@@ -1283,16 +1300,15 @@ extern "C" void GameScript_mem_ScriptObject_StartTimerGameTime(
     unsigned int arg2)
 {
     Locals locals;
-    unsigned __int64 emptyHandle;
 
-    emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)(unsigned __int64)BSScript_Object_pHandlePolicy))->EmptyHandle();
+    unsigned __int64 emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)BSScript_Object_pHandlePolicy))->EmptyHandle();
 
     if (BSScript_Object_GetHandle(apSelf) != emptyHandle) {
         locals.apObject.pPtr = apSelf;
         if (apSelf != 0) {
             BSScript_Object_IncRef(apSelf);
         }
-        GameScript_TimerEventHandler_StartGameTimeTimer((void*)(unsigned __int64)BSTSingletonSDMBase_pinstanceS_TimerEventHandler, arg1, arg2, &locals.apObject);
+        GameScript_TimerEventHandler_StartGameTimeTimer((void*)BSTSingletonSDMBase_pinstanceS_TimerEventHandler, arg1, arg2, &locals.apObject);
         if (locals.apObject.pPtr != 0) {
             BSScript_Object* pPtr = locals.apObject.pPtr;
             if (BSScript_Object_DecRef(pPtr) == 0) {
@@ -6490,11 +6506,11 @@ Variable* BSScript_TypeTraits_CreateVarFromValue_BSTSmartPointer(Variable* out, 
 
 // @f4 0x1413e3160  bsscript/bsscripttypetraitsarray.inl:36
 namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper {
-void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis);
+void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis, const BSScript::Variable&, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis)
+void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis, const BSScript::Variable& akVar, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis);
+	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis, akVar, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper
@@ -9647,7 +9663,7 @@ extern "C" float vBS2HkScaleSC_BGSScriptObjectBindings;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSScriptObjectBindings;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSScriptObjectBindings;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void CopyFloatToComponents()
 {
     float v = fBS2HkScaleSC_BGSScriptObjectBindings;
@@ -9676,7 +9692,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScriptObjectBindings()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScriptObjectBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9692,7 +9708,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf99e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9702,7 +9718,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings() { BSFi
 
 // @f4 0x142bf99f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9712,7 +9728,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSScriptObjectBindings() { BSFi
 
 // @f4 0x142bf9a00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9722,7 +9738,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSScriptObjectBindings() { BSFixed
 
 // @f4 0x142bf9a10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9732,7 +9748,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSScriptObjectBindings() { BSFixe
 
 // @f4 0x142bf9a20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9742,7 +9758,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScriptObjectBindi
 
 // @f4 0x142bf9a30
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);

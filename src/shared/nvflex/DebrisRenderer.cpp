@@ -22,6 +22,7 @@
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "NiPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -135,6 +136,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(__i
 
 __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
 {
+    __int64 v1005;
     __int64 v1006;
     __int64 debrisNodesTable;
     __int64 v1008;
@@ -147,64 +149,75 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
     __int64 v1041;
     __int64 oldDebrisNodesTable;
     __int64 v1058;
+    __int64 v1059;
+    __int64 v1073;
+    unsigned int v1074;
+    __int64 v1075;
+    __int64 v1091;
     __int64 v1105;
     __int64 t11;
     int t13;
     __int64 t24;
-    v1006 = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(NVFlex_DebrisRenderer_vftable_global);
-    if ((unsigned char)(*(unsigned char*)bNVFlexInstanceDebris_uValue_str) == (unsigned char)0) {
-        debrisNodesTable = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
-        v1008 = (unsigned int)((unsigned int)0);
+    v1005 = (__int64)NVFlex_DebrisRenderer_vftable_global;
+    v1006 = self;
+    *(__int64*)((char*)(self)) = v1005;
+    if (*bNVFlexInstanceDebris_uValue_str == (unsigned char)0) {
+        debrisNodesTable = *(__int64*)((char*)(self) + 56);
+        v1008 = (unsigned int)0;
         if (debrisNodesTable != (__int64)0) {
-            v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 28));
+            v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
             if (v1009 != (unsigned int)0) {
-                v1010 = (__int64)(debrisNodesTable + (__int64)8);
+                v1010 = debrisNodesTable + (__int64)8;
                 do {
-                    v1009 = (unsigned int)(v1009 - (unsigned int)1);
-                    if ((__int64)*(__int64*)((char*)(v1010) + 8) != v1008) {
-                        v1011 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData_global));
+                    v1009 = v1009 - (unsigned int)1;
+                    if (*(__int64*)((char*)(v1010) + 8) != v1008) {
+                        v1011 = *(__int64*)BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData_global;
                         if (v1011 != (__int64)0) {
-                            v1012 = (__int64)(*(__int64*)((char*)(v1010)));
-                            BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject((__int64)(v1011), (__int64)(v1012));
+                            v1012 = *(__int64*)((char*)(v1010));
+                            BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v1011, v1012);
                         }
-                        v1026 = (__int64)(*(__int64*)((char*)(v1010)));
-                        v1027 = (__int64)((__int64)(*(__int64*)TaskQueueInterface_pInstance_global));
-                        TaskQueueInterface_QueueNodeDetach((__int64)(v1027), (__int64)(v1026));
-                        v1041 = (__int64)(*(__int64*)((char*)(v1010)));
-                        *(__int64*)((char*)(v1010) + 8) = (__int64)(v1008);
+                        v1026 = *(__int64*)((char*)(v1010));
+                        v1027 = *(__int64*)TaskQueueInterface_pInstance_global;
+                        TaskQueueInterface_QueueNodeDetach(v1027, v1026);
+                        v1041 = *(__int64*)((char*)(v1010));
+                        *(__int64*)((char*)(v1010) + 8) = v1008;
                         if (v1041 != (__int64)0) {
-                            t11 = (__int64)((__int64)&*(int*)((char*)(v1041) + 8));
+                            t11 = (__int64)&*(int*)((char*)(v1041) + 8);
                             t13 = (int)_InterlockedDecrement((long*)(t11));
-                            if (t13 == (int)0) {
+                            if (t13 == 0) {
                                 (*(__int64*)((char*)(v1041)));
                                 ((NiRefObject*)(v1041))->DeleteThis();
                             }
                         }
                     }
-                    v1010 = (__int64)(v1010 + (__int64)24);
+                    v1010 = v1010 + (__int64)24;
                 } while (v1009 != (unsigned int)0);
             }
-            oldDebrisNodesTable = (__int64)(*(__int64*)((char*)(v1006) + 56));
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
-                v1058 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
-                MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1058));
+            oldDebrisNodesTable = *(__int64*)((char*)(v1006) + 56);
+            if (*(int*)MemoryManager_Instance_uiinitFence_global != 2) {
+                v1058 = (__int64)MemoryManager_Instance_uiinitFence_global;
+                v1059 = (__int64)MemoryManager_Instance_cbuffer_global;
+                MemoryManager_UpdateInitState(v1059, v1058);
             }
-            MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(oldDebrisNodesTable), (int)((int)(0)));
+            v1073 = (__int64)MemoryManager_Instance_cbuffer_global;
+            v1074 = (unsigned int)0;
+            v1075 = oldDebrisNodesTable;
+            MemoryManager_Deallocate(v1073, v1075, (int)(v1074));
             *(int*)((char*)(v1006) + 28) = (int)((unsigned int)(v1008));
-            *(__int64*)((char*)(v1006) + 56) = (__int64)(v1008);
+            *(__int64*)((char*)(v1006) + 56) = v1008;
         } else {
-            *(int*)((char*)((__int64)(self)) + 28) = (int)((unsigned int)(v1008));
+            *(int*)((char*)(self) + 28) = (int)((unsigned int)(v1008));
         }
-        *(int*)((char*)(v1006) + 32) = (int)0;
-        *(int*)((char*)(v1006) + 36) = (int)0;
+        *(int*)((char*)(v1006) + 32) = 0;
+        *(int*)((char*)(v1006) + 36) = 0;
     }
-    BSTScatterTableBase_dtor_DebrisNode((__int64)(v1006 + (__int64)24));
-    v1105 = (__int64)((__int64)NiRefObject_vftable_global);
-    *(__int64*)((char*)(v1006)) = (__int64)(v1105);
-    t24 = (__int64)((__int64)NiRefObject_ms_uiObjects_global);
+    v1091 = v1006 + (__int64)24;
+    BSTScatterTableBase_dtor_DebrisNode(v1091);
+    v1105 = (__int64)NiRefObject_vftable_global;
+    *(__int64*)((char*)(v1006)) = v1105;
+    t24 = (__int64)NiRefObject_ms_uiObjects_global;
     _InterlockedDecrement((long*)(t24));
-    return (__int64)(v1105);
+    return v1105;
 }
 }   // namespace ns_NVFlex_DebrisRenderer_dtor
 
@@ -609,6 +622,7 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
+    int64_t *v1;
     int64_t *v2;
     uint8_t *oldTable;
     int64_t *v4;
@@ -619,27 +633,28 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
         if (uisize != 0) {
             v4 = (int64_t *)(*(int64_t *)(self + 0x20) + 8);
             do {
-                uisize = uisize + -1;
+                --uisize;
                 if (v4[1] != 0) {
-                    if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData != (uint8_t *)0x0) {
+                    if (BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData != nullptr) {
                         ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)((uint8_t *)*v4));
                     }
                     TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance,(uint8_t *)*v4);
                     v2 = (int64_t *)*v4;
                     v4[1] = 0;
-                    if (v2 != (int64_t *)0x0) {
-                        decref_21(v2 + 1, v2);
+                    if (v2 != nullptr) {
+                        v1 = v2 + 1;
+                        decref_21(v1, v2);
                     }
                 }
-                v4 = v4 + 3;
+                v4 += 3;
             } while (uisize != 0);
         }
         if (abFreeMemory != '\0') {
             oldTable = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -649,7 +664,6 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_3633d308
 
@@ -909,21 +923,23 @@ OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef**
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisNode {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisNode* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, NVFlex::DebrisNode* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisNode* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1083,8 +1099,9 @@ layout::NiNode* TESObjectCELL_Get3D();
 uint64_t TESObjectCELL_DynamicNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
-    if (!(callResult1 == 0)) {
-        if (!(static_cast<uint16_t>(4) >= callResult1->m_kChildren.m_usSize)) {
+    if (callResult1 != 0) {
+        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
+        if (!(static_cast<uint16_t>(4) >= value2)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x20);
             return value4;
@@ -1240,13 +1257,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_D
 
 // @f4 0x1402677d0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<TESObjectCELL*>::Hash(TESObjectCELL* const&) const;
 
 // @f4 0x140267860  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DebrisNode {
@@ -1424,8 +1435,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debri
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer
 
@@ -1433,8 +1444,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRender
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
 }
 
 // @f4 0x1429bd5f0  bsresource/bsresourcestreamer.h:162
@@ -1442,8 +1453,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
@@ -1452,8 +1463,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer
 
@@ -1535,10 +1546,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float fBS2HkScaleSC_DebrisRenderer;
 
-float init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
+void init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
 {
     fBS2HkScaleSC_DebrisRenderer = 1.0f / fHk2BSScaleSC_DebrisRenderer;
-    return 1.0f / fHk2BSScaleSC_DebrisRenderer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer
 
@@ -1549,7 +1559,7 @@ extern "C" float vBS2HkScaleSC_DebrisRenderer;
 extern "C" float vBS2HkScaleSC_m128_f32_1_DebrisRenderer;
 extern "C" float vBS2HkScaleSC_m128_f32_2_DebrisRenderer;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_DebrisRenderer()
 {
     float v = fBS2HkScaleSC_DebrisRenderer;
@@ -1566,7 +1576,7 @@ extern "C" float vHk2BSScaleSC_DebrisRenderer;
 extern "C" float vHk2BSScaleSC_m128_f32_1_DebrisRenderer;
 extern "C" float vHk2BSScaleSC_m128_f32_2_DebrisRenderer;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_DebrisRenderer()
 {
     float v = fHk2BSScaleSC_DebrisRenderer;
@@ -1578,7 +1588,7 @@ void init_bhkConvert_vHk2BSScaleSC_DebrisRenderer()
 
 // @f4 0x142b60cf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer()
 {
@@ -1587,7 +1597,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRende
 
 // @f4 0x142b60d00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer()
 {
@@ -1596,7 +1606,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Debri
 
 // @f4 0x142b60d10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer()
 {
@@ -1604,7 +1614,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRender
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
 // @f4 0x142b60d20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer()
 {

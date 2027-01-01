@@ -29,7 +29,7 @@
 // @f4 0x1427d3cc0  bsshader/BSTreeNode.cpp:288
 namespace ns_BSTreeNode_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Clone;
+struct NiCloningProcess;
 struct ArrayState {void* pBuffer;void* field8;void* field10;void BSTArray_CopyTo_NiAVObject(ArrayState*);};
 class NiTimeController;
 class NiExtraDataContainer;
@@ -96,8 +96,8 @@ void* field1c0;
 void* field1c8;
 void* field1d0;
 void* field1d8;
-int fDistanceBetweenLODTrees,uiBranchAnimationRangeStart,uiNumBranchesToAnimate,field1ec;ArrayState kTrunkBones,kBranchBones;BSTreeNode* BSTreeNode_ctor();void BSLeafAnimNode_CopyMembers(BSTreeNode*,Clone*);BSTreeNode* BSTreeNode_CreateClone(Clone*);};
-BSTreeNode* BSTreeNode::BSTreeNode_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSTreeNode* result=(BSTreeNode*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSTreeNode),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,arCloneData);kTrunkBones.BSTArray_CopyTo_NiAVObject(&result->kTrunkBones);kBranchBones.BSTArray_CopyTo_NiAVObject(&result->kBranchBones);result->fDistanceBetweenLODTrees=fDistanceBetweenLODTrees;result->uiBranchAnimationRangeStart=uiBranchAnimationRangeStart;result->uiNumBranchesToAnimate=uiNumBranchesToAnimate;return result;}
+int fDistanceBetweenLODTrees,uiBranchAnimationRangeStart,uiNumBranchesToAnimate,field1ec;ArrayState kTrunkBones,kBranchBones;BSTreeNode* BSTreeNode_ctor();void BSLeafAnimNode_CopyMembers(BSTreeNode*,NiCloningProcess*);BSTreeNode* BSTreeNode_CreateClone(NiCloningProcess*);};
+BSTreeNode* BSTreeNode::BSTreeNode_CreateClone(NiCloningProcess* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSTreeNode* result=(BSTreeNode*)MemoryManager_Instance_cbuffer.Allocate(sizeof(BSTreeNode),16,true);if(result)result=result->BSTreeNode_ctor();else result=0;BSLeafAnimNode_CopyMembers(result,arCloneData);kTrunkBones.BSTArray_CopyTo_NiAVObject(&result->kTrunkBones);kBranchBones.BSTArray_CopyTo_NiAVObject(&result->kBranchBones);result->fDistanceBetweenLODTrees=fDistanceBetweenLODTrees;result->uiBranchAnimationRangeStart=uiBranchAnimationRangeStart;result->uiNumBranchesToAnimate=uiNumBranchesToAnimate;return result;}
 }   // namespace ns_BSTreeNode_CreateClone
 
 // @f4 0x1427d3d90  bsshader/BSTreeNode.cpp:299
@@ -239,7 +239,7 @@ void LinkObject(BSTreeNode* node, NiStream& arStream)
 
 // @f4 0x1427d4020  bsshader/BSTreeNode.cpp:221
 namespace ns_BSTreeNode_RegisterStreamables {
-struct TreeUpdateContext;
+struct NiStream;
 
 // Scene node of the tree system; the thirtieth virtual function applies an update.
 class NiAVObject
@@ -274,7 +274,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual bool Update(TreeUpdateContext* context);
+    virtual bool Update(NiStream* context);
 };
 
 // BSTArray<BSTreeNodeBase*>.
@@ -287,17 +287,17 @@ struct TreeNodeArray : BSTArrayHeapAllocator, BSTArrayBase
 class BSTreeNode : public NiAVObject
 {
 public:
-    bool RegisterStreamables(TreeUpdateContext* context);
+    bool RegisterStreamables(NiStream* context);
 
     uint8_t pad008[0x1e8];
     TreeNodeArray kTrunkBones;  // 0x1f0
     TreeNodeArray kBranchBones;    // 0x208
 };
 
-bool BSLeafAnimNode_RegisterStreamables(BSTreeNode* node, TreeUpdateContext* context);
+bool BSLeafAnimNode_RegisterStreamables(BSTreeNode* node, NiStream* context);
 
 // Applies the update to this node, then to every branch and leaf.
-bool BSTreeNode::RegisterStreamables(TreeUpdateContext* arStream)
+bool BSTreeNode::RegisterStreamables(NiStream* arStream)
 {
     if (!BSLeafAnimNode_RegisterStreamables(this, arStream))
         return false;
@@ -376,7 +376,6 @@ void BSLeafAnimNode_IsEqual();
 void BSTreeNode_IsEqual(void)
 {
     BSLeafAnimNode_IsEqual();
-    return;
 }
 
 // @f4 0x1427d41d0  bsshader/BSTreeNode.cpp:75
@@ -518,7 +517,6 @@ void BSLeafAnimNode_OnVisible();
 void BSTreeNode_OnVisible(void)
 {
     BSLeafAnimNode_OnVisible();
-    return;
 }
 
 // @f4 0x1427d44c0  bsshader/BSTreeNode.cpp:207

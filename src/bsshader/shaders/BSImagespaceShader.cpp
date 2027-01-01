@@ -69,7 +69,6 @@ void BSImagespaceShader_dtor(BSImagespaceShader* self)
   BSTArrayHeapAllocator_dtor((uint64_t)(&self->VertexConstantNamesA));
   ImageSpaceEffect_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 0x23));
   BSShader_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSImagespaceShader_dtor
 
@@ -620,7 +619,6 @@ void BSShader_ReloadShaders();
 void BSImagespaceShader_ReloadShaders(void)
 {
     BSShader_ReloadShaders();
-    return;
 }
 
 // @f4 0x1428c8b10  bsshader/shaders/BSImagespaceShader.cpp:235
@@ -963,7 +961,6 @@ struct Localm18
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -991,10 +988,11 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
-	if (pgroup->pBuffer)
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, aeLevel);
+	unsigned __int64 v0 = pgroup->pBuffer;
+	if (v0)
 	{
-	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}
 	return pgroup;
@@ -1017,7 +1015,7 @@ void init_BSImagespaceShader_DefaultParam()
 
 // @f4 0x142c0b880
 namespace ns_atexit_BSImagespaceShader_DefaultParam {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSImagespaceShader::DefaultParam'
 
 extern char BSImagespaceShader_DefaultParam;
 void ImageSpaceShaderParam_dtor(void *object);

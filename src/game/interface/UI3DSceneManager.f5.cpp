@@ -42,7 +42,7 @@ extern "C" uint8_t UI3DSceneManager_fBookLight2DiffuseColorG[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'UI3DSceneManager::fBookLight2DiffuseColorG'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -63,7 +63,7 @@ extern "C" uint8_t UI3DSceneManager_fBookLight2DiffuseColorR[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'UI3DSceneManager::fBookLight2DiffuseColorR'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -114,7 +114,7 @@ extern "C" uint8_t UI3DSceneManager_fBookLight2Radius[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'UI3DSceneManager::fBookLight2Radius'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -164,7 +164,7 @@ extern "C" uint8_t UI3DSceneManager_fBookLight2Y[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'UI3DSceneManager::fBookLight2Y'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -214,7 +214,7 @@ extern "C" uint8_t UI3DSceneManager_fBookLightDiffuseColorG[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'UI3DSceneManager::fBookLightDiffuseColorG'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -235,7 +235,7 @@ extern "C" uint8_t UI3DSceneManager_fBookLightDiffuseColorR[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'UI3DSceneManager::fBookLightDiffuseColorR'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

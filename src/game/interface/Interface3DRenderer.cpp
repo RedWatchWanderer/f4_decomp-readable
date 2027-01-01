@@ -505,7 +505,7 @@ void Renderer::MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D)
 
 // @f4 0x140ae5f30  game/interface/Interface3DRenderer.cpp:424
 namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiAVObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
@@ -721,19 +721,16 @@ void ShadowSceneNode_RemoveAllLights(void*);
 
 void Renderer::MainScreen_ClearLights()
 {
-    Object3* value11;
-    value11 = (Object3*)MainLightsA_pBuffer;
+    Object3* value11 = (Object3*)MainLightsA_pBuffer;
     if (MainLightsA_pBuffer)
     {
         Object3* value9 = (Object3*)MainLightsA_pBuffer;
         if (MainLightsA_iSize != 0)
         {
-            void* value;
-            Object3* cur;
-            value = &MainLightsA_pBuffer->spLookAtObject;
+            void* value = &MainLightsA_pBuffer->spLookAtObject;
             auto t2 = MainLightsA_iSize;
             unsigned __int64 cur2 = (unsigned int)(t2);
-            cur = (Object3*)value;
+            Object3* cur = (Object3*)value;
             do
             {
                 if (0 != cur->m8)
@@ -754,8 +751,8 @@ void Renderer::MainScreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
-                cur = (Object3*)((((uint8_t*)cur)) + 0x28);
+                --cur2;
+                cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while (0 != (cur2));
             value9 = cur;
             value11 = value9;
@@ -913,7 +910,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenWidth;  // the value used when the selector is set
 extern uint32_t uPipboyTargetWidth_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetWidth() const
 {
     return omsize == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
@@ -932,7 +929,7 @@ struct Renderer {
 extern uint32_t BSGraphics_gState_uiScreenHeight;  // the value used when the selector is set
 extern uint32_t uPipboyTargetHeight_uValue_str;  // the value used when it is clear
 
-// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+// src: PDB 1.10.155 (name) (one instance of a template). Picks one of two global values by the selector.
 uint32_t Renderer::Offscreen_GetRenderTargetHeight() const
 {
     return omsize == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
@@ -953,7 +950,7 @@ struct Renderer {
 
 void BSFixedString_operator_shl(void* string, const void* text);  // assigns the string
 
-// src: reasoned name. Stores the id and assigns both strings.
+// src: PDB 1.10.155 (name). Stores the id and assigns both strings.
 void Renderer::Offscreen_SetDisplayMode(uint32_t aeMode, const void* apScreenGeomName, const void* apScreenMaterialName)
 {
     this->screenmode = aeMode;
@@ -1139,7 +1136,7 @@ void Renderer::Offscreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
+                --cur2;
                 cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while ((cur2) != 0);
             value9 = cur;
@@ -3190,7 +3187,7 @@ void Renderer::DisableDisplays()
                     }
                 }
                 cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur3;
             value12 = cur2;
@@ -5013,9 +5010,10 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->Type;
@@ -5039,7 +5037,7 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	v2->p20 = p202;
 	}
 	}
-	return (unsigned int)iindex;
+	return v1;
 }
 }   // namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 
@@ -5337,7 +5335,6 @@ struct Scaleform_GFx_Viewport
 
 class Movie
 {
-
 public:
 	virtual void V0();
 	virtual void ProcessEvent();
@@ -5364,7 +5361,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 	desc.Left = (unsigned int)left;
 	desc.Height = (unsigned int)h;
 	desc.AspectRatio = 0x3f800000;
-	desc.Flags = (unsigned int)flags;
+	desc.Flags = flags;
 	desc.Scale = 0x3f800000;
 	desc.u20 = 0;
 	desc.u18 = 0;
@@ -5375,7 +5372,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 // @f4 0x142a82000  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

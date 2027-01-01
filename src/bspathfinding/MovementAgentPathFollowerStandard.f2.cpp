@@ -366,10 +366,10 @@ bool CheckGoalReachedFunctor::IsEndReached(const PathFollowerStateUpdateData& ar
            (!(((arUpdateData.spRequest->Goal.Location.uiClientData & 3) != 1) ||
               (arUpdateData.fCurrentParameter >=
                static_cast<float>(arUpdateData.spPath->CurrentPathingNodes.QSize() - 1)))
-                ? (((arUpdateData.rMovementState.IsCharacterStateGroundBased() &&
+                ? ((arUpdateData.rMovementState.IsCharacterStateGroundBased() &&
                     IsWithinGroundRange(arUpdateData)) ||
                    (arUpdateData.rMovementState.CanMoveVertical() && IsWithinVerticalRange(arUpdateData)) ||
-                   (arUpdateData.rMovementState.GetMovementSpeed() < 5.0f)))
+                   (arUpdateData.rMovementState.GetMovementSpeed() < 5.0f))
                 : true);
 }
 }   // namespace ns_CheckGoalReachedFunctor_IsEndReached

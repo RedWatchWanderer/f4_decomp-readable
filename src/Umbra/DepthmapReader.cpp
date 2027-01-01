@@ -231,7 +231,7 @@ bool UmbraVisMap::testDirection(int index, const UmbraVisVec3& dir, const UmbraV
 		faceIdx = 0;
 	} else {
 		// Q14: scalar _mm_set_ss wrappers and CSE'd reciprocal keep entry in r11 and dir in rbx with exact XMM allocation
-		float majorAbs = (float)fabs(_mm_cvtss_f32(_mm_set_ss(dir[majorAxis])));
+		float majorAbs = fabs(_mm_cvtss_f32(_mm_set_ss(dir[majorAxis])));
 		faceIdx = (majorAxis * 2) | (~((*(const unsigned int*)&dir[majorAxis]) >> 31) & 1);
 		u = (int)((_mm_cvtss_f32(_mm_set_ss(8.0f)) / majorAbs) * dir[axis1] + 8.0f);
 		int axis2 = (1 << axis1) & 3;
@@ -245,5 +245,5 @@ bool UmbraVisMap::testDirection(int index, const UmbraVisVec3& dir, const UmbraV
 	unsigned short halfVal = (halfFloats + entry.faces[faceIdx].base)[nibble];
 	unsigned int val32 = ((unsigned int)halfVal) << 16;
 	float threshold = *(const float*)&val32;
-	return threshold > (float)fabs(dot * plane[(faceIdx >> 1) & 3]);
+	return threshold > fabs(dot * plane[(faceIdx >> 1) & 3]);
 }

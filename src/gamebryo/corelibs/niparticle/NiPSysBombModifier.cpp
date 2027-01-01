@@ -132,7 +132,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysBombModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6a8f0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:213
@@ -341,13 +340,12 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 }   // namespace ns_NiPSysBombModifier_ctor
 
 // @f4 0x141c6b380  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:186
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBombModifier::Create
 void NiPSysBombModifier_CreateObject();
 
 void CreateNS_NiPSysBombModifier_Create(void)
 {
     NiPSysBombModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6b390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77

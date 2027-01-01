@@ -12,7 +12,7 @@
 
 // @f4 0x141de4290  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:68
 namespace ns_finishLoadedObjecthkbGetUpModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbGetUpModifierInternalState_vftable;
 
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbGetUpModifierInternalState(void* p)
 
 // @f4 0x141de42b0  Havok/behavior/behavior/classes/reflections/hkbGetUpModifierInternalStateReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkbGetUpModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGetUpModifierInternalState;
 

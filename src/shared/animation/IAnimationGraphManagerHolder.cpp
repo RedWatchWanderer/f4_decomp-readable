@@ -22,7 +22,6 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/BSStaticStringT.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
@@ -33,6 +32,8 @@
 #include "types/BShkbAnimationGraph.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14081cd10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -76,7 +77,7 @@ bool IAnimationGraphManagerHolder_lambda_4b841932_operator_call(void* context, M
 
 // @f4 0x14081cdb0  shared/animation/IAnimationGraphManagerHolder.cpp:40
 namespace ns_IAnimationGraphManagerHolder_HasAnimationGraphManager {
-// src: reasoned name. A counted object handed back through an out parameter (count at +8, deleted at zero).
+// src: PDB 1.10.155 (name). A counted object handed back through an out parameter (count at +8, deleted at zero).
 class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
@@ -103,7 +104,7 @@ public:
     bool HasAnimationGraphManager();
 };
 
-// src: reasoned name. Whether virtual slot 4 hands an object back; the object itself is released at once.
+// src: PDB 1.10.155 (name). Whether virtual slot 4 hands an object back; the object itself is released at once.
 bool IAnimationGraphManagerHolder::HasAnimationGraphManager()
 {
     BSAnimationGraphManager* spmanager = 0;
@@ -335,7 +336,7 @@ public:
 bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRead& arReadFrom)
 {
     Holder* self = (Holder*)this;
-    IAnimationStreamRead* arRead = (IAnimationStreamRead*)&arReadFrom;
+    IAnimationStreamRead* arRead = &arReadFrom;
     BSAnimationGraphManager* spmanager = 0;
     self->GetAnimationGraphManagerImpl(&spmanager);
     self->PreLoadAnimationGraphManager(&spmanager);
@@ -541,7 +542,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3();
 void IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_NiPoint3();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString
 
@@ -584,7 +584,6 @@ void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3();
 void IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(void)
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_NiPoint3();
-    return;
 }
 
 // @f4 0x14081d440  shared/animation/IAnimationGraphManagerHolder.cpp:308
@@ -593,7 +592,6 @@ void IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
 void IAnimationGraphManagerHolder_SetGraphVariable_NiQuaternion(void)
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_NiQuaternion();
-    return;
 }
 
 // @f4 0x14081d450  shared/animation/IAnimationGraphManagerHolder.cpp:315
@@ -603,7 +601,6 @@ void IAnimationGraphManagerHolder_SetAnimationGraphTargets();
 void IAnimationGraphManagerHolder_Retarget3D(void)
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_Retarget3D
 
@@ -793,44 +790,6 @@ public:
       delete p;
   }
 };
-template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
-  struct Page {
-    T cBuffer[N];
-    Page *pNext;
-  };
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-
-public:
-  unsigned Size;
-  BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-  ~BSTObjectArena();
-  void Push(const T &value) {
-    if (!pCurr || pCurrAddPos == pCurr->cBuffer + N) {
-      Page *page = pAvail;
-      if (page)
-        pAvail = page->pNext;
-      else
-        page = static_cast<Page *>(Allocate(sizeof(Page)));
-      if (page) {
-        page->pNext = 0;
-        *ppTail = page;
-        ppTail = &page->pNext;
-      }
-      pCurr = page;
-      pCurrAddPos = reinterpret_cast<T *>(page);
-      if (!pCurrHeadPos)
-        pCurrHeadPos = pCurrAddPos;
-    }
-    ++Size;
-    T *entry = pCurrAddPos++;
-    new (entry) T(value);
-  }
-};
 typedef BSTSmartPointer<BShkbAnimationGraph> GraphPointer;
 typedef BSTObjectArena<GraphPointer, BSTObjectArenaScrapAlloc, 32> GraphArena;
 class BSAnimationGraphManager {
@@ -882,9 +841,9 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraphManager(
     } else
       DoFailedToLoadGraph();
     if (spnewGraph.ptr)
-      spgraphA.Push(spnewGraph);
+      spgraphA.Add(spnewGraph);
   }
-  if (initialized && spgraphA.Size > 0) {
+  if (initialized && spgraphA.QSize() > 0) {
     ManagerPointer spnewAnimGraphManager(new BSAnimationGraphManager(spgraphA, GetGraphVariableCacheSize()));
     InitializeGraphManager(spnewAnimGraphManager);
     {
@@ -1006,7 +965,7 @@ namespace ns_IAnimationGraphManagerHolder_SetAnimationGraphTargets_BSScrapArray 
 // The per-thread flag this call raises.  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 
-// The refcounted result object.  src: reasoned name
+// The refcounted result object.  src: PDB 1.10.155 (name)
 class BSAnimationGraphManager
 {
 public:
@@ -1043,7 +1002,7 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
         delete pResult;
 }
 
-// Collects the result and runs the handler under the thread flag.  src: reasoned name
+// Collects the result and runs the handler under the thread flag.  src: PDB 1.10.155 (name)
 bool IAnimationGraphManagerHolder::SetAnimationGraphTargets(void* arNodeToAnimateA, bool abMapBonesC)
 {
     bool breturnVal = false;
@@ -1094,10 +1053,8 @@ static inline void ReleaseHandle(RefCountedHandle* handle)
 
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(DataSource* source)
 {
-    RefCountedHandle* first;
-    RefCountedHandle* second;
-    second = 0;
-    first = 0;
+    RefCountedHandle* second = 0;
+    RefCountedHandle* first = 0;
 
     source->GetAnimationGraphManagerImpl(&first);
 
@@ -1332,7 +1289,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_bool();
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_bool(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_bool();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_bool
 
@@ -1343,7 +1299,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_int();
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_int(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_int();
-    return;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_int
 
@@ -1353,7 +1308,6 @@ void IAnimationGraphManagerHolder_GetGraphVariableHelper_float();
 void IAnimationGraphManagerHolder_GetGraphVariableImpl_BSFixedString_float(void)
 {
     IAnimationGraphManagerHolder_GetGraphVariableHelper_float();
-    return;
 }
 
 // @f4 0x14081e1d0  shared/animation/IAnimationGraphManagerHolder.cpp:255
@@ -1817,7 +1771,7 @@ public:
     void SetDefaultTargets();
 };
 
-// src: reasoned name. Passes what virtual slot 22 gives to 0x14081daa0 with true.
+// src: PDB 1.10.155 (name). Passes what virtual slot 22 gives to 0x14081daa0 with true.
 void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 {
     IAnimationGraphManagerHolder_SetAnimationGraphTargets(Get(), true);
@@ -1825,7 +1779,7 @@ void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
 // @f4 0x14081ead0  shared/animation/IAnimationGraphManagerHolder.cpp:834
-struct LockedObject
+struct IAnimationGraphManagerLoadingTask
 {
     uint8_t unk000[0x310];
     uint32_t uiState;
@@ -1833,9 +1787,9 @@ struct LockedObject
 
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-void BackgroundProcessThread_AddTask(void* manager, LockedObject* object);
+void BackgroundProcessThread_AddTask(void* manager, IAnimationGraphManagerLoadingTask* object);
 
-void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject* object)
+void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(IAnimationGraphManagerLoadingTask* object)
 {
     if (object->uiState == 0 &&
         _InterlockedCompareExchange((long*)&object->uiState, 1, 0) == 0)
@@ -3073,35 +3027,7 @@ ScrapArray8* BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPoint
 }   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x140820260  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BShkbAnimationGraph {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_BShkbAnimationGraph(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_BShkbAnimationGraph
+template BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140820330  shared/animation/AnimationSystemUtils.h:208
 namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_int_ctor {
@@ -3312,7 +3238,7 @@ struct BSTObjectArena {
 };
 
 // Releases queued reference-counted object pointers and frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3600,7 +3526,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BSAnimationGraphChannel,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BSAnimationGraphChannel* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphChannel(BSTSmartPointer_BSAnimationGraphChannel* holder, uint32_t flags)
@@ -3640,7 +3566,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BShkbAnimationGraph,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_scalar_deleting_dtor_BShkbAnimationGraph(BSTSmartPointer_BShkbAnimationGraph* holder, uint32_t flags)
@@ -3728,7 +3654,7 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
         {
             sub->m0 = 0;
         }
-        cur = cur - 1;
+        --cur;
         cur2 = sub;
     } while ((cur) >= 0);
     BShkbHkxDB_QueuedHandles_dtor(apArg1, apArg2, cur);
@@ -3871,7 +3797,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3901,7 +3827,7 @@ void BSTObjectArena::Clear(bool abFreeMemory) {
 
 // @f4 0x140820dc0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount {
-// src: reasoned name. A counted object (count at +8), deleted through its virtual destructor at zero.
+// src: PDB 1.10.155 (name). A counted object (count at +8), deleted through its virtual destructor at zero.
 class BShkbAnimationGraph {
 public:
     virtual ~BShkbAnimationGraph();
@@ -4005,8 +3931,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSTSmartPointer_BSAnimationGraph
 
 // @f4 0x140820f60  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
 void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(NodeQueue* queue, bool release)
 {
 	QueueNode* node = queue->head;
@@ -4035,63 +3959,10 @@ void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveR
 		queue->freeList = reused;
 	}
 }
+template void BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140820fe0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BShkbAnimationGraph {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap {
-public:
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    void* pScrapHeap;  // 00
-};
-
-// src: reasoned name. One pool block: 32 items of 8 bytes, then the link to the next block.
-struct PoolBlock8 {
-    char items[0x100];  // 000
-    PoolBlock8* next;   // 100
-};
-
-// src: reasoned name. A pool of 8-byte items carved out of linked blocks.
-struct BSTObjectArena {
-    EmbeddedPoolHeap heap;    // 00
-    void* pHead;              // 08
-    PoolBlock8** ppTail;        // 10  link field of the last block
-    PoolBlock8* pCurr;      // 18  block items are taken from
-    PoolBlock8* pAvail;   // 20  blocks to reuse
-    char* pCurrAddPos;             // 28  next free item in the current block
-    PoolBlock8* pCurrHeadPos;        // 30
-    uint32_t Size;           // 38
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_Reserve_BShkbAnimationGraph(BSTObjectArena* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0x100) {
-        PoolBlock8* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock8*>(pool->heap.BSTObjectArenaScrapAlloc_Allocate(sizeof(PoolBlock8)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BShkbAnimationGraph
+template void* BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x142a6ca50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder {
@@ -4124,7 +3995,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_IAnimationGraphManagerHolder()
 
 // @f4 0x142bc2af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder()
 {
@@ -4133,7 +4004,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGr
 
 // @f4 0x142bc2b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IAnimationGraphManagerHolder()
 {

@@ -523,7 +523,6 @@ struct NVFlex_CollisionGeometryCache {
     int32_t shapePrevRotations_iSize;
     int32_t f1AC;
     int32_t updateCounter;
-
 };
 
 struct Counter {
@@ -544,7 +543,7 @@ struct GenerationManager {
 // src: reasoned name from the flexDestroyTriangleMesh call and the generation-state layout
 int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, NVFlex_CollisionGeometryCache_CachedShape* owner, bool* remove)
 {
-    if ((int32_t)(manager->__this->updateCounter - owner->lastUsed) > manager->kNumFramesBeforeRemove->value) {
+    if ((manager->__this->updateCounter - owner->lastUsed) > manager->kNumFramesBeforeRemove->value) {
         flexDestroyTriangleMesh(m);
 
         {
@@ -5144,14 +5143,13 @@ void std_List_buy_Freenode(void*, void* _Pnode)
 // @f4 0x14025d030  VC/list:1949
 namespace ns_std_list_Incsize {
 
-uint64_t std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
+void std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
     const uint64_t oldMysize = self->_Mysize;
     if (!((0x7fffffffffffffeULL - oldMysize) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
     self->_Mysize = oldMysize + _Count;
-    return oldMysize + _Count;
 }
 }   // namespace ns_std_list_Incsize
 
@@ -6311,8 +6309,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Colli
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache
 
@@ -6321,8 +6319,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Collis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache
 
@@ -6340,10 +6338,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache {
 extern float fHk2BSScaleSC_CollisionGeometryCache;
 extern float fBS2HkScaleSC_CollisionGeometryCache;
 
-float init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
+void init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
 {
     fBS2HkScaleSC_CollisionGeometryCache = 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
-    return 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache
 
@@ -6354,7 +6351,7 @@ extern "C" float vBS2HkScaleSC_CollisionGeometryCache;
 extern "C" float vBS2HkScaleSC_m128_f32_1_CollisionGeometryCache;
 extern "C" float vBS2HkScaleSC_m128_f32_2_CollisionGeometryCache;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_CollisionGeometryCache()
 {
     float v = fBS2HkScaleSC_CollisionGeometryCache;
@@ -6371,7 +6368,7 @@ extern "C" float vHk2BSScaleSC_CollisionGeometryCache;
 extern "C" float vHk2BSScaleSC_m128_f32_1_CollisionGeometryCache;
 extern "C" float vHk2BSScaleSC_m128_f32_2_CollisionGeometryCache;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_CollisionGeometryCache()
 {
     float v = fHk2BSScaleSC_CollisionGeometryCache;
@@ -6383,7 +6380,7 @@ void init_bhkConvert_vHk2BSScaleSC_CollisionGeometryCache()
 
 // @f4 0x142b60bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache()
 {
@@ -6392,7 +6389,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGe
 
 // @f4 0x142b60bc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache()
 {

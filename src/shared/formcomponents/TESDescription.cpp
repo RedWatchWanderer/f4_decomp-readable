@@ -101,36 +101,62 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
 {
     struct { __int64 q[4]; } func;
     __int64 v1003;
+    __int64 v1004;
     __int64 v1005;
+    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
+    unsigned int v1010;
+    __int64 v1011;
+    __int64 v1024;
+    __int64 v1025;
+    __int64 v1026;
+    __int64 v1040;
+    __int64 v1041;
     __int64 v1055;
+    __int64 v1056;
     __int64 v1057;
-    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler));
-    v1005 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)&func) + 16) = (__int64)((__int64)(apBeginAngleBracketTag));
-    *(__int64*)((char*)((__int64)&func) + 24) = (__int64)((__int64)(apEndAngleBracketTag));
-    *(__int64*)((char*)((__int64)&func)) = (__int64)(v1005);
+    __int64 v1071;
+    unsigned int v1072;
+    __int64 v1073;
+    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    v1004 = self;
+    v1005 = (unsigned int)0;
+    v1006 = arBuffer;
+    *(__int64*)((char*)((__int64)&func) + 16) = apBeginAngleBracketTag;
+    *(__int64*)((char*)((__int64)&func) + 24) = apEndAngleBracketTag;
+    *(__int64*)((char*)((__int64)&func)) = v1005;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *(int*)((char*)((__int64)&func) + 8) = (int)((unsigned int)(v1005));
-    if ((unsigned char)*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
-        v1007 = (__int64)((__int64)(apForm));
+    if (*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
+        v1007 = apForm;
         if (v1007 == (__int64)0) {
-            v1008 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
-            v1009 = (__int64)((__int64)TESDescription_RTTI_Type_Descriptor);
-            v1007 = (__int64)RTDynamicCast((__int64)(self), (int)((int)(0)), (__int64)(v1009), (__int64)(v1008), (int)((int)(v1005)));
+            v1008 = (__int64)TESForm_RTTI_Type_Descriptor;
+            v1009 = (__int64)TESDescription_RTTI_Type_Descriptor;
+            v1010 = (unsigned int)0;
+            v1011 = v1004;
+            v1007 = RTDynamicCast(v1011, (int)(v1010), v1009, v1008, (int)(v1005));
         }
-        TESDescription_LoadDescriptionFromFile((__int64)(self), (__int64)(arBuffer), (__int64)(v1007));
+        v1024 = v1007;
+        v1025 = v1006;
+        v1026 = v1004;
+        TESDescription_LoadDescriptionFromFile(v1026, v1025, v1024);
     }
-    ReplaceTagsWithText_DescriptionReplaceTagsFunc((__int64)(arBuffer), (__int64)(&func));
-    v1055 = (__int64)(*(__int64*)((char*)((__int64)&func)));
+    v1040 = (__int64)&func;
+    v1041 = v1006;
+    ReplaceTagsWithText_DescriptionReplaceTagsFunc(v1041, v1040);
+    v1055 = *(__int64*)((char*)((__int64)&func));
     if (v1055 != (__int64)0) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1057 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1057), (__int64)(MemoryManager_Instance_uiinitFence));
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1056 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1057 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1057, v1056);
         }
-        MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer), (__int64)(v1055), (int)((int)(0)));
+        v1071 = (__int64)MemoryManager_Instance_cbuffer;
+        v1072 = (unsigned int)0;
+        v1073 = v1055;
+        MemoryManager_Deallocate(v1071, v1073, (int)(v1072));
     }
     return;
 }
@@ -383,7 +409,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_TESDescription(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription
 
 // @f4 0x142b57b80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription()
 {

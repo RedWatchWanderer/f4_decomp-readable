@@ -96,17 +96,14 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkTrackerLayoutBlock_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
-  return;
 }
 }   // namespace ns_hkTrackerLayoutBlock_operator_new
 
 // @f4 0x141ac15a0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.h:66
 namespace ns_hkTrackerScanSnapshot_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

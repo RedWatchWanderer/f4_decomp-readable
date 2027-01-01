@@ -20,7 +20,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 
-struct CloneContext;
+struct NiCloningProcess;
 
 struct OcclusionShape
 {
@@ -36,11 +36,11 @@ struct BSOcclusionBox : OcclusionShape
     float kHalfExtents_z;
     uint8_t cachedGeometry[0x1b4];
 
-    BSOcclusionBox* BSOcclusionBox_CreateClone(CloneContext& context) const;
+    BSOcclusionBox* BSOcclusionBox_CreateClone(NiCloningProcess& context) const;
 };
 
 BSOcclusionBox* BSOcclusionBox_ctor(void* storage);
-void BSOcclusionShape_CopyMembers(const OcclusionShape*, OcclusionShape*, CloneContext&);
+void BSOcclusionShape_CopyMembers(const OcclusionShape*, OcclusionShape*, NiCloningProcess&);
 
 inline void* AllocateOcclusionBox()
 {
@@ -49,7 +49,7 @@ inline void* AllocateOcclusionBox()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSOcclusionBox), 16, true);
 }
 
-BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(CloneContext& arCloneData) const
+BSOcclusionBox* BSOcclusionBox::BSOcclusionBox_CreateClone(NiCloningProcess& arCloneData) const
 {
     void* memory = AllocateOcclusionBox();
     BSOcclusionBox* pobj = memory ? BSOcclusionBox_ctor(memory) : 0;

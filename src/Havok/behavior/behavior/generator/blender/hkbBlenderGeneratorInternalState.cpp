@@ -55,16 +55,11 @@ extern uint64_t PTR_PTR;
 
 void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
-  int i1;
-  uint16_t *pu2;
-  int64_t l3;
   uint64_t u4;
-  int64_t l5;
   uint16_t *pu6;
-  uint32_t u7;
   int h8 [2];
 
-  u7 = *(uint32_t *)(internalStateOut + 0x1c) & 0x3fffffff;
+  uint32_t u7 = *(uint32_t *)(internalStateOut + 0x1c) & 0x3fffffff;
   if ((int)u7 < ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size) {
     if ((int)*(uint32_t *)(internalStateOut + 0x1c) >= 0) {
       reinterpret_cast<hkMemoryAllocator*>(&PTR_PTR)->bufFree(reinterpret_cast<void *>(*(uint64_t *)(internalStateOut + 0x10)), u7 * 2);
@@ -74,17 +69,17 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
     *(uint64_t *)(internalStateOut + 0x10) = u4;
     *(int *)(internalStateOut + 0x1c) = h8[0] / 2;
   }
-  i1 = ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size;
-  l5 = (int64_t)i1;
-  pu2 = *(uint16_t **)(internalStateOut + 0x10);
+  int i1 = ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size;
+  int64_t l5 = (int64_t)i1;
+  uint16_t *pu2 = *(uint16_t **)(internalStateOut + 0x10);
   *(int *)(internalStateOut + 0x18) = i1;
-  l3 = *(int64_t *)&((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_data;
+  int64_t l3 = *(int64_t *)&((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_data;
   if (i1 > 0) {
     pu6 = pu2;
     do {
       *pu6 = *(uint16_t *)((l3 - (int64_t)pu2) + (int64_t)pu6);
-      l5 = l5 + -1;
-      pu6 = pu6 + 1;
+      --l5;
+      ++pu6;
     } while (l5 != 0);
   }
   u7 = *(uint32_t *)(internalStateOut + 0x2c) & 0x3fffffff;
@@ -106,8 +101,8 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
     pu6 = pu2;
     do {
       *pu6 = *(uint16_t *)((l3 - (int64_t)pu2) + (int64_t)pu6);
-      l5 = l5 + -1;
-      pu6 = pu6 + 1;
+      --l5;
+      ++pu6;
     } while (l5 != 0);
   }
   *(uint32_t *)(internalStateOut + 0x30) = *(uint32_t *)&((fields::hkbBlenderGenerator *)self)->m_endIntervalWeight;
@@ -116,7 +111,6 @@ void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
   *(uint16_t *)(internalStateOut + 0x3a) = *(uint16_t *)&((fields::hkbBlenderGenerator *)self)->m_endIntervalIndex;
   *(uint8_t *)(internalStateOut + 0x3c) = *(uint8_t *)&((fields::hkbBlenderGenerator *)self)->m_initSync_m_bool;
   *(uint8_t *)(internalStateOut + 0x3d) = *(uint8_t *)&((fields::hkbBlenderGenerator *)self)->m_doSubtractiveBlend_m_bool;
-  return;
 }
 
 // @f4 0x1419ba170  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.cpp:35
@@ -241,7 +235,7 @@ void hkbBlenderGeneratorInternalState_dtor(hkbBlenderGeneratorInternalState* sel
 
 // @f4 0x1419ba430  Havok/behavior/behavior/generator/blender/hkbBlenderGeneratorInternalState.h:24
 namespace ns_hkbBlenderGeneratorInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

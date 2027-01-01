@@ -877,21 +877,18 @@ unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned in
 // @f4 0x14175fe20  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *t,int n)
 {
-  int64_t value1;
-
-  value1 = (int64_t)n;
+  int64_t value1 = (int64_t)n;
   if (0 < n) {
     do {
-      if (t != (uint64_t *)0x0) {
+      if (t != nullptr) {
         *t = 0;
         *(uint32_t *)(t + 1) = 0;
         *(uint32_t *)((int64_t)t + 0xc) = 0x80000000;
       }
-      t = t + 2;
-      value1 = value1 + -1;
+      t += 2;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x14175fe50  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -953,11 +950,8 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_hknpMotion(uint64_t ptr)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(ptr));
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_hknpMotion
 
@@ -1041,7 +1035,6 @@ void hkAlgorithm_quickSort_hknpMotionId_hkAlgorithm_less_hknpMotionId(hknpMotion
 
 // @f4 0x141760050  Havok/common/base/algorithm/sort/hkSort.inl:92
 namespace ns_hkAlgorithm_quickSortRecursive_hknpMotionId {
-
 struct hknpMotionIdBaseDiscriminant;
 
 
@@ -1067,12 +1060,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {

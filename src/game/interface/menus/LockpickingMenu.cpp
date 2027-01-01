@@ -386,7 +386,6 @@ public:
 };
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10)
-class LockpickingInputHandler;
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10); fields from this function
 struct LockpickingInputHandlerView {
@@ -404,7 +403,7 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 // src: RTTI (slot 4 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // Rotates the lock by the cubed thumbstick value (scaled by speed and frame time) for the rotate control, or turns the
 // pick for the pick control, and marks the event handled.
-void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* apEvent)
+void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingMenu* handler, ThumbstickEvent* apEvent)
 {
     if (!reinterpret_cast<LockpickingInputHandlerView*>(handler)->unk1A2 &&
         *reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotatePick) {
@@ -1391,7 +1390,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LockpickingMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LockpickingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1521,14 +1520,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocksPicked {
+class Event;
+}
 class BSTEventSource_LocksPicked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocksPicked_Event* source) = 0;
+    virtual int ProcessEvent(const LocksPicked::Event* event, BSTEventSource_LocksPicked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1541,12 +1542,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocksPicked_Event_Notify(const LocksPicked::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const LocksPicked::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1901,7 +1902,7 @@ void init_bhkConvert_vHk2BSScaleSC_LockpickingMenu()
 // @f4 0x142bf4090
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1915,7 +1916,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf40f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
@@ -1923,7 +1924,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Lockpicking
 
 // @f4 0x142bf4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu()
 {
@@ -1932,7 +1933,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Lockp
 
 // @f4 0x142bf4110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu()
 {
@@ -1941,7 +1942,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingM
 
 // @f4 0x142bf4120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 {
@@ -1950,7 +1951,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 
 // @f4 0x142bf4130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu()
 {
@@ -1959,7 +1960,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMen
 
 // @f4 0x142bf4140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
@@ -2020,7 +2021,7 @@ void DestroyINISetting_fLockpickingBrightness_Interface()
 
 // @f4 0x142bf4780
 namespace ns_atexit_strDebugMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strDebugMode'
 
 extern char strDebugMode;
 void BSFixedString_dtor(void *object);
@@ -2029,7 +2030,7 @@ void atexit_strDebugMode() { BSFixedString_dtor(&strDebugMode); }
 }   // namespace ns_atexit_strDebugMode
 
 // @f4 0x142bf4790
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strForceLock'
 
 extern char strForceLock;
 void BSFixedString_dtor(void *object);
@@ -2038,7 +2039,7 @@ void atexit_strForceLock() { BSFixedString_dtor(&strForceLock); }
 
 // @f4 0x142bf47a0
 namespace ns_atexit_strRotateLock {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotateLock'
 
 extern char strRotateLock;
 void BSFixedString_dtor(void *object);
@@ -2048,7 +2049,7 @@ void atexit_strRotateLock() { BSFixedString_dtor(&strRotateLock); }
 
 // @f4 0x142bf47b0
 namespace ns_atexit_strRotatePick {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotatePick'
 
 extern char strRotatePick;
 void BSFixedString_dtor(void *object);

@@ -306,7 +306,7 @@ typedef struct tWAVEFORMATEX
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits next to IsValidXmaWaveFormat and checks the XMA2 fields)
+// src: PDB 1.10.155 (name) (sits next to IsValidXmaWaveFormat and checks the XMA2 fields)
 BOOL IsValidXma2WaveFormat(const WAVEFORMATEX* pFormat)
 {
     const XMA2WAVEFORMATEX* pXma2 = reinterpret_cast<const XMA2WAVEFORMATEX*>(pFormat);
@@ -441,7 +441,7 @@ extern const short g_pAdpcmCoefficients2[7];
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits among the wave format helpers and checks the ADPCM fields)
+// src: PDB 1.10.155 (name) (sits among the wave format helpers and checks the ADPCM fields)
 BOOL IsValidAdpcmWaveFormat(const WAVEFORMATEX* pFormat)
 {
     const ADPCMWAVEFORMAT* pAdpcm = reinterpret_cast<const ADPCMWAVEFORMAT*>(pFormat);
@@ -526,7 +526,7 @@ struct WAVEFORMATEXTENSIBLE
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits among the wave format helpers of this namespace)
+// src: PDB 1.10.155 (name) (sits among the wave format helpers of this namespace)
 BOOL IsValidFloatWaveFormat(const WAVEFORMATEX* pFormat)
 {
     BOOL isValid = TRUE;
@@ -596,7 +596,7 @@ struct WAVEFORMATEXTENSIBLE
 namespace XAPOBaseWaveHlpNameSpace
 {
 
-// src: reasoned name (sits among the wave format helpers of this namespace)
+// src: PDB 1.10.155 (name) (sits among the wave format helpers of this namespace)
 BOOL IsValidPcmWaveFormat(const WAVEFORMATEX* pFormat)
 {
     BOOL isValid = TRUE;
@@ -755,8 +755,7 @@ uint64_t memcmp_2(uint64_t, uint64_t, uint64_t);
 namespace XAPOBaseWaveHlpNameSpace {
 uint32_t CompareMemoryOffset(uint64_t pv1, uint64_t pv2, uint64_t nSize, uint64_t nOffset)
 {
-    uint64_t memcmp;
-    memcmp = memcmp_2((pv1 + nOffset), (pv2 + nOffset), (nSize - nOffset));
+    uint64_t memcmp = memcmp_2((pv1 + nOffset), (pv2 + nOffset), (nSize - nOffset));
     return (uint32_t)((uint32_t)memcmp == 0);
 }
 }
@@ -2124,7 +2123,6 @@ void WaveFormatExtensibleCopy(const tWAVEFORMATEX*, WAVEFORMATEXTENSIBLE*, uint6
 
 WAVEFORMATEXTENSIBLE* AllocateWaveFormatExtensibleCopy(const tWAVEFORMATEX* pFormatSource, int bGenerateIfNecessary)
 {
-    uint64_t nDestSize;
     uint64_t nSize; // Q14: temporary for the pre-clamp size
     if (pFormatSource->wFormatTag == 0x165) {
         nSize = 0x20;
@@ -2133,7 +2131,7 @@ WAVEFORMATEXTENSIBLE* AllocateWaveFormatExtensibleCopy(const tWAVEFORMATEX* pFor
     } else {
         nSize = 0x12 + (uint64_t)pFormatSource->cbSize;
     }
-    nDestSize = (nSize < 0x28) ? 0x28 : nSize; // Q14
+    uint64_t nDestSize = (nSize < 0x28) ? 0x28 : nSize; // Q14
     WAVEFORMATEXTENSIBLE* p = (WAVEFORMATEXTENSIBLE*)AllocateDefaultAlignedBytes(nDestSize);
     if (p) {
         WaveFormatExtensibleCopy(pFormatSource, p, &nDestSize, bGenerateIfNecessary);

@@ -78,7 +78,6 @@ void NiObject_LinkObject();
 void NiBoolData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c335f0  gamebryo/corelibs/nianimation/NiBoolData.cpp:137
@@ -277,16 +276,16 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    uint64_t pkKeys;
     const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (numKeys <= 0) {
         return;
     }
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    pkKeys = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    uint64_t pkKeys = value2;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = pkKeys;
-    return;
+    const uint64_t value6 = pkKeys;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
 }
 
 // @f4 0x141c339b0  gamebryo/corelibs/nianimation/NiBoolData.cpp:74
@@ -397,13 +396,12 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
 }   // namespace ns_NiBoolData_GetSequenceData
 
 // @f4 0x141c33ae0  gamebryo/corelibs/nianimation/NiBoolData.cpp:99
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolData::Create
 void NiBoolData_CreateObject();
 
 void CreateNS_NiBoolData_Create(void)
 {
     NiBoolData_CreateObject();
-    return;
 }
 
 // @f4 0x141c33b10  gamebryo/corelibs/nianimation/NiBoolData.inl:18

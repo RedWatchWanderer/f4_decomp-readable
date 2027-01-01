@@ -294,11 +294,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -380,7 +384,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -494,7 +498,7 @@ bool BGSCameraShot::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -541,14 +545,15 @@ bool BGSCameraShot_IsInitialized(layout::BGSCameraShot* self)
 {
     bool result;
     const uint32_t cameraAction = self->Data.eCameraAction;
-    if (!(cameraAction != 3)) {
+    if (cameraAction == 3) {
         result = static_cast<bool>(0);
     } else {
         const uint64_t callResult211 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&self->cModel)));
-        if (!(static_cast<uint32_t>(callResult211) != 0)) {
+        if (static_cast<uint32_t>(callResult211) == 0) {
             result = static_cast<bool>(1);
         } else {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(BGSCameraShot_rContext + 0xf8);
+            const uint64_t value371 = BGSCameraShot_rContext;
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0xf8);
             result = value441 != 0;
         }
     }
@@ -1859,13 +1864,15 @@ void* Entry::NiTransformData_GetRotAnim(uint32_t* uiNumKeys, uint32_t* eType, ui
 uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t numRotKeys = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(numRotKeys);
-        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
+        *reinterpret_cast<uint32_t*>(eType) = value4;
         const uint8_t rotSize = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
         *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(rotSize));
-        return *reinterpret_cast<const uint64_t*>(value1 + 0x28);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
+        return value8;
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
@@ -2253,7 +2260,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2262,7 +2269,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCam
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCameraShot
 
@@ -2378,10 +2385,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot {
 extern float fHk2BSScaleSC_BGSCameraShot;
 extern float fBS2HkScaleSC_BGSCameraShot;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSCameraShot()
+void init_bhkConvert_fBS2HkScaleSC_BGSCameraShot()
 {
     fBS2HkScaleSC_BGSCameraShot = 1.0f / fHk2BSScaleSC_BGSCameraShot;
-    return 1.0f / fHk2BSScaleSC_BGSCameraShot;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSCameraShot
 
@@ -2452,7 +2458,7 @@ extern "C" float vBS2HkScaleSC_BGSCameraShot;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSCameraShot;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSCameraShot;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSCameraShot()
 {
     float v = fBS2HkScaleSC_BGSCameraShot;
@@ -2469,7 +2475,7 @@ extern "C" float vHk2BSScaleSC_BGSCameraShot;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSCameraShot;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSCameraShot;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSCameraShot()
 {
     float v = fHk2BSScaleSC_BGSCameraShot;
@@ -2482,7 +2488,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSCameraShot()
 // @f4 0x142b6b590
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2497,7 +2503,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6b5f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraShot()
 {
@@ -2506,7 +2512,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCameraSh
 
 // @f4 0x142b6b600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraShot()
 {
@@ -2515,7 +2521,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCameraSho
 
 // @f4 0x142b6b610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot()
 {
@@ -2524,7 +2530,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSCameraShot()
 
 // @f4 0x142b6b620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot()
 {
@@ -2533,7 +2539,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSCameraShot()
 
 // @f4 0x142b6b630
 namespace ns_atexit_CamShotContext {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CamShotContext'
 
 extern char CamShotContext;
 void BGSCameraShotContext_dtor(void *object);

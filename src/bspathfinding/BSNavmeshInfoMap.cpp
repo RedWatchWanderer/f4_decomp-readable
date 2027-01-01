@@ -208,7 +208,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char BSNavmeshInfoMap_vftable[];
 extern char* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: BSNavmeshInfoMap::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* BSNavmeshInfoMap_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = BSNavmeshInfoMap_vftable;

@@ -16,7 +16,6 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "shared/AllocatorStub.h"
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/BucketNode.h"
 #include "shared/Container.h"
@@ -30,7 +29,6 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/OwnedObject.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
@@ -46,7 +44,6 @@
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/HashEntry.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/Output.h"
@@ -78,6 +75,9 @@
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -859,6 +859,7 @@ extern char BuildABot_inputHandler_at_10[];
 void RobotModMenu_HandleEvent(char* self, void* apEvent)
 {
     BuildABot_InputHandler_HandleEvent(BuildABot_inputHandler_at_10);
+    char* value2 = *reinterpret_cast<char**>((self + 0x100));
     reinterpret_cast<Inventory3DManager*>(self + 0x100)->HandleEvent(reinterpret_cast<const ::MouseMoveEvent*>(apEvent));
 }
 
@@ -1062,9 +1063,8 @@ void* WorkbenchMenuBase_UpdateMenu(void*);
 void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
 {
     int tmp;
-    TESObjectREFR* sprobot;
     void* result = BuildABot_QBuildRobot(&tmp);
-    sprobot = 0;
+    TESObjectREFR* sprobot = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &sprobot);
     Object5* value8 = (Object5*)sprobot;
     if (BuildABot_pCurrentModNode != 0)
@@ -1074,7 +1074,7 @@ void RobotModMenu_UpdateMenu(RobotModMenu* apThis)
         if (result3 != 0)
         {
             Object3* result4 = value3->Get3D();
-            if ((((uint8_t)(result4->m108 >> 37) & 1)) != 0)
+            if (((uint8_t)(result4->m108 >> 37) & 1) != 0)
             {
                 WorkbenchMenuBase_UpdateMenu(apThis);
                 if (apThis->bBotInitialized == 0)
@@ -1606,16 +1606,13 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(__int64, TESBoundObject*
 
 int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGSInventoryItem* obj2)
 {
-    TESBoundObject* pobj;
-    layout::BGSInventoryItem_Stack* ptr2;
-    unsigned int value;
     unsigned int modRank;
     RobotModMenu* ptr3;
     __int64 ptr4;
     RobotModMenu* ptr5;
-    pobj = obj2->pObject;
-    ptr2 = obj2->spStackData.pPtr;
-    value = 0;
+    TESBoundObject* pobj = obj2->pObject;
+    layout::BGSInventoryItem_Stack* ptr2 = obj2->spStackData.pPtr;
+    unsigned int value = 0;
     again:
     if (ptr2 != 0) {
         modRank = ExtraDataList_GetModRank(ptr2->spExtra.pPtr);
@@ -1624,12 +1621,12 @@ int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGS
         if (modRank == 0) goto again;
     }
     if (pobj->cFormType == 35) {
-        if (((unsigned char)((unsigned int)pobj->iFormFlags >> 7) & 1) != 0) {
+        if (((unsigned char)(pobj->iFormFlags >> 7) & 1) != 0) {
             ptr3 = obj->__this;
-            ptr4 = (__int64)(unsigned int)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
+            ptr4 = (__int64)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
             if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(pobj))) {
                 ptr5 = obj->__this;
-                if (*(unsigned char*)((char*)((__int64)(unsigned int)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
+                if (*(unsigned char*)((char*)((__int64)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
                     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), pobj, 1);
                     *(unsigned char*)obj->foundLooseMod = 1;
                 }
@@ -1649,9 +1646,13 @@ uint32_t ExtraDataList_GetModRank(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t RobotModMenu_lambda_24e6f4dc_operator_call(lambda_24e6f4dc* self, char* arExtra)
 {
-    *reinterpret_cast<uint32_t*>(self->uirank) = ExtraDataList_GetModRank(arExtra);
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(self->uirank);
-    return value4 <= 0;
+    uint32_t result1 = ExtraDataList_GetModRank(arExtra);
+    char* value2 = reinterpret_cast<char*>(self->uirank);
+    *reinterpret_cast<uint32_t*>(value2) = result1;
+    char* value3 = reinterpret_cast<char*>(self->uirank);
+    uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
+    bool value5 = value4 <= 0;
+    return value5;
 }
 }   // namespace ns_RobotModMenu_lambda_24e6f4dc_operator_call
 
@@ -2006,6 +2007,14 @@ uint32_t RobotModMenu_lambda_fcd8abc5_operator_call(BindContext* context, BGSKey
 
 // @f4 0x140baf510  game/interface/menus/RobotModMenu.cpp:822
 namespace ns_RobotModMenu_lambda_6230ca1a_operator_call {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 namespace BuildABot { class ModTreeNode; }
 
 struct FilterClosure;
@@ -2142,8 +2151,12 @@ void RobotModMenu_lambda_fcd8abc5_operator_call(lambda_fcd8abc5*, char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(lambda_8ec9fe3a* self, char* apModNode)
 {
-    *reinterpret_cast<char**>(self->pmodNode) = apModNode;
-    RobotModMenu_lambda_fcd8abc5_operator_call(self->addSlot, *reinterpret_cast<char**>(self->pkeyword));
+    char* value1 = reinterpret_cast<char*>(self->pmodNode);
+    *reinterpret_cast<char**>(value1) = apModNode;
+    char* value2 = reinterpret_cast<char*>(self->pkeyword);
+    lambda_fcd8abc5* value3 = self->addSlot;
+    char* value4 = *reinterpret_cast<char**>(value2);
+    RobotModMenu_lambda_fcd8abc5_operator_call(value3, value4);
     return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_8ec9fe3a_operator_call
@@ -2260,9 +2273,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, layout::BSTTuple_TESBoundObject* RequiredItem)
 {
-    uint8_t result3 = FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, RequiredItem->First);
+    char* value1 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+    TESBoundObject* value2 = RequiredItem->First;
+    uint8_t result3 = FavoritesManager_IsComponentFavorite(value1, value2);
     if (result3 == 0) {
-        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, RequiredItem->First);
+        TESBoundObject* value4 = RequiredItem->First;
+        char* value5 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+        FavoritesManager_ToggleComponentFavorite(value5, value4);
     }
     return BSContainer::Continue;
 }
@@ -2278,9 +2295,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(layout::BSTTuple_TESBoundObject* RequiredItem)
 {
     TESBoundObject* value1 = RequiredItem->First;
-    uint8_t result3 = FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, value1);
+    char* value2 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+    uint8_t result3 = FavoritesManager_IsComponentFavorite(value2, value1);
     if (result3 == 0) {
-        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, value1);
+        char* value4 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+        FavoritesManager_ToggleComponentFavorite(value4, value1);
     }
     return BSContainer::Continue;
 }
@@ -2295,7 +2314,8 @@ void BSTArray_Add_ExamineMenu(char*, char*, char*, uint8_t);
 uint32_t RobotModMenu_lambda_573cf02c_operator_call(char* self, char* arMod, uint8_t ucIdx)
 {
     char* pobj = BGSConstructibleObject_FindRecipe(arMod);
-    BSTArray_Add_ExamineMenu(*reinterpret_cast<char**>(self), pobj, arMod, ucIdx);
+    char* value2 = *reinterpret_cast<char**>(self);
+    BSTArray_Add_ExamineMenu(value2, pobj, arMod, ucIdx);
     return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_573cf02c_operator_call
@@ -2309,7 +2329,10 @@ void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, TESBoundObject*, 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t RobotModMenu_lambda_797c9c56_operator_call(lambda_797c9c56* self, layout::BSTTuple_TESBoundObject* pObject)
 {
-    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<char*>(self->__this), pObject->First, pObject->Second);
+    uint32_t value1 = pObject->Second;
+    RobotModMenu* value2 = self->__this;
+    TESBoundObject* value3 = pObject->First;
+    WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<char*>(value2), value3, value1);
     return BSContainer::Continue;
 }
 }   // namespace ns_RobotModMenu_lambda_797c9c56_operator_call
@@ -2411,33 +2434,47 @@ void Scaleform_GFx_Movie_CreateObject(__int64, __int64, int, int, int);
 int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
 {
     struct { __int64 q[3]; } lframe;
+    __int64 v1006;
     __int64 v1007;
+    __int64 v1008;
     __int64 v1009;
     __int64 v1010;
     __int64 v1011;
+    unsigned int v1012;
+    unsigned int v1013;
     __int64 v1027;
     unsigned int v1028;
     __int64 v1029;
     __int64 v1030;
+    unsigned int v1031;
     __int64 v1032;
     __int64 v1033;
     unsigned char v1034;
     unsigned int v1048;
+    unsigned int v1049;
     __int64 v1050;
     __int64 v1051;
+    __int64 v1052;
+    __int64 v1066;
     __int64 displayName;
     __int64 v1080;
     unsigned int v1081;
     __int64 v1082;
     __int64 v1083;
+    unsigned int v1084;
     __int64 v1085;
     __int64 v1086;
     unsigned char v1087;
     unsigned int v1101;
+    unsigned int v1102;
     __int64 v1103;
     __int64 v1104;
+    __int64 v1105;
     __int64 v1119;
+    __int64 v1120;
+    __int64 v1121;
     unsigned char shouldShowModSlot;
+    unsigned char v1135;
     __int64 v1136;
     __int64 v1137;
     unsigned int v1138;
@@ -2446,87 +2483,109 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
     unsigned int v1141;
     __int64 v1142;
     __int64 v1143;
+    unsigned int v1144;
     unsigned char v1145;
     unsigned int v1159;
+    unsigned int v1160;
     __int64 v1161;
     __int64 v1162;
+    __int64 v1163;
     __int64 v1177;
     __int64 v1178;
     __int64 v1179;
     __int64 v1180;
+    unsigned int v1197;
     unsigned char t12;
     unsigned char t24;
     unsigned char t38;
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1009 = (__int64)(*(__int64*)((char*)(v1007) + 64));
-    v1010 = (__int64)(*(__int64*)((char*)(self) + 8));
-    v1011 = (unsigned int)((unsigned int)0);
-    Scaleform_GFx_Movie_CreateObject((__int64)(v1009), (__int64)(v1010), (int)((int)(0)), (int)((int)(0)), (int)((int)(v1011)));
-    v1027 = (__int64)(*(__int64*)((char*)(self) + 8));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)2);
-    *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)((unsigned char)1);
+    v1006 = self;
+    v1007 = *(__int64*)((char*)(self));
+    v1008 = apForm;
+    v1009 = *(__int64*)((char*)(v1007) + 64);
+    v1010 = *(__int64*)((char*)(v1006) + 8);
+    v1011 = (unsigned int)0;
+    v1012 = (unsigned int)0;
+    v1013 = (unsigned int)0;
+    Scaleform_GFx_Movie_CreateObject(v1009, v1010, (int)(v1013), (int)(v1012), (int)(v1011));
+    v1027 = *(__int64*)((char*)(v1006) + 8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(int*)((char*)((__int64)&lframe) + 8) = 2;
+    *(unsigned char*)((char*)((__int64)&lframe) + 16) = (unsigned char)1;
     v1028 = (unsigned int)(*(int*)((char*)(v1027) + 8));
-    v1029 = (__int64)(*(__int64*)((char*)(v1027) + 16));
-    v1030 = (__int64)(*(__int64*)((char*)(v1027)));
-    v1032 = (__int64)((__int64)&lframe);
+    v1029 = *(__int64*)((char*)(v1027) + 16);
+    v1030 = *(__int64*)((char*)(v1027));
+    v1031 = v1028 & (unsigned int)143;
+    v1032 = (__int64)&lframe;
     v1033 = (__int64)(const char*)"enabled";
-    v1034 = (unsigned char)((unsigned int)(v1028 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1030), (__int64)(v1029), (__int64)(v1033), (__int64)(v1032), (unsigned char)(v1034));
+    v1034 = (unsigned char)(v1031 == (unsigned int)10);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1030, v1029, v1033, v1032, v1034);
     v1048 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    t12 = (unsigned char)((unsigned char)(v1048 >> (unsigned char)6) & (unsigned char)1);
+    v1049 = v1048 >> (unsigned char)6;
+    t12 = (unsigned char)((unsigned char)(v1049) & (unsigned char)1);
     if (t12 != (unsigned char)0) {
-        v1050 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1051 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1051), (__int64)(&lframe), (__int64)(v1050));
+        v1050 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1051 = *(__int64*)((char*)((__int64)&lframe));
+        v1052 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1051, v1052, v1050);
     }
-    displayName = (__int64)BGSKeyword_GetDisplayName((__int64)(apForm));
-    v1080 = (__int64)(*(__int64*)((char*)(self) + 8));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(displayName);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)6);
+    v1066 = v1008;
+    displayName = BGSKeyword_GetDisplayName(v1066);
+    v1080 = *(__int64*)((char*)(v1006) + 8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = displayName;
+    *(int*)((char*)((__int64)&lframe) + 8) = 6;
     v1081 = (unsigned int)(*(int*)((char*)(v1080) + 8));
-    v1082 = (__int64)(*(__int64*)((char*)(v1080) + 16));
-    v1083 = (__int64)(*(__int64*)((char*)(v1080)));
-    v1085 = (__int64)((__int64)&lframe);
+    v1082 = *(__int64*)((char*)(v1080) + 16);
+    v1083 = *(__int64*)((char*)(v1080));
+    v1084 = v1081 & (unsigned int)143;
+    v1085 = (__int64)&lframe;
     v1086 = (__int64)(const char*)"text";
-    v1087 = (unsigned char)((unsigned int)(v1081 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1083), (__int64)(v1082), (__int64)(v1086), (__int64)(v1085), (unsigned char)(v1087));
+    v1087 = (unsigned char)(v1084 == (unsigned int)10);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1083, v1082, v1086, v1085, v1087);
     v1101 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    t24 = (unsigned char)((unsigned char)(v1101 >> (unsigned char)6) & (unsigned char)1);
+    v1102 = v1101 >> (unsigned char)6;
+    t24 = (unsigned char)((unsigned char)(v1102) & (unsigned char)1);
     if (t24 != (unsigned char)0) {
-        v1103 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1104 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1104), (__int64)(&lframe), (__int64)(v1103));
+        v1103 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1104 = *(__int64*)((char*)((__int64)&lframe));
+        v1105 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1104, v1105, v1103);
     }
-    v1119 = (__int64)(*(__int64*)((char*)(self)));
-    shouldShowModSlot = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot((__int64)(apForm));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)3);
-    v1136 = (__int64)((__int64)&lframe);
+    v1119 = *(__int64*)((char*)(v1006));
+    v1120 = v1008;
+    v1121 = *(__int64*)((char*)(v1119));
+    shouldShowModSlot = (unsigned char)((RobotModMenu*)(v1119))->ShouldShowModSlot(v1120);
+    *(__int64*)((char*)((__int64)&lframe)) = v1011;
+    *(int*)((char*)((__int64)&lframe) + 8) = 3;
+    v1135 = (unsigned char)(-shouldShowModSlot);
+    v1136 = (__int64)&lframe;
     v1137 = (__int64)(const char*)"filterFlag";
-    v1138 = (unsigned int)((shouldShowModSlot != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1139 = (unsigned int)(v1138 + (unsigned int)2);
+    v1138 = (shouldShowModSlot != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1139 = v1138 + (unsigned int)2;
     *(int*)((char*)((__int64)&lframe) + 16) = (int)(v1139);
-    v1140 = (__int64)(*(__int64*)((char*)(self) + 8));
+    v1140 = *(__int64*)((char*)(v1006) + 8);
     v1141 = (unsigned int)(*(int*)((char*)(v1140) + 8));
-    v1142 = (__int64)(*(__int64*)((char*)(v1140) + 16));
-    v1143 = (__int64)(*(__int64*)((char*)(v1140)));
-    v1145 = (unsigned char)((unsigned int)(v1141 & (unsigned int)143) == (unsigned int)10);
-    Scaleform_GFx_Value_ObjectInterface_SetMember((__int64)(v1143), (__int64)(v1142), (__int64)(v1137), (__int64)(v1136), (unsigned char)(v1145));
+    v1142 = *(__int64*)((char*)(v1140) + 16);
+    v1143 = *(__int64*)((char*)(v1140));
+    v1144 = v1141 & (unsigned int)143;
+    v1145 = (unsigned char)(v1144 == (unsigned int)10);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(v1143, v1142, v1137, v1136, v1145);
     v1159 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
-    t38 = (unsigned char)((unsigned char)(v1159 >> (unsigned char)6) & (unsigned char)1);
+    v1160 = v1159 >> (unsigned char)6;
+    t38 = (unsigned char)((unsigned char)(v1160) & (unsigned char)1);
     if (t38 != (unsigned char)0) {
-        v1161 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 16));
-        v1162 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1162), (__int64)(&lframe), (__int64)(v1161));
+        v1161 = *(__int64*)((char*)((__int64)&lframe) + 16);
+        v1162 = *(__int64*)((char*)((__int64)&lframe));
+        v1163 = (__int64)&lframe;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v1162, v1163, v1161);
     }
-    v1177 = (__int64)(*(__int64*)((char*)(self) + 16));
-    v1178 = (__int64)(*(__int64*)((char*)(self) + 8));
-    v1179 = (__int64)(*(__int64*)((char*)(v1177) + 16));
-    v1180 = (__int64)(*(__int64*)((char*)(v1177)));
-    Scaleform_GFx_Value_ObjectInterface_PushBack((__int64)(v1180), (__int64)(v1179), (__int64)(v1178));
-    return (int)((int)(1));
+    v1177 = *(__int64*)((char*)(v1006) + 16);
+    v1178 = *(__int64*)((char*)(v1006) + 8);
+    v1179 = *(__int64*)((char*)(v1177) + 16);
+    v1180 = *(__int64*)((char*)(v1177));
+    Scaleform_GFx_Value_ObjectInterface_PushBack(v1180, v1179, v1178);
+    v1197 = (unsigned int)(1);
+    return (int)(v1197);
 }
 }   // namespace ns_RobotModMenu_lambda_ffce3b7b_operator_call
 
@@ -2643,7 +2702,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
 
 // @f4 0x140bb0cd0  game/interface/menus/RobotModMenu.cpp:1444
 namespace ns_RobotModMenu_lambda_d99ea263_operator_call {
-struct ItemOwner;
+struct ActorValueInfo;
 
 struct EffectSetting {
     void* unk00;
@@ -2664,7 +2723,7 @@ struct EffectSetting {
 
     bool IsSkipped() const { return (data_iFlags >> 15) & 1; }
 
-    ItemOwner* EffectSetting_GetResistanceVariable();
+    ActorValueInfo* EffectSetting_GetResistanceVariable();
 };
 
 struct EffectItem {
@@ -2677,7 +2736,7 @@ struct EffectItem {
 };
 
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, void* perkOwner, ...);
-uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ItemOwner* owner);
+uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ActorValueInfo* owner);
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -2708,7 +2767,7 @@ int SumValuesFunctor::RobotModMenu_lambda_d99ea263_operator_call(EffectItem& ent
 {
     EffectSetting* form = entry.pEffectSetting;
     if (form && !form->IsSkipped()) {
-        ItemOwner* pinfo = form->EffectSetting_GetResistanceVariable();
+        ActorValueInfo* pinfo = form->EffectSetting_GetResistanceVariable();
         float mag = entry.EffectItem_GetMagnitude();
         BGSEntryPoint_HandleEntryPoint(0x1d, pPlayer, unk00, unk08, &mag);
         if (pinfo && mag > 0.0f) {
@@ -3148,13 +3207,17 @@ struct Obj {
     void** arFunctor;
 };
 
-struct Arg2 {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     uint8_t unk00[0x10];
     uint32_t unk_bits : 7;
     uint32_t bit7 : 1;
 
     bool HasBit7() const { return bit7 != 0; }
 };
+}
+}
 
 struct BGSMod_ObjectIndexData {
     uint8_t unk00[0x04];
@@ -3163,11 +3226,11 @@ struct BGSMod_ObjectIndexData {
     uint8_t bDisabled;
 };
 
-extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
+extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
+extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* arMod, BGSMod_ObjectIndexData* arData) {
+int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
     if (arData->bDisabled == 0 && (*obj->abIgnoreCollections == 0 || !arMod->HasBit7())) {
         uint8_t b = arData->ucIndex;
         void** p08 = obj->arFunctor;
@@ -3185,13 +3248,17 @@ struct Obj {
     void** arFunctor;
 };
 
-struct Arg2 {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     uint8_t unk00[0x10];
     uint32_t unk_bits : 7;
     uint32_t bit7 : 1;
 
     bool HasBit7() const { return bit7 != 0; }
 };
+}
+}
 
 struct BGSMod_ObjectIndexData {
     uint8_t unk00[0x04];
@@ -3200,11 +3267,11 @@ struct BGSMod_ObjectIndexData {
     uint8_t bDisabled;
 };
 
-extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
+extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
+extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* arMod, BGSMod_ObjectIndexData* arData) {
+int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
     if (arData->bDisabled == 0 && (*obj->abIgnoreCollections == 0 || !arMod->HasBit7())) {
         uint8_t b = arData->ucIndex;
         void** p08 = obj->arFunctor;
@@ -5184,7 +5251,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_6230ca1a_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -5214,7 +5281,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_ffce3b7b_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -5335,7 +5402,7 @@ public:
 };
 
 // BGSConstructibleObject
-class LocalBGSConstructibleObject : public TESForm {
+class BGSConstructibleObject : public TESForm {
 public:
 };
 
@@ -5382,8 +5449,8 @@ public:
 };
 
 BGSMod_Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(unsigned int auiModID); // BGSObjectInstanceExtra::GetModFromID
-LocalBGSConstructibleObject* BGSConstructibleObject_FindRecipe(const TESForm* apForm); // BGSConstructibleObject::FindRecipe
-unsigned int BSTArray_Add_ExamineMenu(ModChoiceArray* apArray, LocalBGSConstructibleObject* apRecipe,
+BGSConstructibleObject* BGSConstructibleObject_FindRecipe(const TESForm* apForm); // BGSConstructibleObject::FindRecipe
+unsigned int BSTArray_Add_ExamineMenu(ModChoiceArray* apArray, BGSConstructibleObject* apRecipe,
     BGSMod_Attachment_Mod* apMod, unsigned char aucIndex); // BSTArray<WorkbenchMenuBase::ModChoiceData>::Add
 
 void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(const Functor& arFunctor) const
@@ -5419,7 +5486,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3
                 if (!pData[i].bDisabled && (!*pState->abIgnoreCollections || !(bool)((pMod->iFormFlags >> 7) & 1))) {
                     const unsigned char ucIndex = pData[i].ucIndex;
                     ModChoiceArray** ppArray = pState->arFunctor;
-                    LocalBGSConstructibleObject* pRecipe = BGSConstructibleObject_FindRecipe(pMod);
+                    BGSConstructibleObject* pRecipe = BGSConstructibleObject_FindRecipe(pMod);
                     BSTArray_Add_ExamineMenu(*ppArray, pRecipe, pMod, ucIndex);
                 }
             }
@@ -6032,68 +6099,11 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e45f1b26(Lambda* arFunc, Array* ap
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e45f1b26
 
 // @f4 0x140bb3bf0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu {
-struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_RobotModMenu(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu
+template bool BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*, unsigned int, const BGSKeyword* const&, unsigned int&) const;
 
 // @f4 0x140bb3c60  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+namespace BuildABot { class ModTreeNode; }
+template bool BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::GetAt(const BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*, unsigned int, NiAVObject* const&, BuildABot::ModTreeNode*&) const;
 
 // @f4 0x140bb3cd0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ActorCPMEvent_ArrayEqualFunctor {
@@ -6145,276 +6155,25 @@ bool IsInArray(BSTEventSinkActorCPMEventPtrArray& arArray, BSTEventSinkActorCPME
 }   // namespace ns_IsInArray_BSTEventSink_ActorCPMEvent
 
 // @f4 0x140bb3d90  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BuildABot {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BuildABot(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template void BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableBase::KillTable(void (&)(NiAVObject* const&, BuildABot::ModTreeNode* const&), bool);
 
 // @f4 0x140bb3e50  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSKeyword_uint {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BGSKeyword_uint(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSKeyword_uint
+template void BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::KillTable(void (&)(const BGSKeyword* const&, const unsigned int&), bool);
 
 // @f4 0x140bb3f10  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BuildABot(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BuildABot(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor
+namespace BuildABot { class ModTreeNode; }
+template bool BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::SetAt(BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*, unsigned int, NiAVObject* const&, BuildABot::ModTreeNode* const&, BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bb4080  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pTerminator;
-};
-
-extern BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*, unsigned int, const BGSKeyword* const&, const unsigned int&, BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bb41f0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BuildABot(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BuildABot(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableKernel
+namespace BuildABot { class ModTreeNode; }
+template bool BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableBase::SetAtImpl(NiAVObject* const&, BuildABot::ModTreeNode* const&, BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bb4280  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSKeyword_uint(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSKeyword_uint(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::SetAtImpl(const BGSKeyword* const&, const unsigned int&, BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bb4310  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BSTTuple_uint_float_TupleUtils_FirstObjectSortingFunctor_BSScrapArrayAllocator {
@@ -6465,35 +6224,8 @@ struct ModChoiceData {
 template BSTArray<ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_ctor::ModChoiceData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140bb45e0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_ctor
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140bb4830  bsmenu/tmenufactory.h:39
 struct UI;
@@ -6561,156 +6293,15 @@ void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(BSTArra
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140bb4b00  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_dtor
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140bb4c40  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BuildABot {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BuildABot(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BuildABot(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BuildABot(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140bb4d00  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSKeyword_uint {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSKeyword_uint(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSKeyword_uint
+template BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140bb4e30
 namespace ns_FavoriteMissingComponentsConfirmCallback_dtor {
@@ -6945,7 +6536,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: RobotModMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *RobotModMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -6969,18 +6560,8 @@ template unsigned int BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocat
 template unsigned int BSTArray<BSTTuple<NiAVObject*,BGSKeyword const*>, BSTArrayHeapAllocator>::Add(BSTTuple<NiAVObject*,BGSKeyword const*>&&);
 
 // @f4 0x140bb5300  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add
+namespace BuildABot { class ModTreeNode; }
+template unsigned int BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Add(BuildABot::ModTreeNode* const&);
 
 // @f4 0x140bb5330  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
@@ -6994,146 +6575,26 @@ template unsigned int BSTArray<BSTTuple<TESObjectWEAP*,unsigned int>, BSTArrayHe
 // @f4 0x140bb53f0  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BuildABot(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
+namespace BuildABot { class ModTreeNode; }
+template BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140bb5440  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeyword_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140bb5490  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Begin
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140bb5500  bscore/BSTArray.inl:1188
 template void BSTArray<BSTTuple<TESObjectWEAP*,unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bb5550  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_Page {
-    void* cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* list, BSTObjectArena_Page* block);
-
-inline void DiscardBlock(BSTObjectArena* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Clear
+namespace BuildABot { class ModTreeNode; }
+template void BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140bb56a0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BuildABot {
@@ -7196,199 +6657,25 @@ void BSTObjectArena::BSTObjectArena_ClearFront_BuildABot(bool abFreeMemory)
 }   // namespace ns_BSTObjectArena_ClearFront_BuildABot
 
 // @f4 0x140bb5800  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BuildABot {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BuildABot(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140bb5840  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_uint {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_uint(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_uint
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140bb5920  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2
+namespace BuildABot { class ModTreeNode; }
+template const BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry* BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::GetAt(const BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*, unsigned int, NiAVObject* const&) const;
 
 // @f4 0x140bb5980  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu_2 {
-struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int
-{
-    const void* Key;
-    void* value;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext;
-};
-
-struct ArenaTable
-{
-    uint32_t allocationFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* chainEnd;
-};
-
-BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* BSTScatterTableKernel_GetAt_RobotModMenu_2(const ArenaTable* table, BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* apTable, uint32_t aHashValue,
-                          const void* const& aKey)
-{
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* presult = 0;
-    if (apTable)
-    {
-        BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pentry = apTable + (static_cast<size_t>(table->capacity - 1) & aHashValue);
-        if (pentry && pentry->pNext)
-        {
-            const void* searchKey = aKey;
-            do
-            {
-                if (pentry->Key == searchKey)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->chainEnd);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_RobotModMenu_2
+template const BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*, unsigned int, const BGSKeyword* const&) const;
 
 // @f4 0x140bb59e0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BuildABot {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BuildABot(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr *found = 0;
-    BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_NiAVObject_ptr_BuildABot_ModTreeNode_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template bool BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableBase::GetAtImpl(NiAVObject* const&, BuildABot::ModTreeNode*&) const;
 
 // @f4 0x140bb5a80  bscore/BSTScatterTable.h:1133
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl_BGSKeyword_uint(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::GetAtImpl(const BGSKeyword* const&, unsigned int&) const;
 
 // @f4 0x140bb5b20  game/interface/menus/RobotModMenu.h:58
 namespace ns_RobotModMenu_GetCurrent3DLoaded {
@@ -7424,78 +6711,11 @@ bool BuildABot_ModTreeNode_GetModsAvailable(const layout::BuildABot_ModTreeNode*
 }
 
 // @f4 0x140bb5b50  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*>: one slot of the hash table.
-struct NiAVObjectBuildABot_ModTreeNodeEntry {
-    void* Key;
-    void* Value;
-    NiAVObjectBuildABot_ModTreeNodeEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys NiAVObject* and values BuildABot::ModTreeNode*: the counts of a hash table.
-struct NiAVObjectBuildABot_ModTreeNodeEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    NiAVObjectBuildABot_ModTreeNodeEntry* GetNewEntry(NiAVObjectBuildABot_ModTreeNodeEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-NiAVObjectBuildABot_ModTreeNodeEntry* NiAVObjectBuildABot_ModTreeNodeEntryKernel::GetNewEntry(NiAVObjectBuildABot_ModTreeNodeEntry* apTable)
-{
-    NiAVObjectBuildABot_ModTreeNodeEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+namespace BuildABot { class ModTreeNode; }
+template BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry* BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*);
 
 // @f4 0x140bb5bb0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint {
-// BSTScatterTableEntry<BGSKeyword*, uint>: one slot of the hash table.
-struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int {
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext;
-};
-
-// BSTScatterTableKernel for keys BGSKeyword* and values uint: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* apTable)
-{
-    BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint
+template BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*);
 
 // @f4 0x140bb5c10  game/interface/menus/RobotModMenu.h:70
 namespace ns_RobotModMenu_GetRankSuffix {
@@ -7513,135 +6733,32 @@ const void* BGSProcedureRangeExecState::RobotModMenu_GetRankSuffix() const
 }   // namespace ns_RobotModMenu_GetRankSuffix
 
 // @f4 0x140bb5c20  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu {
-// Hash-table bucket lookup: masks the hash with (capacity - 1), so capacity is a power of two,
-// and returns the matching 24-byte entry of the caller's entry array.
-// src: reasoned name unknown; kept as the placeholder.
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;   // power of two
-};
-
-
-HashEntry* BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu(BSTScatterTableKernel* table, HashEntry* apTable, uint32_t auiHashValue)
-{
-    return &apTable[auiHashValue & (table->uiSize - 1)];
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu
+namespace BuildABot { class ModTreeNode; }
+template BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry* BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::HashToEntry(BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*, unsigned int);
 
 // @f4 0x140bb5c40  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiAVObject_BuildABot_RobotModMenu_2(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+namespace BuildABot { class ModTreeNode; }
+template const BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry* BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*, unsigned int) const;
 
 // @f4 0x140bb5c60  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::HashToEntry(BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*, unsigned int);
 
 // @f4 0x140bb5c80  bscore/BSTScatterTable.h:215
-namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2 {
-struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
-
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_RobotModMenu_2(BSTScatterTableKernel* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_RobotModMenu_2
+template const BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::HashToEntry(const BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*, unsigned int) const;
 
 // @f4 0x140bb5ca0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BuildABot(unsigned int* ring, unsigned int auiHashValue)
-{
-    return (ring[1] - 1) & auiHashValue;
-}
+namespace BuildABot { class ModTreeNode; }
+template unsigned int BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x140bb5cb0  bscore/BSTScatterTable.h:213
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator {
-class DecrementAndMask {
-public:
-    uint32_t BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator(uint32_t mask) const;
-
-    uint32_t value;
-    uint32_t count;
-};
-
-uint32_t DecrementAndMask::BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator(uint32_t auiHashValue) const
-{
-    return (count - 1) & auiHashValue;
-}
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSKeyword_BSTScatterTableHeapAllocator
+template unsigned int BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x140bb5cc0  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_BuildABot(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+namespace BuildABot { class ModTreeNode; }
+template void BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::InitializeTable(BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*);
 
 // @f4 0x140bb5ce0  bscore/BSTScatterTable.h:701
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeyword_uint {
-// BSTScatterTableKernel_InitializeTable_BGSKeyword_uint: clears the pointer at +0x10 of each of the table's entries in the given block.
-// src: reasoned (name unknown)
-
-struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int {
-    uint64_t Key;  // 00
-    uint64_t unk08;  // 08
-    void*    pNext;  // 10
-};
-struct BSTScatterTableKernel {
-    uint32_t unk00;  // 00
-    uint32_t uiSize;  // 04
-
-    void BSTScatterTableKernel_InitializeTable_BGSKeyword_uint(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* a_entries);
-};
-
-void BSTScatterTableKernel::BSTScatterTableKernel_InitializeTable_BGSKeyword_uint(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* apTable)
-{
-    if (apTable) {
-        for (uint32_t uisize = uiSize; uisize; --uisize, ++apTable) {
-            apTable->pNext = 0;
-        }
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSKeyword_uint
+template void BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::InitializeTable(BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*);
 
 // @f4 0x140bb5d00  bscore/BSTArray.inl:745
 template bool BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<unsigned int,float>&);
@@ -7659,20 +6776,11 @@ template bool BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::Ins
 template void BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140bb5eb0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BuildABot {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BuildABot()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template void BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::NoOpFunctor(NiAVObject* const&, BuildABot::ModTreeNode* const&);
 
 // @f4 0x140bb5ec0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_uint
+template void BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::NoOpFunctor(const BGSKeyword* const&, const unsigned int&);
 
 // @f4 0x140bb5ed0  game/interface/menus/RobotModMenu.cpp:1127
 namespace ns_BaseBotConfirmCallback_OnAccept {
@@ -7747,579 +6855,84 @@ bool RobotModMenu_QIgnoreRank(const RobotModMenu*)
 }   // namespace ns_RobotModMenu_QIgnoreRank
 
 // @f4 0x140bb5f90  bscore/BSTScatterTable.h:1615
-class StartMenuBase;
-
-// Returns the menu object it was handed unchanged.
-StartMenuBase* BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QKey(StartMenuBase* self)
-{
-    return self;
-}
+namespace BuildABot { class ModTreeNode; }
+template NiAVObject* const& BSTScatterTableDefaultKVStorage<NiAVObject*, BuildABot::ModTreeNode*>::QKey() const;
 
 // @f4 0x140bb5fa0  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey {
-// Returns the object pointer handed to it.
-// src: reasoned name from the instruction sequence (returns its first argument)
-struct UnkObject;
-
-UnkObject* BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey(UnkObject* self)
-{
-    return self;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QKey
+template const BGSKeyword* const& BSTScatterTableDefaultKVStorage<BGSKeyword const*, unsigned int>::QKey() const;
 
 // @f4 0x140bb5fb0  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BuildABot {
-struct UnkObject;
-
-// Returns the object it was called on.
-UnkObject* BSTScatterTableEntry_QKey_BuildABot(UnkObject* self)
-{
-    return self;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template NiAVObject* const& BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140bb5fc0  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BGSKeyword_uint {
-// src: reasoned name: the pointer is returned unchanged.
-void *BSTScatterTableEntry_QKey_BGSKeyword_uint(void *value) { return value; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSKeyword_uint
+template const BGSKeyword* const& BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140bb5fd0  bscore/bsthashmap.h:309
-// Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_BGSKeyword_uint(const int* bounds)
-{
-    return bounds[3] - bounds[4];
-}
+template unsigned int BSTHashMap<BGSKeyword const*, unsigned int>::MapBase::QSize() const;
 
 // @f4 0x140bb5fe0  bscore/BSTObjectArena.h:154
-// src: PDB 1.10.155 name BSTObjectArena::QSize.
-struct ObjectWithValue38 {
-  void *pScrapHeap;
-  void *pHead;
-  void *ppTail;
-  void *pCurr;
-  void *pAvail;
-  void *pCurrAddPos;
-  void *pCurrHeadPos;
-  uint32_t Size;
-};
-
-// description (ours): reads the 32-bit value at offset 0x38.
-uint32_t BSTObjectArena_ModTreeNode_ptr_BSTObjectArenaScrapAlloc_QSize(const ObjectWithValue38 *object) {
-  return object->Size;
-}
+namespace BuildABot { class ModTreeNode; }
+template unsigned int BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x140bb5ff0  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_uint {
-// BSTScatterTableBase_QSizeImpl_BGSKeyword_uint: the value at +0x04 minus the value at +0x08.
-// src: reasoned (name unknown)
-struct BSTScatterTableBase {
-    uint32_t unk00;  // 00
-    uint32_t uiSize;  // 04
-    uint32_t uiFree;   // 08
-
-    uint32_t BSTScatterTableBase_QSizeImpl_BGSKeyword_uint();
-};
-
-uint32_t BSTScatterTableBase::BSTScatterTableBase_QSizeImpl_BGSKeyword_uint()
-{
-    return uiSize - uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSKeyword_uint
+template unsigned int BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::QSizeImpl() const;
 
 // @f4 0x140bb6000  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BuildABot {
-extern char BSTScatterTableKernel_deadbeef_BuildABot;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BuildABot() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BuildABot() const
-{
-    return &BSTScatterTableKernel_deadbeef_BuildABot;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry* BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140bb6010  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_uint {
-extern char BSTScatterTableKernel_deadbeef_BGSKeyword_uint;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_uint() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_uint() const
-{
-    return &BSTScatterTableKernel_deadbeef_BGSKeyword_uint;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSKeyword_uint
+template BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140bb6020  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_NiAVObject_BuildABot_ModTreeNode_QValue
+namespace BuildABot { class ModTreeNode; }
+template BuildABot::ModTreeNode* const& BSTScatterTableDefaultKVStorage<NiAVObject*, BuildABot::ModTreeNode*>::QValue() const;
 
 // @f4 0x140bb6030  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSKeyword_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<BGSKeyword const*, unsigned int>::QValue() const;
 
 // @f4 0x140bb6040  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BuildABot {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BuildABot(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template BuildABot::ModTreeNode* const& BSTScatterTableEntry<NiAVObject*, BuildABot::ModTreeNode*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140bb6050  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSKeyword_uint {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSKeyword_uint(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSKeyword_uint
+template const unsigned int& BSTScatterTableEntry<BGSKeyword const*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140bb6060  bscore/bstevent.h:131
 template void BSTEventSource<ActorCPMEvent>::RegisterSink(BSTEventSink<ActorCPMEvent>*);
 
 // @f4 0x140bb6210  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BuildABot {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BuildABot();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_BuildABot() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template void BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableBase::Rehash();
 
 // @f4 0x140bb6320  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSKeyword_uint {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSKeyword_uint();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSKeyword_uint() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSKeyword_uint
+template void BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::Rehash();
 
 // @f4 0x140bb6430  bscore/BSTArray.inl:1146
 template void BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140bb6490  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BuildABot {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BuildABot(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BuildABot
+namespace BuildABot { class ModTreeNode; }
+template void BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140bb6510  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve
+namespace BuildABot { class ModTreeNode; }
+template void* BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140bb65c0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BuildABot(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BuildABot(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator
+namespace BuildABot { class ModTreeNode; }
+template bool BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableKernel::SetAt(BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*, unsigned int, BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableEntry*);
 
 // @f4 0x140bb6710  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSKeyword_uint(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSKeyword_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry*);
 
 // @f4 0x140bb6860  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BuildABot(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiAVObject_BuildABot_ModTreeNode_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BuildABot(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiAVObject_BuildABot_ModTreeNode_BSTScatterTableHeapAllocator
+namespace BuildABot { class ModTreeNode; }
+template bool BSTDefaultScatterTable<NiAVObject*, BuildABot::ModTreeNode*>::TableBase::SetAtImpl(NiAVObject* const&, BuildABot::ModTreeNode* const&);
 
 // @f4 0x140bb68f0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSKeyword_uint(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSKeyword_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSKeyword_uint(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeyword_uint_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableBase::SetAtImpl(const BGSKeyword* const&, const unsigned int&);
 
 // @f4 0x140bb69e0  game/interface/menus/RobotModMenu.h:69
 namespace ns_RobotModMenu_ShouldInitToFirstMod {
@@ -8335,35 +6948,8 @@ bool RobotModMenu_ShouldInitToFirstMod(const RobotModMenu*)
 template void BSTEventSource<ActorCPMEvent>::UnregisterSink(BSTEventSink<ActorCPMEvent>*);
 
 // @f4 0x140bb6bd0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_begin
+namespace BuildABot { class ModTreeNode; }
+template BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BuildABot::ModTreeNode*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142a8a390  bscore/bscoremath.h:47
 extern float DEG_1_RobotModMenu;
@@ -8477,7 +7063,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu()
 // @f4 0x142a8a4d0  game/interface/menus/RobotModMenu.cpp:57
 namespace ns_init_g_RobotModMenuFactory {
 // Registers the "RobotModMenu" menu and its creation function with the UI, creating the UI singleton first if needed.
-// src: reasoned name unknown; kept as the placeholder (string "RobotModMenu").
+// Original: dynamic initializer for 'g_RobotModMenuFactory'. src: reasoned name: a placeholder (string "RobotModMenu").
 
 struct LocalUI;
 
@@ -8535,7 +7121,7 @@ void init_bhkConvert_vHk2BSScaleSC_RobotModMenu()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RobotModMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8551,7 +7137,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcfde0
 namespace ns_atexit_KeywordAndIndexIntoDefaultObj {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordAndIndexIntoDefaultObj'
 
 extern char KeywordAndIndexIntoDefaultObj_at_8;
 void BSTScatterTableBase_dtor_BGSKeyword_uint(void *object);
@@ -8561,7 +7147,7 @@ void atexit_KeywordAndIndexIntoDefaultObj() { BSTScatterTableBase_dtor_BGSKeywor
 
 // @f4 0x142bcfdf0
 namespace ns_atexit_RobotRenamed_AV {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotRenamed_AV'
 
 extern char RobotRenamed_AV;
 void BGSDefaultObject_dtor(void *object);
@@ -8570,7 +7156,7 @@ void atexit_RobotRenamed_AV() { BGSDefaultObject_dtor(&RobotRenamed_AV); }
 }   // namespace ns_atexit_RobotRenamed_AV
 
 // @f4 0x142bcfe00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RobotModMenu::onUpdateItemCard::strCarryWeightCS'
 
 extern char strCarryWeightCS;
 void BSFixedStringCS_dtor(void *object);

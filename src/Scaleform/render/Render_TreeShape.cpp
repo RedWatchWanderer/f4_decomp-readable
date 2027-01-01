@@ -65,8 +65,7 @@ void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
 void* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_NonlocalCloneArg(Object2* apArg1, Scaleform_Render_ContextImpl_NonlocalCloneArg* src)
 {
-    void* tmp;
-    tmp = src->pC;
+    void* tmp = src->pC;
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(apArg1, &tmp);
     apArg1->m0 = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape;
     return apArg1;
@@ -640,8 +639,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new(void* sz, void* adr)
 {
-    int tmp;
-    tmp = 0x44;
+    int tmp = 0x44;
     Scaleform_Memory_pGlobalHeap->AllocAutoHeap(adr, sz, &tmp);
 }
 }   // namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_68_operator_new
@@ -1028,16 +1026,14 @@ void Scaleform_Ptr_Scaleform_Render_MeshKey_Clear(Scaleform_Ptr_Scaleform_Render
 // @f4 0x1421e0f40  Scaleform/render/Render_TreeShape.cpp:92
 uint64_t Scaleform_Render_TreeCacheShapeLayer_GetMeshProvider(layout::Render_TreeCacheShapeLayer* self)
 {
-  layout::Render_TreeNode* node;
-
-  node = self->pNode;
+  layout::Render_TreeNode* node = self->pNode;
   if (node == 0) {
     node = self->pParent->pNode;
   }
   return *(uint64_t *)
           ((*(uint64_t *)
              (*(int64_t *)((reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000) + 0x28) + 0x28 +
-             ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8)
+             ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8)
            & 0xfffffffffffffffe) + 0x90);
 }
 
@@ -1296,41 +1292,37 @@ void * TreeCacheShape::Scaleform_Render_TreeCacheShape_GetNode()
 // @f4 0x1421e1090  Scaleform/render/Render_TreeCacheNode.h:308
 uint64_t Scaleform_Render_TreeCacheNode_GetNodeData(layout::Render_TreeCacheNode* self)
 {
-  uint64_t value1;
-
-  value1 = reinterpret_cast<uint64_t>(self->pNode) & 0xfffffffffffff000;
+  uint64_t value1 = reinterpret_cast<uint64_t>(self->pNode) & 0xfffffffffffff000;
   return *(uint64_t *)
           (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((reinterpret_cast<uint64_t>(self->pNode) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((reinterpret_cast<uint64_t>(self->pNode) - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
 // @f4 0x1421e10d0  Scaleform/render/Render_TreeCacheNode.h:515
 uint64_t Scaleform_Render_TreeCacheRoot_GetNodeData(int64_t self)
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
+  uint64_t value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
   return *(uint64_t *)
           (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
 // @f4 0x1421e1110  Scaleform/render/Render_TreeShape.cpp:45
 uint64_t Scaleform_Render_TreeCacheShape_GetNodeData(int64_t self)
 {
-  uint64_t value1;
-
-  value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
+  uint64_t value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
   return *(uint64_t *)
           (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
 // @f4 0x1421e1150  Scaleform/render/Render_TreeCacheNode.h:311
-struct TargetObject {
+namespace Scaleform {
+namespace Render {
+struct TreeCacheNode {
     void* field00;
     void* field08;
     void* field10;
@@ -1339,8 +1331,10 @@ struct TargetObject {
     void* pRenderer2D;
     void* pParent;
 };
+}
+}
 
-void* Scaleform_Render_TreeCacheNode_GetParent(TargetObject* self) { return self->pParent; }
+void* Scaleform_Render_TreeCacheNode_GetParent(Scaleform::Render::TreeCacheNode* self) { return self->pParent; }
 
 // @f4 0x1421e1160  Scaleform/render/Renderer2DImpl.h:113
 namespace ns_Scaleform_Render_Renderer2DImpl_GetPrimitiveFillManager {
@@ -1405,15 +1399,13 @@ void* Scaleform_Ptr_Scaleform_Render_PrimitiveFill::Scaleform_Ptr_Scaleform_Rend
 // @f4 0x1421e11a0  Scaleform/render/Render_TreeShape.cpp:86
 uint64_t Scaleform_Render_TreeCacheShapeLayer_GetShapeNodeData(layout::Render_TreeCacheShapeLayer* self)
 {
-  layout::Render_TreeNode* node;
-
-  node = self->pNode;
+  layout::Render_TreeNode* node = self->pNode;
   if (node == 0) {
     node = self->pParent->pNode;
   }
   return *(uint64_t *)
           (*(int64_t *)((reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000) + 0x28) + 0x28 +
-          ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
@@ -1857,7 +1849,6 @@ namespace ns_Scaleform_Render_TreeCacheShape_UpdateChildSubtree {
 // src: PC_PDB_2019 0x1421e1a00
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 typedef unsigned short UInt16;
 
@@ -1882,8 +1873,8 @@ public:
     ListNode<B> Root;
     const T* GetFirst() const { return Root.pNext; }
     T* GetFirst() { return Root.pNext; }
-    bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
-    bool IsNull(const T* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsEmpty() const { return Root.pVoidNext == (const B*)&Root; }
+    bool IsNull(const T* p) const { return p == (const B*)&Root; }
     inline static T* GetNext(T* p) { return p->pNext; }
 };
 
@@ -2049,7 +2040,6 @@ void TreeCacheShape::UpdateChildSubtree(const NodeData* pdata, UInt16 depth)
         }
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheShape_UpdateChildSubtree
 
@@ -2211,7 +2201,6 @@ void Scaleform_Render_TreeCacheShapeLayer_updateSortKey();
 void Scaleform_Render_TreeCacheShapeLayer_propagate3DFlag(void)
 {
     Scaleform_Render_TreeCacheShapeLayer_updateSortKey();
-    return;
 }
 
 // @f4 0x1421e2a30  Scaleform/render/Render_TreeShape.cpp:916
@@ -2753,21 +2742,18 @@ extern void Scaleform_Render_TreeCacheShapeLayer_updateSortKey(uint64_t);
 
 void Scaleform_Render_TreeCacheShapeLayer_updateSortKeyGradientMorph(layout::Render_TreeCacheShapeLayer* self)
 {
-  layout::Render_TreeNode* node;
-
-  node = self->pNode;
+  layout::Render_TreeNode* node = self->pNode;
   if (node == 0) {
     node = self->pParent->pNode;
   }
   if (*(char *)(*(int64_t *)
                  ((*(uint64_t *)
                     (*(int64_t *)((reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000) + 0x28) + 0x28 +
-                    ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU
+                    ((int64_t)((reinterpret_cast<uint64_t>(node) - (reinterpret_cast<uint64_t>(node) & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU
                     ) * 8) & 0xfffffffffffffffe) + 0x90) + 0x80) == '\0') {
     return;
   }
   Scaleform_Render_TreeCacheShapeLayer_updateSortKey((uint64_t)(self));
-  return;
 }
 
 // @f4 0x142b1aed0  Scaleform/kernel/sf_array.h:61

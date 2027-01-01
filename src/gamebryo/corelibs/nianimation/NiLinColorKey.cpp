@@ -69,13 +69,13 @@ void NiLinColorKey_Insert();
 
 void NiLinColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Equal_address;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinColorKey_Insert;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Equal_address;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinColorKey_Insert;
 }
 
 // @f4 0x141c4e590  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:127
@@ -86,7 +86,7 @@ void NiLinColorKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumK
 
 // @f4 0x141c4e5f0  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:37
 namespace ns_NiLinColorKey_Copy {
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiLinColorKey::Copy
 
 void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -95,7 +95,6 @@ void NiLinColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 }   // namespace ns_NiLinColorKey_Copy
 
@@ -185,13 +184,12 @@ void* NiLinColorKeyautoloader_ctor(NiLinColorKeyautoloader* apArg1)
 }   // namespace ns_NiLinColorKeyautoloader_ctor
 
 // @f4 0x141c4ea10  gamebryo/corelibs/nianimation/NiLinColorKey.inl:28
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinColorKey::Equal
 void NiColorKey_Equal();
 
 void NiLinColorKey_Equal(void)
 {
     NiColorKey_Equal();
-    return;
 }
 
 // @f4 0x142af2060  gamebryo/corelibs/nianimation/NiLinColorKey.cpp:20

@@ -209,11 +209,11 @@ extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 uint8_t hkbPinBonesGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   if (*(int64_t *)&((fields::hkbPinBonesGenerator *)self)->m_referenceFrameGenerator_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a reference frame generator."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a reference frame generator."));
     return 0;
   }
   if (*(int64_t *)&((fields::hkbPinBonesGenerator *)self)->m_pinnedGenerator_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a pinnedGenerator."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must specify a pinnedGenerator."));
     return 0;
   }
   return 1;
@@ -227,15 +227,12 @@ extern void hkbPinBonesGenerator_ctor(uint64_t, uint64_t);
 
 void hkbPinBonesGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa8);
   if (value1 == 0) {
     return;
   }
-  hkbPinBonesGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbPinBonesGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbPinBonesGenerator_cloneNode
 
@@ -319,12 +316,13 @@ void hkbPinBonesGenerator::updateSync(const hkbContext& context)
         void* value5 = memory;
         if (memory != 0)
         {
-            value5 = hkbGeneratorSyncInfo_ctor(memory);
+            void* result3 = hkbGeneratorSyncInfo_ctor(memory);
+            value5 = result3;
         }
         this->m_syncInfo = (hkbGeneratorSyncInfo*)value5;
     }
     hkbGeneratorSyncInfo* syncInfo = this->m_syncInfo;
-    Object6* nodeClone = (Object6*)(hkbBehaviorGraph_getNodeClone(value, this->m_pinnedGenerator_m_pntr));
+    Object6* nodeClone = hkbBehaviorGraph_getNodeClone(value, this->m_pinnedGenerator_m_pntr);
     hkString_memCpy(syncInfo, nodeClone->m78, 0xa8);
     syncInfo->m_isMirrored = 0;
 }
@@ -333,9 +331,7 @@ void hkbPinBonesGenerator::updateSync(const hkbContext& context)
 // @f4 0x141f52a30  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:192
 void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChildren)
 {
-  int64_t nodeClone;
-
-  nodeClone = *(int64_t *)(*activeChildren + 8);
+  int64_t nodeClone = *(int64_t *)(*activeChildren + 8);
   *(uint32_t *)(self + 0x50) = *(uint32_t *)(nodeClone + 0x50);
   *(uint32_t *)(self + 0x54) = *(uint32_t *)(nodeClone + 0x54);
   *(uint32_t *)(self + 0x58) = *(uint32_t *)(nodeClone + 0x58);
@@ -346,7 +342,6 @@ void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChild
   *(uint32_t *)(self + 0x6c) = *(uint32_t *)(nodeClone + 0x6c);
   *(uint32_t *)(self + 0x70) = *(uint32_t *)(nodeClone + 0x70);
   *(uint32_t *)(self + 0x74) = *(uint32_t *)(nodeClone + 0x74);
-  return;
 }
 
 // @f4 0x141f52a80  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.cpp:48
@@ -396,7 +391,7 @@ hkbPinBonesGenerator::hkbPinBonesGenerator(hkFinishLoadedObjectFlag flag) throw(
 
 // @f4 0x141f52ad0  Havok/behavior/utilities/generator/pinbones/hkbPinBonesGenerator.h:22
 namespace ns_hkbPinBonesGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

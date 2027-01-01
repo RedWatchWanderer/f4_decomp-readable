@@ -37,7 +37,6 @@ void hkMultiThreadCheck_enableChecks(hkMultiThreadCheck* self)
     self->m_threadId = 0xfffffff1;
     self->m_markCount = 0;
   }
-  return;
 }
 }   // namespace ns_hkMultiThreadCheck_enableChecks
 
@@ -516,11 +515,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkCriticalSection_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hkCriticalSection_operator_new
 
@@ -606,7 +602,7 @@ void init_hkMultiThreadCheck_s_stackTracer()
 
 // @f4 0x142bfca70
 namespace ns_atexit_hkMultiThreadCheck_s_stackTracer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'hkMultiThreadCheck::s_stackTracer'
 
 extern char hkMultiThreadCheck_s_stackTracer;
 void hkStackTracer_dtor(void *object);

@@ -63,12 +63,12 @@ public:
             if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.iBits = 0;
-                spSmartPointerOut = (T*)0;
+                spSmartPointerOut = nullptr;
             }
         }
         else
         {
-            spSmartPointerOut = (T*)0;
+            spSmartPointerOut = nullptr;
         }
         return spSmartPointerOut != 0;
     }
@@ -85,12 +85,12 @@ public:
             spSmartPointerOut = pObject;
             if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
-                spSmartPointerOut = (T*)0;
+                spSmartPointerOut = nullptr;
             }
         }
         else
         {
-            spSmartPointerOut = (T*)0;
+            spSmartPointerOut = nullptr;
         }
         return spSmartPointerOut != 0;
     }

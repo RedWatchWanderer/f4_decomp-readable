@@ -18,7 +18,6 @@ void NiObject_CopyMembers();
 void NiCollisionObject_CopyMembers(void)
 {
     NiObject_CopyMembers();
-    return;
 }
 
 // @f4 0x142971c30  gamebryo/corelibs/nimain/NiCollisionObject.cpp:82

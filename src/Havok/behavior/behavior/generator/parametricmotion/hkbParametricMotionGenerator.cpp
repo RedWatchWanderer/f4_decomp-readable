@@ -407,7 +407,7 @@ struct hkEnum_enum_hkbParametricMotionGenerator_MotionS_827f
 
 struct hkArray_hkRefPtr_hkbGenerator
 {
-    hkArray_hkRefPtr_hkbGenerator() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkRefPtr_hkbGenerator() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -416,7 +416,7 @@ struct hkArray_hkRefPtr_hkbGenerator
 
 struct hkArray_hkSimdFloat32_hkContainerHeapAllocator
 {
-    hkArray_hkSimdFloat32_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkSimdFloat32_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C(0x80000000) {}
 
     uint64_t unk00;   // 00
     uint32_t unk08;   // 08
@@ -648,15 +648,12 @@ extern void hkbParametricMotionGenerator_ctor(uint64_t, uint64_t);
 
 void hkbParametricMotionGenerator_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xf0);
   if (value1 == 0) {
     return;
   }
-  hkbParametricMotionGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbParametricMotionGenerator_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbParametricMotionGenerator_cloneNode
 
@@ -691,13 +688,13 @@ int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
 }
 
 // @f4 0x1419b1c40  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:329
-struct TableHolder
+struct hkbParametricMotionGenerator
 {
     uint8_t unk00[0x98];
     void** m_generators_m_data;
 };
 
-void* hkbParametricMotionGenerator_getGenerator(TableHolder* holder, int index)
+void* hkbParametricMotionGenerator_getGenerator(hkbParametricMotionGenerator* holder, int index)
 {
     return holder->m_generators_m_data[index];
 }
@@ -1202,7 +1199,7 @@ template hkArray<hkRefPtr<hkbGenerator>, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x1419b2640  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.h:29
 namespace ns_hkbParametricMotionGenerator_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

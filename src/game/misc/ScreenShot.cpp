@@ -137,7 +137,8 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
     ImageSpaceManager_Gamma(auiSourceRenderTarget, auiDestinationRenderTarget, 1);
     {
         unsigned char tmp[16];
-        Object2* result5 = (Object2*)(NiTexture_CreateEmpty(BSFixedString_ctor_char(tmp, "BufferedScreenshot"), 0, 0));
+        void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
+        Object2* result5 = NiTexture_CreateEmpty(result4, 0, 0);
         if (apArg1->m_pObject != (void*)result5)
         {
             NiTexture* value7 = apArg1->m_pObject;
@@ -192,9 +193,9 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, layout::NiPointer_NiTexture* as
     layout::NiTexture* value8 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
     BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value8->pRendererTexture);
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    layout::NiTexture* oldScreenshot = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
-    if (oldScreenshot != 0) {
-        reinterpret_cast<NiRefObject*>(oldScreenshot)->DecRefCount();
+    layout::NiTexture* screenshot = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
+    if (screenshot != 0) {
+        reinterpret_cast<NiRefObject*>(screenshot)->DecRefCount();
     }
 }
 }   // namespace ns_ScreenShot_SaveScreenShot
@@ -218,16 +219,14 @@ void BSGraphics_Renderer_UnmapTexture(uint64_t a1, int64_t a2);
 
 void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t auiDestinationRenderTarget, uint32_t & arWidth, uint32_t & arHeight)
 {
-    int64_t *pl1;
-    int64_t *ptextureScreenshot;
     uint64_t size;
     void * __restrict _Dst;
     struct { void * m0; uint32_t m8; unsigned int mc; } textureAccess;
 
-    ptextureScreenshot = (int64_t *)0x0;
+    int64_t *ptextureScreenshot = nullptr;
     ScreenShot_BufferScreenShot((int64_t *)(&ptextureScreenshot), auiSourceRenderTarget, auiDestinationRenderTarget, BSGraphics::USAGE_STAGING);
-    pl1 = ptextureScreenshot;
-    if (ptextureScreenshot != (int64_t *)0x0) {
+    int64_t *pl1 = ptextureScreenshot;
+    if (ptextureScreenshot != nullptr) {
         BSGraphics_Renderer_Lock((uint64_t)(&BSGraphics_gRenderer));
         BSGraphics_Renderer_MapTexture((uint64_t)(&BSGraphics_gRenderer), pl1[7], BSGraphics::MAP_READ, (int64_t)(&textureAccess));
         arWidth = (textureAccess.m8) >> 2;
@@ -236,12 +235,12 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
         if (2 != MemoryManager_Instance_uiinitFence) {
             MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
         }
-        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(size), (int)(0), (int)(0));
+        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), size, 0, 0);
         auto t1 = textureAccess.m0;
         imp_memcpy_s(_Dst, size, t1, size);
         BSGraphics_Renderer_UnmapTexture((uint64_t)(&BSGraphics_gRenderer), *(pl1 + 7));
         BSGraphics_Renderer_Unlock((uint64_t)(&BSGraphics_gRenderer));
-        pl1 = pl1 + 0x1;
+        pl1 += 0x1;
         long callRes1 = _InterlockedDecrement((long *)pl1);
         if (callRes1 == 0) {
             (**(code_t **)(*ptextureScreenshot + 8))(ptextureScreenshot);

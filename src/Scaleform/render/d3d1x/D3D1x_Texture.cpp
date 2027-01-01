@@ -349,11 +349,9 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pman
     Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, "Texture CTOR (user alloc)");
     apArg1->TextureFlags |= 4;
     ptexture->AddRef();
-    unsigned char* hoist0;
-    hoist0 = apArg1->Texture0;
+    unsigned char* hoist0 = apArg1->Texture0;
     apArg1->pTextures = (HWTextureDesc*)hoist0;
-    Object3* sub;
-    sub = (Object3*)hoist0;
+    Object3* sub = (Object3*)hoist0;
     (&sub->m8)[0] = ptexture;
     apArg1->pTextures->m10 = 0;
     auto t1 = apArg1->pTextures;
@@ -1258,7 +1256,6 @@ void Texture::ApplyTexture(unsigned int stageIndex, const ImageFillMode& fm)
 
 // @f4 0x142143460  Scaleform/render/d3d1x/D3D1x_Texture.cpp:726
 namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene {
-
 void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
 {
   uint64_t states[8];
@@ -1281,7 +1278,6 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
   states[3] = 0;
   (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetSamplers(0, 4, (ID3D11SamplerState *const *)states);
   (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetShaderResources(0, 4, (ID3D11ShaderResourceView *const *)&states[4]);
-  return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
 
@@ -1762,12 +1758,10 @@ int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureM
     }
     void* __restrict result;
     {
-        uint32_t tmp;
-        tmp = 0x48;
+        uint32_t tmp = 0x48;
         result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0x48, &tmp);
     }
-    void* value3;
-    value3 = result;
+    void* value3 = result;
     if (result)
     {
         value3 = (Scaleform_Render_D3D1x_DepthStencilSurface_ctor(result, apArg1->pLocks, size));
@@ -1908,9 +1902,8 @@ struct Texture {
 
 void Scaleform_Render_D3D1x_Texture_GetFormat(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((Texture*)((__int64)(self)))->GetImageFormat();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((Texture*)(self))->GetImageFormat();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat
 
@@ -1926,7 +1919,10 @@ int Scaleform_ArrayConstPolicy_8_8_0_GetGranularity()
 
 // @f4 0x142143b10  Scaleform/render/d3d1x/D3D1x_Texture.h:110
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct Texture
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -1935,8 +1931,11 @@ struct Word28Holder
     uint64_t pManagerLocks; // 020
     uint64_t pImage; // 028
 };
+}
+}
+}
 
-uint64_t Scaleform_Render_D3D1x_Texture_GetImage(Word28Holder* object)
+uint64_t Scaleform_Render_D3D1x_Texture_GetImage(Scaleform::Render::D3D1x::Texture* object)
 {
     return object->pImage;
 }
@@ -2053,16 +2052,12 @@ extern uint64_t Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
 int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
 {
-  uint32_t format;
-  int formatPlaneCount;
-  uint32_t value3;
-
-  value3 = 1;
+  uint32_t value3 = 1;
   if ((*(uint8_t *)((int64_t)self + 0x3e) & 2) == 0) {
     value3 = (uint32_t)*(uint8_t *)((int64_t)self + 0x3c);
   }
-  format = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
-  formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(format));
+  uint32_t format = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
+  int formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(format));
   return formatPlaneCount * value3;
 }
 }   // namespace ns_Scaleform_Render_Texture_GetPlaneCount
@@ -2073,11 +2068,8 @@ extern void Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
 void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *self)
 {
-  uint32_t imageFormat;
-
-  imageFormat = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
+  uint32_t imageFormat = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
   Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(imageFormat));
-  return;
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetPlaneCount
 
@@ -2281,9 +2273,7 @@ void* Scaleform_Render_DepthStencilSurface_GetTextureManager(DepthStencilSurface
 // @f4 0x142143c40  Scaleform/render/d3d1x/D3D1x_Texture.h:97
 uint32_t * Scaleform_Render_D3D1x_Texture_GetTextureSize(int64_t argument1,uint32_t *argument2,uint32_t argument3)
 {
-  uint32_t *value1;
-
-  value1 = (uint32_t *)((uint64_t)argument3 * 0x20 + *(int64_t *)(argument1 + 0x58));
+  uint32_t *value1 = (uint32_t *)((uint64_t)argument3 * 0x20 + *(int64_t *)(argument1 + 0x58));
   *argument2 = *value1;
   argument2[1] = value1[1];
   return argument2;
@@ -2433,13 +2423,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
 void Scaleform_Render_Texture_ImageLost(Texture* self)
 {
-  TextureManagerLocks* value1;
-
-  value1 = self->pManagerLocks.pObject;
+  TextureManagerLocks* value1 = self->pManagerLocks.pObject;
   EnterCriticalSection((void *)(&value1->ImageLock));
   self->pImage = nullptr;
                      LeaveCriticalSection((void *)(&value1->ImageLock));
-  return;
 }
 }   // namespace ns_Scaleform_Render_Texture_ImageLost
 

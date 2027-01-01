@@ -507,8 +507,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 
 bool RefrInteraction::GetActor(NiPointer_Actor* arspActor)
 {
-    Object3* tmp;
-    tmp = 0;
+    Object3* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m10, &tmp);
     if (arspActor->m_pObject != (void*)tmp)
     {
@@ -1283,28 +1282,27 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
 {
     uint8_t * a1 = (uint8_t *)&arRef;
     struct { uint8_t *v; } w_self;
-    int64_t extraList;
-    bool v3;
+    int64_t *v1;
     int64_t *spint;
 
-    extraList = *(int64_t *)(a1 + 0x100);
+    int64_t extraList = *(int64_t *)(a1 + 0x100);
     w_self.v = (uint8_t *)(extraList + 0x20);
     ((BSReadWriteLock *)(w_self.v))->LockForRead();
-    v3 = ((BaseExtraList *)((uint8_t *)(extraList + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
-    if (w_self.v != (uint8_t *)0x0) {
+    bool v3 = ((BaseExtraList *)((uint8_t *)(extraList + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
+    if (w_self.v != nullptr) {
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }
     if (v3) {
-        spint = (int64_t *)0x0;
+        spint = nullptr;
         v3 = TESObjectREFR_GetInteraction(a1,(uint8_t *)&spint);
         if (v3) {
             (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
         }
-        if (spint != (int64_t *)0x0) {
-            decref_21(spint + 1, spint);
+        if (spint != nullptr) {
+            v1 = spint + 1;
+            decref_21(v1, spint);
         }
     }
-    return;
 }
 }   // namespace ns_RefrInteraction_Desync
 
@@ -1793,7 +1791,7 @@ bool RefrInteraction_CanBeginInteractionImpl(RefrInteraction* object)
 
 // @f4 0x140f1db80  game/ai/RefrInteraction.cpp:548
 // src: reasoned name (marks an object as ready and reports success)
-struct UnkObject
+struct RefrInteraction
 {
 	uint64_t unk00;
 	uint64_t unk08;
@@ -1801,7 +1799,7 @@ struct UnkObject
 	uint8_t bSynced;
 };
 
-int RefrInteraction_SyncImpl(UnkObject* obj)
+int RefrInteraction_SyncImpl(RefrInteraction* obj)
 {
 	obj->bSynced = 1;
 	return SyncQueueObj::SYNC_OK;
@@ -1890,9 +1888,8 @@ struct vc0 {
 
 void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->SyncImpl();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->SyncImpl();
 }
 
 // @f4 0x140f1dbe0  game/ai/RefrInteraction.cpp:590
@@ -2717,7 +2714,7 @@ void init_bhkConvert_vHk2BSScaleSC_RefrInteraction()
 // @f4 0x142be4c10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2732,7 +2729,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be4c70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInteraction()
 {
@@ -2741,7 +2738,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RefrInterac
 
 // @f4 0x142be4c80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrInteraction()
 {
@@ -2750,7 +2747,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RefrI
 
 // @f4 0x142be4c90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteraction()
 {
@@ -2759,7 +2756,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RefrInteract
 
 // @f4 0x142be4ca0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction()
 {
@@ -2768,7 +2765,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RefrInteraction()
 
 // @f4 0x142be4cb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteraction()
 {
@@ -2777,7 +2774,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RefrInteractio
 
 // @f4 0x142be4cc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RefrInteraction()
 {

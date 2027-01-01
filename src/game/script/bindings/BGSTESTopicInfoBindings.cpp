@@ -13,7 +13,7 @@
 
 // @f4 0x14144ed40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -24,7 +24,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call(void* self, Closable21e* apAlias)
+int BGSTESTopicInfoBindings_lambda_bd2a90c3_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -831,7 +831,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicInfoBinding
 
 // @f4 0x142bfb1a0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicInfoBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESTopicInfoBindings;
 void BSFixedString_dtor(void *object);
@@ -841,7 +841,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicInfoBindings() { BSFi
 
 // @f4 0x142bfb1b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESTopicInfoBindings;
 void BSFixedString_dtor(void *object);
@@ -851,7 +851,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicInfoBindings() { BSFi
 
 // @f4 0x142bfb1c0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicInfoBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESTopicInfoBindings;
 void BSFixedString_dtor(void *object);
@@ -861,7 +861,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicInfoBindings() { BSFixed
 
 // @f4 0x142bfb1d0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESTopicInfoBindings;
 void BSFixedString_dtor(void *object);
@@ -871,7 +871,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicInfoBindings() { BSFixe
 
 // @f4 0x142bfb1e0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESTopicInfoBindings;
 void BSFixedString_dtor(void *object);

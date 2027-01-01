@@ -610,7 +610,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void*, void*, void*);
 void* bnet_impl_detail_FixedString_ctor_char_256_0(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_256_0_uint64(apArg1, rdx, r8);
@@ -798,7 +798,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*
 void* bnet_impl_detail_FixedString_ctor_char_256_0_1(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(apArg1, rdx, r8);
@@ -813,7 +813,7 @@ void bnet_impl_detail_FixedString_Append_33_0_uint64(void*, void*, void*);
 void* bnet_impl_detail_FixedString_ctor_char_33_0(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_33_0_uint64(apArg1, rdx, r8);
@@ -828,7 +828,7 @@ void bnet_impl_detail_FixedString_Append_37_0(void*, void*, void*);
 void* bnet_impl_detail_FixedString_ctor_37_0(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_37_0(apArg1, rdx, r8);
@@ -865,7 +865,7 @@ void bnet_impl_detail_FixedString_Append_129_0_uint64(void*, void*, void*);
 void* bnet_impl_detail_FixedString_ctor_129_0(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_129_0_uint64(apArg1, rdx, r8);
@@ -1295,7 +1295,7 @@ void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void*, void*, void*);
 void* bnet_impl_detail_FixedString_operator_assign_char_512_0(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_512_0_uint64(apArg1, rdx, r8);
@@ -5873,7 +5873,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*
 void* bnet_impl_detail_FixedString_operator_assign_char_256_0_1(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(apArg1, rdx, r8);
@@ -6765,7 +6765,7 @@ void bnet_impl_detail_FixedString_Append_4_0(void*, void*, void*);
 void* bnet_impl_detail_FixedString_char_4_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_4_0(apArg1, rdx, r8);
@@ -7457,7 +7457,7 @@ struct FixedString {
     FixedString(const FixedString& arOther);
 };
 
-// src: reasoned name (bnet FixedString copy constructor)
+// src: PDB 1.10.155 (name) (bnet FixedString copy constructor)
 FixedString::FixedString(const FixedString& arOther) : kHeap(), uiLength(0) {
     cInlineBuf[0] = 0;
     kHeap.Clear();
@@ -7883,14 +7883,19 @@ struct ObservedLayout1 {
 void bnet_impl_detail_FixedString_reserve_wchar_t(const ObservedLayout1* typed1, uint64_t arg2)
 {
     if (!(arg2 <= 0xfd0)) {
-        if (!(bnet_Logger_s_logFct == 0)) {
-            if (!(static_cast<int32_t>(bnet_Logger_s_minSeverity) > static_cast<int32_t>(4))) {
-                if (!(static_cast<int32_t>(bnet_Logger_s_maxDetail) < static_cast<int32_t>(0))) {
+        const uint64_t value231 = bnet_Logger_s_logFct;
+        if (value231 != 0) {
+            const uint32_t value391 = bnet_Logger_s_minSeverity;
+            if (!(static_cast<int32_t>(value391) > 4)) {
+                const uint32_t value481 = bnet_Logger_s_maxDetail;
+                if (!(static_cast<int32_t>(value481) < 0)) {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, reinterpret_cast<uintptr_t>("FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."), reinterpret_cast<uintptr_t>("FixedString size exceeded original capacity, memory will be allocated"));
                 }
             }
         }
-        if (!(static_cast<uint64_t>((static_cast<int64_t>((typed1->field10 - typed1->field0)) >> 1)) >= arg2)) {
+        const uint64_t value811 = typed1->field10;
+        const uint64_t value851 = typed1->field0;
+        if (!(static_cast<uint64_t>((static_cast<int64_t>((value811 - value851)) >> 1)) >= arg2)) {
             if (!(arg2 <= 0x7fffffffffffffffULL)) {
                 std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
             } else {

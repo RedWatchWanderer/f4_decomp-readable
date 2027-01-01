@@ -7,7 +7,7 @@
 #include <cstdint>
 
 // @f4 0x141de97a0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:94
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkcdPlanarGeometryPlanesCollection_ctor(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkcdPlanarGeometryPlanesCollection(void* apThis)
 
 // @f4 0x141de97c0  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPlanesCollectionReflection.cpp:100
 namespace ns_cleanupLoadedObjecthkcdPlanarGeometryPlanesCollection {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkcdPlanarGeometryPlanesCollection;
 

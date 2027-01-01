@@ -189,7 +189,7 @@ void WaterShaderData::Initialize()
 }   // namespace ns_WaterShaderData_Initialize
 
 // @f4 0x1404885d0  shared/tesforms/world/TESWaterForm.cpp:726
-struct WaterVisualData {
+struct WaterShaderData {
     float MaxDepth;
     uint32_t ShallowWaterColor;
     uint32_t DeepWaterColor;
@@ -243,7 +243,8 @@ struct WaterVisualData {
     uint8_t SsrEnabled;
 };
 
-struct WaterRecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
     const uint8_t* BufferA;
     uint32_t uiSize;
     const uint8_t* pLoc;
@@ -269,8 +270,9 @@ struct WaterRecordReader {
         return static_cast<uint32_t>(pLoc - BufferA) < uiSize;
     }
 };
+}
 
-void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
+void WaterShaderData_LoadFrom(WaterShaderData* water, BSStreamer::ScrapStreamer& reader)
 {
     if (reader.usVersion < 120) {
         reader.Skip(16);
@@ -973,9 +975,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
 {
-    uint32_t uitempInt;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apSpell);
-    uitempInt = value1;
+    uint32_t uitempInt = value1;
     if (value1 == 0) {
         return;
     }
@@ -987,7 +988,6 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
     const uint64_t callResult3 = TESForm_GetFormByNumericID(uitempInt);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
-    return;
 }
 }   // namespace ns_TESWaterForm_InitSpellItem
 
@@ -2230,7 +2230,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2239,7 +2239,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWaterForm
 
@@ -2338,7 +2338,7 @@ void init_sWaterTypeFactory()
 // @f4 0x142b6abf0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2352,7 +2352,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6ac50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterForm()
 {
@@ -2360,7 +2360,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWaterFor
 
 // @f4 0x142b6ac60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm()
 {
@@ -2369,7 +2369,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWaterForm
 
 // @f4 0x142b6ac70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWaterForm()
 {

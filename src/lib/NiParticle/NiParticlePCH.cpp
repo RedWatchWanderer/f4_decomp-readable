@@ -223,7 +223,7 @@ void init_NiParticleSDMObject_NiParticlePCH()
 }
 
 // @f4 0x142bfe290
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -234,7 +234,7 @@ void atexit_std_Error_objects_int_Generic_object_NiParticlePCH()
 }
 
 // @f4 0x142bfe2a0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -245,7 +245,7 @@ void atexit_std_Error_objects_int_Iostream_object_NiParticlePCH()
 }
 
 // @f4 0x142bfe2b0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

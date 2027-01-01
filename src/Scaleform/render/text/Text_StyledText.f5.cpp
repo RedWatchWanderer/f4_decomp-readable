@@ -340,7 +340,7 @@ namespace Text
         // removes the characters from startPos up to endPos (all of them for the largest value), with their formats
         void Remove(size_t startPos, size_t endPos)
         {
-            size_t length = (endPos == (size_t)-1) ? (size_t)-1 : (size_t)(endPos - startPos);
+            size_t length = (endPos == (size_t)-1) ? (size_t)-1 : (endPos - startPos);
             if (length > 0)
             {
                 Text.Remove(startPos, length);

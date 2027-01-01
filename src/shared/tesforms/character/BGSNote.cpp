@@ -295,7 +295,7 @@ void* BGSNote::GetNoteProgram()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -367,16 +367,16 @@ public:
 void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 {
     const uint8_t oldHasBeenRead = *reinterpret_cast<const uint8_t*>(self + 0x101);
-    if (!(oldHasBeenRead == static_cast<uint8_t>(abRead))) {
+    if (oldHasBeenRead != static_cast<uint8_t>(abRead)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
-        if (!(static_cast<uint8_t>(abRead) == 0)) {
+        if (static_cast<uint8_t>(abRead) != 0) {
             reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);
             return;
         }
         reinterpret_cast<DispatchInterface_1e*>(self)->RemoveChange(0x80000000u);
         return;
     }
-    return;
 }
 
 // @f4 0x14056eb60  shared/tesforms/character/BGSNote.cpp:331
@@ -452,15 +452,15 @@ struct UpdateContext
     uint32_t flags;
 };
 
-struct UpdateHandler
+struct BGSNote
 {
     unsigned char state[0x101];
     bool bHasBeenRead;
 };
 
-void TESForm_Revert(UpdateHandler* handler, const UpdateContext& update);
+void TESForm_Revert(BGSNote* handler, const UpdateContext& update);
 
-void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
+void BGSNote_Revert(BGSNote* handler, const UpdateContext& update)
 {
     TESForm_Revert(handler, update);
     if ((update.flags & 0x80000000u) != 0)
@@ -469,7 +469,7 @@ void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
 
 // @f4 0x14056ec10  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -480,7 +480,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSNote_lambda_dd51502d_operator_call(void* self, Closable21e* apAlias)
+int BGSNote_lambda_dd51502d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -908,10 +908,9 @@ void init_FutureRetroHolotapes_DO()
 extern float fHk2BSScaleSC_BGSNote;
 extern float fBS2HkScaleSC_BGSNote;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSNote()
+void init_bhkConvert_fBS2HkScaleSC_BGSNote()
 {
     fBS2HkScaleSC_BGSNote = 1.0f / fHk2BSScaleSC_BGSNote;
-    return 1.0f / fHk2BSScaleSC_BGSNote;
 }
 
 // @f4 0x1429d3f00  bspathfinding/MovementDefines.h:247
@@ -990,7 +989,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSNote()
 // @f4 0x142b6d4b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1004,7 +1003,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6d550
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FutureRetroHolotapes_DO'
 
 extern char FutureRetroHolotapes_DO;
 void BGSDefaultObject_dtor(void *object);

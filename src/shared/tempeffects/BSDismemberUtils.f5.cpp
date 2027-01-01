@@ -230,9 +230,8 @@ static __forceinline void AddBoneWeight(BSScrapArray<BSDismember::SortedBoneData
 
 // src: PC_PDB_2019 0x14029a810
 float BSDismember::EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &arEdgeStart, const VertexData &arEdgeEnd, VertexData &arIntersection) {
-  float fnormalize;
   float boneWeightsEnd[4];
-  fnormalize = 0.0f;
+  float fnormalize = 0.0f;
   float result = 3.402823466e38F;
   const NiPoint3 normal = arPlane.m_kNormal;
   NiPoint3 k = normal * arPlane.m_fConstant;

@@ -24,6 +24,8 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "MemoryManager.h"
 #include "types/BGSSoundTagSet.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140055000  shared/formcomponents/BGSSoundTagComponent.cpp:25
 namespace ns_BGSSoundTagComponent_ctor {
@@ -60,17 +62,17 @@ void BGSSoundTagComponent_dtor(BGSSoundTagComponent* object)
 
 // @f4 0x140055050  shared/formcomponents/BGSSoundTagComponent.cpp:133
 namespace ns_BGSSoundTagComponent_LookupTag {
-struct BGSSoundTagComponent_LookupTag_Source;
-struct BGSSoundTagComponent_LookupTag_Handle;
+struct BGSSoundTagComponent;
+struct BGSSoundTagSet;
 struct BGSSoundTagComponent_LookupTag_Argument;
 
-BGSSoundTagComponent_LookupTag_Handle* BGSSoundTagComponent_GetTagSet(BGSSoundTagComponent_LookupTag_Source* source);
-void* BGSSoundTagSet_LookupTag(BGSSoundTagComponent_LookupTag_Handle* handle, BGSSoundTagComponent_LookupTag_Argument* argument);
+BGSSoundTagSet* BGSSoundTagComponent_GetTagSet(BGSSoundTagComponent* source);
+void* BGSSoundTagSet_LookupTag(BGSSoundTagSet* handle, BGSSoundTagComponent_LookupTag_Argument* argument);
 
 // Resolves the source to its handle and forwards the argument to it; null when there is no handle.
-void* BGSSoundTagComponent_LookupTag(BGSSoundTagComponent_LookupTag_Source* source, BGSSoundTagComponent_LookupTag_Argument* arTag)
+void* BGSSoundTagComponent_LookupTag(BGSSoundTagComponent* source, BGSSoundTagComponent_LookupTag_Argument* arTag)
 {
-    BGSSoundTagComponent_LookupTag_Handle* ptags = BGSSoundTagComponent_GetTagSet(source);
+    BGSSoundTagSet* ptags = BGSSoundTagComponent_GetTagSet(source);
     if (ptags) {
         return BGSSoundTagSet_LookupTag(ptags, arTag);
     }
@@ -663,129 +665,13 @@ uint32_t BSCRC32_CRC_BGSSoundTagComponent_BSIntToType(uint64_t* aData, uint32_t 
 }
 
 // @f4 0x140055a30  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent {
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterTableEntry* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint64_t** arFunctor)
-{
-    bool removed = false;
-    if (apTable) {
-        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->next) {
-            ScatterTableEntry* previous = 0;
-            do {
-                if (pentry->key == *arKey) {
-                    removed = true;
-                    **arFunctor = pentry->value;
-                    ScatterTableEntry* pfree = pentry->next;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->next = table->pTerminator;
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->next = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&, BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x140055b10  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pNext;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* apTable, uint32_t auiHashValue, const uint64_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pfree = pentry->pNext;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->pNext = table->sentinel;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr), pfree, sizeof(BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr));
-                        pfree->pNext = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&, BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140055be0  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BGSSoundTagComponent(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&, BGSSoundTagSet*&) const;
 
 // @f4 0x140055c60  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -831,216 +717,20 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_BGSSoundTagComponent(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                destroy(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (releaseStorage) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::KillTable(void (&)(const BGSSoundTagComponent* const&, BGSSoundTagSet* const&), bool);
 
 // @f4 0x140055f20  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&, BGSSoundTagSet* const&, BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140056090  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent {
-
-struct HashMap
-{
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    HashEntry* endOfChain;
-    void* allocator;
-    HashEntry* entries;
-
-    bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent(HashEntry* table, uint32_t hash, const uint64_t& key,
-                       const uint64_t& value, uint64_t* previousValue);
-    void BSTScatterTableBase_Rehash_BGSSoundTagComponent();
-    void BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent(const uint64_t& key, const uint64_t& value, uint64_t* previousValue);
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-void HashMap::BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent(const uint64_t& aKey, const uint64_t& aValue, uint64_t* arPreviousValue)
-{
-    uint32_t hashOutput;
-    BSCRC32_GenerateCRC_uint64(&hashOutput, aKey, 0);
-    const uint32_t hash = hashOutput;
-    while (!BSTScatterTableKernel_SetAt_BGSSoundTagComponent(entries, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BGSSoundTagComponent();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::SetAtImpl(const BGSSoundTagComponent* const&, BGSSoundTagSet* const&, BGSSoundTagSet*&);
 
 // @f4 0x140056120  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_BGSSoundTagSet_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSSoundTagComponent(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_BGSSoundTagSet_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSSoundTagComponent(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_BGSSoundTagSet_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::SetAtImpl(const BGSSoundTagComponent* const&, BGSSoundTagSet* const&, BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140056320  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSSoundTagComponent {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSSoundTagComponent(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSSoundTagComponent
+template BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140056430  shared/formcomponents/TESForm.h:1147
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
@@ -1128,462 +818,66 @@ BGSSoundTagComponent_scalar_deleting_dtor::BGSSoundTagComponent_scalar_deleting_
 }   // namespace ns_BGSSoundTagComponent_scalar_deleting_dtor
 
 // @f4 0x140056540  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundTagComponent {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<BGSSoundTagComponent*, BGSSoundTagSet*>: one slot of the hash table.
-struct BGSSoundTagComponentBGSSoundTagSetEntry {
-    void* key;
-    void* value;
-    BGSSoundTagComponentBGSSoundTagSetEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundTagComponent*, BGSSoundTagSet*>>
-struct BGSSoundTagComponentBGSSoundTagSetEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSSoundTagComponent(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* BGSSoundTagComponentBGSSoundTagSetEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSSoundTagComponent(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BGSSoundTagComponentBGSSoundTagSetEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSoundTagComponent
+template BSTScatterTableEntry<BGSSoundTagComponent const*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundTagComponent const*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400565b0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSoundTagComponent {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-// src: uses the global memory manager's deallocator with the aligned flag clear.
-void FreeAllocatorEntry(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSoundTagComponent
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSSoundTagComponent const*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSSoundTagComponent const*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140056610  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagComponent_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BGSSoundTagComponent_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSoundTagComponent_2
+template const BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry* BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&) const;
 
 // @f4 0x140056670  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundTagComponent {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSSoundTagComponent(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr *found = 0;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::GetAtImpl(const BGSSoundTagComponent* const&, BGSSoundTagSet*&) const;
 
 // @f4 0x140056720  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent {
-// BSTScatterTableEntry<BGSSoundTagComponent*, BGSSoundTagSet*>: one slot of the hash table.
-struct BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys BGSSoundTagComponent* and values BGSSoundTagSet*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* apTable)
-{
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent
+template BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry* BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*);
 
 // @f4 0x140056780  bscore/BSTScatterTable.h:1634
 extern "C" void BSCRC32_GenerateCRC_uint64(int* out, uint64_t value, int zero);
-int BSTScatterTableDefaultHashPolicy_BGSSoundTagComponent_Hash(void* a, uint64_t* aKey) {
-    int n;
-    BSCRC32_GenerateCRC_uint64(&n, *aKey, 0);
-    return n;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSSoundTagComponent const*>::Hash(const BGSSoundTagComponent* const&) const;
 
 // @f4 0x140056810  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent {
-void BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSoundTagComponent
+template void BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::NoOpFunctor(const BGSSoundTagComponent* const&, BGSSoundTagSet* const&);
 
 // @f4 0x140056820  bscore/BSTScatterTable.h:1615
-// Returns the given object unchanged.
-void* BSTScatterTableDefaultKVStorage_BGSSoundTagComponent_BGSSoundTagSet_QKey(void* object)
-{
-    return object;
-}
+template const BGSSoundTagComponent* const& BSTScatterTableDefaultKVStorage<BGSSoundTagComponent const*, BGSSoundTagSet*>::QKey() const;
 
 // @f4 0x140056830  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BGSSoundTagComponent {
-// Returns the given object unchanged.
-void* BSTScatterTableEntry_QKey_BGSSoundTagComponent(void* object)
-{
-    return object;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSoundTagComponent
+template const BGSSoundTagComponent* const& BSTScatterTableEntry<BGSSoundTagComponent const*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140056840  bscore/BSTScatterTable.h:163
-extern uint8_t BSTScatterTableKernel_deadbeef_BGSSoundTagComponent[];
-
-// Returns the address of a static object.
-void* BSTScatterTableKernel_QTerminatorAddr_BGSSoundTagComponent()
-{
-    return BSTScatterTableKernel_deadbeef_BGSSoundTagComponent;
-}
+template BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry* BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140056850  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSoundTagComponent {
-struct BSTScatterTableDefaultKVStorage
-{
-    void* Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BGSSoundTagComponent(BSTScatterTableDefaultKVStorage* self)
-{
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSoundTagComponent
+template BGSSoundTagSet* const& BSTScatterTableDefaultKVStorage<BGSSoundTagComponent const*, BGSSoundTagSet*>::QValue() const;
 
 // @f4 0x140056860  bscore/BSTScatterTable.h:78
-struct ValueCell {
-    void* Key;   // 0x00
-    void* Value;   // 0x08
-};
-
-void* BSTScatterTableEntry_QValue_BGSSoundTagComponent(ValueCell* self)
-{
-    return &self->Value;
-}
+template BGSSoundTagSet* const& BSTScatterTableEntry<BGSSoundTagComponent const*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140056870  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSSoundTagComponent {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-inline void EnsureMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-}
-
-// One slot of the hash map; a slot is free while its chain link is null.
-struct BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr
-{
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pTerminator;
-    void* unk18;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pTable;
-
-    void BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* table, uint32_t hash, BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* source);
-    void BSTScatterTableBase_Rehash_BGSSoundTagComponent();
-};
-
-// Doubles the slot table (eight slots when empty) and re-inserts every used slot of the old table.
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSSoundTagComponent()
-{
-    uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* poldTable = pTable;
-    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    EnsureMemoryManager();
-    BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* newEntries = static_cast<BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr), 0, false));
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = newEntries;
-    uiLastFree = uinewsize;
-    if (newEntries)
-    {
-        BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* slot = newEntries;
-        for (uint32_t remaining = uinewsize; remaining; --remaining)
-        {
-            slot->pNext = 0;
-            ++slot;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_BGSSoundTagComponent_ptr_BGSSoundTagSet_ptr* pentry = poldTable;
-        while (uioldsize--)
-        {
-            if (pentry->pNext)
-            {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(pTable, hash, pentry);
-            }
-            ++pentry;
-        }
-        EnsureMemoryManager();
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSSoundTagComponent
+template void BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::Rehash();
 
 // @f4 0x140056980  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSSoundTagComponent {
-struct ScatterHolder {
-    uint64_t field_0;
-    ScatterTable table;
-};
-
-struct Key {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Key* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, void* result);
-
-bool BSTHashMapBase_Remove_BGSSoundTagComponent(ScatterHolder* holder, const uint64_t* aKey)
-{
-    ScatterTable* table = &holder->table;
-    Key hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    uint32_t hashValue = hash.value;
-    void* entries = table->entries;
-    uint8_t result;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor(table, entries, hashValue, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSSoundTagComponent
+template bool BSTHashMap<BGSSoundTagComponent const*, BGSSoundTagSet*>::MapBase::Remove(const BGSSoundTagComponent* const&);
 
 // @f4 0x1400569d0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSSoundTagComponent {
-// BSTScatterTableKernel_Remove_BGSSoundTagComponent: 24 bytes.
-// Read it with `python3 f4check.py --disasm 0x1400569d0` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
-
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor(void* object, void* value, void* extra, void* extra2, void* buffer);
-
-struct TempBuffer
-{
-    void* first;
-    void* second;
-};
-
-void BSTScatterTableKernel_Remove_BGSSoundTagComponent(void* object, void* apTable, void* auiHashValue, void* aKey)
-{
-    TempBuffer functor;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor(object, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::Remove(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&);
 
 // @f4 0x1400569f0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_BGSSoundTagComponent {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-bool BSTHashMapBase_RemoveAt_BGSSoundTagComponent(TableOwner* owner, void* const& aKey, void* value)
-{
-    HashTable* table = &owner->table;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(hash, aKey, 0);
-    void* foundValue = value;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(table, table->entries, hash, aKey, foundValue);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_BGSSoundTagComponent
+template bool BSTHashMap<BGSSoundTagComponent const*, BGSSoundTagSet*>::MapBase::RemoveAt(const BGSSoundTagComponent* const&, BGSSoundTagSet*&);
 
 // @f4 0x140056a50  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent {
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(void* object, void* source, void* count, void* context, void*& value);
-
-void BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
-{
-    void* functor = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(object, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::RemoveAt(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, const BGSSoundTagComponent* const&, BGSSoundTagSet*&);
 
 // @f4 0x140056a80  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSSoundTagComponent {
-extern "C" void BSCRC32_GenerateCRC_uint64(int* out, uint64_t value, int zero);
-extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(void* self, void* p, uint32_t n, void* q, void* extra);
-struct BSTScatterTableBase { char pad[0x20]; void* pTable; };
-void BSTScatterTableBase_RemoveAtImpl_BGSSoundTagComponent(BSTScatterTableBase* self, uint64_t* aKey, uint64_t v) {
-    int tmp;
-    BSCRC32_GenerateCRC_uint64(&tmp, *aKey, 0);
-    int n = tmp;
-    uint64_t local = v;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent(self, self->pTable, n, aKey, &local);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::RemoveAtImpl(const BGSSoundTagComponent* const&, BGSSoundTagSet*&);
 
 // @f4 0x140056ae0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent {
-struct Key {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Key* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, void* result);
-
-bool BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent(ScatterTable* table, const uint64_t* aKey)
-{
-    Key hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    uint32_t hashValue = hash.value;
-    void* entries = table->entries;
-    uint8_t result;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSoundTagComponent_BGSSoundTagSet_AlwaysMatchFunctor(table, entries, hashValue, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSoundTagComponent
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::RemoveImpl(const BGSSoundTagComponent* const&);
 
 // @f4 0x140056b50  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSoundTagComponent(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -1615,23 +909,10 @@ bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_2(HashTable* table, HashEn
     }
     return inserted;
 }
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableEntry*);
 
 // @f4 0x140056ca0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSSoundTagComponent(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSSoundTagComponent(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSoundTagComponent_2
+template bool BSTDefaultScatterTable<BGSSoundTagComponent const*, BGSSoundTagSet*>::TableBase::SetAtImpl(const BGSSoundTagComponent* const&, BGSSoundTagSet* const&);
 
 // @f4 0x1429a2a50  shared/formcomponents/BGSSoundTagComponent.cpp:18
 void atexit_ComponentMap();
@@ -1657,7 +938,7 @@ void init_ComponentMapLock()
 }   // namespace ns_init_ComponentMapLock
 
 // @f4 0x142b52980
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ComponentMap'
 
 extern char ComponentMap_at_8;
 void BSTScatterTableBase_dtor_BGSSoundTagComponent(void *object);

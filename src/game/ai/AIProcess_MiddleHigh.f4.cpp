@@ -1204,8 +1204,6 @@ void AIProcess::ClearOccupiedFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState
 
 // @f4 0x140e701e0  game/ai/AIProcess_MiddleHigh.cpp:2379
 namespace ns_AIProcess_SetTarget_MiddleHigh {
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -1295,7 +1293,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+                if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }
@@ -10488,7 +10486,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<ReleaseMuzzleFlashFunc
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_8f8fe562
 
 // @f4 0x140e8a880  game/ai/AIProcess.h:1438
-struct LocalS {
+struct AIProcess {
     uint64_t pMiddleLow;
     void* pMiddleHigh;
 };
@@ -10514,7 +10512,7 @@ struct BSSpinLockGuard {
 
 extern uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(void* a1, Pair16* a2);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(LocalS* self, bool aeFormType, void* arFunctor) {
+uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(AIProcess* self, bool aeFormType, void* arFunctor) {
     BSSpinLock* lock = self->pMiddleHigh ? reinterpret_cast<BSSpinLock*>(reinterpret_cast<uint8_t*>(self->pMiddleHigh) + 0x280) : NULL;
     BSSpinLockGuard guard(lock);
     void* inner = self->pMiddleHigh ? (reinterpret_cast<uint8_t*>(self->pMiddleHigh) + 0x288) : NULL;

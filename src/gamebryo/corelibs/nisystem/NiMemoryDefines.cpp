@@ -320,7 +320,8 @@ uint64_t libpadDeviceLock_caller(uint64_t arg1)
     if (value2 == static_cast<uint8_t>(callResult1)) {
         return libpadDeviceUnlock();
     }
-    libpadDeleteDevice(*reinterpret_cast<const uint32_t*>(arg1 + 0x8));
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    libpadDeleteDevice(value3);
     StartAddress_helper_3(arg1);
     return libpadDeviceUnlock();
 }
@@ -1032,9 +1033,9 @@ Result0* std_Tree_Insert_nohint_wchar_t(unsigned __int64, void*, unsigned int, u
 Arg1* std_Tree_insert_wchar_t(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	Localm18 kLocalm18;
-	Result0* r0 = std_Tree_Insert_nohint_wchar_t(auiArg0, &kLocalm18, 0, auiArg2, (unsigned char)StartAddress_data_3);
+	Result0* r0 = std_Tree_Insert_nohint_wchar_t(auiArg0, &kLocalm18, 0, auiArg2, StartAddress_data_3);
 	unsigned __int64 v0 = r0->u0;
-	apArg1->u8 = (unsigned char)r0->u8;
+	apArg1->u8 = r0->u8;
 	apArg1->u0 = v0;
 	return apArg1;
 }
@@ -1329,7 +1330,7 @@ extern "C" __declspec(dllimport) void __cdecl free(void* memory);
 
 extern void (*std_Alloc_destroy_Fn_data)(void* memory);
 
-// src: CRT import (free); installs the free hook, or the CRT free when none is given. Name unknown.
+// src: CRT import (free); installs the free hook, or the CRT free when none is given.
 void registerFreeFunction(void (*hook)(void* memory))
 {
     std_Alloc_destroy_Fn_data = hook ? hook : free;
@@ -1342,7 +1343,7 @@ extern "C" __declspec(dllimport) void* __cdecl malloc(unsigned long long size);
 
 extern void* (*libpadDisconnect_data_3)(unsigned long long size);
 
-// src: CRT import (malloc); installs the allocation hook, or the CRT malloc when none is given. Name unknown.
+// src: CRT import (malloc); installs the allocation hook, or the CRT malloc when none is given.
 void registerMallocFunction(void* (*hook)(unsigned long long size))
 {
     libpadDisconnect_data_3 = hook ? hook : malloc;
@@ -1493,64 +1494,64 @@ unsigned short get2BytesLe(void*);
 
 void StartAddress_helper_15(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
 {
-	if ((unsigned char)auiArg2)
+	if (auiArg2)
 	{
 	unsigned short r0 = get2BytesLe(&apArg1->k1);
-	apThis->u0 = (unsigned short)r0;
+	apThis->u0 = r0;
 	unsigned short r1 = get2BytesLe(&apArg1->k3);
-	apThis->u2 = (unsigned short)r1;
+	apThis->u2 = r1;
 	unsigned short r2 = get2BytesLe(&apArg1->k5);
-	apThis->u4 = (unsigned short)r2;
+	apThis->u4 = r2;
 	unsigned short r3 = get2BytesLe(&apArg1->k7);
-	apThis->u6 = (unsigned short)r3;
+	apThis->u6 = r3;
 	unsigned short r4 = get2BytesLe(&apArg1->k9);
-	apThis->ua = (unsigned short)r4;
+	apThis->ua = r4;
 	unsigned short r5 = get2BytesLe(&apArg1->kb);
-	apThis->ue = (unsigned short)r5;
+	apThis->ue = r5;
 	unsigned short r6 = get2BytesLe(&apArg1->kd);
-	apThis->u8 = (unsigned short)r6;
+	apThis->u8 = r6;
 	unsigned short r7 = get2BytesLe(&apArg1->kf);
-	apThis->uc = (unsigned short)r7;
+	apThis->uc = r7;
 	}
 	else
 	{
 	unsigned short r8 = get2BytesLe(&apArg1->k1);
-	apThis->u0 = (unsigned short)r8;
+	apThis->u0 = r8;
 	unsigned short r9 = get2BytesLe(&apArg1->k3);
-	apThis->u2 = (unsigned short)r9;
+	apThis->u2 = r9;
 	unsigned short r10 = get2BytesLe(&apArg1->k5);
-	apThis->u4 = (unsigned short)r10;
+	apThis->u4 = r10;
 	unsigned short r11 = get2BytesLe(&apArg1->k7);
-	apThis->u6 = (unsigned short)r11;
+	apThis->u6 = r11;
 	unsigned short r12 = get2BytesLe(&apArg1->k9);
-	apThis->u8 = (unsigned short)r12;
+	apThis->u8 = r12;
 	unsigned short r13 = get2BytesLe(&apArg1->kb);
-	apThis->ua = (unsigned short)r13;
+	apThis->ua = r13;
 	unsigned short r14 = get2BytesLe(&apArg1->kd);
-	apThis->uc = (unsigned short)r14;
+	apThis->uc = r14;
 	unsigned short r15 = get2BytesLe(&apArg1->kf);
-	apThis->ue = (unsigned short)r15;
+	apThis->ue = r15;
 	}
 	unsigned short k112 = get2BytesLe(&apArg1->k11);
-	apThis->u10 = (unsigned short)k112;
+	apThis->u10 = k112;
 	unsigned short k132 = get2BytesLe(&apArg1->k13);
-	apThis->u12 = (unsigned short)k132;
+	apThis->u12 = k132;
 	unsigned short k152 = get2BytesLe(&apArg1->k15);
-	apThis->u14 = (unsigned short)k152;
+	apThis->u14 = k152;
 	unsigned short k172 = get2BytesLe(&apArg1->k17);
-	apThis->u16 = (unsigned short)k172;
+	apThis->u16 = k172;
 	unsigned short k192 = get2BytesLe(&apArg1->k19);
-	apThis->u18 = (unsigned short)k192;
+	apThis->u18 = k192;
 	unsigned short k1b2 = get2BytesLe(&apArg1->k1b);
-	apThis->u1a = (unsigned short)k1b2;
+	apThis->u1a = k1b2;
 	unsigned short k1d2 = get2BytesLe(&apArg1->k1d);
-	apThis->u1c = (unsigned short)k1d2;
+	apThis->u1c = k1d2;
 	unsigned short k1f2 = get2BytesLe(&apArg1->k1f);
-	apThis->u1e = (unsigned short)k1f2;
+	apThis->u1e = k1f2;
 	unsigned short k212 = get2BytesLe(&apArg1->k21);
-	apThis->u20 = (unsigned short)k212;
+	apThis->u20 = k212;
 	unsigned short k232 = get2BytesLe(&apArg1->k23);
-	apThis->u22 = (unsigned short)k232;
+	apThis->u22 = k232;
 }
 }   // namespace ns_StartAddress_helper_15
 
@@ -1634,15 +1635,20 @@ void StartAddress_helper_16(Object* apThis, Arg1* apArg1)
 	apThis->u1cc = apArg1->u19;
 	unsigned __int64 u192 = apArg1->u19;
 	unsigned short k212 = get2BytesLe(&apArg1->k21);
-	apThis->u1d4 = (unsigned short)k212;
+	apThis->u1d4 = k212;
+	unsigned __int64 v1 = k212;
 	unsigned short k232 = get2BytesLe(&apArg1->k23);
-	apThis->u1d6 = (unsigned short)k232;
+	apThis->u1d6 = k232;
+	unsigned __int64 v2 = k232;
 	unsigned int k252 = get4BytesLe(&apArg1->k25);
-	apThis->u1d8 = (unsigned int)k252;
+	apThis->u1d8 = k252;
+	unsigned __int64 v3 = k252;
 	unsigned short k292 = get2BytesLe(&apArg1->k29);
-	apThis->u1dc = (unsigned short)k292;
+	apThis->u1dc = k292;
+	unsigned __int64 v4 = k292;
 	unsigned short k2b2 = get2BytesLe(&apArg1->k2b);
-	apThis->u1de = (unsigned short)k2b2;
+	apThis->u1de = k2b2;
+	unsigned __int64 v5 = k2b2;
 	unsigned int k2d2 = get4BytesLe(&apArg1->k2d);
 	unsigned __int64 v6 = k2d2;
 	apThis->u1e0 = (unsigned int)v6;
@@ -1666,7 +1672,7 @@ void libpadDeviceLock_caller_2(void* object, void* object2)
 namespace ns_setTimerResolution {
 extern unsigned int uPeriod;
 
-// src: reasoned; replaces the global setting with the value unless it is zero. Name unknown.
+// src: reasoned; replaces the global setting with the value unless it is zero.
 void setTimerResolution(unsigned int value)
 {
     uPeriod = value ? value : uPeriod;
@@ -1703,22 +1709,25 @@ __int64 StartAddress_helper_17(__int64, __int64, __int64);
 
 void StartAddress_helper_18(__int64 obj, unsigned char unused)
 {
-    __int64 ptr;
     __int64 value;
     __int64 value2;
+    __int64 value3;
     __int64 ptr2;
+    __int64 ptr3;
     __int64 value4;
     __int64 cursor;
-    ptr = StartAddress_helper_11(obj + 41, 6);
+    __int64 ptr = StartAddress_helper_11(obj + 41, 6);
     if (ptr != 0) {
         value = *(__int64*)(ptr + 8);
         value2 = ((Callback)imp_CreateFileW)(value, (int)(unsigned int)-1073741824, (int)((unsigned int)0 + 3), 0, 3, 0, 0);
+        value3 = value2;
         if (value2 != -1) {
             ptr2 = StartAddress_helper_17(obj, value, value2);
+            ptr3 = ptr2;
             if (ptr2 == 0) return;
             if (StartAddress_data != 0) {
                 value4 = ((Callback2)imp_beginthread)((__int64)StartAddress_helper_9, 0, ptr2);
-                *(__int64*)(ptr2 + 0x18) = value4;
+                *(__int64*)(ptr3 + 0x18) = value4;
                 if (value4 != -1) {
                     cursor = (__int64)libpadDisconnect_data_2;
                     again:
@@ -1731,7 +1740,7 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
                     return;
                 }
             }
-            ((Callback3)imp_CloseHandle)(value2);
+            ((Callback3)imp_CloseHandle)(value3);
             return;
         }
     }
@@ -1739,7 +1748,6 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
         libpadDeleteDevice((unsigned int)*(int*)(obj + 8));
     }
     StartAddress_helper_8(obj);
-    return;
 }
 }   // namespace ns_StartAddress_helper_18
 
@@ -1832,7 +1840,7 @@ int ThreadHandle::libpadGetSystemTime_caller()
 namespace ns_wmemcpy {
 extern "C" void* __cdecl memcpy(void* destination, const void* source, unsigned long long size);
 
-// src: reasoned; copies count wide characters without a zero check, returning the destination. Name unknown.
+// src: reasoned; copies count wide characters without a zero check, returning the destination.
 wchar_t* wmemcpy(wchar_t* destination, const wchar_t* source, unsigned long long count)
 {
     memcpy(destination, source, count * 2);
@@ -2137,7 +2145,7 @@ inline float StepLength(int32_t iDelta, int32_t iSteps)
     fDistance = fDistance < 0.0f ? -fDistance : fDistance;
     return fDistance / static_cast<float>(iSteps);
 }
-// src: reasoned name unknown; kept as the placeholder.
+// src: PDB 1.10.155 (name).
 void gbeSetup(SegmentStepper* apStepper, const PackedSegment* apSegment)
 {
     if (apSegment->sSteps == 0 || apSegment->sCount == 0)
@@ -2342,8 +2350,7 @@ void* NiMalloc(size_t size)
     if (!size) {
         size = 1;
     }
-    size_t bytes;
-    bytes = size;
+    size_t bytes = size;
     return NiMemManager_ms_pkMemManager->m_pkAllocator->Allocate(bytes, alignment, NI_MALLOC, false, 0, -1, 0);
 }
 }   // namespace ns_NiMalloc
@@ -2360,11 +2367,10 @@ extern uint64_t NiMemManager_ms_pkMemManager;
 
 uint64_t NiAlignedMalloc(uint64_t arg1, uint64_t arg2)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
-    outputValue1 = arg2;
-    outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
+    uint64_t outputValue1 = arg2;
+    const uint64_t value2 = NiMemManager_ms_pkMemManager;
+    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->Allocate(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
 }
@@ -2500,7 +2506,7 @@ public:
 
 extern NiAllocator** NiMemManager_ms_pkMemManager;
 
-// src: reasoned; frees the memory through slot 2 of the global allocator (tag 10, unknown size). Name unknown.
+// src: reasoned; frees the memory through slot 2 of the global allocator (tag 10, unknown size).
 void _NiAlignedFree(void* pvMem)
 {
     if (pvMem) {
@@ -2527,17 +2533,13 @@ extern NiMemManager* __restrict NiMemManager_ms_pkMemManager;
 
 void* NiExternalMalloc(uint64_t stSizeInBytes)
 {
-    uint64_t sizeValue;
     uint64_t alignmentValue;
-    uint64_t allocatorManager;
-    uint64_t allocator;
-    uint64_t vtable;
 
-    sizeValue = stSizeInBytes == 0 ? 1 : stSizeInBytes;
+    uint64_t sizeValue = stSizeInBytes == 0 ? 1 : stSizeInBytes;
     (&alignmentValue)[0] = 8;
-    allocatorManager = (uint64_t)NiMemManager_ms_pkMemManager;
-    allocator = *(uint64_t*)allocatorManager;
-    vtable = *(uint64_t*)allocator;
+    uint64_t allocatorManager = (uint64_t)NiMemManager_ms_pkMemManager;
+    uint64_t allocator = *(uint64_t*)allocatorManager;
+    uint64_t vtable = *(uint64_t*)allocator;
     return ((NiAllocator*)allocator)->AllocateExternal(sizeValue, alignmentValue, 11, false, 0, -1, 0);
 }
 }   // namespace ns_NiExternalMalloc
@@ -2557,11 +2559,10 @@ extern uint64_t NiMemManager_ms_pkMemManager;
 
 uint64_t NiExternalAlignedMalloc(uint64_t arg1, uint64_t arg2)
 {
-    uint64_t outputValue1;
-    uint64_t outputValue2;
-    outputValue1 = arg2;
-    outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(NiMemManager_ms_pkMemManager);
+    uint64_t outputValue1 = arg2;
+    const uint64_t value2 = NiMemManager_ms_pkMemManager;
+    uint64_t outputValue2 = (arg1 == 0) ? static_cast<uint64_t>(1) : arg1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult1 = reinterpret_cast<NiAllocator*>(value4)->AllocateExternal(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xd), static_cast<uint8_t>(0), static_cast<uint64_t>(0), 0xffffffffu, static_cast<uint64_t>(0));
     return callResult1;
 }
@@ -2786,7 +2787,7 @@ public:
 
 extern NiAllocator** NiMemManager_ms_pkMemManager;
 
-// src: reasoned; frees the memory through slot 5 of the global allocator (tag 16, unknown size). Name unknown.
+// src: reasoned; frees the memory through slot 5 of the global allocator (tag 16, unknown size).
 void _NiExternalAlignedFree(void* pvMem)
 {
     if (pvMem) {
@@ -2808,7 +2809,6 @@ struct NiMemManager
 
 class NiAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void Allocate(void*, void*, unsigned __int64, unsigned char, unsigned __int64, unsigned int, unsigned __int64);
@@ -2816,7 +2816,7 @@ public:
 
 void NiMemManager::Allocate(unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment, unsigned __int64 eEventType, unsigned char bProvideAccurateSizeOnDeallocate, unsigned __int64 pcSourceFile, unsigned int iSourceLine, unsigned __int64 pcFunction)
 {
-	m_pkAllocator->Allocate(&stSizeInBytes, &stAlignment, eEventType, (unsigned char)((unsigned char)bProvideAccurateSizeOnDeallocate), pcSourceFile, (unsigned int)iSourceLine, pcFunction);
+	m_pkAllocator->Allocate(&stSizeInBytes, &stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
 }
 }   // namespace ns_NiMemManager_Allocate
 
@@ -2832,12 +2832,12 @@ public:
                          void* seventh);
 };
 
-struct ForwardingWrapper {
+struct NiMemManager {
     ForwardedInterface* m_pkAllocator;
 };
 
 // Forwards the call to the wrapped interface, passing the first two arguments by reference.
-void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
+void NiMemManager_AllocateExternal(NiMemManager* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
                    uint32_t iSourceLine, void* pcFunction)
 {
     wrapper->m_pkAllocator->Forward(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);
@@ -2856,7 +2856,6 @@ struct NiMemManager
 
 class NiAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void Allocate();
@@ -2866,7 +2865,7 @@ public:
 
 void NiMemManager::Reallocate(unsigned __int64 pvMem, unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment, unsigned int eEventType, unsigned char bProvideAccurateSizeOnDeallocate, unsigned __int64 stSizeCurrent, unsigned __int64 pcSourceFile, unsigned int iSourceLine, unsigned __int64 pcFunction)
 {
-	m_pkAllocator->Reallocate(pvMem, &stSizeInBytes, &stAlignment, (unsigned int)eEventType, (unsigned char)((unsigned char)bProvideAccurateSizeOnDeallocate), stSizeCurrent, pcSourceFile, (unsigned int)iSourceLine, pcFunction);
+	m_pkAllocator->Reallocate(pvMem, &stSizeInBytes, &stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcSourceFile, iSourceLine, pcFunction);
 }
 }   // namespace ns_NiMemManager_Reallocate
 
@@ -2883,7 +2882,6 @@ struct NiMemManager
 
 class NiAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void Allocate();
@@ -2896,6 +2894,6 @@ public:
 
 void NiMemManager::ReallocateExternal(unsigned __int64 pvMem, unsigned __int64 stSizeInBytes, unsigned __int64 stAlignment, unsigned int eEventType, unsigned char bProvideAccurateSizeOnDeallocate, unsigned __int64 stSizeCurrent, unsigned __int64 pcSourceFile, unsigned int iSourceLine, unsigned __int64 pcFunction)
 {
-	m_pkAllocator->ReallocateExternal(pvMem, &stSizeInBytes, &stAlignment, (unsigned int)eEventType, (unsigned char)((unsigned char)bProvideAccurateSizeOnDeallocate), stSizeCurrent, pcSourceFile, (unsigned int)iSourceLine, pcFunction);
+	m_pkAllocator->ReallocateExternal(pvMem, &stSizeInBytes, &stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, stSizeCurrent, pcSourceFile, iSourceLine, pcFunction);
 }
 }   // namespace ns_NiMemManager_ReallocateExternal

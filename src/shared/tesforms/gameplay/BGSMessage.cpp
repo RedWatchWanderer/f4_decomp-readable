@@ -661,19 +661,37 @@ void BSFixedStringCS_dtor(__int64);
 void BGSMessage_RemoveButton(__int64 self, __int64 apItem)
 {
     __int64 v1002;
+    __int64 v1003;
     __int64 v1004;
+    unsigned int v1005;
+    unsigned int v1006;
+    __int64 v1020;
+    __int64 v1034;
+    __int64 v1048;
     __int64 v1049;
-    v1002 = (__int64)((__int64)(apItem));
-    v1004 = (__int64)((__int64)(self) + (__int64)88);
-    BSSimpleList_MESSAGEBOX_BUTTON_Remove((__int64)(v1004), (void*)((__int64)(&apItem)), (int)((int)(0)), (int)((int)(0)));
+    __int64 v1063;
+    unsigned int v1064;
+    __int64 v1065;
+    v1002 = apItem;
+    v1003 = (__int64)&apItem;
+    v1004 = self + (__int64)88;
+    v1005 = (unsigned int)0;
+    v1006 = (unsigned int)0;
+    BSSimpleList_MESSAGEBOX_BUTTON_Remove(v1004, (void*)(v1003), (int)(v1006), (int)(v1005));
     if (v1002 != (__int64)0) {
-        TESCondition_dtor((__int64)(v1002 + (__int64)8));
-        BSFixedStringCS_dtor((__int64)(v1002));
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1049 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1049), (__int64)(MemoryManager_Instance_uiinitFence));
+        v1020 = v1002 + (__int64)8;
+        TESCondition_dtor(v1020);
+        v1034 = v1002;
+        BSFixedStringCS_dtor(v1034);
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1048 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1049 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1049, v1048);
         }
-        MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer), (__int64)(v1002), (int)((int)(0)));
+        v1063 = (__int64)MemoryManager_Instance_cbuffer;
+        v1064 = (unsigned int)0;
+        v1065 = v1002;
+        MemoryManager_Deallocate(v1063, v1065, (int)(v1064));
         return;
     }
     return;
@@ -741,7 +759,7 @@ loopTop:
     }
     if (!bvalid)
         goto increment;
-    if ((uint32_t)(eState - 3) <= 1)
+    if ((eState - 3) <= 1)
     {
         if (isdigit(ccurChar) != 0)
         {
@@ -809,7 +827,7 @@ int BGSMessage_lambda_8117d819_operator_call(void* self, BGSBaseAlias* apAlias)
 
 // @f4 0x1404b5e60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -820,7 +838,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* apAlias)
+int BGSMessage_lambda_8117d819_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -875,7 +893,7 @@ ConcreteFormFactory<BGSMessage, 108>::ConcreteFormFactory(const char* name)
 // @f4 0x1404b6000  shared/tesforms/gameplay/BGSMessage.h:51
 namespace ns_MESSAGEBOX_BUTTON_ctor {
 // MESSAGEBOX_BUTTON_ctor: runs BGSLocalizedString_ctor on itself and TESCondition_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct TESCondition {
     uint64_t pHead;  // 00
 

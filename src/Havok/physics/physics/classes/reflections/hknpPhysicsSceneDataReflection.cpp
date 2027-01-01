@@ -12,7 +12,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141e06e70  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:73
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpPhysicsSceneData_ctor(void* apThis);
 
@@ -24,7 +24,7 @@ void finishLoadedObjecthknpPhysicsSceneData(void* apThis)
 
 // @f4 0x141e06e90  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:79
 namespace ns_cleanupLoadedObjecthknpPhysicsSceneData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpPhysicsSceneData;
 
@@ -59,7 +59,7 @@ void* getVtablehknpPhysicsSceneData()
 }   // namespace ns_getVtablehknpPhysicsSceneData
 
 // @f4 0x141e06ec0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:140
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -67,7 +67,7 @@ extern unsigned char hknpRefWorldCinfo_vftable[];
 
 void finishLoadedObjecthknpRefWorldCinfo(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hknpRefWorldCinfo_vftable);
         hknpWorldCinfo_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -75,7 +75,7 @@ void finishLoadedObjecthknpRefWorldCinfo(uint64_t p)
 
 // @f4 0x141e06ef0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:146
 namespace ns_cleanupLoadedObjecthknpRefWorldCinfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpRefWorldCinfo;
 

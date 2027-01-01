@@ -144,26 +144,26 @@ bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* co
 // @f4 0x14014e2b0  shared/formcomponents/TESContainer.cpp:59
 namespace ns_ContainerObject_dtor {
 struct MemoryManager;
-struct OwnedRecord;
+struct ContainerItemExtra;
 
 class TESBoundObject;
 struct ContainerObject
 {
     void* owner;
     TESBoundObject* pObj;
-    OwnedRecord* pItemExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void ContainerItemExtra_dtor(OwnedRecord* record);
+void ContainerItemExtra_dtor(ContainerItemExtra* record);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void ContainerObject_dtor(ContainerObject* holder)
 {
-    OwnedRecord* record = holder->pItemExtra;
+    ContainerItemExtra* record = holder->pItemExtra;
     if (record)
     {
         ContainerItemExtra_dtor(record);
@@ -187,20 +187,21 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t tempint;
-    tempint = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    uint32_t tempint = value101;
     const uint64_t callResult291 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult291);
-    const uint64_t callResult511 = TESForm_GetFormByNumericID(tempint);
+    const uint32_t value471 = tempint;
+    const uint64_t callResult511 = TESForm_GetFormByNumericID(value471);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
-    if (!(callResult831 != 0)) {
-        if (!(apOwner == 0)) {
+    if (callResult831 == 0) {
+        if (apOwner != 0) {
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
     const uint64_t itemExtra = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(itemExtra == 0)) {
+    if (itemExtra != 0) {
         ContainerItemExtra_InitItem(itemExtra, apOwner);
     }
 }
@@ -249,7 +250,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	if (u102)
 	{
 	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
-	if (!(unsigned char)r0)
+	if (!r0)
 	{
 	if (!apCompare->pItemExtra)
 	{
@@ -263,7 +264,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	if (u103)
 	{
 	unsigned char r1 = ContainerItemExtra_IsDefault(u103);
-	if (!(unsigned char)r1)
+	if (!r1)
 	{
 	return 1;
 	}
@@ -276,7 +277,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	if (u105)
 	{
 	unsigned char compare = ContainerItemExtra_Compare(u104, u105);
-	if ((unsigned char)compare)
+	if (compare)
 	{
 	return 1;
 	}
@@ -621,12 +622,12 @@ float TESContainer::GetContainerWeight() {
 
 // @f4 0x14014f110  shared/formcomponents/TESContainer.cpp:1311
 namespace ns_TESContainer_GetObjectCount {
-struct ItemForm;
+struct TESObject;
 
 struct ContainerObject
 {
     int32_t count;
-    const ItemForm* pObj;
+    const TESObject* pObj;
 };
 
 struct TESContainer
@@ -635,10 +636,10 @@ struct TESContainer
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
 
-    int32_t TESContainer_GetObjectCount(const ItemForm* form) const;
+    int32_t TESContainer_GetObjectCount(const TESObject* form) const;
 };
 
-int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* apObject) const
+int32_t TESContainer::TESContainer_GetObjectCount(const TESObject* apObject) const
 {
     const uint32_t size = uiNumContainerObjects;
     int32_t icount = 0;
@@ -1316,7 +1317,7 @@ extern "C" float vBS2HkScaleSC_TESContainer;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESContainer;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESContainer;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESContainer()
 {
     float v = fBS2HkScaleSC_TESContainer;
@@ -1358,7 +1359,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1375,7 +1376,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b57b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContainer()
 {
@@ -1384,7 +1385,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESContaine
 
 // @f4 0x142b57b20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer()
 {
@@ -1393,7 +1394,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESContainer
 
 // @f4 0x142b57b30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESContainer()
 {

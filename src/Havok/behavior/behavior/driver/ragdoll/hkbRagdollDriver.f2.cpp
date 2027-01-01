@@ -12,9 +12,10 @@ extern float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 
 void hkbRagdollDriver_setPhysicsToAnimationScale(float afScale)
 {
-    if (!(afScale == _mm_cvtss_f32(_mm_setzero_ps()))) {
+    if (afScale != _mm_cvtss_f32(_mm_setzero_ps())) {
+        const float value81 = 1.0f;
         hkbRagdollDriver_m_fPhysicsToAnimationScaleS = afScale;
-        hkbRagdollDriver_m_fAnimationToPhysicsScaleS = (1.0f / afScale);
+        hkbRagdollDriver_m_fAnimationToPhysicsScaleS = (value81 / afScale);
     }
 }
 

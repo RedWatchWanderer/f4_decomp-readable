@@ -22,16 +22,15 @@ extern void hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void);
 
 void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag();
     *p = reinterpret_cast<uint64_t>(hkbPoseMatchingGenerator_vftable);
   }
-  return;
 }
 
 // @f4 0x1418d14e0  Havok/behavior/behavior/classes/reflections/hkbPoseMatchingGeneratorReflection.cpp:293
 namespace ns_cleanupLoadedObjecthkbPoseMatchingGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbPoseMatchingGenerator;
 

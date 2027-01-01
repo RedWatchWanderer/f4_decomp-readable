@@ -204,14 +204,14 @@ uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
     uint32_t outputValue1;
     BGSNamedPackageData_IPackageData_Load();
     const uint64_t callResult2 = TESFile_GetTESChunk(apFile);
-    if (!(static_cast<uint32_t>(callResult2) != 0x43495054)) {
+    if (static_cast<uint32_t>(callResult2) == 0x43495054) {
         outputValue1 = 0;
         const uint64_t callResult3 = TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 4);
         const uint64_t callResult4 = TESFile_NextChunk(apFile);
         const uint64_t callResult5 = BGSTopicSubtypeUnion_SetTopic(self + 0x10, outputValue1);
         return callResult5;
     }
-    if (!(static_cast<uint32_t>(callResult2) != 0x4f544450)) {
+    if (static_cast<uint32_t>(callResult2) == 0x4f544450) {
         const uint64_t callResult3 = BGSTopicSubtypeUnion_Load(self + 0x10, apFile);
         const uint64_t callResult4 = TESFile_NextChunk(apFile);
         return callResult4;
@@ -662,7 +662,7 @@ extern "C" uint8_t IPackageData_vftable[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-// The package-data object.  src: reasoned name
+// The package-data object.  Original: BGSPackageDataTopic::scalar deleting destructor. src: reasoned name
 struct BGSPackageDataTopic
 {
     void* m_pVtable;      // 0x00
@@ -818,7 +818,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSPackageDataTopic()
 
 // @f4 0x142bb87d0
 namespace ns_atexit_BGSPackageDataTopic_Type {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSPackageDataTopic::Type'
 
 extern char BGSPackageDataTopic_Type;
 void BSFixedString_dtor(void *object);
@@ -827,7 +827,7 @@ void atexit_BGSPackageDataTopic_Type() { BSFixedString_dtor(&BGSPackageDataTopic
 }   // namespace ns_atexit_BGSPackageDataTopic_Type
 
 // @f4 0x142bb87e0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageDataTopic::InitSDM::autoRegBGSPackageDataTopic'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataTopic;

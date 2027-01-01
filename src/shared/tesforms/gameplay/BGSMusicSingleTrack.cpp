@@ -261,7 +261,7 @@ public:
     LoopData* pLoopData;           // 58 LNAM
 };
 
-// src: reasoned name (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
+// src: PDB 1.10.155 (name) (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
 void BGSMusicSingleTrack::Load(TESFile* apFile)
 {
     ChunkID chunk = apFile->TESFile_GetTESChunk();
@@ -1278,7 +1278,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSMusicSingleTrackTrack() {
+void init_registerBGSMusicSingleTrackTrack() {
     if (uiSingleClassKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -1296,7 +1296,7 @@ int init_registerBGSMusicSingleTrackTrack() {
         }
     }
     registerBGSMusicSingleTrackTrack = &AutoRegisterCreator_vftable_BGSMusicSingleTrack;
-    return atexit_atonexit(&atexit_registerBGSMusicSingleTrackTrack);
+    atexit_atonexit(&atexit_registerBGSMusicSingleTrackTrack);
 }
 }   // namespace ns_init_registerBGSMusicSingleTrackTrack
 
@@ -1493,7 +1493,7 @@ void DestroyINISetting_fMusicUnDuckingSeconds_Audio()
 }   // namespace ns_atexit_fMusicUnDuckingSeconds
 
 // @f4 0x142b6bd80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerBGSMusicSingleTrackTrack'
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
 extern void* registerBGSMusicSingleTrackTrack;

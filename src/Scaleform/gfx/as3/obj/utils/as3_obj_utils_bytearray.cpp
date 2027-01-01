@@ -26,6 +26,9 @@
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x14229bb50  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -3307,11 +3310,11 @@ struct ByteArray
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor(ByteArray* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor(ByteArray* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_vftable;
     apArg1->m50 = 3;
     return apArg1;
@@ -3325,7 +3328,7 @@ extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  self[0xe] = self[0xe] | 1;
+  self[0xe] |= 1;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable);
   return self;
 }
@@ -3455,7 +3458,7 @@ extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  self[0xe] = self[0xe] | 1;
+  self[0xe] |= 1;
   *(uint32_t *)(self + 0xf) = 10;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable);
   return self;
@@ -3509,11 +3512,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_ctor(Endian* apArg1)
 
 // @f4 0x14229f430  Scaleform/gfx/as3/obj/utils/as3_obj_utils_endian.cpp:37
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable);
   self[10] = (uint64_t)"bigEndian";
   self[0xb] = (uint64_t)"littleEndian";
@@ -3705,11 +3708,11 @@ struct Timer
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
@@ -4675,7 +4678,7 @@ Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Sc
 {
     if (((int)(apArg1->Second_Flags & 0x1f)) > 9)
     {
-        if ((((uint8_t)(apArg1->Second_Flags >> 9) & 1)) != 0)
+        if (((uint8_t)(apArg1->Second_Flags >> 9) & 1) != 0)
         {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(&apArg1->Second_Flags);
         }
@@ -4686,7 +4689,7 @@ Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Sc
     }
     if (((int)(apArg1->First_Flags & 0x1f)) > 9)
     {
-        if ((((uint8_t)(apArg1->First_Flags >> 9) & 1)) != 0)
+        if (((uint8_t)(apArg1->First_Flags >> 9) & 1) != 0)
         {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(apArg1);
         }
@@ -4705,7 +4708,7 @@ Scaleform_HashNode* Scaleform_HashNode_scalar_deleting_dtor_Value_HashFunctor(Sc
 
 // @f4 0x14229ffe0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_ByteArray_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -4900,7 +4903,7 @@ void* DictionaryClassTraits_ScalarDeletingDestructor(Scaleform_GFx_AS3_ClassTrai
             if ((self->ITraits->RefCount & 0x3fffff) != 0)
             {
                 void* oldITraits = self->ITraits;
-                self->ITraits->RefCount = self->ITraits->RefCount - 1;
+                --self->ITraits->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, flags);
             }
         }
@@ -4952,7 +4955,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_scalar_deleting_dtor(
 // @f4 0x1422a01d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_scalar_deleting_dtor {
 extern void* Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashSetBase_dtor_Value_HashFunctor(void* object);
 void Scaleform_GFx_AS3_Instance_dtor(void* object);
@@ -5032,7 +5035,7 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_utils_Endian_scalar_deleting_dtor(Endian*
             if ((apArg1->ITraits->RefCount & 0x3fffff) != 0)
             {
                 void* oldITraits = apArg1->ITraits;
-                apArg1->ITraits->RefCount = apArg1->ITraits->RefCount - 1;
+                --apArg1->ITraits->RefCount;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldITraits, apArg2);
             }
         }
@@ -5083,7 +5086,7 @@ void* Scaleform_GFx_AS3_Classes_fl_utils_Endian_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1422a02d0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IDataInput_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -5117,7 +5120,7 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_delet
 struct Scaleform__Memory__Heap {
     void *vtable;
 };
-extern "C" Scaleform__Memory__Heap *Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     char pad0[0x20];
@@ -5150,7 +5153,7 @@ void *Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_deleting_dto
     }
     Scaleform_GFx_AS3_Traits_dtor(thisptr);
     if ((flags & 1) != 0) {
-        ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(thisptr);
+        Scaleform_Memory_pGlobalHeap->Free(thisptr);
     }
     return thisptr;
 }
@@ -5158,7 +5161,7 @@ void *Scaleform_GFx_AS3_ClassTraits_fl_utils_IExternalizable_scalar_deleting_dto
 
 // @f4 0x1422a0420
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Proxy_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -5257,7 +5260,7 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Proxy_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1422a0510
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_utils_Timer_scalar_deleting_dtor {
-extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
@@ -5373,10 +5376,9 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self
 {
   char value1;
 
-  if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean((uint64_t)(argv)), value1 != '\0')) {
+  if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean(argv), value1 != '\0')) {
     *(uint8_t *)(self + 0x40) = 1;
   }
-  return;
 }
 
 // @f4 0x1422a0640  Scaleform/gfx/as3/obj/utils/as3_obj_utils_timer.cpp:155
@@ -5430,7 +5432,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict
 {
     Scaleform_GFx_AS3_VM_Error tmp;
     int tmp2;
-    if ((unsigned int)apArg2 < 0x1)
+    if (apArg2 < 0x1)
     {
         void* value = apArg1->pTraits->pVM;
         void* error = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eWrongArgumentCountError, value);
@@ -5443,7 +5445,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict
         return;
     }
     Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp2, &apArg1->Delay);
-    if ((unsigned int)apArg2 >= 2)
+    if (apArg2 >= 2)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp2, &apArg1->m58);
     }
@@ -5877,7 +5879,6 @@ namespace ns_Scaleform_GFx_AS3_VM_Execute_AS3_Obj_Utils_All {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-
 class Value;
 class VM;
 
@@ -5909,13 +5910,12 @@ void VM::Execute(Value const& func, Value const& _this, Value& result, unsigned 
     Scaleform_GFx_AS3_Value_Swap(&_result, result);
     if ((_result.Flags & 0x1f) > 9)
     {
-        if (((unsigned char)((unsigned int)_result.Flags >> 9) & 1))
+        if ((unsigned char)((unsigned int)_result.Flags >> 9) & 1)
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(&_result);
         else
             Scaleform_GFx_AS3_Value_ReleaseInternal(&_result);
     }
 }
-
 } } }
 }   // namespace ns_Scaleform_GFx_AS3_VM_Execute_AS3_Obj_Utils_All
 
@@ -6479,7 +6479,6 @@ uint8_t ByteArray::Get(unsigned long ind)
 // @f4 0x1422a2bb0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:1028
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetDynamicProperty {
 namespace Scaleform { namespace GFx {
-
 struct ASStringNode
 {
     unsigned char pad[0x18];
@@ -6487,7 +6486,6 @@ struct ASStringNode
 };
 
 namespace AS3 {
-
 struct AbsoluteIndex
 {
     __int64 Index;
@@ -6539,7 +6537,6 @@ struct Traits
 };
 
 namespace Instances { namespace fl_utils {
-
 struct ByteArrayData
 {
     unsigned char* Data;
@@ -6560,9 +6557,7 @@ public:
     // src: PC_PDB_2019 0x1422a2bb0
     virtual void GetDynamicProperty(AbsoluteIndex ind, Value& value);
 };
-
 }} // Instances::fl_utils
-
 }}} // Scaleform::GFx::AS3
 
 extern "C" Scaleform::GFx::AS3::VM::Error* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform::GFx::AS3::VM::Error* error, int code, Scaleform::GFx::AS3::VM* vm);
@@ -6603,7 +6598,7 @@ void Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::GetDynamicProperty(Sca
 
     value.Flags &= 0xFFFFFFE2u;
     value.Flags |= 2u;
-    v9.ID = (signed char)v4;
+    v9.ID = v4;
     value.value = *(Scaleform::GFx::AS3::Value::VU*)&v9;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetDynamicProperty
@@ -6644,25 +6639,25 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*, void*, Object2*);
 
 void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictionary* apArg1, int ind, void* value, Tag)
 {
-    Object2* sub;
-    Object2* value7;
+    void* value2;
     void* value3 = value;
     __int64 cur;
     Object4* cur2;
-    sub = (Object2*)&apArg1->m48;
-    value7 = 0;
+    Object2* sub = (Object2*)&apArg1->m48;
+    Object2* value7 = 0;
     if (sub->m0 != 0)
     {
+        value2 = &sub->m0->m10;
         value3 = sub->m0->m8;
         cur = 0;
-        cur2 = (Object4*)&sub->m0->m10;
+        cur2 = (Object4*)value2;
         do
         {
             if ((unsigned __int64)cur2->m0 != -2)
             {
                 break;
             }
-            cur = cur + 1;
+            ++cur;
             cur2 = (Object4*)((uint8_t*)cur2 + 0x50);
         } while (((unsigned __int64)(cur)) <= (unsigned __int64)value3);
         value7 = sub;
@@ -7441,7 +7436,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t);
     Object* value4;
     if (result != 0)
     {
@@ -7481,7 +7476,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Proxy_MakeObject(void* apArg1, void* apArg2, void* t)
 {
-    Object* result = (Object*)(Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t));
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(t, apArg2, t);
     Object* value3;
     if (result != 0)
     {
@@ -8090,7 +8085,13 @@ CheckResult ByteArray::SetProperty(const Multiname& prop_name, const Value& valu
 // @f4 0x1422a4700  Scaleform/gfx/as3/obj/utils/as3_obj_utils_dictionary.cpp:287
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_SetProperty {
 struct Dictionary;
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Multiname;
+}
+}
+}
 struct Scaleform_GFx_AS3_CheckResult;
 
 struct Dictionary
@@ -8112,11 +8113,17 @@ struct Dictionary
     virtual void AddDynamicSlotValuePair(void*, void*, int);
 };
 
-struct Object2
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Multiname
 {
     uint8_t pad0[0x10];
     unsigned char Name[0x20]; // +0x10
 };
+}
+}
+}
 
 struct Scaleform_GFx_AS3_CheckResult
 {
@@ -8124,7 +8131,7 @@ struct Scaleform_GFx_AS3_CheckResult
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_SetProperty(Dictionary* apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, Object2* prop_name, void* value)
+void* Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_SetProperty(Dictionary* apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, Scaleform::GFx::AS3::Multiname* prop_name, void* value)
 {
     apArg1->AddDynamicSlotValuePair(prop_name->Name, value, 0);
     apArg2->Result = 1;
@@ -9159,7 +9166,7 @@ void ByteArray::compress()
     if (count == 0)
         return;
 
-    uint64_t zlen = (uint32_t)(((count * 3) >> 1) + 0x20);
+    uint64_t zlen = ((count * 3) >> 1) + 0x20;
     void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->AllocAutoHeap(this, zlen, 0);
 
     compress2_2(result, &zlen, buffer, count, 9);
@@ -9218,14 +9225,14 @@ struct ByteArray {
     void defaultObjectEncodingSet(void* unused, unsigned long value);
 };
 
-struct RefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint8_t unk00[0x18];
     uint32_t refCount;
 };
 
 struct Local {
     uint8_t unk00[0x08];
-    RefCounted* object;
+    Scaleform_GFx_ASStringNode* object;
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(void* item, void* result);
@@ -9242,7 +9249,7 @@ void ByteArray::defaultObjectEncodingSet(void* unused, unsigned long value)
     void* item = pTraits->pVM;
     void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eIllegalOperandTypeError, item);
     Scaleform_GFx_AS3_VM_ThrowRangeError(item, result);
-    RefCounted* refObj = local.object;
+    Scaleform_GFx_ASStringNode* refObj = local.object;
     if (--refObj->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)refObj);
 }
@@ -9499,16 +9506,16 @@ struct Traits {
     void* pVM;
 };
 
-struct RefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     uint32_t refCount;
 };
 
 struct Handle {
     uint64_t unk00;
-    RefCounted* object;
+    Scaleform_GFx_ASStringNode* object;
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowError(void* target, void* result);
@@ -9520,7 +9527,7 @@ void Proxy::flash_proxycallProperty()
     Handle handle;
     void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&handle, Scaleform::GFx::AS3::VM_ErrorID::eProxyCallPropertyError, target);
     Scaleform_GFx_AS3_VM_ThrowError(target, result);
-    RefCounted* object = handle.object;
+    Scaleform_GFx_ASStringNode* object = handle.object;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)object);
 }
@@ -9595,16 +9602,16 @@ void Proxy::flash_proxydeleteProperty()
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxygetDescendants {
 struct FindResult;
 
-struct RefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     int32_t refCount;
 };
 
 struct Local {
     uint64_t unk00;
-    RefCounted* object;
+    Scaleform_GFx_ASStringNode* object;
 };
 
 struct Traits {
@@ -9646,7 +9653,7 @@ void Proxy::flash_proxygetDescendants()
     void* resource = pTraits->unk80;
     void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyGetDescendantsError, resource);
     Scaleform_GFx_AS3_VM_ThrowError(resource, value);
-    RefCounted* object = local.object;
+    Scaleform_GFx_ASStringNode* object = local.object;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)object);
 }
@@ -9656,16 +9663,16 @@ void Proxy::flash_proxygetDescendants()
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxygetProperty {
 struct FindResult;
 
-struct RefObj {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     uint32_t refCount;
 };
 
 struct Local {
     void* unk00;
-    RefObj* target;
+    Scaleform_GFx_ASStringNode* target;
 };
 
 struct Traits {
@@ -9707,7 +9714,7 @@ void Proxy::flash_proxygetProperty()
     Local local;
     void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyGetPropertyError, node);
     Scaleform_GFx_AS3_VM_ThrowError(node, result);
-    RefObj* target = local.target;
+    Scaleform_GFx_ASStringNode* target = local.target;
     if (--target->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)target);
 }
@@ -9751,16 +9758,16 @@ struct Proxy {
     void flash_proxyhasProperty();
 };
 
-struct RefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     int refCount;
 };
 
 struct LocalStruct {
     uint64_t unk00;
-    RefCounted* object;
+    Scaleform_GFx_ASStringNode* object;
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowError(void*,void*);
@@ -9773,7 +9780,7 @@ void Proxy::flash_proxyhasProperty()
     LocalStruct local;
     void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyHasPropertyError, target);
     Scaleform_GFx_AS3_VM_ThrowError(target, value);
-    RefCounted* object = local.object;
+    Scaleform_GFx_ASStringNode* object = local.object;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)object);
 }
@@ -9911,16 +9918,16 @@ void Proxy::flash_proxynextName()
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextNameIndex {
 struct FindResult;
 
-struct RefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     uint32_t refCount;
 };
 
 struct Local {
     uint64_t unk00;
-    RefCounted* refObj;
+    Scaleform_GFx_ASStringNode* refObj;
 };
 
 struct Traits {
@@ -9963,7 +9970,7 @@ void Proxy::flash_proxynextNameIndex()
     void* object = inner->unk80;
     void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyNextNameIndexError, object);
     Scaleform_GFx_AS3_VM_ThrowError(object, result);
-    RefCounted* refObj = local.refObj;
+    Scaleform_GFx_ASStringNode* refObj = local.refObj;
     if (--refObj->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)refObj);
 }
@@ -9973,7 +9980,7 @@ void Proxy::flash_proxynextNameIndex()
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextValue {
 struct FindResult;
 
-struct RefObj {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -9982,7 +9989,7 @@ struct RefObj {
 
 struct LocalResult {
     uint64_t unk00;
-    RefObj* object;
+    Scaleform_GFx_ASStringNode* object;
 };
 
 struct Traits {
@@ -10028,7 +10035,7 @@ void Proxy::flash_proxynextValue()
 
     Scaleform_GFx_AS3_VM_ThrowError(entry, found);
 
-    RefObj* object = result.object;
+    Scaleform_GFx_ASStringNode* object = result.object;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)object);
 }

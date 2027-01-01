@@ -1200,11 +1200,12 @@ uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
     if (oldPalette == 0) {
         return callResult1;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldPalette)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(oldPalette)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return callResult1;
     }
-    return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(reinterpret_cast<uint64_t>(oldPalette));
+    const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
+    return reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(oldPalette));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 
@@ -1902,11 +1903,8 @@ extern void Scaleform_Render_Renderer2D_Display(uint64_t, uint64_t);
 
 void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t self,uint64_t hroot)
 {
-  uint64_t renderEntry;
-
-  renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry((uint64_t)(hroot));
-  Scaleform_Render_Renderer2D_Display((uint64_t)(self), (uint64_t)(renderEntry));
-  return;
+  uint64_t renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(hroot);
+  Scaleform_Render_Renderer2D_Display(self, renderEntry);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl
 
@@ -1976,7 +1974,6 @@ void Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry();
 void Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry(void)
 {
     Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry();
-    return;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_GetRenderEntry
 
@@ -2163,7 +2160,6 @@ void HALInitParams::SetTextureManager(void* manager)
 // @f4 0x14204f490  Scaleform/src/render/d3d1x/D3D1x_Texture.h:186
 namespace ns_Scaleform_Render_D3D1x_TextureManager_getDefaultMappedTexture {
 // src: PC_PDB_2019 0x14204f490
-
 namespace Scaleform
 {
 	namespace Render
@@ -2182,7 +2178,6 @@ namespace Scaleform
 		{
 		public:
 			virtual ~TextureManager();
-
 		private:
 			// State of the shared texture manager below the Direct3D 11 members.
 			unsigned __int8 State[168]; // 0x08
@@ -2194,7 +2189,6 @@ namespace Scaleform
 			{
 			public:
 				virtual MappedTextureBase& getDefaultMappedTexture();
-
 			private:
 				void*         pDevice;        // 0xB0
 				void*         pDeviceContext; // 0xB8
@@ -2225,10 +2219,8 @@ extern uint64_t Scaleform_Render_TextureManager_mapTexture_uint(uint64_t, uint64
 
 uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t mipLevel,uint32_t levelCount)
 {
-  uint64_t preturnTex;
-
   BSGraphics_Renderer_Lock((uint64_t)(BSGraphics_gRenderer));
-  preturnTex = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(self), (uint64_t)(p), (uint64_t)(mipLevel), (uint64_t)(levelCount));
+  uint64_t preturnTex = Scaleform_Render_TextureManager_mapTexture_uint(self, p, (uint64_t)(mipLevel), (uint64_t)(levelCount));
   BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
   return preturnTex;
 }
@@ -2299,7 +2291,7 @@ void BSScaleformTextureManager_unmapTexture(void* self, void* ptexture, bool app
 // @f4 0x142b14f60  Scaleform/src/kernel/sf_array.h:100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

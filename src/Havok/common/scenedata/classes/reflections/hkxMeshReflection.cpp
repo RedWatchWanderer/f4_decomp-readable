@@ -53,7 +53,7 @@ extern "C" void finishLoadedObjecthkxMeshUserChannelInfo(void* p, int finishing)
 
 // @f4 0x141a68eb0  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxMeshUserChannelInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct UserChannelInfo;
 
@@ -95,7 +95,7 @@ void* getVtablehkxMeshUserChannelInfo()
 }   // namespace ns_getVtablehkxMeshUserChannelInfo
 
 // @f4 0x141a68f00  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:141
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkxMesh_ctor(void* apThis);
 
@@ -107,7 +107,7 @@ void finishLoadedObjecthkxMesh(void* apThis)
 
 // @f4 0x141a68f20  Havok/common/scenedata/classes/reflections/hkxMeshReflection.cpp:147
 namespace ns_cleanupLoadedObjecthkxMesh {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxMesh;
 

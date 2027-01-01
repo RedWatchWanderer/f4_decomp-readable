@@ -59,7 +59,6 @@ void NiBoolInterpController_LoadBinary();
 void NiVisController_LoadBinary(void)
 {
     NiBoolInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c25e30  gamebryo/corelibs/nianimation/NiVisController.cpp:90
@@ -68,7 +67,6 @@ void NiBoolInterpController_LinkObject();
 void NiVisController_LinkObject(void)
 {
     NiBoolInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c25e40  gamebryo/corelibs/nianimation/NiVisController.cpp:95
@@ -77,7 +75,6 @@ void NiBoolInterpController_RegisterStreamables();
 void NiVisController_RegisterStreamables(void)
 {
     NiBoolInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c25e50  gamebryo/corelibs/nianimation/NiVisController.cpp:100
@@ -86,7 +83,6 @@ void NiBoolInterpController_SaveBinary();
 void NiVisController_SaveBinary(void)
 {
     NiBoolInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c25e60  gamebryo/corelibs/nianimation/NiVisController.cpp:105
@@ -95,7 +91,6 @@ void NiBoolInterpController_IsEqual();
 void NiVisController_IsEqual(void)
 {
     NiBoolInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c25e70  gamebryo/corelibs/nianimation/NiVisController.cpp:82
@@ -286,14 +281,14 @@ public:
 };
 
 // src: reasoned layout from this function: the update data (the time first, flags at +0x10)
-struct NiVisUpdateData {
+struct NiUpdateData {
     float fTime;          // 00
     uint8_t unk04[0xc];
     uint32_t Flags;      // 10 (bit 18: something became visible)
 };
 
 // src: RTTI (.?AVNiVisController@@, an NiTimeController); the fields this function uses
-struct NiVisControllerView {
+struct NiVisController {
     uint8_t unk00[0x10];
     uint16_t m_uFlags;                   // 10 (bit 5: use the fixed time)
     uint8_t unk12[0x1e];
@@ -307,11 +302,11 @@ struct NiVisControllerView {
 };
 
 extern float NiInterpController_INVALID_TIME;   // the fixed time
-bool NiTimeController_DontDoUpdate(NiVisControllerView* controller, float time);   // NiTimeController::DontDoUpdate
+bool NiTimeController_DontDoUpdate(NiVisController* controller, float time);   // NiTimeController::DontDoUpdate
 
 // src: RTTI (slot 42 of NiVisController's vtable) and Gamebryo (Update): shows or hides the target from the
 // interpolator's value and flags the update data when a hidden target became visible.
-void Update(NiVisControllerView* controller, NiVisUpdateData& data)
+void Update(NiVisController* controller, NiUpdateData& data)
 {
     if (controller->TestFlag(5)) {
         controller->m_fScaledTime = NiInterpController_INVALID_TIME;
@@ -345,14 +340,14 @@ struct ChainNode
 
 extern ChainNode NiAVObject_ms_RTTI;
 
-struct QueryObj
+struct NiObjectNET
 {
     virtual void vf0();
     virtual void vf1();
     virtual ChainNode* GetRTTI();
 };
 
-bool NiVisController_InterpTargetIsCorrectType(void* unused, QueryObj* pkTarget)
+bool NiVisController_InterpTargetIsCorrectType(void* unused, NiObjectNET* pkTarget)
 {
     if (!pkTarget)
         return false;
@@ -428,7 +423,6 @@ void NiVisController_CreateObject();
 void CreateNS_NiVisController_Create(void)
 {
     NiVisController_CreateObject();
-    return;
 }
 
 // @f4 0x141c26090

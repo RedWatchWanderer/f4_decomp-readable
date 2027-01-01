@@ -75,7 +75,6 @@ void BSAnimNote_LinkObject();
 void BSGrabIKNote_LinkObject(void)
 {
     BSAnimNote_LinkObject();
-    return;
 }
 
 // @f4 0x141c48490  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:113
@@ -273,8 +272,8 @@ BSGrabIKNote* BSGrabIKNote_ctor_GRABIK_ARM(BSGrabIKNote* apThis, float afTime, u
 	apThis->fTime = afTime;
 	apThis->pVtable = BSGrabIKNote_vftable;
 	apThis->fGain = afGain;
-	apThis->eArm = (unsigned int)aeArm;
-	apThis->eState = (unsigned int)aeState;
+	apThis->eArm = aeArm;
+	apThis->eState = aeState;
 	apThis->eType = BSAnimNote::BS_ANT_GRABIK;
 	return apThis;
 }
@@ -337,13 +336,12 @@ BSGrabIKNote::BSGrabIKNote()
 }   // namespace ns_BSGrabIKNote_ctor
 
 // @f4 0x141c489b0  gamebryo/corelibs/nianimation/BSGrabIKNote.cpp:51
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSGrabIKNote::Create
 void BSGrabIKNote_CreateObject();
 
 void CreateNS_BSGrabIKNote_Create(void)
 {
     BSGrabIKNote_CreateObject();
-    return;
 }
 
 // @f4 0x141c489c0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -582,7 +580,7 @@ BSAnimNote* BSAnimNote_ctor(BSAnimNote* apThis, unsigned int aeType, float afTim
 {
 	NiObject_ctor();
 	apThis->fTime = afTime;
-	apThis->eType = (unsigned int)aeType;
+	apThis->eType = aeType;
 	apThis->pVtable = BSAnimNote_vftable;
 	return apThis;
 }

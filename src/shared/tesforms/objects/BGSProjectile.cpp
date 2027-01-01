@@ -1142,7 +1142,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     if (arsp3d->m_pObject != 0)
     {
         L_e0: ;
-        if ((((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1)) != 0)
+        if (((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1) != 0)
         {
             pfn = arsp3d->m_pObject->IsFadeNode();
             if (pfn != 0)
@@ -1316,13 +1316,13 @@ int BGSProjectile::GetProjectileRefFormType()
 // @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int aeMotionFlag)
 {
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
 	{
 	return 0;
 	}
@@ -2450,7 +2450,7 @@ int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
-    return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
+    return (*&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
 
 // @f4 0x1402fbbe0  game/ai/combat/Projectile.h:543
@@ -2646,7 +2646,7 @@ extern "C" float vBS2HkScaleSC_BGSProjectile;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSProjectile;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSProjectile;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSProjectile()
 {
     float v = fBS2HkScaleSC_BGSProjectile;
@@ -2662,7 +2662,7 @@ extern "C" float vHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSProjectile;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSProjectile()
 {
     float v = fHk2BSScaleSC_BGSProjectile;
@@ -2693,7 +2693,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b63490
 namespace ns_atexit_DefaultRicochetSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultRicochetSound_DO'
 
 extern char DefaultRicochetSound_DO;
 void BGSDefaultObject_dtor(void *object);

@@ -964,8 +964,8 @@ void BSPathingSolution::CopyTo(Arg1* apDest)
 	etMemContextS = 0x4a;
 	apDest->iFirstLoadedVirtualNodeIndex = iFirstLoadedVirtualNodeIndex;
 	apDest->iLastLoadedVirtualNodeIndex = iLastLoadedVirtualNodeIndex;
-	apDest->bIncompletePath = (unsigned char)bIncompletePath;
-	apDest->bRequestGoalUnused = (unsigned char)bRequestGoalUnused;
+	apDest->bIncompletePath = bIncompletePath;
+	apDest->bRequestGoalUnused = bRequestGoalUnused;
 	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apDest->VirtualPathingNodes);
 	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&CurrentPathingNodes, &apDest->k90);
 	etMemContextS = v0;
@@ -979,9 +979,8 @@ extern float real_7f7fffff;
 
 float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, float afMaxLookAheadDistance)
 {
-    float radiusFunctor;
     const float value1 = real_7f7fffff;
-    radiusFunctor = value1;
+    float radiusFunctor = value1;
     BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&radiusFunctor), afParameter, afMaxLookAheadDistance);
     return radiusFunctor;
 }
@@ -1911,9 +1910,8 @@ Factory* AutoRegisterPathing_ctor_BSPathingSolution(Factory* factory, uint32_t a
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSPathingSolution;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution()->manager;
@@ -2192,7 +2190,7 @@ void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::Clear() {
 
 // @f4 0x1424a3040
 namespace ns_BSVirtualPathingNode_operator_assign {
-// A reference-counted engine object.  src: reasoned name
+// A reference-counted engine object.  src: PDB 1.10.155 (name)
 struct MovementMessage
 {
     virtual ~MovementMessage();
@@ -3483,7 +3481,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSolution()
 
 // @f4 0x142c02010
 namespace ns_atexit_autoRegisterBSPathingSolution {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingSolution'
 
 extern char IBSTCreator_BSPathingSolution_vftable;
 extern void* autoRegisterBSPathingSolution;

@@ -131,7 +131,7 @@ bool BGSGameScriptUtils_lambda_4b841932_operator_call(void* context, ManagedObje
 
 // @f4 0x141358ce0  shared/tesforms/character/BGSBaseAlias.h:166
 // An object visited by BGSGameScriptUtils_lambda_54585f80_operator_call; slot 6 is the action applied to it.
-struct VisitedObject {
+struct BGSBaseAlias {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -142,7 +142,7 @@ struct VisitedObject {
 };
 
 // Visitor callback: apply slot 6 to `apAlias` when there is one; always continue (returns 1).
-int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, VisitedObject* apAlias)
+int32_t BGSGameScriptUtils_lambda_54585f80_operator_call(void* context, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL)
     {
@@ -1093,11 +1093,11 @@ int GameScript_SortBySaveIDFunctor_operator_call(GameScript_SortBySaveIDFunctor*
     void* hoist0 = apObj2->pPtr;
     void* uisaveID2 = apArg1->SaveLoadInterface->GetSaveHandleForObject(hoist0);
     int iretVal = 0;
-    if ((unsigned __int64)(void*)uisaveID1 < (unsigned __int64)(void*)uisaveID2)
+    if ((unsigned __int64)uisaveID1 < (unsigned __int64)uisaveID2)
     {
         iretVal = -1;
     }
-    else if ((unsigned __int64)(void*)uisaveID1 > (unsigned __int64)(void*)uisaveID2)
+    else if ((unsigned __int64)uisaveID1 > (unsigned __int64)uisaveID2)
     {
         iretVal = 1;
     }
@@ -6270,8 +6270,7 @@ void* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_BGSGame
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -6436,7 +6435,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -6624,7 +6623,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6681,7 +6680,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6778,7 +6777,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6961,7 +6960,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7018,7 +7017,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7043,7 +7042,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7110,8 +7109,7 @@ void* GameScript_StoryEventArguments_ctor_RefStoryEventArgConverter_BGSGameScrip
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -7129,7 +7127,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7207,7 +7205,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7277,7 +7275,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7360,7 +7358,7 @@ struct CodeTable {
 };
 CodeTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSStoryEvent {
     uint32_t uiID;
     uint32_t uiIndex;
@@ -7427,8 +7425,7 @@ void* GameScript_StoryEventArguments_ctor_UIntStoryEventArgConverter(Object3* __
     auto t1 = asArg2Name->m0;
     int32_t value2 = arVM->uiIndex;
     int value = t1 + (asArg2Name->m1 << 8);
-    void* result;
-    result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
+    void* result = BSTSingletonImplicit_BGSStoryEventManager_QInstance(aEvent, arVM, asArg1Name, asArg2Name);
     int result2 = BGSStoryEventManager_GetEventMemberIndex(result, value2, value);
     aEvent->m0 = result2;
     (&aEvent->m10)[0] = arVM;
@@ -7515,10 +7512,10 @@ KeywordStoryEventArgConverter* GameScript_KeywordStoryEventArgConverter_ctor(Key
 
 // @f4 0x141367850  game/script/BGSGameScriptUtils.cpp:145
 namespace ns_GameScript_LocationStoryEventArgConverter_ctor {
-struct LookupTable;
+struct BGSStoryEventManager;
 
-LookupTable* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-int32_t BGSStoryEventManager_GetEventMemberIndex(LookupTable* table, uint32_t category, int32_t key);
+BGSStoryEventManager* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
+int32_t BGSStoryEventManager_GetEventMemberIndex(BGSStoryEventManager* table, uint32_t category, int32_t key);
 
 struct LocationStoryEventArgConverter
 {
@@ -7528,7 +7525,7 @@ struct LocationStoryEventArgConverter
 LocationStoryEventArgConverter* GameScript_LocationStoryEventArgConverter_ctor(LocationStoryEventArgConverter* result, uint32_t auiEventIndex, const int8_t* asArgName)
 {
     int32_t key = asArgName[1] * 256 + asArgName[0];
-    LookupTable* table = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
+    BGSStoryEventManager* table = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     result->uiVarIndex = BGSStoryEventManager_GetEventMemberIndex(table, auiEventIndex, key);
     return result;
 }
@@ -10692,9 +10689,9 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aValue->uiStackID;
@@ -10758,16 +10755,18 @@ struct Variable
     void* uiValue;
 };
 
-struct LocalVM;
+namespace BSScript {
+struct IVirtualMachine;
+}
 
 struct FormStoryEventArgConverter
 {
     uint32_t uiVarIndex;
-    void ConvertVariable(void* object, LocalVM* vm, Variable* result);
+    void ConvertVariable(void* object, BSScript::IVirtualMachine* vm, Variable* result);
 };
 
 void* BGSStoryEvent_QForm(void* object, uint32_t type);
-Variable* BindScriptObject(Variable* variable, void* object, LocalVM* vm);
+Variable* BindScriptObject(Variable* variable, void* object, BSScript::IVirtualMachine* vm);
 void BSScript_Variable_Cleanup(Variable* variable);
 
 // Exchanges the two words of each variable.
@@ -10782,7 +10781,7 @@ static inline void SwapVariable(Variable& left, Variable& right)
     left.uiValue = second;
 }
 
-void FormStoryEventArgConverter::ConvertVariable(void* aEvent, LocalVM* arVM, Variable* arVariable)
+void FormStoryEventArgConverter::ConvertVariable(void* aEvent, BSScript::IVirtualMachine* arVM, Variable* arVariable)
 {
     Variable value;
     BindScriptObject(&value, BGSStoryEvent_QForm(aEvent, uiVarIndex), arVM);
@@ -10845,11 +10844,11 @@ void LocationStoryEventArgConverter::GameScript_LocationStoryEventArgConverter_C
 }   // namespace ns_GameScript_LocationStoryEventArgConverter_ConvertVariable
 
 // @f4 0x14136c0a0  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis, const BGSKeyword*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis, const BGSKeyword* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis, akValue, arVM);
 	return apThis;
 }
 

@@ -331,7 +331,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
 {
     if ((UserEvents_QSpecialActivate_local_static_guard & 1) == 0)
     {
-        UserEvents_QSpecialActivate_local_static_guard = UserEvents_QSpecialActivate_local_static_guard | 1;
+        UserEvents_QSpecialActivate_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSpecialActivate_SpecialActivateStr, "SpecialActivate");
         atexit_atonexit(atexit_UserEvents_QSpecialActivate_SpecialActivateStr);
     }
@@ -340,7 +340,7 @@ void HUDRolloverModel_HandleEvent(void* apArg1, void* apEvent)
     {
         if ((UserEvents_QSecondaryActivate_local_static_guard & 1) == 0)
         {
-            UserEvents_QSecondaryActivate_local_static_guard = UserEvents_QSecondaryActivate_local_static_guard | 1;
+            UserEvents_QSecondaryActivate_local_static_guard |= 1;
             BSFixedString_ctor_char(UserEvents_QSecondaryActivate_SecondaryActivateStr, "SecondaryActivate");
             atexit_atonexit(atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr);
         }
@@ -508,7 +508,7 @@ extern TaskManager* pPlayer;  // the object the event is sent to
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
-// src: reasoned name. Asks for a float about the subject with event 0x4a (zero when unanswered).
+// src: PDB 1.10.155 (name). Asks for a float about the subject with event 0x4a (zero when unanswered).
 float EntryPoint_FilterActivation(void* arPickRefInstance)
 {
     float entryPointResult = 0.0f;
@@ -530,7 +530,7 @@ struct BSStringT_char_1 {
     uint32_t value;  // 08
 };
 
-// src: reasoned name (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
+// src: PDB 1.10.155 (name) (a getter returning a small struct). Asks for the answer about the subject with event 0x51.
 BSStringT_char_1* EntryPoint_GetPerkActivateText(BSStringT_char_1* answer, void* arPickRefInstance)
 {
     answer->pString = 0;
@@ -599,7 +599,7 @@ void* __fastcall BSTCachedCalculation_lambda_6888dd3e_operator_call(void* a1);
 
 bool __fastcall HUDRolloverModel_lambda_e9b5912b_operator_call(lambda_e9b5912b* self) {
     void* pResult = BSTCachedCalculation_lambda_6888dd3e_operator_call(self->copyrolloverSuppressed);
-    if (*(uint8_t*)((uint8_t*)pResult + 1) != 0) {
+    if (*((uint8_t*)pResult + 1) != 0) {
         void* pResult2 = BSTCachedCalculation_lambda_6888dd3e_operator_call(self->copyrolloverSuppressed);
         if (*(uint8_t*)pResult2 != 0) {
             return true;
@@ -725,7 +725,7 @@ ViewCasterData* HUDRolloverModel_lambda_e27444fe_operator_call(Object* apThis, V
 namespace ns_HUDRolloverModel_lambda_cd9435bf_operator_call {
 class LookupGetterKey;
 
-// src: reasoned name. The record the lookup returns; the getter reads its 32-bit field at +0x0.
+// src: PDB 1.10.155 (name). The record the lookup returns; the getter reads its 32-bit field at +0x0.
 struct ViewCasterData {
     uint32_t hActivatePickRef;  // 0
 };
@@ -1833,7 +1833,7 @@ unsigned char HUDRolloverModel_lambda_f4087031_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_b33565bc_operator_call(&v0->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -1845,7 +1845,7 @@ unsigned char HUDRolloverModel_lambda_f4087031_operator_call(Object* apThis)
 	if (!v1->hasValue)
 	{
 	unsigned char r1 = HUDRolloverModel_lambda_4fb85a08_operator_call(&apThis->dialogueRefUsed->k8);
-	v1->AlignedBuffer = (unsigned char)r1;
+	v1->AlignedBuffer = r1;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;
@@ -2055,7 +2055,7 @@ bool HUDRolloverModel_lambda_13823755_operator_call(int64_t *self)
   self = (int64_t *)*self;
   if ((char)self[1] == '\0') {
     value1 = (uint64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(self[2]));
-    tESForm = GetAsActor_TESForm((uint64_t)(*value1));
+    tESForm = GetAsActor_TESForm(*value1);
     *self = tESForm;
     if ((char)self[1] == '\0') {
       *(uint8_t *)(self + 1) = 1;
@@ -2086,7 +2086,7 @@ bool HUDRolloverModel_lambda_8d2ff190_operator_call(Holder** self)
   Holder* holder = *self;
   if (!holder->hasValue) {
     uint64_t* result = (uint64_t*)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)holder->Functor);
-    Actor* actor = (Actor*)GetAsActor_TESForm((uint64_t)*result);
+    Actor* actor = (Actor*)GetAsActor_TESForm(*result);
     holder->value = actor;
     if (!holder->hasValue)
       holder->hasValue = true;
@@ -2520,7 +2520,6 @@ struct BSPointerHandleSmartPointer
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2597,7 +2596,7 @@ unsigned char HUDRolloverModel_lambda_b74c8fcc_operator_call(Object* apThis)
 	{
 	BSPointerHandleSmartPointer* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(v0->Functor);
 	unsigned char r1 = r0->m_pObject->IsWater();
-	v0->AlignedBuffer = (unsigned char)r1;
+	v0->AlignedBuffer = r1;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -2609,7 +2608,7 @@ unsigned char HUDRolloverModel_lambda_b74c8fcc_operator_call(Object* apThis)
 	if (!v1->hasValue)
 	{
 	unsigned char r2 = HUDRolloverModel_lambda_cbd5779d_operator_call(&apThis->hasActorDoingPlayerCommand->k8);
-	v1->AlignedBuffer = (unsigned char)r2;
+	v1->AlignedBuffer = r2;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;
@@ -2629,45 +2628,24 @@ void BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(uint64_t, uint64_t);
 void BSTOptional_SetValue(uint64_t, uint64_t);
 
 uint8_t HUDRolloverModel_lambda_46d9b811_operator_call(int64_t *self)
-
 {
-
-  int64_t value1;
-
   uint8_t value2 [80];
-
-  value1 = *self;
-
+  int64_t value1 = *self;
   if (*(char *)(value1 + 0x48) == '\0') {
-
     BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData((uint64_t)(*(int64_t *)(value1 + 0x50) + 0x3b0),(uint64_t)(value2));
-
     BSTOptional_SetValue((uint64_t)(value1),(uint64_t)(value2));
-
   }
-
   if (*(char *)(value1 + 0x38) != '\0') {
-
     value1 = *self;
-
     if (*(char *)(value1 + 0x48) == '\0') {
-
       BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData((uint64_t)(*(int64_t *)(value1 + 0x50) + 0x3b0),(uint64_t)(value2));
-
       BSTOptional_SetValue((uint64_t)(value1),(uint64_t)(value2));
-
     }
-
     if (*(char *)(value1 + 0x28) != '\0') {
-
       return 1;
-
     }
-
   }
-
   return 0;
-
 }
 
 // @f4 0x140ab9fe0  game/interface/hud/HUDRolloverModel.cpp:291
@@ -3083,37 +3061,21 @@ namespace ns_HUDRolloverModel_lambda_8c4b69ea_operator_call {
 uint64_t BSTCachedCalculation_lambda_eb2c4bf4_operator_call(uint64_t);
 
 uint8_t HUDRolloverModel_lambda_8c4b69ea_operator_call(uint64_t *self)
-
 {
-
-  char *value1;
-
   int64_t value2;
-
-  value1 = (char *)*self;
+  char *value1 = (char *)*self;
 
   if (value1[1] == '\0') {
-
     value1[0] = '\x01';
-
     value1[1] = '\x01';
-
   }
-
   if (*value1 != '\0') {
-
-    value2 = BSTCachedCalculation_lambda_eb2c4bf4_operator_call((uint64_t)(self[1]));
-
+    value2 = BSTCachedCalculation_lambda_eb2c4bf4_operator_call(self[1]);
     if (*(short *)(value2 + 8) != 0) {
-
       return static_cast<uint8_t>(1);
-
     }
-
   }
-
   return static_cast<uint8_t>(0);
-
 }
 }   // namespace ns_HUDRolloverModel_lambda_8c4b69ea_operator_call
 
@@ -3221,7 +3183,7 @@ unsigned char HUDRolloverModel_lambda_b9f595b1_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_33a57347_operator_call(&v0->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -3241,7 +3203,7 @@ unsigned char HUDRolloverModel_lambda_b9f595b1_operator_call(Object* apThis)
 	}
 	}
 	unsigned char r3 = ActorUtils_IsInRoboticsExpertCommandMode(v1->AlignedBuffer);
-	if ((unsigned char)r3)
+	if (r3)
 	{
 	return 1;
 	}
@@ -3922,7 +3884,7 @@ unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_cbd5779d_operator_call(&v0->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -3934,7 +3896,7 @@ unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(Object* apThis)
 	if (!v1->hasValue)
 	{
 	unsigned char r1 = HUDRolloverModel_lambda_33a57347_operator_call(&apThis->pickRefIsActorDoingPlayerCommand->k8);
-	v1->AlignedBuffer = (unsigned char)r1;
+	v1->AlignedBuffer = r1;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;
@@ -3947,7 +3909,7 @@ unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(Object* apThis)
 	{
 	Result2* r2 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->targetIsCloseEnoughToPlayerToActivate->Functor);
 	unsigned char r3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, r2->u0);
-	p102->AlignedBuffer = (unsigned char)r3;
+	p102->AlignedBuffer = r3;
 	if (!p102->hasValue)
 	{
 	p102->hasValue = 1;
@@ -4314,7 +4276,7 @@ unsigned char HUDRolloverModel_lambda_ea3ec669_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char userEventEnabled = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0xc);
-	v0->AlignedBuffer = (unsigned char)userEventEnabled;
+	v0->AlignedBuffer = userEventEnabled;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -4326,7 +4288,7 @@ unsigned char HUDRolloverModel_lambda_ea3ec669_operator_call(Object* apThis)
 	if (!v1->hasValue)
 	{
 	unsigned char r1 = HUDRolloverModel_lambda_34357358_operator_call(&apThis->useMultiActivateButtons->k8);
-	v1->AlignedBuffer = (unsigned char)r1;
+	v1->AlignedBuffer = r1;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;
@@ -4406,7 +4368,7 @@ unsigned char HUDRolloverModel_lambda_e3d1ba53_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDRolloverModel_lambda_34357358_operator_call(&v0->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -4917,11 +4879,10 @@ uint8_t HUDRolloverModel_lambda_f869deba_operator_call(uint64_t *self)
 {
   uint8_t *destination1;
   char value2;
-  int64_t *value3;
   char *destination4;
   int64_t value5;
 
-  value3 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(*self));
+  int64_t *value3 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call(*self);
   if (*value3 != 0) {
     destination4 = (char *)self[1];
     if (destination4[1] == '\0') {
@@ -4952,13 +4913,13 @@ uint8_t HUDRolloverModel_lambda_f869deba_operator_call(uint64_t *self)
         if (*destination4 != '\0') {
           destination1 = (uint8_t *)self[4];
           if (destination1[1] == 0) {
-            value3 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(*(uint64_t *)(destination1 + 8)));
+            value3 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call(*(uint64_t *)(destination1 + 8));
             *destination1 = (uint8_t)(*(uint32_t *)(*value3 + 0x10) >> 0x17) & 1;
             if (destination1[1] == 0) {
               destination1[1] = 1;
             }
           }
-          if ((*destination1 != 0) && (destination4 = (char *)BSTCachedCalculation_lambda_f1836b7b_operator_call((uint64_t)(self[5])), *destination4 == '\0')) {
+          if ((*destination1 != 0) && (destination4 = (char *)BSTCachedCalculation_lambda_f1836b7b_operator_call(self[5]), *destination4 == '\0')) {
             return static_cast<uint8_t>(0);
           }
           destination4 = (char *)self[6];
@@ -4972,7 +4933,7 @@ uint8_t HUDRolloverModel_lambda_f869deba_operator_call(uint64_t *self)
           if (*destination4 == '\0') {
             destination4 = (char *)self[7];
             if (destination4[1] == '\0') {
-              value5 = BSTCachedCalculation_lambda_9c0f91c2_operator_call((uint64_t)(*(uint64_t *)(destination4 + 8)));
+              value5 = BSTCachedCalculation_lambda_9c0f91c2_operator_call(*(uint64_t *)(destination4 + 8));
               *destination4 = *(short *)(value5 + 8) != 0;
               if (destination4[1] == '\0') {
                 destination4[1] = '\x01';
@@ -5692,30 +5653,32 @@ uint64_t HUDRolloverModel_lambda_f9dbb486_operator_call(const ObservedLayout1* t
     typed2->field8 = 0;
     const uint64_t value291 = typed1->useMultiActivateButtons;
     const uint8_t value321 = *reinterpret_cast<const uint8_t*>(value291 + 0x1);
-    if (!(value321 != static_cast<uint8_t>(0))) {
+    if (value321 == static_cast<uint8_t>(0)) {
         const uint64_t callResult411 = HUDRolloverModel_lambda_34357358_operator_call(value291 + 0x8);
         const uint8_t value461 = *reinterpret_cast<const uint8_t*>(value291 + 0x1);
         *reinterpret_cast<uint8_t*>(value291) = static_cast<uint8_t>(callResult411);
-        if (!(value461 != 0)) {
+        if (value461 == 0) {
             *reinterpret_cast<uint8_t*>(value291 + 0x1) = 1;
         }
     }
     const uint8_t value581 = *reinterpret_cast<const uint8_t*>(value291);
-    if (!(value581 == 0)) {
+    if (value581 != 0) {
         const uint64_t value631 = typed1->multiActivateMode;
         const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value631 + 0x4);
-        if (!(value671 != 0)) {
+        if (value671 == 0) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value631 + 0x8);
             const uint64_t callResult771 = BSTCachedCalculation_lambda_17c8e172_operator_call(value731);
             const uint8_t value821 = *reinterpret_cast<const uint8_t*>(value631 + 0x4);
-            *reinterpret_cast<uint32_t*>(value631) = *reinterpret_cast<const uint32_t*>(callResult771);
-            if (!(value821 != 0)) {
+            const uint32_t value861 = *reinterpret_cast<const uint32_t*>(callResult771);
+            *reinterpret_cast<uint32_t*>(value631) = value861;
+            if (value821 == 0) {
                 *reinterpret_cast<uint8_t*>(value631 + 0x4) = 1;
             }
         }
         const uint32_t value961 = *reinterpret_cast<const uint32_t*>(value631);
-        if (!(value961 != 1)) {
-            const uint64_t callResult1051 = BSTCachedCalculation_lambda_9752f469_operator_call(typed1->secondMultiActivatebutton);
+        if (value961 == 1) {
+            const uint64_t value1011 = typed1->secondMultiActivatebutton;
+            const uint64_t callResult1051 = BSTCachedCalculation_lambda_9752f469_operator_call(value1011);
             const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(callResult1051);
             BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(reinterpret_cast<uintptr_t>(typed2), (value1171 != 0) ? value1171 : reinterpret_cast<uintptr_t>(""));
         }
@@ -5783,18 +5746,20 @@ uint32_t HUDRolloverModel_lambda_5adeb368_operator_call(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value91 = *reinterpret_cast<const uint8_t*>(value61 + 0x8);
-    if (!(value91 != 0)) {
+    if (value91 == 0) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x10);
         const uint64_t callResult191 = BSTCachedCalculation_lambda_074410dc_operator_call(value151);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value61 + 0x8);
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(callResult191);
-        *reinterpret_cast<uint64_t*>(value61) = *reinterpret_cast<const uint64_t*>(value281 + 0xe0);
-        if (!(value241 != 0)) {
+        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value281 + 0xe0);
+        *reinterpret_cast<uint64_t*>(value61) = value311;
+        if (value241 == 0) {
             *reinterpret_cast<uint8_t*>(value61 + 0x8) = 1;
         }
     }
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value61);
-    return static_cast<uint32_t>(*reinterpret_cast<const uint8_t*>(value471 + 0x1a));
+    const uint8_t value501 = *reinterpret_cast<const uint8_t*>(value471 + 0x1a);
+    return static_cast<uint32_t>(value501);
 }
 }   // namespace ns_HUDRolloverModel_lambda_5adeb368_operator_call
 
@@ -5833,20 +5798,19 @@ uint64_t HUDRolloverModel_lambda_ffd5fc98_operator_call(uint64_t);
 uint8_t HUDRolloverModel_lambda_bda0d8e5_operator_call(uint64_t *self)
 
 {
-  char *destination1;
   int64_t *destination2;
   int *value3;
   char value4;
 
-  destination1 = (char *)*self;
+  char *destination1 = (char *)*self;
   if (destination1[1] != '\0') goto done;
-  destination2 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(*(uint64_t *)(destination1 + 8)));
+  destination2 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call(*(uint64_t *)(destination1 + 8));
   if (*destination2 == 0) {
 finish:
     value4 = '\0';
   }
   else {
-    value3 = (int *)BSTCachedCalculation_lambda_5adeb368_operator_call((uint64_t)(*(uint64_t *)(destination1 + 0x10)));
+    value3 = (int *)BSTCachedCalculation_lambda_5adeb368_operator_call(*(uint64_t *)(destination1 + 0x10));
     if (*value3 != 0x32) goto finish;
     value4 = '\x01';
   }
@@ -5877,31 +5841,18 @@ uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t ExtraDataList_GetLegendaryMod(uint64_t);
 
 uint8_t HUDRolloverModel_lambda_18519540_operator_call(uint64_t *self)
-
 {
-
-  int64_t *value1;
-
   int64_t legendaryMod;
-
-  value1 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(*self));
+  int64_t *value1 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call(*self);
 
   if (*value1 != 0) {
-
-    value1 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(*self));
-
-    legendaryMod = ExtraDataList_GetLegendaryMod((uint64_t)(*(uint64_t *)(*value1 + 0x100)));
-
+    value1 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call(*self);
+    legendaryMod = ExtraDataList_GetLegendaryMod(*(uint64_t *)(*value1 + 0x100));
     if (legendaryMod != 0) {
-
       return 1;
-
     }
-
   }
-
   return 0;
-
 }
 
 // @f4 0x140abc7a0  game/interface/hud/HUDRolloverModel.cpp:628
@@ -6024,18 +5975,19 @@ uint64_t HUDRolloverModel_lambda_983ee647_operator_call(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value91 = *reinterpret_cast<const uint8_t*>(value61 + 0x8);
-    if (!(value91 != 0)) {
+    if (value91 == 0) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x10);
         const uint64_t callResult191 = BSTCachedCalculation_lambda_074410dc_operator_call(value151);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value61 + 0x8);
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(callResult191);
-        *reinterpret_cast<uint64_t*>(value61) = *reinterpret_cast<const uint64_t*>(value281 + 0xe0);
-        if (!(value241 != 0)) {
+        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value281 + 0xe0);
+        *reinterpret_cast<uint64_t*>(value61) = value311;
+        if (value241 == 0) {
             *reinterpret_cast<uint8_t*>(value61 + 0x8) = 1;
         }
     }
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value61);
-    if ((value471 == 0) || !((*reinterpret_cast<const uint8_t*>(value471 + 0x1a)) == 0x29)) {
+    if ((value471 == 0) || (*reinterpret_cast<const uint8_t*>(value471 + 0x1a)) != 0x29) {
         return static_cast<uint64_t>(0);
     } else {
         return value471;
@@ -6051,12 +6003,11 @@ uint64_t BSTCachedCalculation_lambda_983ee647_operator_call(uint64_t);
 
 uint64_t HUDRolloverModel_lambda_3ca64c34_operator_call(uint64_t *self)
 {
-    char *v1;
     struct { uint64_t *v; } w_v2;
     int *v3;
     int64_t *v4;
 
-    v1 = (char *)*self;
+    char *v1 = (char *)*self;
     if (v1[1] == '\0') {
         v3 = (int *)BSTCachedCalculation_lambda_5adeb368_operator_call(*(uint64_t *)(v1 + 8));
         *v1 = *v3 == 0x29;
@@ -6091,11 +6042,10 @@ uint8_t HUDRolloverModel_lambda_54868a8e_operator_call(uint64_t *self)
 
 {
   uint64_t *destination1;
-  int64_t *value2;
   uint64_t value3;
   char doesItemProvideComponentForFavoritedItem;
 
-  value2 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((uint64_t)(*self));
+  int64_t *value2 = (int64_t *)BSTCachedCalculation_lambda_074410dc_operator_call(*self);
   if (*value2 != 0) {
     destination1 = (uint64_t *)self[1];
     if (*(char *)(destination1 + 1) == '\0') {
@@ -6105,7 +6055,7 @@ uint8_t HUDRolloverModel_lambda_54868a8e_operator_call(uint64_t *self)
         *(uint8_t *)(destination1 + 1) = 1;
       }
     }
-    doesItemProvideComponentForFavoritedItem = (char)(FavoritesManager_DoesItemProvideComponentForFavoritedItem((uint64_t)(BSTSingletonSDMBase_pinstanceS_FavoritesManager),(uint64_t)(*destination1)));
+    doesItemProvideComponentForFavoritedItem = (char)(FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager,*destination1));
     if (doesItemProvideComponentForFavoritedItem != '\0') {
       return 1;
     }
@@ -6126,28 +6076,26 @@ bool HUDRolloverModel_lambda_6153a362_operator_call(uint64_t *self)
 {
   char *pc1;
   uint8_t *_Str2;
-  uint64_t *pu3;
-  int64_t l4;
   int64_t *pl5;
   char *_Str1;
   bool b6;
 
-  pu3 = (uint64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((int64_t *)(*self));
-  l4 = (**(code_t **)(*(int64_t *)*pu3 + 0x5b0))(*pu3);
+  uint64_t *pu3 = (uint64_t *)BSTCachedCalculation_lambda_074410dc_operator_call((int64_t *)(*self));
+  int64_t l4 = (**(code_t **)(*(int64_t *)*pu3 + 0x5b0))(*pu3);
   if (l4 != 0) {
     _Str2 = (uint8_t *)(sDisarm_uValue_str);
     pl5 = BSTCachedCalculation_lambda_de86d76b_operator_call((int64_t *)(self[1]));
     pc1 = (char *)*pl5;
     _Str1 = "";
-    if (pc1 != (char *)0x0) {
+    if (pc1 != nullptr) {
       _Str1 = pc1;
     }
     b6 = false;
-    if (_Str2 != (uint8_t *)0x0) {
+    if (_Str2 != nullptr) {
       if (_stricmp(_Str1, (const char *)_Str2) == 0) {
         b6 = true;
       }
-    } else if (pc1 == (char *)0x0) {
+    } else if (pc1 == nullptr) {
       b6 = true;
     }
     if (b6) {
@@ -9945,7 +9893,7 @@ OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional
 // @f4 0x140ac1db0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -9966,9 +9914,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self) {
+TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -9977,7 +9925,7 @@ TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObj
 // @f4 0x140ac2420  bscore/BSTValueEvent.h:133
 namespace ns_BSTValueEvent_ShowRolloverParameters_ctor {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -9998,9 +9946,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self) {
+TargetObject* BSTValueEvent_ShowRolloverParameters_ctor(TargetObject* self, const ShowRolloverParameters& arEventValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arEventValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -10807,7 +10755,7 @@ extern "C" BSTValueEventSink_AutoLoadDoorRolloverEvent_BSTEventValueData* BSTVal
 // @f4 0x140ac3720  game/interface/hud/HUDEvents.h:306
 namespace ns_HUDRolloverStateEvent_ctor {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -10828,9 +10776,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self) {
+TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
@@ -13114,12 +13062,13 @@ uint64_t BSFixedStringCS_operator_assign(uint64_t, uint64_t, uint64_t, uint64_t)
 
 uint64_t BSTOptional_AutoLoadDoorRolloverData_operator_assign(uint64_t self, uint64_t arRHS, uint64_t arg3, uint64_t arg4)
 {
-    if (!(arRHS == self)) {
+    if (arRHS != self) {
         const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arRHS + 0x10);
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
+            const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arRHS);
             const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x10);
-            *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arRHS);
-            if (!(value3 == 0)) {
+            *reinterpret_cast<uint32_t*>(self) = value2;
+            if (value3 != 0) {
                 const uint64_t callResult1 = BSFixedStringCS_operator_assign((self + 8), (arRHS + 8), arg3, arg4);
                 return self;
             }
@@ -13128,7 +13077,7 @@ uint64_t BSTOptional_AutoLoadDoorRolloverData_operator_assign(uint64_t self, uin
             return self;
         }
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x10);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t callResult1 = BSFixedStringCS_dtor((self + 8), arRHS, arg3, arg4);
             *reinterpret_cast<uint8_t*>(self + 0x10) = 0;
             return self;
@@ -14284,7 +14233,7 @@ inline const int& Source::Get()
 static inline void Release(Resolved* p)
 {
     NiRefObject* r = &p->owner;
-    if (((_InterlockedExchangeAdd((long*)&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
+    if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
         r->DeleteThis();
 }
 
@@ -14304,7 +14253,7 @@ Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)
             {
                 if (newValue)
                 {
-                    _InterlockedIncrement((long*)&newValue->owner.m_uiRefCount);
+                    _InterlockedIncrement(&newValue->owner.m_uiRefCount);
                     newValue = result;
                 }
                 self->value = newValue;
@@ -14317,7 +14266,7 @@ Cache* BSTCachedCalculation_lambda_38c007ce_operator_call(Cache* self)
             self->value = newValue;
             if (newValue)
             {
-                _InterlockedIncrement((long*)&newValue->owner.m_uiRefCount);
+                _InterlockedIncrement(&newValue->owner.m_uiRefCount);
                 newValue = result;
             }
             self->value = newValue;
@@ -14501,13 +14450,14 @@ uint64_t BSTCachedCalculation_lambda_074410dc_operator_call(uint64_t);
 uint64_t BSTCachedCalculation_lambda_47efb7d6_operator_call(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x8);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t callResult1 = BSTCachedCalculation_lambda_074410dc_operator_call(value2);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x8);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(callResult1);
-        *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(value5 + 0xe0);
-        if (!(value4 != 0)) {
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0xe0);
+        *reinterpret_cast<uint64_t*>(self) = value6;
+        if (value4 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
             return self;
         }
@@ -14976,21 +14926,23 @@ extern uint64_t pPlayer;
 uint64_t BSTCachedCalculation_lambda_61e1e618_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x8);
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
-        if (!(value241 != 0)) {
-            const uint64_t callResult371 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
+        if (value241 == 0) {
+            const uint64_t value301 = pPlayer;
+            const uint64_t callResult371 = PlayerCharacter_GetActorDoingPlayerCommand(value301);
             const uint8_t value421 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
             *reinterpret_cast<uint64_t*>(value201) = callResult371;
-            if (!(value421 != 0)) {
+            if (value421 == 0) {
                 *reinterpret_cast<uint8_t*>(value201 + 0x8) = 1;
             }
         }
-        const uint64_t callResult581 = TESObjectREFR_GetDisplayFullName(*reinterpret_cast<const uint64_t*>(value201));
+        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value201);
+        const uint64_t callResult581 = TESObjectREFR_GetDisplayFullName(value551);
         const uint8_t value631 = *reinterpret_cast<const uint8_t*>(self + 0x8);
         *reinterpret_cast<uint64_t*>(self) = callResult581;
-        if (!(value631 != 0)) {
+        if (value631 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
         }
     }

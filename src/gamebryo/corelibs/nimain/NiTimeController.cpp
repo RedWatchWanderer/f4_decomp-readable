@@ -47,7 +47,7 @@ public:
         Entry* pFound = nullptr;
         if (pEntries) {
             Entry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
-            if ((pEntry && pEntry->pNext)) {
+            if (pEntry && pEntry->pNext) {
                 do {
                     if (pEntry->key == akKey) {
                         pFound = pEntry;
@@ -238,29 +238,25 @@ void NiStream_ReadLinkID(uint64_t);
 void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
 
 {
-  int64_t *istr;
-  int64_t value2;
-
   NiObject_LoadBinary();
   NiStream_ReadLinkID((uint64_t)(kStream));
-  istr = *(int64_t **)(kStream + 0x398);
-  value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x10), (uint64_t)(2));
-  istr[1] = istr[1] + value2;
+  int64_t *istr = *(int64_t **)(kStream + 0x398);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x10), (uint64_t)(2));
+  istr[1] += value2;
   istr = *(int64_t **)(kStream + 0x398);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x14), (uint64_t)(4));
-  istr[1] = istr[1] + value2;
+  istr[1] += value2;
   istr = *(int64_t **)(kStream + 0x398);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x18), (uint64_t)(4));
-  istr[1] = istr[1] + value2;
+  istr[1] += value2;
   istr = *(int64_t **)(kStream + 0x398);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x1c), (uint64_t)(4));
-  istr[1] = istr[1] + value2;
+  istr[1] += value2;
   istr = *(int64_t **)(kStream + 0x398);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
-  istr[1] = istr[1] + value2;
+  istr[1] += value2;
   NiStream_ReadLinkID((uint64_t)(kStream));
   ((fields::NiTimeController *)self)->m_uFlags_Flags = ((fields::NiTimeController *)self)->m_uFlags_Flags & 0xff7f | 0x40;
-  return;
 }
 }   // namespace ns_NiTimeController_LoadBinary
 
@@ -280,14 +276,15 @@ uint64_t NiTimeController_LinkObject(layout::NiTimeController* self, uint64_t kS
 {
     const uint64_t callResult191 = NiStream_GetObjectFromLinkID(kStream);
     layout::NiTimeController* oldNext = reinterpret_cast<layout::NiTimeController*>(self->m_spNext.m_pObject);
-    if (!(reinterpret_cast<uint64_t>(oldNext) == callResult191)) {
-        if (!(callResult191 == 0)) {
+    if (reinterpret_cast<uint64_t>(oldNext) != callResult191) {
+        if (callResult191 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
         }
         self->m_spNext.m_pObject = reinterpret_cast<NiTimeController*>(reinterpret_cast<layout::NiTimeController*>(callResult191));
-        if (!(oldNext == 0)) {
+        if (oldNext != 0) {
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
-            if (!(atomicValue511 != 0)) {
+            if (atomicValue511 == 0) {
+                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(oldNext);
                 reinterpret_cast<DispatchInterface141ba6680_3c*>(oldNext)->DeleteThis();
             }
         }
@@ -1004,7 +1001,7 @@ void Stream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiTimeController(wchar_t
 
 // @f4 0x141ba6ff0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1022,7 +1019,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiTimeController(void*
 
 // @f4 0x141ba7020  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiTimeController {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1112,7 +1109,6 @@ void fmodf_2();
 void NiFmod(void)
 {
     fmodf_2();
-    return;
 }
 
 // @f4 0x141ba7180  gamebryo/corelibs/nimain/NiTimeController.inl:29

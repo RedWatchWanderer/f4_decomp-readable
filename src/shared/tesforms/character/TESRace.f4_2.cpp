@@ -708,7 +708,7 @@ public:
         // src: PC_PDB_2019 0x14060c450
         FaceRelatedData();
 
-        BGSCharacterTint::Template::Groups* pTintingTemplate;  // src: reasoned name
+        BGSCharacterTint::Template::Groups* pTintingTemplate;  // src: PDB 1.10.155 (name)
         uint64_t pFaceDetailsTextureSetsA;
         uint64_t pDefaultFaceDetailsTextureSet;
         uint64_t pPresetNPCsA;
@@ -936,7 +936,7 @@ public:
     uint64_t unk680;
     uint64_t unk688;
     uint64_t unk690;
-    FaceRelatedData* pFaceRelatedData[2];  // src: reasoned name
+    FaceRelatedData* pFaceRelatedData[2];  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140604040

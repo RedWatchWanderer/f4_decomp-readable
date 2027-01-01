@@ -661,7 +661,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;

@@ -11,7 +11,7 @@
 namespace ns_hkxAttributeGroup_getBoolValue {
 struct MessageBuilder;
 
-struct AttributeGroup;
+struct hkxAttributeGroup;
 
 struct hkxSparselyAnimatedBool {
     uint64_t unk00;
@@ -25,15 +25,15 @@ struct hkxSparselyAnimatedInt {
     int* m_ints_m_data;
 };
 
-hkxSparselyAnimatedBool* hkxAttributeGroup_findBoolAttributeByName(AttributeGroup* group, const char* name);
-hkxSparselyAnimatedInt* hkxAttributeGroup_findIntAttributeByName(AttributeGroup* group, const char* name);
+hkxSparselyAnimatedBool* hkxAttributeGroup_findBoolAttributeByName(hkxAttributeGroup* group, const char* name);
+hkxSparselyAnimatedInt* hkxAttributeGroup_findIntAttributeByName(hkxAttributeGroup* group, const char* name);
 void hkErrStream_ctor(MessageBuilder*, char*, uint32_t);
 void* hkOstream_operator_shl_char_2(void*, const char*);
 MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder*, void*);
 void hkError_messageWarning(uint32_t, const char*, const char*, uint32_t);
 void hkErrStream_dtor(MessageBuilder*);
 
-int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const char* name, bool warnIfNotFound, layout::hkBool* boolOut)
+int* hkxAttributeGroup_getBoolValue(hkxAttributeGroup* group, int* status, const char* name, bool warnIfNotFound, layout::hkBool* boolOut)
 {
     hkxSparselyAnimatedBool* boolAttribute = hkxAttributeGroup_findBoolAttributeByName(group, name);
     if (boolAttribute != 0)
@@ -237,44 +237,43 @@ extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
 {
   int strCasecmp;
-  int index;
   int64_t index2;
 
-  index = 0;
+  int index = 0;
   if (0 < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size) {
     index2 = 0;
     do {
-      strCasecmp = (int)hkString_strCasecmp((uint64_t)(*(uint64_t *)(index2 + *(int64_t *)&((fields::hkxAttributeGroup *)self)->m_attributes_m_data) & 0xfffffffffffffffe), (uint64_t)(name));
+      strCasecmp = (int)hkString_strCasecmp(*(uint64_t *)(index2 + *(int64_t *)&((fields::hkxAttributeGroup *)self)->m_attributes_m_data) & 0xfffffffffffffffe, name);
       if (strCasecmp == 0) {
         return index;
       }
-      index = index + 1;
-      index2 = index2 + 0x10;
+      ++index;
+      index2 += 0x10;
     } while (index < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size);
   }
   return -1;
 }
 
 // @f4 0x141a99ef0  Havok/common/base/container/array/hkArrayUtil.inl:15
-struct Item16
+struct hkxAttribute
 {
     uint8_t unk00[0x10];
 };
 
-void hkxAttribute_ctor(Item16* item);
+void hkxAttribute_ctor(hkxAttribute* item);
 
-void hkArrayUtil_construct_hkxAttribute(Item16* items, int count)
+void hkArrayUtil_construct_hkxAttribute(hkxAttribute* items, int count)
 {
     if (count <= 0)
         return;
 
     uint64_t remaining = (uint32_t)count;
-    Item16* current = items;
+    hkxAttribute* current = items;
     do
     {
         if (current != 0)
             hkxAttribute_ctor(current);
-        current = (Item16*)((uint8_t*)current + 0x10);
+        current = (hkxAttribute*)((uint8_t*)current + 0x10);
         --remaining;
     } while (remaining != 0);
 }

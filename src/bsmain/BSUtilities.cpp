@@ -340,7 +340,7 @@ public:
 	BSFixedString m_kName;          // 10
 };
 
-extern "C" unsigned char NiTexture_ms_RTTI[];     // NiTexture::ms_RTTI
+extern "C" NiRTTI NiTexture_ms_RTTI; // NiTexture::ms_RTTI
 extern "C" void* BSFixedString_QString(const BSFixedString* apName);
 
 // Returns the name of a texture object, or null when it is not one.
@@ -352,7 +352,7 @@ void* BSUtilities_GetTextureName(NiTexture* apTexture)
 		char isTexture;
 		if (rtti != nullptr) {
 			do {
-				if (rtti == reinterpret_cast<const NiRTTI*>(NiTexture_ms_RTTI)) {
+				if (rtti == &NiTexture_ms_RTTI) {
 					isTexture = 1;
 					goto haveResult;
 				}
@@ -459,7 +459,6 @@ void DirectX_PackedVector_XMConvertFloatToHalf();
 void BSUtilities_ConvertFloatToHalf(void)
 {
     DirectX_PackedVector_XMConvertFloatToHalf();
-    return;
 }
 
 // @f4 0x141c94520  bsmain/BSUtilities.cpp:700
@@ -468,7 +467,6 @@ void DirectX_PackedVector_XMConvertHalfToFloat();
 void BSUtilities_ConvertHalfToFloat(void)
 {
     DirectX_PackedVector_XMConvertHalfToFloat();
-    return;
 }
 
 // @f4 0x141c94530  bsmain/BSUtilities.cpp:923

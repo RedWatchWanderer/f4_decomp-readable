@@ -41,7 +41,6 @@ void BSRangeNode_LoadBinary();
 void BSBlastNode_LoadBinary(void)
 {
     BSRangeNode_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc03f0  bsmain/BSBlastNode.cpp:84
@@ -50,7 +49,6 @@ void BSRangeNode_LinkObject();
 void BSBlastNode_LinkObject(void)
 {
     BSRangeNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cc0400  bsmain/BSBlastNode.cpp:96
@@ -80,7 +78,6 @@ void BSRangeNode_SaveBinary();
 void BSBlastNode_SaveBinary(void)
 {
     BSRangeNode_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc0430  bsmain/BSBlastNode.cpp:120
@@ -89,7 +86,6 @@ void BSRangeNode_IsEqual();
 void BSBlastNode_IsEqual(void)
 {
     BSRangeNode_IsEqual();
-    return;
 }
 
 // @f4 0x141cc0440  bsmain/BSBlastNode.cpp:131
@@ -125,13 +121,12 @@ NiObject* BSBlastNode_CreateObject()
 }   // namespace ns_BSBlastNode_CreateObject
 
 // @f4 0x141cc04b0  bsmain/BSBlastNode.cpp:134
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBlastNode::Create
 void BSBlastNode_CreateObject();
 
 void CreateNS_BSBlastNode_Create(void)
 {
     BSBlastNode_CreateObject();
-    return;
 }
 
 // @f4 0x141cc04c0  bsmain/BSBlastNode.h:43

@@ -125,7 +125,6 @@ void bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor();
 void bnet_ConfigurationVariable_int_dtor(void)
 {
     bnet_impl_OneToManyObserver_bnet_ConfigurationEntry_dtor();
-    return;
 }
 
 // @f4 0x1425f54b0

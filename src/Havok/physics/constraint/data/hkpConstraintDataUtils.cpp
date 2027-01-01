@@ -2584,7 +2584,7 @@ void* hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(void* constraint
 
 // @f4 0x1417c1930  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.h:60
 namespace ns_hkpBallAndSocketConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2614,7 +2614,7 @@ void hkpBallAndSocketConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1960  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.h:59
 namespace ns_hkpDeformableFixedConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2644,7 +2644,7 @@ void hkpDeformableFixedConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1990  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.h:60
 namespace ns_hkpFixedConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2674,7 +2674,7 @@ void hkpFixedConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c19c0  Havok/physics/constraint/data/hinge/hkpHingeConstraintData.h:69
 namespace ns_hkpHingeConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2704,7 +2704,7 @@ void hkpHingeConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c19f0  Havok/physics/constraint/data/hingelimits/hkpHingeLimitsData.h:72
 namespace ns_hkpHingeLimitsData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2734,7 +2734,7 @@ void hkpHingeLimitsData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1a20  Havok/physics/constraint/data/limitedhinge/hkpLimitedHingeConstraintData.h:87
 namespace ns_hkpLimitedHingeConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2764,7 +2764,7 @@ void hkpLimitedHingeConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1a50  Havok/physics/constraint/data/pointtopath/hkpPointToPathConstraintData.h:57
 namespace ns_hkpPointToPathConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2794,7 +2794,7 @@ void hkpPointToPathConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1a80  Havok/physics/constraint/data/pointtoplane/hkpPointToPlaneConstraintData.h:57
 namespace ns_hkpPointToPlaneConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2824,7 +2824,7 @@ void hkpPointToPlaneConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1ab0  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:81
 namespace ns_hkpPrismaticConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2878,7 +2878,7 @@ void* hkpPulleyConstraintData::operator new(size_t nbytes) {
 
 // @f4 0x1417c1b10  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.h:115
 namespace ns_hkpRagdollConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2908,7 +2908,7 @@ void hkpRagdollConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1b40  Havok/physics/constraint/data/ragdolllimits/hkpRagdollLimitsData.h:73
 namespace ns_hkpRagdollLimitsData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2938,7 +2938,7 @@ void hkpRagdollLimitsData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1b70  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.h:60
 namespace ns_hkpStiffSpringConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2968,7 +2968,7 @@ void hkpStiffSpringConstraintData_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417c1ba0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.h:81
 namespace ns_hkpWheelConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

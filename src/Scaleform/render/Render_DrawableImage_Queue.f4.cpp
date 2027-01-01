@@ -433,7 +433,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* secti
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* section);
 
 namespace Scaleform {
-
 typedef size_t UPInt;
 typedef unsigned char UByte;
 
@@ -511,7 +510,7 @@ public:
           ValueType* GetFirst()       { return Root.pNext; }
           ValueType* GetLast ()       { return Root.pPrev; }
 
-    bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
+    bool IsEmpty()                   const { return Root.pVoidNext == (const B*)&Root; }
 
     void PushListToBack(List<T>& src)
     {
@@ -531,7 +530,6 @@ public:
 };
 
 namespace Render {
-
 class HAL;
 class Renderer2D;
 class TextureManager;
@@ -680,7 +678,6 @@ void DICommandQueue::ExecuteNextCapture(ContextImpl::RenderNotify* pnotify)
         CommandSetWC.NotifyAll();
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_DICommandQueue_ExecuteNextCapture
 

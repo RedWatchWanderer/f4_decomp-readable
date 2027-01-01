@@ -7,19 +7,16 @@
 // @f4 0x14264c9b0
 namespace ns_bnet_AcceptLegalDocumentsRequest_dtor {
 // src: solved twin 0x14264c950
-
 namespace bnet
 {
     class HttpResponseInfo;
 
     template <typename Sig, typename Arg>
     class Callback;
-
     class HttpRequestBase_bnet_BaseHttpRequest_dtor
     {
     public:
         virtual ~HttpRequestBase_bnet_BaseHttpRequest_dtor();
-
         char base[0x215d0];
     };
 
@@ -27,7 +24,6 @@ namespace bnet
     {
     public:
         ~Buffer_bnet_impl_JsonBuilder_dtor();
-
         char data[0x1070];
     };
 
@@ -36,7 +32,6 @@ namespace bnet
     {
     public:
         virtual ~HttpRequest();
-
         Buffer_bnet_impl_JsonBuilder_dtor buffer;     // +0x215d8
         void* callbackContext;           // +0x22648
         void (*callbackRelease)(void*);  // +0x22650
@@ -49,7 +44,6 @@ namespace bnet
             callbackRelease(callbackContext);
         callbackContext = 0;
     }
-
     template class HttpRequest<Callback<bool, HttpResponseInfo> >;
 }
 }   // namespace ns_bnet_AcceptLegalDocumentsRequest_dtor

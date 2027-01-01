@@ -15,7 +15,6 @@
 
 // @f4 0x140402d50  shared/tesforms/world/TESObjectREFR.cpp:12522
 
-class bhkNPWorld;
 class hknpBSWorld;
 class ScrapHeap;
 class NiAVObject;
@@ -25,7 +24,7 @@ class NiCullingProcess;
 class bhkWorld {
 public:
     char worldBase[0x60];
-    bhkNPWorld* world;
+    hknpBSWorld* world;
 };
 
 class NiUpdateData {
@@ -158,18 +157,18 @@ extern bool DoAttachedModsHavePhysicsRec(NiAVObject* scene, bool inheritedMarker
 extern int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(NiAVObject* scene, const CollisionCountVisitor& visitor);
 extern int BSVisit_TraverseScenegraphNPCollision_lambda_4bdac7d4(NiAVObject* scene, const CollisionPairVisitor& visitor);
 extern hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* collision);
-extern void hknpBSWorld_markForWrite(bhkNPWorld* world);
-extern void hknpBSWorld_unmarkForRead(bhkNPWorld* world);
-extern void hknpBSWorld_unmarkForWrite(bhkNPWorld* world);
+extern void hknpBSWorld_markForWrite(hknpBSWorld* world);
+extern void hknpBSWorld_unmarkForRead(hknpBSWorld* world);
+extern void hknpBSWorld_unmarkForWrite(hknpBSWorld* world);
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 enum WorldLockMode { ReadLock, WriteLock, NoLock };
 
-static inline bhkNPWorld* LockWorld(bhkWorld* world, WorldLockMode& mode)
+static inline hknpBSWorld* LockWorld(bhkWorld* world, WorldLockMode& mode)
 {
     if (!bhkAutoWorldMark_UseEmptyMarks) {
         if (world) {
-            bhkNPWorld* lockedWorld = world->world;
+            hknpBSWorld* lockedWorld = world->world;
             if (lockedWorld) {
                 hknpBSWorld_markForWrite(lockedWorld);
             }
@@ -181,7 +180,7 @@ static inline bhkNPWorld* LockWorld(bhkWorld* world, WorldLockMode& mode)
     return 0;
 }
 
-static inline void UnlockWorld(bhkNPWorld* world, WorldLockMode mode)
+static inline void UnlockWorld(hknpBSWorld* world, WorldLockMode mode)
 {
     if (world) {
         if (mode == ReadLock) {
@@ -203,7 +202,7 @@ void TESObjectREFR::InitModHavok(bhkWorld* apWorld, NiAVObject* apRoot, const BG
     }
 
     WorldLockMode mode = WriteLock;
-    bhkNPWorld* lockedWorld = LockWorld(apWorld, mode);
+    hknpBSWorld* lockedWorld = LockWorld(apWorld, mode);
     NiUpdateData updateData;
     apRoot->UpdateTransforms(updateData);
 

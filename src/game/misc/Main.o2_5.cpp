@@ -126,13 +126,11 @@ extern float NiPoint3_ZERO_z;
 extern const float HALF_CELL_WIDTH_FLOAT;
 
 namespace {
-
 // src: PC_PDB_2019
 struct FindStartingWorld {
     TESWorldSpace* pFindWorld;
     BSFixedString cSearchString;
 };
-
 }  // namespace
 
 TESForm* TESForm_GetFormByEditorID_char(const char* editorID);
@@ -140,7 +138,6 @@ void TES_SetWorldSpace(TES* tes, TESWorldSpace* world, bool load);
 void TESDataHandler_ForEachFormOfType_FindStartingWorld(TESDataHandler* dataHandler, unsigned int type, FindStartingWorld& func) throw();
 
 namespace {
-
 // src: PC_PDB_2019 0x140d3f5c0
 bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
 {
@@ -152,10 +149,8 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
     if (strlen(sStartingCell_uValue_str)) {
         apOutStartCell = static_cast<TESObjectCELL*>(TESForm_GetFormByEditorID_char(sStartingCell_uValue_str));
         if (!apOutStartCell) {
-            int iy;
-            int ix;
-            ix = 0;
-            iy = 0;
+            int ix = 0;
+            int iy = 0;
             TESWorldSpace* world = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetExtCellDataFromFileByEditorID(sStartingCell_uValue_str, ix, iy);
             if (world) {
                 Main::DoBeforeNewOrLoad();
@@ -213,7 +208,6 @@ finish:
     tes_2->ResumeMasterFileLoads();
     return apOutStartCell == nullptr;
 }
-
 }  // namespace
 }   // namespace ns_Main_InitStartCell
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

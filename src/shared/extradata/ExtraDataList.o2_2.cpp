@@ -1,4 +1,8 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
@@ -40,6 +44,14 @@
 #include "BSTArray.inl"
 #include "AITimeStamp.h"
 #include "shared/BSTTuple.h"
+#include "BSPointerHandle.h"
+#include "BSFixedString.h"
+#include "BSTSmartPointer.h"
+#include "NiPoint3.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
+#include "types/SubGraphData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400ad5b0  bscore/BSTArray.inl:1707
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -64,15 +76,7 @@ uint64_t NiPointer_TESObjectREFR_operator_mul(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_TESObjectREFR_operator_mul
 
 // @f4 0x1400ad5d0  bscore/BSTObjectArena.h:517
-namespace ns_BSTObjectArena_Iterator_operator_mul_NiAVObject {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
-    uint64_t pCurrPos;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTObjectArena_Iterator_operator_mul_NiAVObject(Owner* p) { return p->pCurrPos; }
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_NiAVObject
+template NiAVObject*& BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 
 // @f4 0x1400ad5e0  bscore/BSTArray.inl:1627
 namespace ns_BSTArrayConstIterator_ExtraFollower_FollowerInfo_operator_inc {
@@ -185,27 +189,7 @@ uintptr_t BSTArrayIterator_operator_inc_RefrInteraction(Object* obj)
 }   // namespace ns_BSTArrayIterator_operator_inc_RefrInteraction
 
 // @f4 0x1400ad680  bscore/BSTObjectArena.h:491
-namespace ns_BSTObjectArena_Iterator_operator_inc_NiAVObject {
-struct BSTObjectArena_Iterator {
-    uint8_t* pCurrPos;
-    uint8_t* pCurrPage;
-};
-
-BSTObjectArena_Iterator* BSTObjectArena_Iterator_operator_inc_NiAVObject(BSTObjectArena_Iterator* self)
-{
-    uint8_t* end = self->pCurrPage;
-    uint8_t* next_slot = end + 0x100;
-    self->pCurrPos += 8;
-    if (self->pCurrPos < next_slot)
-        return self;
-    uint8_t* next = *(uint8_t**)next_slot;
-    self->pCurrPage = next;
-    if (!next)
-        return self;
-    self->pCurrPos = next;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_NiAVObject
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator& BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 
 // @f4 0x1400ad6b0  bscore/bstarrayalg.h:184
 namespace ns_ArrayEqualFunctor_BGSLocationRefType_BGSLocationRefType_operator_call_ExtraDataList {
@@ -1207,7 +1191,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-// src: reasoned name from the BSExtraData vtable and conditional deallocation.
+// Original: ExtraAnimSounds::scalar deleting destructor. src: reasoned name from the BSExtraData vtable and conditional deallocation.
 void* DestroyExtraData(uint8_t* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_ExtraAnimSounds(object + 0x20, BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds, true);
@@ -4334,20 +4318,7 @@ uint32_t BSTArray_Add_RefrInteraction(CountedArray* array, Counted** aValue) {
 }   // namespace ns_BSTArray_Add_RefrInteraction
 
 // @f4 0x1400b0c60  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Add {
-extern void* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Reserve();
-extern void SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(void*, void*);
-
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 { char pad[0x38]; uint32_t Size; };
-
-uint32_t BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* self, void* arElem)
-{
-    void* p = BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Reserve();
-    if (p)
-        SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(p, arElem);
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Add(const SubGraphData&);
 
 // @f4 0x1400b0cd0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_ExtraFollowerSwimBreadcrumb_AddHead {
@@ -4968,51 +4939,10 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_Allocate(BSTArrayAll
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_Allocate
 
 // @f4 0x1400b16d0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTSetKeyValuePolicy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSTSetKeyValuePolicy(void*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x1400b1740  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1400b17b0  bscore/BSTArray.inl:1188
 template void BSTArray<float, BSTArrayHeapAllocator>::Clear(bool);
@@ -5578,10 +5508,11 @@ public:
 void ExtraAttachedArrows3D_DataItem_Clear(layout::ExtraAttachedArrows3D_DataItem* self)
 {
     NiAVObject* oldArrow3D = self->spArrow3D.m_pObject;
-    if (!(oldArrow3D == 0)) {
+    if (oldArrow3D != 0) {
         self->spArrow3D.m_pObject = nullptr;
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldArrow3D)->value));
-        if (!(atomicValue261 != 0)) {
+        if (atomicValue261 == 0) {
+            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(oldArrow3D);
             reinterpret_cast<NiRefObject*>(oldArrow3D)->DeleteThis();
         }
     }
@@ -6009,21 +5940,7 @@ void BSTArray_ConstructDefaultItems_ExtraAttachedArrows3D(BSTArray_ExtraAttached
 }   // namespace ns_BSTArray_ConstructDefaultItems_ExtraAttachedArrows3D
 
 // @f4 0x1400b2680  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSTSetKeyValuePolicy {
-struct Holder680 {
-    int code;       // 0x0
-    uint64_t value; // 0x8
-};
-
-void BSTScatterTableKernel_ConstructEntry_uint_BSTSetKeyValuePolicy(Holder680* apEntry, uint64_t apNext, int* aKey)
-{
-    if (apEntry) {
-        int code = *aKey;
-        apEntry->value = apNext;
-        apEntry->code = code;
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSTSetKeyValuePolicy
+template void BSTSet<unsigned int>::TableKernel::ConstructEntry(BSTSet<unsigned int>::TableEntry*, BSTSet<unsigned int>::TableEntry*, const unsigned int&, const unsigned int&);
 
 // @f4 0x1400b2690  shared/extradata/ExtraDataObjects.h:3216
 namespace ns_ExtraFlags_Copy {
@@ -6083,104 +6000,21 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16::BSTArrayAllocatorFu
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_Deallocate
 
 // @f4 0x1400b26d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x1400b2710  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESObjectREFR_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR*, TESObjectREFR*, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<TESObjectREFR*, TESObjectREFR*, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x1400b2750  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCurrent {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_BSCurrent(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCurrent
+namespace BSCurrent { class Action; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSCurrent::Action*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSCurrent::Action*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1400b2790  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExtraAnimSounds {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_ExtraAnimSounds(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExtraAnimSounds
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExtraAnimSounds { class SoundData; }   // ExtraAnimSounds::SoundData
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Deallocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Deallocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1400b27d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_NiPoint3 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_NiPoint3(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_NiPoint3
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1400b2830  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSPointerHandle {
@@ -6360,37 +6194,7 @@ void BSTArray_DestructItems_ExtraAttachedArrows3D(BSTArray_ExtraAttachedArrows3D
 template void BSTArray<bool, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400b2cc0  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_End {
-struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap; // 0x0
-    uint64_t pHead; // 0x8
-    uint64_t ppTail; // 0x10
-    void* pCurr;    // 0x18
-    uint64_t pAvail; // 0x20
-    uint64_t pCurrAddPos;   // 0x28
-};
-
-struct Result2cc0 {
-    uint64_t pCurrPos; // 0x0
-    uint64_t pCurrPage;  // 0x8
-};
-
-Result2cc0* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_End(BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_32* self, Result2cc0* out)
-{
-    uint64_t pcurrPos = self->pCurrAddPos;
-    void* entry = self->pCurr;
-    if (entry) {
-        uint64_t* p = (uint64_t*)((char*)entry + 0x100);
-        if (pcurrPos >= (uint64_t)p) {
-            uint64_t candidate = *p;
-            if (candidate) pcurrPos = candidate;
-        }
-    }
-    out->pCurrPos = pcurrPos;
-    out->pCurrPage = 0;
-    return out;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_End
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x1400b2d00  shared/extradata/ExtraInitActions.h:150
 namespace ns_ExtraInitActions_FinishLoadGame {
@@ -6624,7 +6428,7 @@ struct InstanceData {
     unsigned int rest110 : 11;
 };
 
-bool TESObjectWEAP_GetIsPlayable(const TESObjectWEAP* s, InstanceData* apData) { bool b = apData ? apData->flag : s->flag; return b == false; }
+bool TESObjectWEAP_GetIsPlayable(const TESObjectWEAP* s, InstanceData* apData) { bool b = apData ? apData->flag : s->flag; return !b; }
 }   // namespace ns_TESObjectWEAP_GetIsPlayable
 
 // @f4 0x1400b3010  bscore/BSSimpleList.inl:80
@@ -6689,24 +6493,7 @@ bool BGSSaveLoadGame_GetLoadingSaveData()
 }   // namespace ns_BGSSaveLoadGame_GetLoadingSaveData
 
 // @f4 0x1400b30b0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTSetKeyValuePolicy {
-struct Slot { uint64_t value; uint64_t pNext; };
-struct BSTScatterTableKernel { uint32_t unk00; uint32_t uiSize; int32_t uiFree; uint32_t uiLastFree; };
-Slot* BSTScatterTableKernel_GetNewEntry_uint_BSTSetKeyValuePolicy(BSTScatterTableKernel* self, Slot* apTable) {
-  int n = self->uiFree;
-  Slot* presult = nullptr;
-  if (n) {
-    uint32_t uimask = self->uiSize - 1;
-    do {
-      self->uiLastFree = (self->uiLastFree - 1) & uimask;
-      Slot* pentry = &apTable[self->uiLastFree];
-      if (pentry->pNext == 0) presult = pentry;
-    } while (!presult);
-    self->uiFree = n - 1;
-  }
-  return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTSetKeyValuePolicy
+template BSTSet<unsigned int>::TableEntry* BSTSet<unsigned int>::TableKernel::GetNewEntry(BSTSet<unsigned int>::TableEntry*);
 
 // @f4 0x1400b3100  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_ExtraFollowerSwimBreadcrumb_GetNext {
@@ -6943,30 +6730,10 @@ void* NiAVObject::GetTranslate() {
 }   // namespace ns_NiAVObject_GetTranslate
 
 // @f4 0x1400b3220  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel {
-    uint32_t   unk00; // 0x0
-    uint32_t   uiSize; // 0x4
-};
-
-
-uint8_t* BSTScatterTableKernel_HashToEntry_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* self, uint8_t* apTable, unsigned int auiHashValue)
-{
-    size_t mask = self->uiSize - 1;
-    return apTable + ((mask & (size_t)auiHashValue) * 16);
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template BSTSet<unsigned int>::TableEntry* BSTSet<unsigned int>::TableKernel::HashToEntry(BSTSet<unsigned int>::TableEntry*, unsigned int);
 
 // @f4 0x1400b3240  bscore/BSTScatterTable.h:213
-namespace ns_BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel { char pad00[0x4]; unsigned int uiSize; };   // the members used here
-
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template unsigned int BSTSet<unsigned int>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1400b3250  bsdevices/BSInputEnableManager.h:360
 namespace ns_BSInputEnableLayer_IncRef {
@@ -7354,63 +7121,30 @@ void* BSTBTreePolicy_NewNode_BSPointerHandle(void* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_BSPointerHandle
 
 // @f4 0x1400b3790  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy
+template void BSTSet<unsigned int>::TableKernel::NoOpFunctor(const unsigned int&, const unsigned int&);
 
 // @f4 0x1400b37a0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy
+template void BSTSet<TESObjectREFR*>::TableKernel::NoOpFunctor(TESObjectREFR* const&, TESObjectREFR* const&);
 
 // @f4 0x1400b37b0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCurrent {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSCurrent()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSCurrent
+namespace BSCurrent { class Action; }
+template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSCurrent::Action*>::TableKernel::NoOpFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, BSCurrent::Action* const&);
 
 // @f4 0x1400b37c0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds
+namespace ns_BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds { class SoundData; }   // ExtraAnimSounds::SoundData
+template void BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSFixedString&, const BSTSmartPointer<ns_BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1400b37d0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPoint3 {
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPoint3()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPoint3
+template void BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::NoOpFunctor(const BSFixedString&, const NiPoint3&);
 
 // @f4 0x1400b37e0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEnd {
-void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEnd
+template const char* BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400b37f0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0xe00); }
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEnd
+template const char* BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400b3800  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template NiAVObject* const* BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400b3810  game/ai/RefrInteraction.h:75
 namespace ns_RefrInteraction_QActorHandle {
@@ -7517,7 +7251,7 @@ void* Velocities::QAngular() {
 // @f4 0x1400b3890  shared/extradata/ExtraDataObjects.h:3211
 namespace ns_ExtraFlags_QAnyFlagsSet {
 // ExtraFlags_QAnyFlagsSet: whether the 32-bit value at +0x18 is not zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ExtraFlags {
     uint64_t unk00;  // 00
     uint64_t pNext;  // 08
@@ -7716,21 +7450,7 @@ int ActionArray::QEffectiveSize() { return uiEffectiveSize; }
 }   // namespace ns_BSCurrent_ActionArray_QEffectiveSize
 
 // @f4 0x1400b3990  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_QEmpty
+template bool BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x1400b39a0  game/savegame/buffers/BGSSaveLoadBuffer.h:53
 namespace ns_BGSSaveLoadBuffer_QEmpty {
@@ -7769,7 +7489,7 @@ void* BGSLocalizedString_QEmptyString()
 {
     if ((BGSLocalizedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BGSLocalizedString_QEmptyString_local_static_guard = BGSLocalizedString_QEmptyString_local_static_guard | 1;
+        BGSLocalizedString_QEmptyString_local_static_guard |= 1;
         BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BGSLocalizedString_QEmptyString_empty);
     }
@@ -7789,7 +7509,7 @@ void* BSFixedStringCS_QEmptyString()
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
+        BSFixedStringCS_QEmptyString_local_static_guard |= 1;
         BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
@@ -7800,63 +7520,9 @@ void* BSFixedStringCS_QEmptyString()
 // @f4 0x1400b3e50  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 8> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTSet<unsigned int>::TableBase::Rehash();
 
 // @f4 0x1400b3fa0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release {
@@ -9083,46 +8749,7 @@ void BSSimpleList_RemoveHead(BSSimpleList* head, ReleaseNode apDeallocateFn, voi
 }   // namespace ns_BSSimpleList_RemoveHead_TESObjectREFR
 
 // @f4 0x1400b55a0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
-
-struct Page {
-    uint8_t cBuffer[0xe00];
-    Page* pNext;
-};
-
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// src: reasoned name
-void PopFrontPage(BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* queue, bool abFreeMemory) {
-    Page* cur = queue->pHead;
-    Page* next = cur->pNext;
-    if (cur == queue->pCurr) {
-        queue->ppTail = &queue->pHead;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    } else {
-        queue->pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
-    } else {
-        cur->pNext = queue->pAvail;
-        queue->pAvail = queue->pHead;
-    }
-    queue->pHead = next;
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1400b5620  shared/extradata/ExtraDataObjects.h:2674
 namespace ns_ExtraLargeRefOwnerCells_RemoveOwner {
@@ -9162,64 +8789,7 @@ void MagicCaster::RequestCastImpl() { MagicCaster_StartCharge(this); }
 
 
 // @f4 0x1400b5690  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Reserve {
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32;
-
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* pool, unsigned int size);
-
-struct Block
-{
-    unsigned char data[0xe00];
-    Block* next;
-};
-
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32
-{
-    unsigned char pad_0[0x10];
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    unsigned char* pCurrAddPos;
-    Block* pCurrHeadPos;
-    unsigned int Size;
-};
-
-// src: reasoned name
-void* PoolAlloc(BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* pool)
-{
-    Block* block = pool->pCurr;
-    if (block == 0 || pool->pCurrAddPos == block->data + 0xe00)
-    {
-        Block* fresh = pool->pAvail;
-        if (fresh != 0)
-        {
-            pool->pAvail = fresh->next;
-        }
-        else
-        {
-            fresh = (Block*)BSTObjectArenaScrapAlloc_Allocate(pool, 0xe08);
-        }
-        if (fresh != 0)
-        {
-            Block** link = &fresh->next;
-            *link = 0;
-            Block** oldTail = pool->ppTail;
-            *oldTail = fresh;
-            pool->ppTail = link;
-        }
-        pool->pCurr = fresh;
-        pool->pCurrAddPos = fresh->data;
-        if (pool->pCurrHeadPos == 0)
-        {
-            pool->pCurrHeadPos = fresh;
-        }
-    }
-    unsigned char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x70;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1400b5790  game/savegame/buffers/BGSSaveGameBuffer.h:83
 namespace ns_BGSSaveGameBuffer_SaveData_char {
@@ -9287,14 +8857,14 @@ void BGSSaveGameBuffer::SaveData(const uint16_t& apData, uint32_t auiSize, uint3
 // @f4 0x1400b5880  shared/extradata/ExtraDataCell.h:121
 namespace ns_ExtraEditorID_Set {
 extern "C" {
-    void* BSFixedString_ctor_char(void* p);
+    void* BSFixedString_ctor_char(void* p, const char*);
     void BSFixedString_operator_assign_2(void* self, void* v);
     void BSFixedString_dtor(void* p);
 }
-void ExtraEditorID_Set(char* self)
+void ExtraEditorID_Set(char* self, const char* apEditorID)
 {
     void* local;
-    void* v = BSFixedString_ctor_char(&local);
+    void* v = BSFixedString_ctor_char(&local, apEditorID);
     BSFixedString_operator_assign_2(self + 0x18, v);
     BSFixedString_dtor(&local);
 }

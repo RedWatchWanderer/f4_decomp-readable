@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 
 // @f4 0x142bfcb20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'gIConvexOverlapImpl'
 
 extern char hkgpMesh_IConvexOverlap_vftable;
 extern void* gIConvexOverlapImpl;

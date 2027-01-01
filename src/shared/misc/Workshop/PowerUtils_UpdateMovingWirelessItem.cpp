@@ -130,7 +130,6 @@ struct Node {
 };
 
 // The three trees call the same policy destructor on their headers.
-extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(RefSet *);
 struct RefSet : BSTObjectArenaScrapAlloc {
   unsigned uiActiveEntry, uiAllocatedSize;
   Node *root, *freeNodes;
@@ -145,7 +144,7 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     node->pNodes[0] = 0;
     root = node;
   }
-  ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
+  ~RefSet();
   bool contains(TESObjectREFR *key) const {
     for (Node *node = root; node;) {
       unsigned begin = 0, end = node->size;

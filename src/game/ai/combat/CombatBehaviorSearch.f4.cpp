@@ -58,6 +58,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSPathingLOSGridMap.h"
 #include "types/CombatPath.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1411960d0  game/ai/combat/CombatBehaviorSearch.cpp:163
 namespace ns_CombatBehaviorContextSearch_FindSearchLocation {
@@ -1154,7 +1155,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -1180,8 +1181,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -3103,10 +3104,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: BSTSmartPointer():pObject(0) {} T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
 extern NiPoint3 NiPoint3_ZERO;
-template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
-public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
-};
-template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>,BSTObjectArenaHeapAlloc,N> Arena; };
+template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>, BSTObjectArenaHeapAlloc, 512> Arena; };
 class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;unsigned int uiActiveEntry,uiAllocatedSize;Node* pRoot;Node* pAvailNodes; };
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
@@ -3225,10 +3223,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class P> class BSTSmartPointer { public: T* pObject; BSTSmartPointer():pObject(0){} T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
 extern NiPoint3 NiPoint3_ZERO;
-template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
-public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
-};
-template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>,BSTObjectArenaHeapAlloc,N> Arena; };
+template<class T,class E,unsigned int N> class AStarNodeHeap { public: BSTObjectArena<AStarNode<T,E>, BSTObjectArenaHeapAlloc, 512> Arena; };
 class SearchTreePolicy : public BSTObjectArenaHeapAlloc { public: struct Node;unsigned int uiActiveEntry,uiAllocatedSize;Node* pRoot;Node* pAvailNodes; };
 struct SearchTreeTraits {};
 class SearchTree : public SearchTreeTraits,public SearchTreePolicy {};
@@ -4971,7 +4966,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -5144,7 +5139,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -5317,7 +5312,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

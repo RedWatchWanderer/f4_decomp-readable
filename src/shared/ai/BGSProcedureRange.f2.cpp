@@ -21,6 +21,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400178d0  shared/ai/BGSProcedureRange.cpp:1434
 namespace ns_BGSProcedureRange_UpdateSpeed {
@@ -288,66 +289,6 @@ public:
 
 
 
-// Objects kept in pages of PageSize.  src: PC_PDB_2019 BSTObjectArena
-template <class T, class Allocator, uint32_t PageSize>
-class BSTObjectArena : public Allocator {
-public:
-    // src: PC_PDB_2019 BSTObjectArena<...>::Page
-    struct Page {
-        char cBuffer[PageSize * sizeof(T)];
-        Page* pNext;
-    };
-
-    // A position in the arena: the item and its page.
-    class const_iterator {
-    public:
-        const_iterator(char* apPos, Page* apPage) : pPos(apPos), pPage(apPage) {}
-
-        const T& operator*() const { return *reinterpret_cast<const T*>(pPos); }
-        const_iterator& operator++()
-        {
-            char* pEnd = pPage->cBuffer + PageSize * sizeof(T);
-            pPos += sizeof(T);
-            if (pPos >= pEnd) {
-                pPage = pPage->pNext;
-                if (pPage) {
-                    pPos = pPage->cBuffer;
-                }
-            }
-            return *this;
-        }
-        bool operator!=(const const_iterator& other) const { return pPos != other.pPos; }
-
-        char* pPos;
-        Page* pPage;
-    };
-
-    BSTObjectArena() : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr), pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0) {}
-
-    const_iterator end() const
-    {
-        char* pPos = pCurrAddPos;
-        if (pCurr && pPos >= pCurr->cBuffer + PageSize * sizeof(T)) {
-            Page* pNext = pCurr->pNext;
-            if (pNext) {
-                pPos = pNext->cBuffer;
-            }
-        }
-        return const_iterator(pPos, nullptr);
-    }
-    const_iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : nullptr, pHead);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
 
 typedef BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> Unknown_NavmeshArena;
 
@@ -365,7 +306,6 @@ public:
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // The navmesh arena's destructor.  src: f4decomp_symbols.json (BSTObjectArena<BSTSmartPointer<BSNavmesh>,...>::~BSTObjectArena)
-void BSTObjectArena_dtor_BSNavmesh(Unknown_NavmeshArena* apArena) throw();
 extern uint64_t appTimer_uiLastTime;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -440,7 +380,7 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
     Unknown_NavmeshArena loadedNavmeshes;
     BSTSingletonSDMBase_pinstanceS_Pathing->GetLoadedNavmeshes(loadedNavmeshes);
     float fTime = static_cast<float>(appTimer_uiLastTime) * 0.001f;
-    for (Unknown_NavmeshArena::const_iterator it = loadedNavmeshes.begin(), last = loadedNavmeshes.end(); it != last; ++it) {
+    for (Unknown_NavmeshArena::Iterator it = loadedNavmeshes.begin(), last = loadedNavmeshes.end(); it != last; ++it) {
         BSNavmesh* navmesh = (*it).get();
         if (navmesh) {
             for (const BSNavmeshWaypoint* waypoint = navmesh->WaypointsA.begin(), *wend = navmesh->WaypointsA.end(); waypoint != wend; ++waypoint) {
@@ -456,7 +396,6 @@ void BGSProcedureRangeExecState::EnumerateWaypointsWithinCylinderForActor(const 
             }
         }
     }
-    BSTObjectArena_dtor_BSNavmesh(&loadedNavmeshes);
 }
 }   // namespace ns_BGSProcedureRangeExecState_EnumerateWaypointsWithinCylinderForActor
 
@@ -815,7 +754,7 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
   result = bounded;
   if (arLeader != TESObjectREFR_pPlayerRefr) {
     result = smaller(result, profile.maximum);
-  } else if ((arActor->flags & 1)) {
+  } else if (arActor->flags & 1) {
     if (!aActorWasVisible) {
       result = ftargetSpeed;
     } else {

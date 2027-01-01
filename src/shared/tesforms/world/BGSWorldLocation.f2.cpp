@@ -20,7 +20,7 @@ struct BGSWorldLocation {
     float GetDistance(BGSWorldLocation* b);
 };
 
-// Returns the distance between two points that share a parent.  src: reasoned name
+// Returns the distance between two points that share a parent.  src: PDB 1.10.155 (name)
 float BGSWorldLocation::GetDistance(BGSWorldLocation* arWorldLocation)
 {
     if (pSpace != arWorldLocation->pSpace)

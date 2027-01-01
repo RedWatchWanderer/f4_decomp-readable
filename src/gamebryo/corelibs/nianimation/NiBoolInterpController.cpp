@@ -117,8 +117,8 @@ void NiBoolInterpController_SynchronizePoseInterpolator(int64_t *self,int64_t *p
   int64_t *value3;
   uint8_t auStackX_8 [8];
 
-  if (pkInterp == (int64_t *)0x0) {
-    value3 = (int64_t *)0x0;
+  if (pkInterp == nullptr) {
+    value3 = nullptr;
   }
   else {
     for (value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiInterpolator*>(pkInterp)->GetRTTI()); value2 != 0;
@@ -130,14 +130,13 @@ void NiBoolInterpController_SynchronizePoseInterpolator(int64_t *self,int64_t *p
     }
     value1 = false;
 finish:
-    value3 = (int64_t *)0x0;
+    value3 = nullptr;
     if (value1) {
       value3 = pkInterp;
     }
   }
   reinterpret_cast<NiBoolInterpController*>(self)->GetTargetBoolValue(*reinterpret_cast<bool*>(auStackX_8));
   NiBoolInterpolator_SetPoseValue((uint64_t)(value3),(uint64_t)(auStackX_8[0]));
-  return;
 }
 }   // namespace ns_NiBoolInterpController_SynchronizePoseInterpolator
 
@@ -179,7 +178,7 @@ ConstructedObject* NiBoolInterpController_ctor(ConstructedObject* object)
 }
 
 // @f4 0x141c55860  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:67
-// NiBoolInterpController_InterpolatorIsCorrectType: calls virtual function 46 of the given object (this object is not used).
+// NiBoolInterpController_InterpolatorIsCorrectType: calls IsBoolValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -235,12 +234,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiBoolInterpController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsBoolValueSupported();
+    return a_object->IsBoolValueSupported();
 }
 
 // @f4 0x141c55870

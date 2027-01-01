@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -29,15 +30,12 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterGrowSlot.h"
 #include "shared/ScatterTableCounts.h"
-#include "shared/BSTScatterTableTraits.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ListNode.h"
 #include "TESObjectREFR.h"
 #include "shared/SubgraphHandle.h"
 #include "shared/StringHandle.h"
 #include "hknpCollisionTypes.h"
 #include "Setting.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "havok_base.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
@@ -52,54 +50,19 @@
 #include "BSTArray.inl"
 #include "BSFixedString.h"
 #include "shared/BSTTuple.h"
+#include "BSTArray_inst.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "shared/SubgraphIdentifier.h"
+#include "BSTObjectArena.h"
+
+template <class T0, int V1> class BSTSmallArray;
+class BGSMaterialType;
+class BSMagicShaderParticles;
 
 // @f4 0x1400d8a70  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
-struct BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page
-{
-    char cBuffer[0x100];
-    char* pNext;                 // 0x100
-};
-
-struct Iterator
-{
-    char* current;              // 0x00
-    void* owner;                // 0x08
-
-    Iterator(char* current, void* owner) : current(current), owner(owner) {}
-    Iterator(const Iterator& other) : current(other.current), owner(other.owner) {}
-};
-
-struct BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32
-{
-    char pad00[0x8];
-    void* pHead;                // 0x08
-    char pad10[0x8];
-    BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page* pCurr;     // 0x18
-    char pad20[0x8];
-    char* pCurrAddPos;                // 0x28
-    char* pCurrHeadPos;                 // 0x30
-
-    Iterator BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin();
-};
-
-static inline char* Advance(BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page* chunk, char* position)
-{
-    if (chunk && position >= (char*)&chunk->pNext)
-    {
-        char* next = chunk->pNext;
-        if (next)
-            position = next;
-    }
-    return position;
-}
-
-// Returns the list's starting iterator.
-Iterator BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32::BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin()
-{
-    return pCurrHeadPos == pCurrAddPos ? Iterator(Advance(pCurr, pCurrAddPos), 0) : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1400d8b70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Clear {
@@ -792,44 +755,14 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112::BSTArrayAllocatorF
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Deallocate
 
 // @f4 0x1400d9420  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSMagicShaderParticles {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_BSMagicShaderParticles(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSMagicShaderParticles
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1400d9460  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSActionData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSActionData(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSActionData
+class BGSActionData;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSActionData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BGSActionData*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1400d94b0  game/savegame/buffers/BGSLoadGameSubBuffer.h:43
 namespace ns_BGSLoadGameSubBuffer_DeleteBuffer {
@@ -1006,9 +939,8 @@ struct IAnimationGraphManagerHolder {
 
 void IAnimationGraphManagerHolder_GetAnimationGraphManager(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IAnimationGraphManagerHolder*)((__int64)(self)))->GetAnimationGraphManagerImpl();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IAnimationGraphManagerHolder*)(self))->GetAnimationGraphManagerImpl();
 }
 }   // namespace ns_IAnimationGraphManagerHolder_GetAnimationGraphManager
 
@@ -1044,196 +976,20 @@ struct AITimeStamp {
 template const ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_GetAt::AITimeStamp& BSTArray<ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_GetAt::AITimeStamp, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1400d9860  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BGSMaterialType {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(void*);
-
-void BSTHashMapBase_GetAt_BGSMaterialType(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BGSMaterialType
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTHashMap<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::MapBase::GetAt(const BGSMaterialType* const&, BSTSmallArray<BSMagicShaderParticles*, 5>*&) const;
 
 // @f4 0x1400d9870  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_TESPackage {
-// BSTHashMapBase_GetAt_TESPackage: looks a pointer key up in a scatter table (hashed by the pointer shifted right by 3); when it is there,
-// copies its value out. Returns whether it was found. The table (a BSTScatterTable with an 8-byte header before its
-// fields, field names after CommonLibF4) is a private stand-in until include/ has the type.
-
-struct TableKey;
-
-class BSTHashMapBase
-{
-public:
-    struct Entry
-    {
-        TableKey* Key;
-        void* Value;
-        Entry* pNext;
-    };
-
-    bool BSTHashMapBase_GetAt_TESPackage(TableKey* const& key, void*& value) const;
-
-    static uint32_t HashKey(TableKey* key) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key) >> 3); }
-
-    unsigned char unknown000[0xc];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;  // ends every chain
-    unsigned char unknown020[8];
-    Entry* pTable;
-};
-
-bool BSTHashMapBase::BSTHashMapBase_GetAt_TESPackage(TableKey* const& aKey, void*& aValue) const
-{
-    Entry* result = 0;
-    if (pTable)
-    {
-        Entry* entry = &pTable[HashKey(aKey) & (uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == aKey)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTHashMapBase_GetAt_TESPackage
+template bool BSTHashMap<BGSRefAlias const*, BSTArray<TESPackage*, BSTArrayHeapAllocator>*>::MapBase::GetAt(const BGSRefAlias* const&, BSTArray<TESPackage*, BSTArrayHeapAllocator>*&) const;
 
 // @f4 0x1400d98d0  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BGSKeywordForm {
-// BSTHashMapBase_GetAt_BGSKeywordForm: looks a pointer key up in a scatter table (hashed by the pointer shifted right by 3); when it is there,
-// copies its value out. Returns whether it was found. The table (a BSTScatterTable with an 8-byte header before its
-// fields, field names after CommonLibF4) is a private stand-in until include/ has the type.
-
-struct TableKey;
-
-class BSTHashMapBase
-{
-public:
-    struct Entry
-    {
-        TableKey* Key;
-        void* Value;
-        Entry* pNext;
-    };
-
-    bool BSTHashMapBase_GetAt_BGSKeywordForm(TableKey* const& key, void*& value) const;
-
-    static uint32_t HashKey(TableKey* key) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key) >> 3); }
-
-    unsigned char unknown000[0xc];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;  // ends every chain
-    unsigned char unknown020[8];
-    Entry* pTable;
-};
-
-bool BSTHashMapBase::BSTHashMapBase_GetAt_BGSKeywordForm(TableKey* const& aKey, void*& aValue) const
-{
-    Entry* result = 0;
-    if (pTable)
-    {
-        Entry* entry = &pTable[HashKey(aKey) & (uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == aKey)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BGSKeywordForm
+template bool BSTHashMap<BGSRefAlias const*, BGSKeywordForm*>::MapBase::GetAt(const BGSRefAlias* const&, BGSKeywordForm*&) const;
 
 // @f4 0x1400d9930  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BGSOverridePackCollection {
-// BSTHashMapBase_GetAt_BGSOverridePackCollection: looks a pointer key up in a scatter table (hashed by the pointer shifted right by 3); when it is there,
-// copies its value out. Returns whether it was found. The table (a BSTScatterTable with an 8-byte header before its
-// fields, field names after CommonLibF4) is a private stand-in until include/ has the type.
-
-struct TableKey;
-
-class BSTHashMapBase
-{
-public:
-    struct Entry
-    {
-        TableKey* Key;
-        void* Value;
-        Entry* pNext;
-    };
-
-    bool BSTHashMapBase_GetAt_BGSOverridePackCollection(TableKey* const& key, void*& value) const;
-
-    static uint32_t HashKey(TableKey* key) { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key) >> 3); }
-
-    unsigned char unknown000[0xc];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;  // ends every chain
-    unsigned char unknown020[8];
-    Entry* pTable;
-};
-
-bool BSTHashMapBase::BSTHashMapBase_GetAt_BGSOverridePackCollection(TableKey* const& aKey, void*& aValue) const
-{
-    Entry* result = 0;
-    if (pTable)
-    {
-        Entry* entry = &pTable[HashKey(aKey) & (uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == aKey)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BGSOverridePackCollection
+class BGSOverridePackCollection;
+template bool BSTHashMap<BGSRefAlias const*, BGSOverridePackCollection*>::MapBase::GetAt(const BGSRefAlias* const&, BGSOverridePackCollection*&) const;
 
 // @f4 0x1400d9990  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_ExtraAnimSounds {
@@ -1254,239 +1010,30 @@ void BSTHashMapBase_GetAt_ExtraAnimSounds(Object* apArg1)
 }   // namespace ns_BSTHashMapBase_GetAt_ExtraAnimSounds
 
 // @f4 0x1400d99a0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_5 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_5(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_5
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template const BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry*, unsigned int, const BGSMaterialType* const&) const;
 
 // @f4 0x1400d9a00  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_ExtraDataObjects_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_TESPackage(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_ExtraDataObjects_2
+template const BSTDefaultScatterTable<BGSRefAlias const*, BSTArray<TESPackage*, BSTArrayHeapAllocator>*>::TableEntry* BSTDefaultScatterTable<BGSRefAlias const*, BSTArray<TESPackage*, BSTArrayHeapAllocator>*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BSTArray<TESPackage*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const BGSRefAlias* const&) const;
 
 // @f4 0x1400d9a60  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSKeywordForm_ExtraDataObjects_2
+template const BSTDefaultScatterTable<BGSRefAlias const*, BGSKeywordForm*>::TableEntry* BSTDefaultScatterTable<BGSRefAlias const*, BGSKeywordForm*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BGSKeywordForm*>::TableEntry*, unsigned int, const BGSRefAlias* const&) const;
 
 // @f4 0x1400d9ac0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_6 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_ExtraDataObjects_6(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_6
+class BGSOverridePackCollection;
+template const BSTDefaultScatterTable<BGSRefAlias const*, BGSOverridePackCollection*>::TableEntry* BSTDefaultScatterTable<BGSRefAlias const*, BGSOverridePackCollection*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BGSOverridePackCollection*>::TableEntry*, unsigned int, const BGSRefAlias* const&) const;
 
 // @f4 0x1400d9b20  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7 {
-// The hash table that owns the bucket array.
-struct HashTable {
-    uint32_t unk00;
-    uint32_t bucketCount;
-    uint32_t unk08;
-    uint32_t unk0C;
-    HashEntry* end;
-    void* unk18;
-    HashEntry* buckets;
-};
-
-HashEntry* BSTScatterTableKernel_GetAt_ExtraDataObjects_7(HashTable* table, HashEntry* apTable, uint32_t aHashValue, const layout::BSFixedString* aKey)
-{
-    HashEntry* presult = nullptr;
-    if (apTable != nullptr) {
-        size_t index = (size_t)(table->bucketCount - 1) & aHashValue;
-        HashEntry* pentry = &apTable[index];
-        if (pentry != nullptr && pentry->next != nullptr) {
-            layout::BSStringPool_Entry* wanted = aKey->pData;
-            do {
-                if (pentry->key == reinterpret_cast<uint64_t>(wanted)) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != nullptr && pentry != table->end);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7
+namespace ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7 { class SoundData; }   // ExtraAnimSounds::SoundData
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetAt_ExtraDataObjects_7::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1400d9b80  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles {
-struct InternedString;
-struct CacheValue;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const InternedString* key, uint32_t seed);
-
-struct CacheEntry
-{
-    const InternedString* key;
-    CacheValue* value;
-    CacheEntry* next;
-};
-
-struct StringCache
-{
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    CacheEntry* chainEnd;
-    void* allocator;
-    CacheEntry* entries;
-
-    CacheEntry* Find(const InternedString* const& key, uint32_t hash) const
-    {
-        CacheEntry* result = 0;
-        if (entries)
-        {
-            const size_t index = static_cast<size_t>(capacity - 1) & hash;
-            CacheEntry* entry = entries + index;
-            if (entry && entry->next)
-            {
-                const InternedString* requested = key;
-                do
-                {
-                    if (entry->key == requested)
-                    {
-                        result = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                } while (entry && entry != chainEnd);
-            }
-        }
-        return result;
-    }
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(const StringCache* cache, const InternedString* const& aKey, CacheValue*& aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-    CacheEntry* entry = cache->Find(aKey, hash);
-    bool found = entry != 0 ? true : false;
-    if (found)
-        aValue = entry->value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableBase::GetAtImpl(const BGSMaterialType* const&, BSTSmallArray<BSMagicShaderParticles*, 5>*&) const;
 
 // @f4 0x1400d9d40  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_ExtraAnimSounds {
@@ -1614,83 +1161,19 @@ int MagicCaster_GetMagicNode()
 }
 
 // @f4 0x1400d9ff0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles {
-// BSTScatterTableEntry<BGSMaterialType*, BSTSmallArray<BSMagicShaderParticles*,5>*>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BGSMaterialType* and values BSTSmallArray<BSMagicShaderParticles*,5>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry*);
 
 // @f4 0x1400da050  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds {
-// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<ExtraAnimSounds::SoundData,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds
+namespace ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds { class SoundData; }   // ExtraAnimSounds::SoundData
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1400da140  shared/tesforms/character/BGSRefAlias.h:236
 namespace ns_BGSRefAlias_HasKeyword {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+template <class Key, class Value> struct BSTScatterTableTraits {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -1764,18 +1247,8 @@ bool BGSRefAlias::HasKeyword(const BGSKeyword* apKeyword) const
 }   // namespace ns_BGSRefAlias_HasKeyword
 
 // @f4 0x1400da1c0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSMaterialType_Hash {
-// Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSMaterialType_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSMaterialType_Hash
+class BGSMaterialType;
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSMaterialType const*>::Hash(const BGSMaterialType* const&) const;
 
 // @f4 0x1400da320  bscore/BSTArray.inl:1486
 template bool BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
@@ -2168,37 +1641,23 @@ struct AITimeStamp {
 template void BSTArray<ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_MoveItems::AITimeStamp, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1400dab80  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSMagicShaderParticles()
-{
-}
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template void BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableKernel::NoOpFunctor(const BGSMaterialType* const&, BSTSmallArray<BSMagicShaderParticles*, 5>* const&);
 
 // @f4 0x1400dab90  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSActionData {
-void BSTScatterTableKernel_NoOpFunctor_BGSActionData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSActionData
+class BGSActionData;
+template void BSTDefaultScatterTable<BSFixedString, BGSActionData*>::TableKernel::NoOpFunctor(const BSFixedString&, BGSActionData* const&);
 
 // @f4 0x1400daba0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const char* BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400dabb0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0xe00); }
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT
+template const SubGraphData* BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400dabc0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEndT {
-void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEndT
+template const SubgraphHandle* BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400dabd0  bsresource/bsresourceentryqueue.h:266
 namespace ns_BSResource_EntryBucketQueue_Push_LipSynchAnim {
@@ -2437,109 +1896,22 @@ void* Cls::BSTSmallArrayHeapAllocator_40_QBuffer()
 }
 
 // @f4 0x1400dad60  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_BGSMaterialType {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(void*);
-
-void BSTHashMapBase_QContainsKey_BGSMaterialType(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_BGSMaterialType
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTHashMap<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::MapBase::QContainsKey(const BGSMaterialType* const&) const;
 
 // @f4 0x1400dad70  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_BGSMaterialType {
-struct BSTScatterTableEntry
-{
-    const void* Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct PointerTable
-{
-    uint32_t availableCount;
-    uint32_t capacity;
-    BSTScatterTableEntry* entries;
-    BSTScatterTableEntry* chainEnd;
-};
-
-bool BSTScatterTableKernel_QContainsKey_BGSMaterialType(const PointerTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const void* const* aKey)
-{
-    BSTScatterTableEntry* found = 0;
-    if (apTable)
-    {
-        const size_t index = size_t(table->capacity - 1) & size_t(auiHashValue);
-        BSTScatterTableEntry* entry = apTable + index;
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == *aKey)
-                {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->chainEnd);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BGSMaterialType
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableKernel::QContainsKey(const BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry*, unsigned int, const BGSMaterialType* const&) const;
 
 // @f4 0x1400dade0  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType {
-// CRC32 of a 64-bit value.
-void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);
-
-
-// Scatter table keyed by a 64-bit value: capacity at +4, end-of-chain sentinel at +0x10, entries at +0x20.
-struct ScatterTable
-{
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    ScatterEntry* sentinel;
-    void* allocator;
-    ScatterEntry* entries;
-
-    bool BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(const uint64_t& key) const;
-};
-
-// Returns whether the table holds an entry for the key.
-bool ScatterTable::BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(const uint64_t& aKey) const
-{
-    uint32_t crc;
-    BSCRC32_GenerateCRC_uint64(crc, aKey, 0);
-    ScatterEntry* found = 0;
-    if (entries)
-    {
-        ScatterEntry* entry = &entries[crc & (capacity - 1)];
-        if (entry && entry->next)
-        {
-            do
-            {
-                if (entry->key == aKey)
-                {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableBase::QContainsKeyImpl(const BGSMaterialType* const&) const;
 
 // @f4 0x1400daec0  bssystem/BSFixedString.h:101
 namespace ns_BSFixedString_QEmpty {
@@ -2556,124 +1928,20 @@ bool BSFixedStringCS_QEmpty() { return BSFixedStringCS_QLength() == 0; }
 // @f4 0x1400db360  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_BSMagicShaderParticles {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects_3(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_BSMagicShaderParticles(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_ExtraDataObjects_3(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSMagicShaderParticles
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template void BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableBase::Rehash();
 
 // @f4 0x1400db470  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_ExtraAnimSounds {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_ExtraAnimSounds(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_ExtraDataObjects_4(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_ExtraAnimSounds
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+namespace ns_BSTScatterTableBase_1400db470 { class SoundData; }   // ExtraAnimSounds::SoundData
+template void BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableBase_1400db470::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x1400db5c0  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_LipSynchAnimDB {
@@ -2952,7 +2220,7 @@ public:
 
 Iter NodeArray::BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {
@@ -3523,60 +2791,7 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDealloc
 }   // namespace ns_BSSimpleList_SayOnceTopicInfos_RemoveHead
 
 // @f4 0x1400dc4d0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
-
-// A stand-in for BSTTuple<BSTTuple<BSFixedString,bool>,SubgraphIdentifier> (24 bytes, read from the page size).  src: reasoned
-struct BSTTupleBSTTupleBSFixedStringBoolSubgraphIdentifierItem {
-    uint8_t bytes[0x18];
-};
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: modding community (Buffout 4 PDB)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void RemoveHeadPage(bool freePage);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
-template <>
-void BSTObjectArena<BSTTupleBSTTupleBSFixedStringBoolSubgraphIdentifierItem, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool abFreeMemory)
-{
-    Page* page = pHead;
-    Page* pnext = page->pNext;
-    if (page == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = pnext->cBuffer;
-    }
-    if (abFreeMemory) {
-        Deallocate(page);
-        pHead = pnext;
-    } else {
-        page->pNext = pAvail;
-        pAvail = pHead;
-        pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_SubgraphIdentifier_BSTObjectArenaHeapAlloc
+template void BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1400dc640  game/savegame/buffers/BGSSaveGameBuffer.h:98
 namespace ns_BGSSaveGameBuffer_SaveData_NiColorA {
@@ -3799,47 +3014,14 @@ void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::SetAllocSize(ui
 template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1400dc940  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_3 {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_ExtraDataObjects_3(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSMagicShaderParticles(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_ExtraDataObjects_3
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableEntry*);
 
 // @f4 0x1400dca90  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_ExtraAnimSounds(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -3871,23 +3053,14 @@ bool BSTScatterTableKernel_SetAt_ExtraDataObjects_4(HashTable* table, HashEntry*
     }
     return inserted;
 }
+namespace ns_BSTScatterTableKernel_1400dca90 { class SoundData; }   // ExtraAnimSounds::SoundData
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_1400dca90::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_1400dca90::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_1400dca90::SoundData, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1400dcbe0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_3 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_ExtraDataObjects(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSMagicShaderParticles(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_ExtraDataObjects_3(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_ExtraDataObjects(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BSMagicShaderParticles(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_3
+class BGSMaterialType;
+template<class T0, int T1> class BSTSmallArray;
+class BSMagicShaderParticles;
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableBase::SetAtImpl(const BGSMaterialType* const&, BSTSmallArray<BSMagicShaderParticles*, 5>* const&);
 
 // @f4 0x1400dcc70  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_ExtraDataObjects_4 {
@@ -4547,79 +3720,10 @@ template void hkArrayBase<hknpBodyId>::_clearAndDeallocate(hkMemoryAllocator&);
 template void hkArrayBase<hknpBodyId>::_pushBack(hkMemoryAllocator&, const hknpBodyId&);
 
 // @f4 0x1400de070  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin {
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page
-{
-    uint8_t cBuffer[0xe00];
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct Cursor
-{
-    const uint8_t* position;
-    const BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* block;
-
-    explicit Cursor(const uint8_t* end) : position(end), block(0) {}
-    Cursor(const uint8_t* start, const BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* storage) : position(storage ? start : 0), block(storage) {}
-};
-
-struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32
-{
-    void* pScrapHeap;
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* ppTail;
-    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    size_t pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-
-    Cursor BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin() const;
-};
-
-
-inline const uint8_t* EndPosition(const BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Page* lastBlock, const uint8_t* position)
-{
-    if (lastBlock && position >= lastBlock->cBuffer + sizeof(lastBlock->cBuffer) && lastBlock->pNext)
-        position = lastBlock->pNext->cBuffer;
-    return position;
-}
-
-Cursor BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32::BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Cursor(EndPosition(pCurr, pCurrAddPos)) : Cursor(pCurrHeadPos, pHead);
-}
-}   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1400de0e0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1400de170  Havok/common/base/container/array/hkarray.h:343
 template void hkArray<hknpBodyId, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -4911,7 +4015,7 @@ extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
 extern "C" void atexit_atonexit(void* routine);
 extern "C" char atexit_BreakableFXManager_LoadedBreakableFXMap[];
 
-// The shared table counters and its bucket array.  src: reasoned name
+// The shared table counters and its bucket array.  Original: dynamic initializer for 'BreakableFXManager::LoadedBreakableFXMap'. src: reasoned name
 extern "C" uint32_t BreakableFXManager_LoadedBreakableFXMap_uiSize;
 extern "C" uint32_t BreakableFXManager_LoadedBreakableFXMap_uiFree;
 extern "C" uint32_t BreakableFXManager_LoadedBreakableFXMap_uiLastFree;
@@ -5141,7 +4245,7 @@ extern "C" float vBS2HkScaleSC_ExtraDataObjects;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataObjects;
 extern "C" float vBS2HkScaleSC_m128_f32_2_ExtraDataObjects;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_ExtraDataObjects()
 {
     float v = fBS2HkScaleSC_ExtraDataObjects;
@@ -5158,7 +4262,7 @@ extern "C" float vHk2BSScaleSC_ExtraDataObjects;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataObjects;
 extern "C" float vHk2BSScaleSC_m128_f32_2_ExtraDataObjects;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_ExtraDataObjects()
 {
     float v = fHk2BSScaleSC_ExtraDataObjects;
@@ -5186,7 +4290,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -5203,7 +4307,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b54500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects()
 {
@@ -5211,7 +4315,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataOb
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataObjects
 
 // @f4 0x142b54510
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataObjects()
 {
@@ -5219,7 +4323,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Extra
 
 // @f4 0x142b54520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObjects()
 {
@@ -5228,7 +4332,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataObj
 
 // @f4 0x142b54530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataObjects()
 {
@@ -5237,7 +4341,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataObjects(
 
 // @f4 0x142b54540
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataObjects()
 {
@@ -5246,7 +4350,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataObjec
 
 // @f4 0x142b54550
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataObjects()
 {
@@ -5280,7 +4384,7 @@ void atexit_BreakableFXManager_ActiveBreakableFXA()
 
 // @f4 0x142b545c0
 namespace ns_atexit_BreakableFXManager_ActiveFXLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BreakableFXManager::ActiveFXLock'
 
 void atexit_BreakableFXManager_ActiveFXLock()
 {
@@ -5289,7 +4393,7 @@ void atexit_BreakableFXManager_ActiveFXLock()
 
 // @f4 0x142b545d0
 namespace ns_atexit_ExtraObjectBreakableNS_DestructionNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExtraObjectBreakableNS::DestructionNodeNameSC'
 
 extern char DestructionNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -5298,7 +4402,7 @@ void atexit_ExtraObjectBreakableNS_DestructionNodeNameSC() { BSFixedString_dtor(
 }   // namespace ns_atexit_ExtraObjectBreakableNS_DestructionNodeNameSC
 
 // @f4 0x142b545e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BreakableFXManager::LoadedBreakableFXMap'
 
 extern char BreakableFXManager_LoadedBreakableFXMap_at_8;
 void BSTScatterTableBase_dtor_BSMagicShaderParticles(void *object);
@@ -5307,7 +4411,7 @@ void atexit_BreakableFXManager_LoadedBreakableFXMap() { BSTScatterTableBase_dtor
 
 // @f4 0x142b545f0
 namespace ns_atexit_anonymous_namespace_TextPairParserFunc_operator_TokenTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TextPairParserFunc::operator()::TokenTag'
 
 extern char anonymous_namespace_TextPairParserFunc_operator_TokenTag;
 void BSFixedString_dtor(void *object);
@@ -5442,7 +4546,7 @@ void DestroyINISetting_fBreakableFXStopTimeSec_Breakables()
 
 // @f4 0x142b55180
 namespace ns_atexit_ExtraObjectBreakable_DamageBodyHealth_supportNodeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExtraObjectBreakable::DamageBodyHealth::supportNodeName'
 
 extern char supportNodeName;
 void BSFixedString_dtor(void *object);

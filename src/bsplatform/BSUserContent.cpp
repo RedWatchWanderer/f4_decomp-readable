@@ -129,14 +129,16 @@ void BSPlatform_BSUserContent_ReleaseNote_Clear(layout::BSUserContent_ReleaseNot
 
 // @f4 0x14256cfa0  bsplatform/BSUserContent.cpp:85
 namespace ns_BSPlatform_BSUserContent_ctor_bnet {
-struct Content;
+namespace bnet {
+struct UgcContent;
+}
 struct BSPlatform_BSUserContent_ctor_bnet;
 
 
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, const char*, uint64_t);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
-void BSPlatform_BSUserContent_SetContent(BSPlatform_BSUserContent_ctor_bnet*, const Content&);
+void BSPlatform_BSUserContent_SetContent(BSPlatform_BSUserContent_ctor_bnet*, const bnet::UgcContent&);
 
 struct Text
 {
@@ -230,10 +232,10 @@ struct BSPlatform_BSUserContent_ctor_bnet
     ContentList<4> entries;
     ContentList<5> records;
 
-    BSPlatform_BSUserContent_ctor_bnet(const Content& content);
+    BSPlatform_BSUserContent_ctor_bnet(const bnet::UgcContent& content);
 };
 
-BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Content& arContent)
+BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const bnet::UgcContent& arContent)
     : ready(false),
       name(),
       title(),
@@ -423,12 +425,11 @@ void BSUserContent::RemovePlatform(int aPlatform)
 {
     void* it;
     __int64 tmp2;
-    void* value3;
     void* value;
     Object3* cur;
     BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &it);
-    value3 = it;
-    if (it != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
+    void* value3 = it;
+    if (it != (BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0)
     {
         value = it;
         cur = (Object3*)value;
@@ -442,7 +443,7 @@ void BSUserContent::RemovePlatform(int aPlatform)
                 return;
             }
             cur = (Object3*)((uint8_t*)cur + 0x4);
-        } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0));
+        } while (((void*)(cur)) != (BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0);
         return;
     }
 }
@@ -755,7 +756,7 @@ struct BSUserContent
 
 extern "C" void BSTArray_Add_BSUserContent(NameTable* table, const char* name);
 
-// src: reasoned name — registers a name unless the table already holds it.
+// src: PDB 1.10.155 (name) — registers a name unless the table already holds it.
 void BSUserContent::AddRequiredMod(const char* name)
 {
     if (!name || !*name)
@@ -1816,19 +1817,21 @@ void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* apContentI
 }   // namespace ns_BSPlatform_BSCreation_SetContentIdString
 
 // @f4 0x14256eec0  bsplatform/BSUserContent.cpp:930
-struct Unknown
+namespace BSPlatform {
+struct BSCreation
 {
     uint8_t unknown000[0xd8];
-    uint32_t unknown0d8;
-    uint32_t unknown0dc;
+    uint32_t iProjectId;
+    uint32_t iBranchId;
     uint8_t unknown0e0[8];
-    uint64_t unknown0e8;
+    uint64_t uiFileSize;
 };
+}
 
-bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
+bool BSPlatform_BSCreation_IsDownloadable(BSPlatform::BSCreation* object)
 {
     bool bdownloadable = false;
-    if (object->unknown0d8 != -1 && object->unknown0dc != -1 && object->unknown0e8 > 0)
+    if (object->iProjectId != -1 && object->iBranchId != -1 && object->uiFileSize > 0)
         bdownloadable = true;
     return bdownloadable;
 }
@@ -2401,7 +2404,7 @@ void BSSearchParams::ClearCategories()
                     cur->m0 = 0;
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x10);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -3488,13 +3491,17 @@ void BSTArray_ConstructDefaultItems_DLC()
 
 // @f4 0x1425707b0  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:138
 // The holder whose second pointer field this accessor returns.
-struct Holder {
+namespace bnet {
+namespace VCCS {
+struct Price {
     void* unk00;
     void* m_amount;
 };
+}
+}
 
 // Return the pointer stored at offset 8 of the holder.
-void* bnet_VCCS_Price_GetAmount(Holder* self)
+void* bnet_VCCS_Price_GetAmount(bnet::VCCS::Price* self)
 {
     return self->m_amount;
 }
@@ -3547,7 +3554,7 @@ namespace ns_bnet_UgcContent_GetCategories {
     struct UgcContent { char m_pad[1];
     UgcContent* GetCategories();
 };
-UgcContent* UgcContent::GetCategories() { return (UgcContent*)(this + 0x420); }
+UgcContent* UgcContent::GetCategories() { return this + 0x420; }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
 // @f4 0x142570800  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:54
@@ -3915,15 +3922,15 @@ uint32_t bnet_UgcContent_IsCreationClubContent(const layout::bnet_UgcContent* se
 }
 
 // @f4 0x142570e90  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:148
-struct FlagByteView
+struct bnet_VCCS_Price
 {
     void *field00;
-    void *field08;
-    void *field10;
+    void *m_amount;
+    void *m_originalAmount;
     uint8_t value;
 };
 
-uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
+uint8_t bnet_VCCS_Price_IsOnSale(const bnet_VCCS_Price *object)
 {
     return object->value;
 }
@@ -5192,7 +5199,7 @@ uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(myfirst == mylast)) {
+    if (myfirst != mylast) {
         return ((value1 * 0x4f0) + myfirst);
     }
     return (((value1 * 0x4f0) + 0x20) + self);
@@ -5205,7 +5212,7 @@ uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(myfirst == mylast)) {
+    if (myfirst != mylast) {
         return ((value1 * 0x330) + myfirst);
     }
     return (((value1 * 0x330) + 0x20) + self);
@@ -5457,12 +5464,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
     if (self->unk10 == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->unk10;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;

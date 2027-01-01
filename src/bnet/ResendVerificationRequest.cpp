@@ -67,15 +67,12 @@ public:
 
 Result_bnet_ResendVerificationRequest_ApplyResponse Handler_bnet_ResendVerificationRequest_ApplyResponse::bnet_ResendVerificationRequest_ApplyResponse(int64_t a3, uint64_t a4)
 {
-    uint32_t v1;
-    uint32_t code2;
-    uint64_t statusCodeToUslError;
     bool resent;
 
     bnet_HttpRequest_SetResponseInfo_bnet_std(a3,a3,a4,0);
-    v1 = *(uint32_t *)(a3 + 4);
-    code2 = bnet_HttpResponse_GetCode(a3);
-    statusCodeToUslError = bnet_StatusCodeToUslError(v1,code2);
+    uint32_t v1 = *(uint32_t *)(a3 + 4);
+    uint32_t code2 = bnet_HttpResponse_GetCode(a3);
+    uint64_t statusCodeToUslError = bnet_StatusCodeToUslError(v1,code2);
     if (bnet_HttpResponse_HasError(a3) != '\0') {
         return Finish(statusCodeToUslError);
     }

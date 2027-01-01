@@ -37,7 +37,6 @@ void BSSystemFile_DoClose();
 void BSSystemFile_dtor(void)
 {
     BSSystemFile_DoClose();
-    return;
 }
 
 // @f4 0x141b46fb0  bssystem/BSSystemFile.cpp:97
@@ -216,8 +215,9 @@ unsigned __int64 BSSystemFile_DoWriteAsync(BSSystemFile*, unsigned __int64, unsi
 void BSSystemFile::WriteAsync(unsigned __int64 apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64 arFunctor)
 {
 	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(this, apvBuffer, auiBytes, auiPos, arFunctor);
-	uiFlags = uiFlags & 0x80000000;
-	uiFlags = uiFlags | (unsigned int)doWriteAsync;
+	unsigned __int64 v0 = doWriteAsync;
+	uiFlags &= 0x80000000;
+	uiFlags |= (unsigned int)v0;
 }
 
 // @f4 0x142aee050  bssystem/BSSystemFile.cpp:15

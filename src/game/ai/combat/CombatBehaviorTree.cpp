@@ -69,11 +69,13 @@ struct NodeHolder
     Node* head;
 };
 
-struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
+struct CombatBehaviorTree {
+struct TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
+};
 
-ItemArray* CombatBehaviorTree_TreeBuilder_operator_comma(ItemArray* array, NodeHolder* const& arBuilder)
+CombatBehaviorTree::TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree::TreeBuilder* array, NodeHolder* const& arBuilder)
 {
     Node* node = arBuilder->head;
     while (node->next != 0)
@@ -184,13 +186,12 @@ void CombatBehaviorTree_TreeBuilder_ctor(uint64_t, uint64_t);
 uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t apName,int64_t apNode)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),(uint64_t)(value1));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),value1);
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  CombatBehaviorTree_TreeBuilder_ctor((uint64_t)(argument1),(uint64_t)(apNode));
+  CombatBehaviorTree_TreeBuilder_ctor(argument1,(uint64_t)(apNode));
   return argument1;
 }
 }   // namespace ns_CombatBehaviorTree_AddNode
@@ -458,9 +459,9 @@ TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned _
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r2 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)r2 != 0xffffffff)
+	if (r2 != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r2)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(r2)];
 	if (!v1)
 	{
 	return apThis;
@@ -713,7 +714,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorTree()
 // @f4 0x142beb5a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -728,7 +729,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beb600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorTree()
 {
@@ -737,7 +738,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorTree()
 {
@@ -746,7 +747,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb620
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorTree()
 {

@@ -836,19 +836,19 @@ unsigned __int64 bnet_UgcContent_AddPlatform(PlatformVectorHolder* holder, unsig
 // @f4 0x1426b0670
 namespace ns_bnet_UgcContent_GetMediaImagesInternal {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetMediaImagesInternal(Obj* self) { return (Obj*)(self + 0x2380); }
+Obj* bnet_UgcContent_GetMediaImagesInternal(Obj* self) { return self + 0x2380; }
 }   // namespace ns_bnet_UgcContent_GetMediaImagesInternal
 
 // @f4 0x1426b0680
 namespace ns_bnet_UgcContent_GetMediaLinksInternal {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetMediaLinksInternal(Obj* self) { return (Obj*)(self + 0x5500); }
+Obj* bnet_UgcContent_GetMediaLinksInternal(Obj* self) { return self + 0x5500; }
 }   // namespace ns_bnet_UgcContent_GetMediaLinksInternal
 
 // @f4 0x1426b06b0
 namespace ns_bnet_UgcContent_GetRefAuthorId {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefAuthorId(Obj* self) { return (Obj*)(self + 0x2128); }
+Obj* bnet_UgcContent_GetRefAuthorId(Obj* self) { return self + 0x2128; }
 }   // namespace ns_bnet_UgcContent_GetRefAuthorId
 
 // @f4 0x1426b0710
@@ -861,13 +861,13 @@ void* bnet_UgcContent_GetRefContentId(void* object)
 // @f4 0x1426b0740
 namespace ns_bnet_UgcContent_GetRefDescription {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefDescription(Obj* self) { return (Obj*)(self + 0xd0); }
+Obj* bnet_UgcContent_GetRefDescription(Obj* self) { return self + 0xd0; }
 }   // namespace ns_bnet_UgcContent_GetRefDescription
 
 // @f4 0x1426b0850
 namespace ns_bnet_UgcContent_GetRefLanguage {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefLanguage(Obj* self) { return (Obj*)(self + 0x2080); }
+Obj* bnet_UgcContent_GetRefLanguage(Obj* self) { return self + 0x2080; }
 }   // namespace ns_bnet_UgcContent_GetRefLanguage
 
 // @f4 0x1426b0860
@@ -888,37 +888,37 @@ void* bnet_UgcContent_GetRefName(UnkObject* self) {
 // @f4 0x1426b0890
 namespace ns_bnet_UgcContent_GetRefProduct {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefProduct(Obj* self) { return (Obj*)(self + 0x2f0); }
+Obj* bnet_UgcContent_GetRefProduct(Obj* self) { return self + 0x2f0; }
 }   // namespace ns_bnet_UgcContent_GetRefProduct
 
 // @f4 0x1426b08c0
 namespace ns_bnet_UgcContent_GetRefPublished {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefPublished(Obj* self) { return (Obj*)(self + 0x390); }
+Obj* bnet_UgcContent_GetRefPublished(Obj* self) { return self + 0x390; }
 }   // namespace ns_bnet_UgcContent_GetRefPublished
 
 // @f4 0x1426b08e0
 namespace ns_bnet_UgcContent_GetRefReleaseNotes {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefReleaseNotes(Obj* self) { return (Obj*)(self + 0x66a0); }
+Obj* bnet_UgcContent_GetRefReleaseNotes(Obj* self) { return self + 0x66a0; }
 }   // namespace ns_bnet_UgcContent_GetRefReleaseNotes
 
 // @f4 0x1426b0940
 namespace ns_bnet_UgcContent_GetRefUpdated {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefUpdated(Obj* self) { return (Obj*)(self + 0x3d8); }
+Obj* bnet_UgcContent_GetRefUpdated(Obj* self) { return self + 0x3d8; }
 }   // namespace ns_bnet_UgcContent_GetRefUpdated
 
 // @f4 0x1426b0980
 namespace ns_bnet_UgcContent_GetRefUrlPreview {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefUrlPreview(Obj* self) { return (Obj*)(self + 0x21e8); }
+Obj* bnet_UgcContent_GetRefUrlPreview(Obj* self) { return self + 0x21e8; }
 }   // namespace ns_bnet_UgcContent_GetRefUrlPreview
 
 // @f4 0x1426b09a0
 namespace ns_bnet_UgcContent_GetRefUsername {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcContent_GetRefUsername(Obj* self) { return (Obj*)(self + 0x2170); }
+Obj* bnet_UgcContent_GetRefUsername(Obj* self) { return self + 0x2170; }
 }   // namespace ns_bnet_UgcContent_GetRefUsername
 
 // @f4 0x1426b0bf0

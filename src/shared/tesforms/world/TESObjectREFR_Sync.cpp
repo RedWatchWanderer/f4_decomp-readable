@@ -1217,7 +1217,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1226,7 +1226,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Sync
 
@@ -1322,10 +1322,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync {
 extern float fHk2BSScaleSC_TESObjectREFR_Sync;
 extern float fBS2HkScaleSC_TESObjectREFR_Sync;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync()
 {
     fBS2HkScaleSC_TESObjectREFR_Sync = 1.0f / fHk2BSScaleSC_TESObjectREFR_Sync;
-    return 1.0f / fHk2BSScaleSC_TESObjectREFR_Sync;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Sync
 
@@ -1367,7 +1366,7 @@ extern "C" float vBS2HkScaleSC_TESObjectREFR_Sync;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectREFR_Sync;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectREFR_Sync;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Sync()
 {
     float v = fBS2HkScaleSC_TESObjectREFR_Sync;
@@ -1384,7 +1383,7 @@ extern "C" float vHk2BSScaleSC_TESObjectREFR_Sync;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectREFR_Sync;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectREFR_Sync;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync()
 {
     float v = fHk2BSScaleSC_TESObjectREFR_Sync;
@@ -1397,7 +1396,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Sync()
 // @f4 0x142b6ab60
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1412,7 +1411,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6abc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectREFR_Sync()
 {
@@ -1421,7 +1420,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectRE
 
 // @f4 0x142b6abd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Sync {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREFR_Sync()
 {
@@ -1430,7 +1429,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectREF
 
 // @f4 0x142b6abe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectREFR_Sync()
 {

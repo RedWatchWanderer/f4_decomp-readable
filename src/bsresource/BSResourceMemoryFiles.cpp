@@ -33,65 +33,79 @@ struct VolPointer
 __int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
 {
     __int64 v1004;
+    __int64 v1005;
     __int64 v1006;
     unsigned int v1007;
     unsigned int v1008;
     unsigned int v1009;
     __int64 v1010;
+    __int64 v1011;
     __int64 v1012;
     __int64 v1026;
     __int64 v1027;
+    unsigned int v1028;
     __int64 v1029;
+    unsigned int v1030;
     __int64 allocate;
     unsigned int v1044;
     __int64 v1045;
     __int64 v1046;
+    __int64 v1047;
     __int64 v1052;
     __int64 v1061;
-    v1004 = (__int64)((__int64)BSResource_MemoryFileLocation_vftable);
-    v1006 = (__int64)((__int64)(self));
-    *(unsigned char*)((char*)((__int64)(self)) + 8) = (unsigned char)((unsigned char)0);
-    v1007 = (unsigned int)((int)1);
-    v1008 = (unsigned int)((int)31);
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1004);
+    __int64 v1062;
+    __int64 v1079;
+    v1004 = (__int64)BSResource_MemoryFileLocation_vftable;
+    v1005 = apName;
+    v1006 = self;
+    *(unsigned char*)((char*)(self) + 8) = (unsigned char)0;
+    v1007 = (unsigned int)(1);
+    v1008 = (unsigned int)(31);
+    *(__int64*)((char*)(self)) = v1004;
     LocalL:;
-    v1009 = (unsigned int)(v1008);
-    v1008 = (unsigned int)(v1008 - (unsigned int)1);
+    v1009 = v1008;
+    v1008 = v1008 - (unsigned int)1;
     if (v1009 != (unsigned int)0) {
-        v1007 = (unsigned int)(v1007 + v1007);
+        v1007 = v1007 + v1007;
         if (v1007 < (unsigned int)16) goto LocalL;
     }
-    v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_MemoryFileBuffer);
-    *(int*)((char*)((__int64)(self)) + 28) = (int)(v1007);
-    *(int*)((char*)((__int64)(self)) + 32) = (int)(v1007);
-    *(__int64*)((char*)((__int64)(self)) + 40) = (__int64)(v1010);
-    *(int*)((char*)((__int64)(self)) + 36) = (int)(v1007);
-    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-        v1012 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        MemoryManager_UpdateInitState((__int64)(v1012), (__int64)(MemoryManager_Instance_uiinitFence), (int)((int)(v1008)));
+    v1010 = (__int64)BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
+    *(int*)((char*)(self) + 28) = (int)(v1007);
+    *(int*)((char*)(self) + 32) = (int)(v1007);
+    *(__int64*)((char*)(self) + 40) = v1010;
+    *(int*)((char*)(self) + 36) = (int)(v1007);
+    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+        v1011 = (__int64)MemoryManager_Instance_uiinitFence;
+        v1012 = (__int64)MemoryManager_Instance_cbuffer;
+        MemoryManager_UpdateInitState(v1012, v1011, (int)(v1008));
     }
-    v1026 = (unsigned int)(v1007);
-    v1027 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-    v1029 = (__int64)(v1026 << (unsigned char)5);
-    allocate = (__int64)MemoryManager_Allocate((__int64)(v1027), (__int64)(v1029), (int)((int)(0)), (int)((int)(0)));
-    *(__int64*)((char*)(v1006) + 56) = (__int64)(allocate);
+    v1026 = v1007;
+    v1027 = (__int64)MemoryManager_Instance_cbuffer;
+    v1028 = (unsigned int)0;
+    v1029 = v1026 << (unsigned char)5;
+    v1030 = (unsigned int)0;
+    allocate = MemoryManager_Allocate(v1027, v1029, (int)(v1030), (int)(v1028));
+    *(__int64*)((char*)(v1006) + 56) = allocate;
     if (allocate != (__int64)0) {
         v1044 = (unsigned int)(*(int*)((char*)(v1006) + 28));
         if (v1044 != (unsigned int)0) {
-            v1045 = (__int64)(allocate + (__int64)24);
-            v1046 = (unsigned int)((unsigned int)0);
+            v1045 = allocate + (__int64)24;
+            v1046 = (unsigned int)0;
             do {
-                *(__int64*)((char*)(v1045)) = (__int64)(v1046);
-                v1045 = (__int64)(v1045 + (__int64)32);
-                v1044 = (unsigned int)(v1044 - (unsigned int)1);
+                *(__int64*)((char*)(v1045)) = v1046;
+                v1045 = v1045 + (__int64)32;
+                v1044 = v1044 - (unsigned int)1;
             } while (v1044 != (unsigned int)0);
         }
     }
-    v1052 = (__int64)BSReadWriteLock_ctor((__int64)(v1006 + (__int64)64));
-    v1061 = (__int64)(v1006 + (__int64)72);
+    v1047 = v1006 + (__int64)64;
+    v1052 = BSReadWriteLock_ctor(v1047);
+    v1061 = v1006 + (__int64)72;
+    v1062 = v1005;
     ((VolPointer*)v1052)->value;
-    BSFixedString_ctor_char((__int64)(v1061), (__int64)(apName));
-    return (__int64)(v1006);
+    BSFixedString_ctor_char(v1061, v1062);
+    v1079 = v1006;
+    return v1079;
 }
 }   // namespace ns_BSResource_MemoryFileLocation_ctor
 
@@ -144,8 +158,8 @@ uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *apPath
         eresult = BSResource_MemoryFileLocation_CreateStream(self,bSResourceID,arspResult);
         if (eresult == 0) {
             *arpLocation = self;
-            if (apTraverser != (uint8_t *)0x0) {
-                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apTraverser + 8)))(apTraverser,apPath,self);
+            if (apTraverser != nullptr) {
+                (**(vfunc_t **)(*(int64_t *)apTraverser + 8))(apTraverser,apPath,self);
             }
         }
     }
@@ -251,16 +265,14 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint32_t * BSResource_MkBuffer(unsigned __int64 aiSize,uint64_t arName)
 
 {
-  uint32_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  destination1 = (uint32_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(aiSize + 0x18),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint32_t *)0x0) {
+  uint32_t *destination1 = (uint32_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),aiSize + 0x18,(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     *destination1 = 0;
     *(int64_t *)(destination1 + 2) = aiSize;
-    BSFixedString_ctor_2((uint64_t)(destination1 + 4),(uint64_t)(arName));
+    BSFixedString_ctor_2((uint64_t)(destination1 + 4),arName);
     return destination1;
   }
   return (uint32_t *)0x0;
@@ -277,17 +289,19 @@ extern "C" {
     void __fastcall BSTScatterTableEntry_scalar_deleting_dtor_MemoryFileBuffer(void* entry, uint32_t flags);
 }
 
-struct ResID {
+namespace BSResource {
+struct ID {
     uint32_t uiFile;
     uint32_t uiExt;
     uint32_t uiDir;
 
-    __forceinline bool operator==(const ResID& o) const {
+    __forceinline bool operator==(const ID& o) const {
         uint64_t a = (static_cast<uint64_t>(uiExt) << 32) | uiFile;
         uint64_t b = (static_cast<uint64_t>(o.uiExt) << 32) | o.uiFile;
         return (a == b) & (uiDir == o.uiDir);
     }
 };
+}
 
 struct RefObj {
     volatile long uiRefCount;
@@ -320,7 +334,7 @@ struct SmartPtr {
 };
 
 struct RmEntry {
-    ResID Key;
+    BSResource::ID Key;
     uint32_t pad0c;
     SmartPtr Value;
     RmEntry* pNext;
@@ -339,15 +353,15 @@ struct RmTable {
 
     // Removes a matching resource ID entry from the scatter table and extracts its smart-pointer value.
     // src: PC_PDB_2019 0x141b8d570
-    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const ResID& key, OutFunctor& out);
+    bool ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const BSResource::ID& key, OutFunctor& out);
 };
 
-bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const ResID& key, OutFunctor& out) {
+bool RmTable::ConditionalRemoveAt(RmEntry* entries, uint32_t hash, const BSResource::ID& key, OutFunctor& out) {
     bool removed = false;
     if (entries) {
         RmEntry* cur = &entries[hash & (uiSize - 1)];
         if (cur->pNext) {
-            ResID k = key;
+            BSResource::ID k = key;
             RmEntry* pprev = 0;
             do {
                 if (cur->Key == k) {
@@ -572,7 +586,7 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
-                if ((static_cast<uint8_t>(((static_cast<uint64_t>(cur->Key.uiExt) << 32) | cur->Key.uiFile) == k01) & static_cast<uint8_t>(cur->Key.uiDir == k2))) {
+                if (static_cast<uint8_t>(((static_cast<uint64_t>(cur->Key.uiExt) << 32) | cur->Key.uiFile) == k01) & static_cast<uint8_t>(cur->Key.uiDir == k2)) {
                     cur->Value = aValue;
                     found = true;
                     break;
@@ -638,45 +652,45 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_BSResourc
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles
 
 // @f4 0x141b8db30  bscore/BSTScatterTable.h:1679
-void BSTScatterTableBase_ctor_BSResource(void* apThis);
+void BSTScatterTableBase_ctor_BSResource(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_BSResource(void* apThis)
+void* BSTDefaultScatterTable_ctor_BSResource(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSResource(apThis);
+	BSTScatterTableBase_ctor_BSResource(apThis, auiSize);
 	return apThis;
 }
 
 // @f4 0x141b8db50  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_BSResource {
-void BSTScatterTableBase_ctor_BSResource(void*);
+void BSTScatterTableBase_ctor_BSResource(void*, unsigned int);
 
-void* BSTHashMap_ctor_BSResource(void* apArg1)
+void* BSTHashMap_ctor_BSResource(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSResource(ptr);
+    BSTScatterTableBase_ctor_BSResource(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_ctor_BSResource
 
 // @f4 0x141b8db70  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSResource {
-void BSTScatterTableBase_ctor_BSResource(void*);
+void BSTScatterTableBase_ctor_BSResource(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSResource(void* apArg1)
+void* BSTHashMapBase_ctor_BSResource(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSResource(ptr);
+    BSTScatterTableBase_ctor_BSResource(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSResource
 
 // @f4 0x141b8db90  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSResource {
-void BSTScatterTableBase_ctor_BSResource(void* apThis);
+void BSTScatterTableBase_ctor_BSResource(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSResource(void* apThis)
+void* BSTScatterTable_ctor_BSResource(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSResource(apThis);
+	BSTScatterTableBase_ctor_BSResource(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSResource

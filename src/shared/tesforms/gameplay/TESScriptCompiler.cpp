@@ -284,23 +284,20 @@ extern uint64_t ScriptCompiler_ScriptError(uint64_t, uint64_t, uint64_t);
 uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t self)
 {
   uint64_t *value1;
-  uint64_t *value2;
-  uint64_t scriptError;
-  uint8_t *value4;
 
-  value2 = (uint64_t *)(self + 0x60);
+  uint64_t *value2 = (uint64_t *)(self + 0x60);
   do {
-    if ((value2 == (uint64_t *)0x0) ||
-       (value1 = (uint64_t *)*value2, value1 == (uint64_t *)0x0)) {
+    if ((value2 == nullptr) ||
+       (value1 = (uint64_t *)*value2, value1 == nullptr)) {
       return (1);
     }
     value2 = (uint64_t *)value2[1];
   } while ((value1[2] != 0) || (*(int *)(value1 + 3) != 0));
-  value4 = str_empty;
-  if ((uint8_t *)*value1 != (uint8_t *)0x0) {
+  uint8_t *value4 = str_empty;
+  if ((uint8_t *)*value1 != nullptr) {
     value4 = (uint8_t *)*value1;
   }
-  scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
+  uint64_t scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
   return (uint8_t)(scriptError & 0xffffffffffffff00);
 }
 }   // namespace ns_ScriptCompileData_VerifyReferencedObjectList
@@ -2113,7 +2110,7 @@ unsigned char ScriptCompiler_IsValidVariableName(Object* apVarName)
 	memset(&checkword, 0, 0x200);
 	strcpy_s((char*)&checkword, 0x200, (const char*)apVarName);
 	unsigned char function = ScriptCompiler_GetFunction(&checkword);
-	return !(unsigned char)function;
+	return !function;
 	}
 	}
 	}
@@ -2759,7 +2756,7 @@ public:
     uint64_t cScriptName_pString;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t uiLastLineNumber;  // src: reasoned name
+    uint32_t uiLastLineNumber;  // src: PDB 1.10.155 (name)
     uint32_t unk2c;
     uint64_t pOutput;
     uint64_t unk38;
@@ -2770,7 +2767,7 @@ public:
     uint64_t listRefObjects_m_item;
     uint64_t listRefObjects_m_pkNext;
     uint64_t pCurrentScript;
-    BSSimpleList<ScriptLine*> listLines;  // src: reasoned name
+    BSSimpleList<ScriptLine*> listLines;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -2847,11 +2844,11 @@ struct ScriptCompileData
     BSSimpleList_SCRIPT_LINE_ptr listLines;
 };
 
-struct ScriptBlock;
+struct ScriptCompiler;
 
 void ScriptCompiler_ScriptError(ScriptCompileData* compiler, const char* message, ...);
 
-int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompileData* apCompileData, const uint32_t& apStartingLine)
+int32_t ScriptCompiler_CountBlockLines(ScriptCompiler* block, ScriptCompileData* apCompileData, const uint32_t& apStartingLine)
 {
     int32_t count = 0;
     int32_t done = 0;
@@ -3161,9 +3158,8 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
 {
     int i = 0;
     int iConsole = 0;
-    const char **pName;
 
-    pName = &flow[0].pShortName;
+    const char **pName = &flow[0].pShortName;
     do
     {
         if (_stricmp(pName[-1], apWord->pText) == 0 || _stricmp(pName[0], apWord->pText) == 0)
@@ -3411,7 +3407,7 @@ bool ScriptCompiler_CheckParentheses(const char* apExpLine, int auiLineOffset) /
 
 // @f4 0x1404eda80  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -3422,7 +3418,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* apAlias)
+int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -3457,7 +3453,6 @@ int axtoi(char* hexStg)
 {
 	int n = 0;
 	int m = 0;
-	int count;
 	int intValue = 0;
 	int digit[12];
 
@@ -3474,10 +3469,10 @@ int axtoi(char* hexStg)
 			break;
 		n++;
 	}
-	count = n;
+	int count = n;
 	m = n - 1;
 	for (n = 0; n < count; ++n) {
-		intValue = intValue | (digit[n] << (m << 2));
+		intValue |= (digit[n] << (m << 2));
 		m--;
 	}
 	return intValue;
@@ -3798,7 +3793,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThi
 	Localm118 stateName;
 	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(arFromState, &stateName, 0x104);
 	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->pTextToMatch);
-	unsigned char v0 = !(unsigned int)u182;
+	unsigned char v0 = !u182;
 	apThis->bMatched = v0;
 	if (v0)
 	{
@@ -3844,7 +3839,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThi
 	Localm118 stateName;
 	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(arToState, &stateName, 0x104);
 	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->pTextToMatch);
-	unsigned char v0 = !(unsigned int)u182;
+	unsigned char v0 = !u182;
 	apThis->bMatched = v0;
 	if (v0)
 	{
@@ -4149,7 +4144,8 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->GetObjectName();
     const uint64_t textToMatch = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(textToMatch), reinterpret_cast<const char*>(callResult1)));
-    if (!(callResult2 != 0)) {
+    if (callResult2 == 0) {
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);
         return BSContainer::Stop;
@@ -4164,7 +4160,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4173,7 +4169,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScriptCompiler
 
@@ -4277,10 +4273,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptCompiler()
 extern float fHk2BSScaleSC_TESScriptCompiler;
 extern float fBS2HkScaleSC_TESScriptCompiler;
 
-float init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler()
+void init_bhkConvert_fBS2HkScaleSC_TESScriptCompiler()
 {
     fBS2HkScaleSC_TESScriptCompiler = 1.0f / fHk2BSScaleSC_TESScriptCompiler;
-    return 1.0f / fHk2BSScaleSC_TESScriptCompiler;
 }
 
 // @f4 0x1429d18e0  bspathfinding/MovementDefines.h:247
@@ -4322,7 +4317,7 @@ extern "C" float vBS2HkScaleSC_TESScriptCompiler;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESScriptCompiler;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESScriptCompiler;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESScriptCompiler()
 {
     float v = fBS2HkScaleSC_TESScriptCompiler;
@@ -4338,7 +4333,7 @@ extern "C" float vHk2BSScaleSC_TESScriptCompiler;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESScriptCompiler;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESScriptCompiler;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESScriptCompiler()
 {
     float v = fHk2BSScaleSC_TESScriptCompiler;
@@ -4372,7 +4367,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b6c650
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler()
 {
@@ -4380,7 +4375,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptCompiler
 
 // @f4 0x142b6c660
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptCompiler()
 {
@@ -4388,7 +4383,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESSc
 
 // @f4 0x142b6c670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCompiler()
 {
@@ -4397,7 +4392,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptCom
 
 // @f4 0x142b6c680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompiler()
 {
@@ -4406,7 +4401,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptCompi
 
 // @f4 0x142b6c690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScriptCompiler()
 {

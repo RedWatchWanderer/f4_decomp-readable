@@ -198,19 +198,18 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
 {
     int64_t *v1;
-    int64_t *v2;
     uint64_t v3;
     uint32_t length;
     char *v5;
     uint8_t *v6;
     uint8_t *this_00;
-    int64_t *v7;
+    uint64_t v8;
     uint64_t home_20;
     uint8_t s28[16];
 
-    v2 = *(int64_t **)arsp3d;
-    v7 = (int64_t *)0x0;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = *(int64_t **)arsp3d;
+    int64_t *v7 = nullptr;
+    if (v2 != nullptr) {
         *(uint64_t *)arsp3d = 0;
         v1 = v2 + 1;
         decref_17(v1, v2);
@@ -232,16 +231,16 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x1c0, 0x10, true)));
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             v7 = (int64_t *)BSFadeNode_ctor(this_00);
         }
         v2 = *(int64_t **)arsp3d;
         if (v2 != v7) {
-            if (v7 != (int64_t *)0x0) {
+            if (v7 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v7 + 1));
             }
             *(int64_t **)arsp3d = v7;
-            if (v2 != (int64_t *)0x0) {
+            if (v2 != nullptr) {
                 v7 = v2 + 1;
                 if (_InterlockedDecrement((long *)&*v7) == 0) {
                     (*(void (**)(int64_t *))(*v2 + 8))(v2);
@@ -250,11 +249,11 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         }
         v3 = *(uint64_t *)arsp3d;
         v5 = (char *)((BGSIdleMarker *)self)->GetFormEditorID();
-        NiObjectNET_SetName_2(v3,BSFixedString_ctor_char(s28,v5));
+        v8 = BSFixedString_ctor_char(s28,v5);
+        NiObjectNET_SetName_2(v3,v8);
         v6 = s28;
     }
     BSFixedString_dtor(v6);
-    return;
 }
 }   // namespace ns_BGSIdleMarker_Clone3D
 
@@ -264,7 +263,6 @@ void TESObject_ClearRequesterHandle();
 void BGSIdleMarker_UnClone3D(void)
 {
     TESObject_ClearRequesterHandle();
-    return;
 }
 
 // @f4 0x140568150  shared/formcomponents/TESForm.h:206

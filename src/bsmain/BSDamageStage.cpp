@@ -53,7 +53,6 @@ void BSRangeNode_LoadBinary();
 void BSDamageStage_LoadBinary(void)
 {
     BSRangeNode_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc0850  bsmain/BSDamageStage.cpp:85
@@ -62,7 +61,6 @@ void BSRangeNode_LinkObject();
 void BSDamageStage_LinkObject(void)
 {
     BSRangeNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cc0860  bsmain/BSDamageStage.cpp:97
@@ -80,7 +78,6 @@ void BSRangeNode_SaveBinary();
 void BSDamageStage_SaveBinary(void)
 {
     BSRangeNode_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc0890  bsmain/BSDamageStage.cpp:121
@@ -89,7 +86,6 @@ void BSRangeNode_IsEqual();
 void BSDamageStage_IsEqual(void)
 {
     BSRangeNode_IsEqual();
-    return;
 }
 
 // @f4 0x141cc08a0  bsmain/BSDamageStage.cpp:132
@@ -182,7 +178,6 @@ void BSDamageStage_CreateObject();
 void CreateNS_BSDamageStage_Create(void)
 {
     BSDamageStage_CreateObject();
-    return;
 }
 
 // @f4 0x141cc0980  bsmain/BSDamageStage.h:44

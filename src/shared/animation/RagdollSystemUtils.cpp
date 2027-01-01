@@ -31,7 +31,7 @@ uint32_t RagdollSystemUtils_HasRagdollFunctor_operator_call(FirstPassedVisitor* 
     if (*aspGraph) {
         visitor->bSuccess = visitor->bSuccess || (*aspGraph)->HasRagdollImpl();
     }
-    return visitor->bSuccess == false;
+    return !visitor->bSuccess;
 }
 
 // @f4 0x1408210c0  shared/animation/RagdollSystemUtils.cpp:26
@@ -741,7 +741,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RagdollSystemUtils()
 
 // @f4 0x142bc2b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils()
 {

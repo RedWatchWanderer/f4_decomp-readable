@@ -230,13 +230,13 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
 }   // namespace ns_hclPointContactPlanesShape_getClosestPoint4Virtual
 
 // @f4 0x141ec3c80  Havok/cloth/cloth/collide/shape/pointcontactplanes/hclPointContactPlanesShape.h:37
-struct Vector4Table
+struct hclPointContactPlanesShape
 {
     uint8_t unk00[0x18];
     __m128* m_contactPlanes;
 };
 
-void hclPointContactPlanesShape_getClosestPointVirtual(Vector4Table* table, const __m128* lhs, const __m128* addend, uint16_t index, __m128* outDelta, __m128* outTranslation, __m128* outBlend)
+void hclPointContactPlanesShape_getClosestPointVirtual(hclPointContactPlanesShape* table, const __m128* lhs, const __m128* addend, uint16_t index, __m128* outDelta, __m128* outTranslation, __m128* outBlend)
 {
     __m128 selected = table->m_contactPlanes[index];
     *outTranslation = selected;

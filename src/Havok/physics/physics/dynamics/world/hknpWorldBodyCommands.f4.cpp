@@ -3749,7 +3749,7 @@ void hknpWorld::disableBodySpuFlags(hknpBodyId bodyId, hkFlags<hknpBody::SpuFlag
     hknpBody& body = m_bodyManager.m_bodies[(int)bodyId.m_value];
     if (body.m_spuFlags & disabledFlags.m_storage)
     {
-        body.m_spuFlags = body.m_spuFlags & ~disabledFlags.m_storage;
+        body.m_spuFlags &= ~disabledFlags.m_storage;
         if (cacheBehavior == REBUILD_COLLISION_CACHES)
         {
             rebuildBodyCollisionCaches(bodyId);
@@ -5294,8 +5294,8 @@ public:
     hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;   // 0x6c
     hkUint16 m_materialId;                                 // 0x70
     hkUint8 m_qualityId;                                   // 0x72
-    hkUint8 m_timAngle;                                    // 0x73 src: reasoned name
-    hkUint16 m_maxTimDistance;                             // 0x74 src: reasoned name
+    hkUint8 m_timAngle;                                    // 0x73 src: PDB 1.10.155 (name)
+    hkUint16 m_maxTimDistance;                             // 0x74 src: PDB 1.10.155 (name)
     hkUint8 m_pad76[0x90 - 0x76];
 };
 
@@ -5507,8 +5507,8 @@ public:
     hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;   // 0x6c
     hkUint16 m_materialId;                                 // 0x70
     hkUint8 m_qualityId;                                   // 0x72
-    hkUint8 m_timAngle;                                    // 0x73 src: reasoned name
-    hkUint16 m_maxTimDistance;                             // 0x74 src: reasoned name
+    hkUint8 m_timAngle;                                    // 0x73 src: PDB 1.10.155 (name)
+    hkUint16 m_maxTimDistance;                             // 0x74 src: PDB 1.10.155 (name)
     hkUint8 m_pad76[0x90 - 0x76];
 };
 

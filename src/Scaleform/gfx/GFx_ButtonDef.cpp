@@ -172,9 +172,9 @@ ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Scaleform_GF
 	}
 	apThis->pFilters = apArg1->pFilters;
 	apThis->CharacterId = apArg1->CharacterId;
-	apThis->Depth = (unsigned short)apArg1->Depth;
+	apThis->Depth = apArg1->Depth;
 	apThis->BlendMode = apArg1->BlendMode;
-	apThis->Flags = (unsigned char)apArg1->Flags;
+	apThis->Flags = apArg1->Flags;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef
@@ -449,10 +449,10 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_GFx_ButtonActionBase_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -497,10 +497,10 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_GFx_ButtonRecord_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -508,15 +508,19 @@ uint64_t Scaleform_GFx_ButtonRecord_scalar_deleting_dtor(uint64_t arg1, uint32_t
 
 // @f4 0x14231e740  Scaleform/gfx/GFx_ButtonDef.cpp:279
 namespace ns_Scaleform_GFx_ButtonDef_AddButtonAction {
-struct GFxRefCounted;
-void Scaleform_RefCountImpl_AddRef(GFxRefCounted* object) throw();
-void Scaleform_RefCountImpl_Release(GFxRefCounted* object) throw();
+namespace Scaleform {
+namespace GFx {
+struct ButtonActionBase;
+}
+}
+void Scaleform_RefCountImpl_AddRef(Scaleform::GFx::ButtonActionBase* object) throw();
+void Scaleform_RefCountImpl_Release(Scaleform::GFx::ButtonActionBase* object) throw();
 
 // A reference-holding pointer: adds a reference on copy and drops it on destruction.
 struct GFxRefPtr {
-    GFxRefCounted* object;
+    Scaleform::GFx::ButtonActionBase* object;
 
-    GFxRefPtr(GFxRefCounted* p) : object(p)
+    GFxRefPtr(Scaleform::GFx::ButtonActionBase* p) : object(p)
     {
         if (p)
             Scaleform_RefCountImpl_AddRef(p);
@@ -553,11 +557,11 @@ struct Scaleform_GFx_ButtonDef {
     char unk00[0x38];
     GFxRefPtrArray ButtonActions;
 
-    void AddObject(GFxRefCounted* object);
+    void AddObject(Scaleform::GFx::ButtonActionBase* object);
 };
 
 // src: reasoned name (appends a referenced object to the owner's array)
-void Scaleform_GFx_ButtonDef::AddObject(GFxRefCounted* act)
+void Scaleform_GFx_ButtonDef::AddObject(Scaleform::GFx::ButtonActionBase* act)
 {
     GFxRefPtr ref(act);
     ButtonActions.PushBack(ref);
@@ -603,7 +607,11 @@ void Scaleform_ConstructorMov_DestructArray_ButtonActionBase(void** items, uint6
 // @f4 0x14231e960  Scaleform/kernel/sf_allocator.h:365
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray {
 struct Resource;
-struct ResourceEntry;
+namespace Scaleform {
+namespace GFx {
+struct ButtonRecord;
+}
+}
 
 void Scaleform_RefCountImpl_Release(Resource* resource);
 
@@ -612,7 +620,7 @@ struct EntryReference
     Resource* resource;
 };
 
-void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray(ResourceEntry* p, size_t count)
+void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray(Scaleform::GFx::ButtonRecord* p, size_t count)
 {
     const size_t entrySize = 0x60;
     const size_t referenceOffset = 0x40;

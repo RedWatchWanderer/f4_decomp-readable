@@ -47,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1407a6dc0  shared/distantterrain/BGSDistantObjectBlock.cpp:550
 namespace ns_BGSBtoDB_DBTraits_ArgsType_ctor {
 
@@ -301,16 +303,16 @@ void BGSBtoDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
     __int64 v1044;
     __int64 t6;
     __int64 t7;
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(apStream));
-    v1004 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-    v1005 = (__int64)((__int64)&lframe + (__int64)16);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-    *(int*)((char*)((__int64)&lframe) + 412) = (int)((unsigned int)(auiMinReferences));
-    v1006 = (__int64)((__int64)&v_lh0);
-    v1007 = (__int64)((__int64)&lframe);
-    v1008 = (__int64)(v1004 + (__int64)384);
-    v_lh0 = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1006);
+    *(__int64*)((char*)((__int64)&lframe) + 16) = apStream;
+    v1004 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+    v1005 = (__int64)&lframe + (__int64)16;
+    *(__int64*)((char*)((__int64)&lframe)) = v1005;
+    *(int*)((char*)((__int64)&lframe) + 412) = (int)(auiMinReferences);
+    v1006 = (__int64)&v_lh0;
+    v1007 = (__int64)&lframe;
+    v1008 = v1004 + (__int64)384;
+    v_lh0 = (__int64)0;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1006;
     {
         __int64& v1008_in1 = v1008;
         __int64& v1007_in1 = v1007;
@@ -328,23 +330,23 @@ void BGSBtoDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
         __int64& v1043_in1 = v1043;
         __int64& t7_in1 = t7;
         __int64& v1044_in1 = v1044;
-        BSResource_REntryCache_ForEach_lambda_3ad60681((__int64)(v1008_in1), (__int64)(v1007_in1));
-        v1022_in1 = (__int64)(v_lh0_in1);
+        BSResource_REntryCache_ForEach_lambda_3ad60681(v1008_in1, v1007_in1);
+        v1022_in1 = v_lh0_in1;
         if (v1022_in1 != (__int64)0) {
-            v1023_in1 = (__int64)(v1022_in1);
-            v1024_in1 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-            v1029_in1 = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1023_in1));
+            v1023_in1 = v1022_in1;
+            v1024_in1 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+            v1029_in1 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1023_in1);
             if (v1029_in1 != (unsigned char)0) {
                 v1038_in1 = (unsigned int)(*(int*)((char*)(v1024_in1) + 86784));
-                v1039_in1 = (__int64)(v1022_in1);
+                v1039_in1 = v1022_in1;
                 v1040_in1 = (int)(v1038_in1 + (unsigned int)127);
-                v1041_in1 = (unsigned int)(v1040_in1 & (unsigned int)127);
-                t6_in1 = (__int64)(v1041_in1 << (int)1);
-                v1042_in1 = (__int64)(v1041_in1 + t6_in1);
-                v1043_in1 = (__int64)(v1042_in1 + (__int64)10464);
-                t7_in1 = (__int64)(v1043_in1 << (int)3);
-                v1044_in1 = (__int64)(v1024_in1 + t7_in1);
-                BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)(v1044_in1), (__int64)(v1039_in1));
+                v1041_in1 = v1040_in1 & (unsigned int)127;
+                t6_in1 = v1041_in1 << 1;
+                v1042_in1 = v1041_in1 + t6_in1;
+                v1043_in1 = v1042_in1 + (__int64)10464;
+                t7_in1 = v1043_in1 << 3;
+                v1044_in1 = v1024_in1 + t7_in1;
+                BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1044_in1, v1039_in1);
             }
         }
     }
@@ -595,7 +597,7 @@ void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObje
 
 int BGSBtoDB_Demand(void* arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY)
 {
-    int result = (int)aiLevel;
+    int result = aiLevel;
     if (BSResource_IEntryDB_QCanRequestWait(arResult, apNode, aiLevel, asCellX))
     {
         int status = BGSBtoDB_Request(arResult, apNode, aiLevel, asCellX, asCellY);
@@ -1186,41 +1188,55 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
+    __int64 v1006;
+    __int64 v1007;
+    __int64 v1008;
     __int64 v1022;
+    __int64 v1023;
     __int64 v1024;
     __int64 v1025;
+    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
+    __int64 v1042;
     unsigned char releaseEntryAction;
+    __int64 v1057;
     __int64 v1062;
 
-    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
+    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     bool functor = abSet;
     v1004 = (__int64)128;
-    v1005 = (__int64)(v1003 + (__int64)256);
-    v_lh2 = (__int64)(v1005);
+    v1005 = v1003 + (__int64)256;
+    v_lh2 = v1005;
+    v1006 = v1005 + (__int64)83456;
     do {
-        BSResource_EntryBucketQueue_Process_lambda_102c47dd((__int64)(v1005 + (__int64)83456), (__int64)(&v_lh2));
-        v1004 = (__int64)(v1004 - (__int64)1);
+        v1007 = (__int64)&v_lh2;
+        v1008 = v1006;
+        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1008, v1007);
+        v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
-    v1022 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-    v1024 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(&functor);
-    v1025 = (__int64)((__int64)&v_lh1);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
-    v_lh1 = (__int64)(v1004);
-    BSResource_REntryCache_ForEach_lambda_bd2eb0f3((__int64)(v1022 + (__int64)384), (__int64)(v1024));
+    v1022 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+    v1023 = (__int64)&functor;
+    v1024 = (__int64)&lframe;
+    *(__int64*)((char*)((__int64)&lframe)) = v1023;
+    v1025 = (__int64)&v_lh1;
+    v1026 = v1022 + (__int64)384;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
+    v_lh1 = v1004;
+    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1026, v1024);
 
-    v1040 = (__int64)(v_lh1);
+    v1040 = v_lh1;
     if (v1040 != (__int64)0) {
-        v1041 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1040));
+        v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+        v1042 = v1040;
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1062 = (__int64)((__int64)pDB->kRing.GetPrevQueue());
-            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)(v1062), (__int64)(v1040));
+            v1057 = v1040;
+            v1062 = (__int64)pDB->kRing.GetPrevQueue();
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1062, v1057);
         }
     }
     return;
@@ -1596,12 +1612,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -1625,12 +1641,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_BGSDistantObjectBlock(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_BGSDistantObjectBlock(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BGSDistantObjectBlock(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_BGSDistantObjectBlock(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_BGSDistantObjectBlock(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -1707,12 +1723,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x1407a8b50
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -3470,7 +3486,7 @@ void* BSTObjectArena_ctor_BGSDistantObjectBlock(void* apArg1)
 
 // @f4 0x1407aa580  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSDistantObjectBlock {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3480,9 +3496,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSDistantObjectBlock(void* apArg1)
+void* BSResource_Entry_ctor_BGSDistantObjectBlock(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -4030,13 +4046,12 @@ void BSResource_EntryDB_BGSBtoDB_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_BGSBtoDB(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x80;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_102c47dd(&sub2->m14600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_BGSBtoDB = cur;
@@ -4047,7 +4062,7 @@ void BSResource_EntryDB_BGSBtoDB_DBTraits_dtor(Object* apArg1)
         cur2--;
         BSFixedString_dtor(&cur2->m28);
         BGSBtoDB_DBTraits_ArgsType_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_BGSDistantObjectBlock(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -5837,7 +5852,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtoDB(void* first, const char* apNameT
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
+            current = _InterlockedCompareExchange(&owned->uiFlags, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -7881,7 +7896,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDistantObjectBlock()
 
 // @f4 0x142bbe820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantObjectBlock()
 {
@@ -7890,7 +7905,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantO
 
 // @f4 0x142bbe830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock()
 {
@@ -7898,7 +7913,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDista
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantObjectBlock
 
 // @f4 0x142bbe840
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantObjectBlock()
 {
@@ -7906,7 +7921,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistant
 
 // @f4 0x142bbe850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObjectBlock()
 {
@@ -7915,7 +7930,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantObje
 
 // @f4 0x142bbe860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantObjectBlock()
 {
@@ -7924,7 +7939,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDi
 
 // @f4 0x142bbe870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantObjectBlock()
 {
@@ -7933,7 +7948,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantOb
 
 // @f4 0x142bbe880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantObjectBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantObjectBlock()
 {

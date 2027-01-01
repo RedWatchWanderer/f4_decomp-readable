@@ -322,15 +322,13 @@ extern void hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones(uint64_t, 
 
 void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,short numLodBones)
 {
-  short countOnes;
-
-  countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(numLodBones));
+  int value2 = (int)numLodBones;
+  short countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(value2));
   if (countOnes != ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones) {
     ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = countOnes;
-    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(numLodBones));
-    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), (uint64_t)(skeleton), (uint32_t)(numLodBones));
+    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(value2));
+    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), skeleton, (uint32_t)(value2));
   }
-  return;
 }
 
 // @f4 0x141872a00  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.cpp:142

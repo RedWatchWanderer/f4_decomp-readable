@@ -264,7 +264,7 @@ namespace ns_hkaSkeleton_ctor_hknpRagdollUtils {
 
 struct hkArray_short
 {
-    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -273,7 +273,7 @@ struct hkArray_short
 
 struct hkArray_hkaBone
 {
-    hkArray_hkaBone() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkaBone() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -282,7 +282,7 @@ struct hkArray_hkaBone
 
 struct hkArray_hkQsTransformf
 {
-    hkArray_hkQsTransformf() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkQsTransformf() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -291,7 +291,7 @@ struct hkArray_hkQsTransformf
 
 struct hkArray_float
 {
-    hkArray_float() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_float() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -300,7 +300,7 @@ struct hkArray_float
 
 struct hkArray_hkStringPtr
 {
-    hkArray_hkStringPtr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkStringPtr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -309,7 +309,7 @@ struct hkArray_hkStringPtr
 
 struct hkArray_hkaSkeleton_LocalFrameOnBone
 {
-    hkArray_hkaSkeleton_LocalFrameOnBone() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkaSkeleton_LocalFrameOnBone() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -318,7 +318,7 @@ struct hkArray_hkaSkeleton_LocalFrameOnBone
 
 struct hkArray_hkaSkeleton_Partition
 {
-    hkArray_hkaSkeleton_Partition() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkaSkeleton_Partition() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

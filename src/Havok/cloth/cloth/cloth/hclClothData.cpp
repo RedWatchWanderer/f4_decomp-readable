@@ -192,7 +192,7 @@ static __forceinline void IncrementRef16(volatile long* pCounter)
 }
 
 // Keeps a reference on the object and appends it to the owner's list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void hclClothData::addAction(hclAction* action)
 {
     if (action->m_memSizeAndRefCount.m_parts.m_sFlags != 0)
@@ -268,7 +268,7 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
     hkMemoryAllocator* router = *(hkMemoryAllocator**)((uint8_t*)tls + 0x58);
     int64_t block = router->blockAlloc(0x60);
     int64_t inst = (block != 0) ? hclClothInstance_ctor(block, aThis, *options, (uint32_t*)((uint8_t*)options + 0x10)) : block;
-    if (*(uint8_t*)((uint8_t*)options + 4) != 0)
+    if (*((uint8_t*)options + 4) != 0)
     {
         int32_t i = 0;
         if (0 < ((fields::hclClothData *)aThis)->m_simClothDatas_m_size)

@@ -7,7 +7,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141de5a00  Havok/behavior/behavior/classes/reflections/hkbMoveBoneAttachmentModifierReflection.cpp:128
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* apThis)
 
 // @f4 0x141de5a20  Havok/behavior/behavior/classes/reflections/hkbMoveBoneAttachmentModifierReflection.cpp:134
 namespace ns_cleanupLoadedObjecthkbMoveBoneAttachmentModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbMoveBoneAttachmentModifier;
 

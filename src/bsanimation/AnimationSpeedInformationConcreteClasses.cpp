@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationSpeedInformationConcreteClasses in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -31,6 +32,8 @@
 #include "shared/FactoryRegistry.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "shared/IBSTCreator.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1416eef60  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:51
 namespace ns_IndividualClipAnimationSpeedContour_ctor {
@@ -273,7 +276,7 @@ public:
 };
 
 // Installs the derived vtable and releases the members in reverse order.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 {
     *(void**)this = SpeedSampledAnimationSpeedContour_vftable;
@@ -298,7 +301,6 @@ const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetCon
 
 // @f4 0x1416efc30  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:353
 namespace ns_SpeedSampledAnimationSpeedContour_LoadBinaryImpl {
-
 class NiBinaryStream
 {
 public:
@@ -357,7 +359,7 @@ static inline uint64_t ReadBytes(NiBinaryStream* stream, void* buffer, uint32_t 
 // src: PC_PDB_2019 0x1416efc30
 void SpeedSampledAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, unsigned int auiStreamVersionC)
 {
-    NiBinaryStream* stream = (NiBinaryStream*)&arStream;
+    NiBinaryStream* stream = &arStream;
 
     BSSpeedSampleStateData_LoadBinary(&StoredSpeedData);
 
@@ -455,15 +457,15 @@ void CollectionAnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThi
 }   // namespace ns_CollectionAnimationSpeedContour_dtor
 
 // @f4 0x1416efdc0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:446
-struct SpeedContour {
+struct CollectionAnimationSpeedContour {
     char base[0x70];
     bool useAlternateContour;
 };
 
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(SpeedContour*, void*, void*, void*, void*, void*);
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(SpeedContour*, void*, void*, void*, void*, void*);
+extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(CollectionAnimationSpeedContour*, void*, void*, void*, void*, void*);
+extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(CollectionAnimationSpeedContour*, void*, void*, void*, void*, void*);
 
-void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(SpeedContour* contour, void* context, void* input,
+void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(CollectionAnimationSpeedContour* contour, void* context, void* input,
                     void* output, void* state, void* extraData)
 {
     if (contour->useAlternateContour)
@@ -1314,12 +1316,10 @@ struct BSTScatterTableBase
 unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, BSFixedString* aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, aKey->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->pTable, index, aKey, aValue, arPreviousValue);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_AnimationSpeedContour_32(self);
@@ -1701,35 +1701,10 @@ void* BSTArray_ctor_AnimationSpeedContour(void* array)
 }
 
 // @f4 0x1416f1b30  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IBSTCreator_AnimationSpeedContour
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<AnimationSpeedContour> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<AnimationSpeedContour>* const&);
 
 // @f4 0x1416f1b60  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour {
-
-struct BSTScatterTableEntry
-{
-	BSFixedString Key;
-	void* Value;
-	void* pNext;
-	BSTScatterTableEntry(void* apA, const BSFixedString& aName, void* const& apB);
-};
-
-BSTScatterTableEntry::BSTScatterTableEntry(void* apNext, const BSFixedString& aKey, void* const& aValue) :
-	Key(aKey),
-	Value(aValue),
-	pNext(apNext)
-{
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IBSTCreator_AnimationSpeedContour
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<AnimationSpeedContour> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<AnimationSpeedContour>* const&);
 
 // @f4 0x1416f1bb0  bscore/bsttuple.h:29
 namespace ns_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
@@ -2495,11 +2470,10 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_DirectionSampleData* self,char abFreeMemory)
 
 {
-  int64_t *value1;
   uint64_t value2;
 
-  value1 = (int64_t *)self->pBuffer;
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
@@ -2509,8 +2483,8 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
-        value1 = value1 + 4;
-        value2 = value2 - 1;
+        value1 += 4;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2518,7 +2492,6 @@ void BSTArray_Clear_BSSpeedSampleStateData(BSTArray_BSSpeedSampleStateData_Direc
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSSpeedSampleStateData
 
@@ -3222,7 +3195,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInforma_2
 
 // @f4 0x142bfc7d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CollectionAnimationSpeedContourNameSC'
 
 extern char CollectionAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3231,7 +3204,7 @@ void atexit_CollectionAnimationSpeedContourNameSC() { BSFixedString_dtor(&Collec
 
 // @f4 0x142bfc7e0
 namespace ns_atexit_IndividualClipAnimationSpeedContourNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IndividualClipAnimationSpeedContourNameSC'
 
 extern char IndividualClipAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3240,7 +3213,7 @@ void atexit_IndividualClipAnimationSpeedContourNameSC() { BSFixedString_dtor(&In
 }   // namespace ns_atexit_IndividualClipAnimationSpeedContourNameSC
 
 // @f4 0x142bfc7f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SpeedSampledAnimationSpeedContourNameSC'
 
 extern char SpeedSampledAnimationSpeedContourNameSC;
 void BSFixedString_dtor(void *object);
@@ -3266,7 +3239,7 @@ void DestroyINISetting_fMaxSpeedAdjustmentPercent_Animation()
 }
 
 // @f4 0x142bfc840
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerCollectionAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerCollectionAnimationSpeedContour;
@@ -3278,7 +3251,7 @@ void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerCollectionA
 
 // @f4 0x142bfc850
 namespace ns_atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerIndividualClipAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerIndividualClipAnimationSpeedContour;
@@ -3290,7 +3263,7 @@ void atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualC
 }   // namespace ns_atexit_AnimationSpeedInformationConcreteClasses_InitSDM_registerIndividualClipAnimationSpeedContour
 
 // @f4 0x142bfc860
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationSpeedInformationConcreteClasses::InitSDM::registerSpeedSampledAnimationSpeedContour'
 
 extern char IBSTCreator_AnimationSpeedContour_vftable;
 extern void* registerSpeedSampledAnimationSpeedContour;

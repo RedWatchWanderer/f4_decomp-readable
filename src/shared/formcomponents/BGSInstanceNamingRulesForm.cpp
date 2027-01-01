@@ -30,9 +30,8 @@ struct vc0 {
 
 void BGSInstanceNamingRulesForm_InitializeDataComponent(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearDataComponent();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearDataComponent();
 }
 
 // @f4 0x14004a000  shared/formcomponents/BGSInstanceNamingRulesForm.cpp:42

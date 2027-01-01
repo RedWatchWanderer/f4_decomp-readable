@@ -56,7 +56,7 @@ uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *self,int64_t mod)
   *(uint32_t *)&((fields::hkbEventDrivenModifier *)self)->m_deactivateEventId = *(uint32_t *)(mod + 100);
   *(uint8_t *)(self + 0xd) = *(uint8_t *)(mod + 0x68);
   *(uint8_t *)&((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool = 0;
-  self[6] = self[6] | 1;
+  self[6] |= 1;
   return self;
 }
 
@@ -169,8 +169,6 @@ extern void hkbBehaviorGraph_requestUpdateActiveNodes(uint64_t, uint64_t, uint64
 
 void hkbEventDrivenModifier_handleEvent(int64_t self,int64_t *context,int *e)
 {
-  int64_t value1;
-
   if ((((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool == '\0') || (*(int64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr == 0)) {
     if (((fields::hkbEventDrivenModifier *)self)->m_activateEventId == -1) {
       return;
@@ -189,13 +187,12 @@ void hkbEventDrivenModifier_handleEvent(int64_t self,int64_t *context,int *e)
     }
     *(uint8_t *)&((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool = 0;
   }
-  value1 = context[1];
+  int64_t value1 = context[1];
   if (value1 == 0) {
     value1 = *(int64_t *)(*context + 0x80);
   }
   hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(value1), (uint64_t)(context), (uint64_t)(self), (uint8_t)(1));
-  *(uint8_t *)(context + 8) = *(uint8_t *)(context + 8) | hkbContextConstants_cEventChangedNodeStateFlagC;
-  return;
+  *(uint8_t *)(context + 8) |= hkbContextConstants_cEventChangedNodeStateFlagC;
 }
 
 // @f4 0x141ed38f0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:132
@@ -206,15 +203,12 @@ extern void hkbEventDrivenModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbEventDrivenModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
-  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbEventDrivenModifier_cloneNode
 
@@ -276,8 +270,7 @@ void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
   if (((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool == '\0') {
     return;
   }
-  hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr));
-  return;
+  hkbModifierUtils_modify(context, *(uint64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr);
 }
 
 // @f4 0x141ed3ab0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:41
@@ -317,7 +310,7 @@ hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(hkb
 
 // @f4 0x141ed3b00  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.h:22
 namespace ns_hkbEventDrivenModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

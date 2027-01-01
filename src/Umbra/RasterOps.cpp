@@ -207,7 +207,7 @@ extern "C" void Umbra_RasterOps_fillOnes(unsigned char* arg)
     unsigned char* dst = *(unsigned char**)(arg + 8);
     __m128 pat = _mm_castsi128_ps(_mm_load_si128(&xmm_ffffffffffffffffffffffffffffffff));
 
-    int n = ((int)(arg[3] - arg[1]) * (int)(arg[2] - arg[0]) + 3) >> 2;
+    int n = ((arg[3] - arg[1]) * (arg[2] - arg[0]) + 3) >> 2;
 
     while (n--) {
         _mm_store_ps((float*)dst, pat);

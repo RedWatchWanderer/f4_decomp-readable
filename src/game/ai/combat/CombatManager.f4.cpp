@@ -142,12 +142,12 @@ CombatManager::CombatManager()
 
 // @f4 0x141084610  game/ai/combat/CombatManager.cpp:148
 namespace ns_CombatManager_Update {
-struct Child;
+struct CombatGroup;
 
 
 struct CombatManager {
     char pad[0x10];
-    Child** CombatGroups_m_pBase;
+    CombatGroup** CombatGroups_m_pBase;
     char pad2[0x2];
     uint16_t CombatGroups_m_usSize;
     char pad3[0x30 - 0x1c];
@@ -164,8 +164,8 @@ extern float appTimer_fDelta;
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
-bool CombatGroup_IsEmpty(Child* child);
-void CombatGroup_Update(Child* child);
+bool CombatGroup_IsEmpty(CombatGroup* child);
+void CombatGroup_Update(CombatGroup* child);
 float VATS_GetPlayerUpdateMult(void* object);
 void PlayerCharacter_UpdatePlayerCombat(void* object, float value);
 void CombatThreatMap_UpdateThreats(void* object);
@@ -206,7 +206,7 @@ void CombatManager::Update(bool abTimeStopped)
     if (!abTimeStopped) {
         LockGuard guard(&CombatGroupLock);
         for (uint32_t i = 0; i < CombatGroups_m_usSize; ++i) {
-            Child* pgroup = CombatGroups_m_pBase[i];
+            CombatGroup* pgroup = CombatGroups_m_pBase[i];
             if (pgroup && !CombatGroup_IsEmpty(pgroup)) {
                 CombatGroup_Update(pgroup);
             }
@@ -1316,7 +1316,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
 
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -2036,7 +2036,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -2165,7 +2165,7 @@ void CombatUpdateJob(void* apData)
     if (spactor)
     {
         // Actor::UpdateCombat
-        reinterpret_cast<Actor*>(spactor.getPtr())->UpdateCombat();
+        spactor.getPtr()->UpdateCombat();
     }
 }
 }   // namespace ns_CombatUpdateJob

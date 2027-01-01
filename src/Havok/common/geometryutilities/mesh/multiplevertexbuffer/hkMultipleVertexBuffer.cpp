@@ -522,7 +522,7 @@ void hkMultipleVertexBuffer_unlock(int64_t self)
   uint8_t s28 [32];
 
   if (((fields::hkMultipleVertexBuffer *)self)->m_isLocked_m_bool != '\0') {
-    if (*(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr != (int64_t *)0x0) {
+    if (*(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr != nullptr) {
       u4 = ((**(uint32_t (**)(...))(**(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr + 0x38))(*(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr));
       l5 = (int64_t)((fields::hkMultipleVertexBuffer *)self)->m_lockedElements_m_size;
       if (l5 > 0) {
@@ -533,12 +533,12 @@ void hkMultipleVertexBuffer_unlock(int64_t self)
             hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(*(uint64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr,(int)(char)pb7[6],(int64_t *)(s28));
             hkMeshVertexBufferUtil_convert_LockedVertices((uint64_t *)(s28),(uint64_t *)(*(int64_t *) (*(int64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_vertexBufferInfos_m_data + 8 + (uint64_t)*pb7 * 0x18) + (uint64_t)pb7[2] * 0x18),u4);
           }
-          index = index + 7;
-          l5 = l5 + -1;
+          index += 7;
+          --l5;
         } while (l5 != 0);
       }
       pl3 = *(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr;
-      if ((pl3 != (int64_t *)0x0)) {
+      if (pl3 != nullptr) {
         HkRemoveReference(pl3);
       }
       *(uint64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr = 0;
@@ -546,14 +546,13 @@ void hkMultipleVertexBuffer_unlock(int64_t self)
     hkMultipleVertexBuffer_unlockVertexBuffers(self);
     if (((fields::hkMultipleVertexBuffer *)self)->m_writeLock_m_bool != '\0') {
       pi1 = (int *)(self + 0x158);
-      *pi1 = *pi1 + 1;
+      ++*pi1;
       if (*pi1 == 0) {
         ((fields::hkMultipleVertexBuffer *)self)->m_updateCount = 1;
       }
     }
     *(uint8_t *)&((fields::hkMultipleVertexBuffer *)self)->m_isLocked_m_bool = 0;
   }
-  return;
 }
 
 // @f4 0x141f5fe60  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.cpp:406
@@ -899,7 +898,9 @@ namespace ns_hkAlgorithm_quickSortRecursive_hkMultipleVertexBuffer {
 // src: PDB 1.10.155
 
 #pragma pack(push, 1)
-struct LockedElem { uint8_t b[7]; };
+struct hkMultipleVertexBuffer {
+struct LockedElement { uint8_t b[7]; };
+};
 #pragma pack(pop)
 
 template <class T>
@@ -910,13 +911,13 @@ static __forceinline void hkSwapB(T& a, T& b) {
 }
 
 void quickSortRecursive(
-    LockedElem* pArr,
+    hkMultipleVertexBuffer::LockedElement* pArr,
     int d,
     int h,
-    bool (*cmpLess)(const LockedElem&, const LockedElem&))
+    bool (*cmpLess)(const hkMultipleVertexBuffer::LockedElement&, const hkMultipleVertexBuffer::LockedElement&))
 {
     int i, j;
-    __declspec(align(16)) LockedElem str;
+    __declspec(align(16)) hkMultipleVertexBuffer::LockedElement str;
 
     for (;;) {
         i = h;
@@ -929,9 +930,9 @@ void quickSortRecursive(
 
             if (i >= j) {
                 if (i != j) {
-                    LockedElem& a = pArr[i];
-                    LockedElem& b = pArr[j];
-                    __declspec(align(16)) LockedElem t = a;
+                    hkMultipleVertexBuffer::LockedElement& a = pArr[i];
+                    hkMultipleVertexBuffer::LockedElement& b = pArr[j];
+                    __declspec(align(16)) hkMultipleVertexBuffer::LockedElement t = a;
                     a = b;
                     b = t;
                 }
@@ -1222,17 +1223,14 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMeshVertexBuffer_LockedVertices_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x310);
-  return;
 }
 }   // namespace ns_hkMeshVertexBuffer_LockedVertices_operator_new
 
 // @f4 0x141f60fa0  Havok/common/geometryutilities/mesh/multiplevertexbuffer/hkMultipleVertexBuffer.h:61
 namespace ns_hkMultipleVertexBuffer_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

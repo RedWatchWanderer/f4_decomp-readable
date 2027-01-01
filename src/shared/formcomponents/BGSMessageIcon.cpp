@@ -146,7 +146,7 @@ Object* RTDynamicCast(void*, int, void*, void*, int);
 
 void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apCopyFC)
 {
-    Object* pCopy = (Object*)(RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
+    Object* pCopy = RTDynamicCast(apCopyFC, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0);
     if (pCopy != 0)
     {
         void* result2 = BSFixedString_QString(&pCopy->m10);
@@ -263,7 +263,7 @@ namespace ns_BGSMessageIcon_scalar_deleting_dtor {
 extern "C" uint8_t BGSMessageIcon_vftable[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
-// src: reasoned name
+// Original: BGSMessageIcon::scalar deleting destructor. src: reasoned name
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
@@ -329,7 +329,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon(void) {
 
 // @f4 0x142b573b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageIcon()
 {
@@ -338,7 +338,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMessageI
 
 // @f4 0x142b573c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMessageIcon()
 {

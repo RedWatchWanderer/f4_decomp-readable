@@ -111,8 +111,8 @@ void BSStateMachineCallbackSingleton_OnActivateImpl(BSStateMachineCallbackSingle
 
 // @f4 0x141710480  bsanimation/BSStateMachineCallbackSingleton.cpp:42
 namespace ns_BSStateMachineCallbackSingleton_OnDeactivateImpl {
-struct StateMachine;
-struct StateHandler;
+struct hkbContext;
+struct BShkbAnimationGraph;
 
 // State-machine event; the flags byte sits at 0x30.
 struct hkbStateMachine
@@ -126,18 +126,18 @@ struct BSStateMachineCallbackSingleton
 {
     void* vtable;
 
-    void BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* machine, hkbStateMachine* event);
+    void BSStateMachineCallbackSingleton_OnDeactivateImpl(hkbContext* machine, hkbStateMachine* event);
 };
 
-StateHandler* BShkbAnimationGraphHelpers_GetGraphFromContext(StateMachine* machine);
-void BShkbAnimationGraph_PopSpeedContour(StateHandler* handler, StateMachine* machine, hkbStateMachine* event);
+BShkbAnimationGraph* BShkbAnimationGraphHelpers_GetGraphFromContext(hkbContext* machine);
+void BShkbAnimationGraph_PopSpeedContour(BShkbAnimationGraph* handler, hkbContext* machine, hkbStateMachine* event);
 
 // Forwards events flagged with bit 2 to the machine's handler, if it has one.
-void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactivateImpl(StateMachine* arContextC, hkbStateMachine* arStateMachineC)
+void BSStateMachineCallbackSingleton::BSStateMachineCallbackSingleton_OnDeactivateImpl(hkbContext* arContextC, hkbStateMachine* arStateMachineC)
 {
     if ((arStateMachineC->flags & 4) > 0)
     {
-        StateHandler* panimGraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
+        BShkbAnimationGraph* panimGraph = BShkbAnimationGraphHelpers_GetGraphFromContext(arContextC);
         if (panimGraph)
             BShkbAnimationGraph_PopSpeedContour(panimGraph, arContextC, arStateMachineC);
     }

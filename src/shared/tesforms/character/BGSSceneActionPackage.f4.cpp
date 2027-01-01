@@ -236,7 +236,7 @@ public:
 template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BGSScene {
 public:
   char header[0xa8];

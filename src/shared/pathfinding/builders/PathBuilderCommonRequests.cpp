@@ -50,7 +50,7 @@ void BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* part, void* k
 void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution* target, uint32_t unk1, uint32_t unk2); // refreshes the target
 void BSTArray_Add_BSPathingNode(void* points, void* key, NiPoint3* point);       // sets the point for a key
 
-// src: reasoned name (a capturing visitor; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a capturing visitor).
 // Clears the target's entries for the source's name twice, refreshes the target, then sets the name's point to the
 // default point twice. Always continues.
 bool BuildZeroLengthPath(BSTSmartPointer_BSPathingRequest* aspRequest, BSPathingSolution** aspRetSolution)
@@ -546,8 +546,7 @@ unsigned char BuildZeroLengthPath(void*, void*, void*);
 
 int PathBuilderRotatePath_BuildPath(void* apArg1, BSTSmartPointer_PathingRequestRotate* apArg2, void* aspRetSolution)
 {
-    BSPathingRequest* tmp;
-    tmp = (BSPathingRequest*)apArg2->pPtr;
+    BSPathingRequest* tmp = (BSPathingRequest*)apArg2->pPtr;
     PathingRequestRotate* value2 = apArg2->pPtr;
     if (apArg2->pPtr != 0)
     {
@@ -631,13 +630,13 @@ int atexit_atonexit(void* teardown);
 extern unsigned char autoRegisterPathBuilderPathingRequest[];
 extern unsigned char atexit_autoRegisterPathBuilderPathingRequest[];
 
-// src: reasoned name (dynamic initializer of the AutoRegisterPathBuilderFactory
+// Original: dynamic initializer for '(anonymous namespace)::autoRegisterPathBuilderPathingRequest'. src: reasoned name (dynamic initializer of the AutoRegisterPathBuilderFactory
 // object for PathingRequest; RTTI names the registered builder class)
-int RegisterPathingRequestBuilderFactory()
+void RegisterPathingRequestBuilderFactory()
 {
     uint32_t classID = PathingRequest_GetClassType();
     AutoRegisterPathBuilderFactory_ctor_PathingRequest(autoRegisterPathBuilderPathingRequest, classID);
-    return atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
+    atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
 }
 
 // @f4 0x142a66780  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:75
@@ -703,7 +702,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderCommonRequests()
 
 // @f4 0x142bbe600
 namespace ns_atexit_autoRegisterPathBuilderPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderPathingRequest'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderPathingRequest;
@@ -716,7 +715,7 @@ void atexit_autoRegisterPathBuilderPathingRequest()
 
 // @f4 0x142bbe610
 namespace ns_atexit_autoRegisterPathBuilderRotatePath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderRotatePath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderRotatePath;
@@ -728,7 +727,7 @@ void atexit_autoRegisterPathBuilderRotatePath()
 }   // namespace ns_atexit_autoRegisterPathBuilderRotatePath
 
 // @f4 0x142bbe620
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderStopMovingPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderStopMovingPath;

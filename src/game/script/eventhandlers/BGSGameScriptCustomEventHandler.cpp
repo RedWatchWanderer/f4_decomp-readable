@@ -1777,59 +1777,73 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
 {
     __int64 v1004;
     __int64 v1005;
+    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
+    __int64 v1009;
     __int64 saveHandle;
     __int64 v1023;
     __int64 v_lh0;
     unsigned int v1024;
+    __int64 v1025;
     unsigned int prepareStreamBuffer;
     __int64 v1039;
+    __int64 v1040;
     __int64 v1041;
     unsigned int v1042;
     __int64 v1043;
     __int64 v1044;
+    unsigned int v1045;
+    __int64 v1046;
     unsigned int v1051;
     __int64 v1060;
     __int64 v1062;
     unsigned int v1063;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1005 = (unsigned int)((unsigned int)0);
-    if ((unsigned char)*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
-        v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-        v1008 = (__int64)(*(__int64*)((char*)((__int64)(apObj))));
-        saveHandle = (__int64)((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject((__int64)(v1008));
-        v1023 = (__int64)(*(__int64*)((char*)(self) + 8));
-        v_lh0 = (__int64)(saveHandle);
-        if ((unsigned char)*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
-            if ((__int64)*(__int64*)((char*)(v1023) + 16) != v1005) {
-                v1024 = (unsigned int)((unsigned int)(v1005) + (unsigned int)8);
-                prepareStreamBuffer = (int)BSStorage_PrepareStreamBuffer((__int64)(v1023), (int)((int)(v1024)));
+    unsigned int v1064;
+    v1004 = *(__int64*)((char*)(self));
+    v1005 = (unsigned int)0;
+    v1006 = self;
+    if (*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
+        v1007 = *(__int64*)((char*)(self) + 16);
+        v1008 = *(__int64*)((char*)(apObj));
+        v1009 = *(__int64*)((char*)(v1007));
+        saveHandle = ((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject(v1008);
+        v1023 = *(__int64*)((char*)(v1006) + 8);
+        v_lh0 = saveHandle;
+        if (*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
+            if (*(__int64*)((char*)(v1023) + 16) != v1005) {
+                v1024 = (unsigned int)(v1005) + (unsigned int)8;
+                v1025 = v1023;
+                prepareStreamBuffer = BSStorage_PrepareStreamBuffer(v1025, (int)(v1024));
                 if (prepareStreamBuffer != (unsigned int)0) goto LocalL;
-                v1039 = (__int64)(*(__int64*)((char*)(v1023) + 16));
-                v1041 = (__int64)(*(__int64*)((char*)(v1039) + 16));
-                *(__int64*)((char*)(v1041)) = (__int64)(v_lh0);
+                v1039 = *(__int64*)((char*)(v1023) + 16);
+                v1040 = v_lh0;
+                v1041 = *(__int64*)((char*)(v1039) + 16);
+                *(__int64*)((char*)(v1041)) = v1040;
                 *(__int64*)((char*)(v1039) + 16) += (__int64)8;
-                v1042 = (unsigned int)((unsigned int)(v1005) + (unsigned int)1);
+                v1042 = (unsigned int)(v1005) + (unsigned int)1;
                 goto LCopy;
             }
         }
-        v1043 = (__int64)(*(__int64*)((char*)(v1023)));
-        v1044 = (__int64)((__int64)&v_lh0);
-        v1051 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))((__int64)(v1023), (int)((int)(8)), (__int64)(v1044));
+        v1043 = *(__int64*)((char*)(v1023));
+        v1044 = (__int64)&v_lh0;
+        v1045 = (unsigned int)(8);
+        v1046 = v1023;
+        v1051 = ((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))(v1046, (int)(v1045), v1044);
         if (v1051 == (unsigned int)0) {
-            std::atomic_signal_fence(std::memory_order_seq_cst); v1042 = (unsigned int)((int)1);
+            std::atomic_signal_fence(std::memory_order_seq_cst); v1042 = (unsigned int)(1);
             goto LCopy;
         }
     }
     LocalL:;
-    v1042 = (unsigned int)((unsigned int)(v1005));
+    v1042 = (unsigned int)(v1005);
     LCopy:;
-    v1060 = (__int64)(*(__int64*)((char*)(self)));
-    *(unsigned char*)((char*)(v1060)) = (unsigned char)((unsigned char)(v1042));
-    v1062 = (__int64)(*(__int64*)((char*)(self)));
-    v1063 = (unsigned int)((unsigned char)*(unsigned char*)((char*)(v1062)) != (unsigned char)(v1005));
-    return (int)((int)(v1063));
+    v1060 = *(__int64*)((char*)(v1006));
+    *(unsigned char*)((char*)(v1060)) = (unsigned char)(v1042);
+    v1062 = *(__int64*)((char*)(v1006));
+    v1063 = (unsigned int)(*(unsigned char*)((char*)(v1062)) != (unsigned char)(v1005));
+    v1064 = v1063;
+    return (int)(v1064);
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call
 
@@ -1869,7 +1883,6 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
         uint64_t value3;
     };
     LocalHelperState1 localState1;
-    uint64_t localState2;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTargets);
     if (value1 == 0) {
         return BSContainer::Continue;
@@ -1877,8 +1890,9 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value3 = aEventName;
     localState1.value1 = value2;
-    localState1.value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState2 = reinterpret_cast<uintptr_t>(&localState1);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    localState1.value2 = value5;
+    uint64_t localState2 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), aspTargets, self);
     return BSContainer::Continue;
 }
@@ -4498,56 +4512,56 @@ void BSTScatterTableBase_SetAtImpl_BGSGameScriptCustomEventHandler(ScatterTable*
 
 // @f4 0x1413180f0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_CustomEventTargets {
-void BSTScatterTableBase_ctor_CustomEventTargets(void* apThis);
+void BSTScatterTableBase_ctor_CustomEventTargets(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_CustomEventTargets(void* apThis)
+void* BSTDefaultScatterTable_ctor_CustomEventTargets(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_CustomEventTargets(apThis);
+	BSTScatterTableBase_ctor_CustomEventTargets(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_CustomEventTargets
 
 // @f4 0x141318150  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_CustomEventTargets {
-void BSTScatterTableBase_ctor_CustomEventTargets(void*);
+void BSTScatterTableBase_ctor_CustomEventTargets(void*, unsigned int);
 
-void* BSTHashMap_ctor_CustomEventTargets(void* apArg1)
+void* BSTHashMap_ctor_CustomEventTargets(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_CustomEventTargets(ptr);
+    BSTScatterTableBase_ctor_CustomEventTargets(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_ctor_CustomEventTargets
 
 // @f4 0x1413181b0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_CustomEventTargets {
-void BSTScatterTableBase_ctor_CustomEventTargets(void*);
+void BSTScatterTableBase_ctor_CustomEventTargets(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_CustomEventTargets(void* apArg1)
+void* BSTHashMapBase_ctor_CustomEventTargets(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_CustomEventTargets(ptr);
+    BSTScatterTableBase_ctor_CustomEventTargets(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_CustomEventTargets
 
 // @f4 0x1413181f0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_Object {
-void BSTScatterTableBase_ctor_Object(void* apThis);
+void BSTScatterTableBase_ctor_Object(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_Object(void* apThis)
+void* BSTScatterTable_ctor_Object(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_Object(apThis);
+	BSTScatterTableBase_ctor_Object(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_Object
 
 // @f4 0x141318230  bscore/BSTScatterTable.h:1593
-void BSTScatterTableBase_ctor_CustomEventTargets(void* apThis);
+void BSTScatterTableBase_ctor_CustomEventTargets(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_CustomEventTargets(void* apThis)
+void* BSTScatterTable_ctor_CustomEventTargets(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_CustomEventTargets(apThis);
+	BSTScatterTableBase_ctor_CustomEventTargets(apThis, auiSize);
 	return apThis;
 }
 
@@ -4811,24 +4825,24 @@ extern "C" Result* BSTScatterTableEntry_ctor_CustomEventTargets(Result* self, vo
 
 // @f4 0x1413186b0  bscore/bstset.h:192
 namespace ns_BSTSet_ctor_BSTSmartPointer {
-void BSTScatterTableBase_ctor_Object(void*);
+void BSTScatterTableBase_ctor_Object(void*, unsigned int);
 
-void* BSTSet_ctor_BSTSmartPointer(void* apArg1)
+void* BSTSet_ctor_BSTSmartPointer(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_Object(ptr);
+    BSTScatterTableBase_ctor_Object(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSet_ctor_BSTSmartPointer
 
 // @f4 0x1413186d0  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_BSTSmartPointer {
-void BSTScatterTableBase_ctor_Object(void*);
+void BSTScatterTableBase_ctor_Object(void*, unsigned int);
 
-void* BSTSetBase_ctor_BSTSmartPointer(void* apArg1)
+void* BSTSetBase_ctor_BSTSmartPointer(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_Object(ptr);
+    BSTScatterTableBase_ctor_Object(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSetBase_ctor_BSTSmartPointer
@@ -5149,7 +5163,7 @@ void BSTSmartPointer_BSScript_Array_BSTSmartPointerIntrusiveRefCount_dtor(RefCou
     BSScript_Array_dtor(object);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
 }
@@ -8013,7 +8027,7 @@ void init_ScriptShared_sUserFlagConditional_BGSGameScriptCustomEventHandler()
 
 // @f4 0x142bf73d0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8023,7 +8037,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptCustomEventHandler(
 
 // @f4 0x142bf73e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8033,7 +8047,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptCustomEventHandler(
 
 // @f4 0x142bf73f0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8043,7 +8057,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptCustomEventHandler() {
 
 // @f4 0x142bf7400
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8053,7 +8067,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptCustomEventHandler() 
 
 // @f4 0x142bf7410
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);
@@ -8063,7 +8077,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptCustomE
 
 // @f4 0x142bf7420
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptCustomEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptCustomEventHandler;
 void BSFixedString_dtor(void *object);

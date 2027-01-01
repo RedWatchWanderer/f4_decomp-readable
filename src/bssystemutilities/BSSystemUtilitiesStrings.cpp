@@ -56,9 +56,8 @@ struct vc0 {
 
 void BSSystemUtilitiesStrings_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Destroy();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Destroy();
 }
 
 // @f4 0x14292d550  bssystemutilities/BSSystemUtilitiesStrings.cpp:51
@@ -105,7 +104,7 @@ struct BSSystemUtilitiesStrings {
     void SetString(int aeType, const char* apcString);
 };
 
-// src: reasoned name (frees the slot's old copy and stores a heap copy of the new string)
+// src: PDB 1.10.155 (name) (frees the slot's old copy and stores a heap copy of the new string)
 void BSSystemUtilitiesStrings::SetString(int aeType, const char* apcString)
 {
     char*& slot = strings[aeType];
@@ -133,7 +132,7 @@ extern unsigned char BSSystemUtilitiesStrings_vftable[];
 uint64_t BSSystemUtilitiesStrings_ctor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSystemUtilitiesStrings_vftable);
-    __stosq(reinterpret_cast<unsigned __int64*>(self + 0x8), static_cast<unsigned __int64>(static_cast<uint64_t>(0)), static_cast<uint64_t>(16));
+    __stosq(reinterpret_cast<unsigned __int64*>(self + 0x8), static_cast<uint64_t>(0), static_cast<uint64_t>(16));
     return self;
 }
 }   // namespace ns_BSSystemUtilitiesStrings_ctor
@@ -169,7 +168,7 @@ void* BSSystemUtilitiesStrings::BSSystemUtilitiesStrings_scalar_deleting_dtor(un
 }   // namespace ns_BSSystemUtilitiesStrings_scalar_deleting_dtor
 
 // @f4 0x142c0be40
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSSystemUtilitiesStrings::QInstance::ststringsUtility'
 
 extern char BSSystemUtilitiesStrings_vftable;
 extern void* ststringsUtility;

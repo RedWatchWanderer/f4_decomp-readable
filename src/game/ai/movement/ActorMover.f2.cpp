@@ -85,8 +85,8 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     BSPathingRequest* req = sprequest;
     float tol = afTargetAngleTolerance;
     float angle = afAngleToFace;
-    req->Goal_Location_uiClientData = req->Goal_Location_uiClientData & 0xf7;
-    req->Goal_Location_uiClientData = req->Goal_Location_uiClientData | 4;
+    req->Goal_Location_uiClientData &= 0xf7;
+    req->Goal_Location_uiClientData |= 4;
     req->Goal_TargetPoint_x = angle;
     if (tol != 1.1754944e-38f)
     {
@@ -154,7 +154,7 @@ extern const float fDefaultAngleTolerance_uValue_str;
 void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, float radius, float radiusCopy, float minValue, float maxValue);
 
 // Replaces the default radius with the owner's scaled one, then runs the query
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ActorMover::SetLookAtTarget(void* arPoint, float afTolerance, float afNormalizedRotationSpeed, float afNormalizedRotationAcceleration)
 {
     if (afTolerance == 1.17549435e-38f) {
@@ -229,7 +229,7 @@ extern "C" {
     extern float NiPoint3_INFINITY_POINT3;
     extern float NiPoint3_INFINITY_POINT3_y;
     extern float NiPoint3_INFINITY_POINT3_z;
-    extern char IMovementSetState_TypeString[];
+    extern BSFixedString IMovementSetState_TypeString;
 }
 
 void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
@@ -252,7 +252,7 @@ void ActorMover::SetLookAtTarget(float afAngle, float afTolerance,
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> controller(pActor->QMovementControllerNPC());
     if (controller.ptr)
     {
-        void* result = ((::MovementControllerNPC *)controller.ptr)->GetInterface(*(const BSFixedString *)IMovementSetState_TypeString);
+        void* result = ((::MovementControllerNPC *)controller.ptr)->GetInterface(IMovementSetState_TypeString);
         if (result)
         {
             LookAtTargetParams params = {

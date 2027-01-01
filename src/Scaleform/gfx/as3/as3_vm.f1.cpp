@@ -4688,7 +4688,7 @@ namespace Scaleform
             DisplayObjectBase::GeomDataType geomData;
             displayObject->GetGeomData(geomData);
             geomData.Z = mat.Tz();
-            geomData.ZScale = mat.GetZScale() * (double)100.;
+            geomData.ZScale = mat.GetZScale() * 100.;
 
             float xr, yr;
             mat.GetRotation(&xr, &yr, 0);
@@ -4711,13 +4711,11 @@ void Scaleform_Render_ShapeDataInterface_SkipPathData(int64_t *self,uint64_t pos
   int edge;
   uint8_t buffer48 [32];
   uint8_t coords [24];
-  uint64_t frame10;
 
-  frame10 = security_cookie ^ (uint64_t)buffer48;
+  uint64_t frame10 = security_cookie ^ (uint64_t)buffer48;
   do {
-    edge = (int32_t)(((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords));
+    edge = ((Scaleform::Render::ShapeDataInterface *)self)->ReadEdge((Scaleform::Render::ShapePosInfo *)pos, (float *)coords);
   } while (edge != 0);
-  return;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataInterface_SkipPathData
 

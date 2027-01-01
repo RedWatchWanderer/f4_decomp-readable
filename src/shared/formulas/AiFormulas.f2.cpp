@@ -336,7 +336,7 @@ float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& arDetection
             float maxValue = arDetectionData.fVisualDetectionDistance;
             float ratio = fdesiredOffset / ((rangeEnd - threshold) + rangeStart);
             float exponent = 1.0f / fSneakDistanceAttenuationExponent_uValue_str;
-            float scaled = (float)powf(ratio, exponent);
+            float scaled = powf(ratio, exponent);
             float fresult = maxValue - (scaled * (maxValue - arDetectionData.fTargetDistance));
             if (fresult < maxValue) {
                 return fresult;

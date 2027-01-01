@@ -283,7 +283,6 @@ void HavokSystem_HavokStackFunc(uint64_t apThread, uint32_t auiThreadNum)
         BSHavok_SetHavokStackSize(apThread, 0x32000, static_cast<uint32_t>(static_cast<uint64_t>(auiThreadNum) + 0x1));
         return;
     }
-    return;
 }
 
 // @f4 0x1406335e0  shared/havok/HavokStream.cpp:855
@@ -417,8 +416,8 @@ extern unsigned char hkBaseObject_vftable[];
 uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
-    const uint64_t oldFile = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (oldFile == 0) {
+    const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (file == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
@@ -427,7 +426,7 @@ uint64_t HavokFileStreambufReader_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    delete reinterpret_cast<BSFile*>(oldFile);
+    delete reinterpret_cast<BSFile*>(file);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
@@ -513,16 +512,16 @@ int HavokFileStreambufReader_tell(const HavokFileStreambufReader* self) {
 
 // @f4 0x140633950  shared/havok/HavokStream.cpp:762
 namespace ns_HavokFileStreambufReader_isOk {
-struct ObjectState {
+struct HavokFileStreambufReader {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pFile;
 };
 
-uint8_t* HavokFileStreambufReader_isOk(const ObjectState* object, uint8_t* output)
+uint8_t* HavokFileStreambufReader_isOk(const HavokFileStreambufReader* object, uint8_t* output)
 {
     if (object->pFile != 0) {
-        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
+        *output = ((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -618,10 +617,11 @@ uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 {
     const uint8_t owned = *reinterpret_cast<const uint8_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
-    if (!(owned == 0)) {
-        const uint64_t oldFile = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        if (!(oldFile == 0)) {
-            delete reinterpret_cast<BSFile*>(oldFile);
+    if (owned != 0) {
+        const uint64_t file = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (file != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(file);
+            delete reinterpret_cast<BSFile*>(file);
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         }
@@ -739,16 +739,16 @@ int32_t HavokFileStreambufWriter_tell(Writer* self)
 
 // @f4 0x140633b50  shared/havok/HavokStream.cpp:835
 namespace ns_HavokFileStreambufWriter_isOk {
-struct ObjectState {
+struct HavokFileStreambufWriter {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pFile;
 };
 
-uint8_t* HavokFileStreambufWriter_isOk(const ObjectState* object, uint8_t* output)
+uint8_t* HavokFileStreambufWriter_isOk(const HavokFileStreambufWriter* object, uint8_t* output)
 {
     if (object->pFile != 0) {
-        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
+        *output = ((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -1529,7 +1529,6 @@ struct HavokFileStreambufWriter
 
 class BSFile
 {
-
 public:
 	virtual ~BSFile();
 };
@@ -1542,7 +1541,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -1566,13 +1564,13 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_scalar_deleting_dtor(HavokFil
 	}
 	}
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned int v2;
-	v2 = 0x20;
-	if ((unsigned short)apThis->ua != 0xffff)
+	unsigned short v1 = apThis->ua;
+	unsigned int v2 = 0x20;
+	if (v1 != 0xffff)
 	{
-	v2 = (unsigned short)apThis->ua;
+	v2 = v1;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v2);
@@ -1601,7 +1599,7 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-// src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
+// Original: HavokStreambufFactory::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
 // recorded size)
 hkReferencedObject* hkReferencedObject_ScalarDeletingDestructor(hkReferencedObject* object, unsigned int flags)
 {
@@ -2067,7 +2065,6 @@ void hkMapBase_clear_uint64();
 void hkPointerMap_int_int_hkContainerHeapAllocator_clear(void)
 {
     hkMapBase_clear_uint64();
-    return;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_clear
 
@@ -2258,7 +2255,7 @@ void hkMapBase_getWithDefault_uint64(unsigned __int64, unsigned __int64, unsigne
 
 void hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault(unsigned __int64 auiArg0, unsigned int key, unsigned int def)
 {
-	hkMapBase_getWithDefault_uint64(auiArg0, (int)((unsigned int)key), (int)((unsigned int)def));
+	hkMapBase_getWithDefault_uint64(auiArg0, (int)(key), (int)(def));
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault
 
@@ -2274,7 +2271,7 @@ void HavokError_hkGetFileBaseName(uint64_t self, uint64_t apPath)
         const int8_t value321 = *reinterpret_cast<const int8_t*>(loopValue2 + reinterpret_cast<uintptr_t>("/\\"));
         const uint64_t callResult391 = hkString_strRchr(loopValue1, static_cast<int32_t>(value321));
         loopValue1 = callResult391;
-        if (!(loopValue1 == 0)) {
+        if (loopValue1 != 0) {
             loopValue1 = (loopValue1 + 1);
         }
         loopValue2 = (loopValue2 + 1);
@@ -2535,7 +2532,7 @@ uint64_t HavokStreambufFactory_openWriter(uint64_t self, uint64_t apName)
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x20);
-    if (!(callResult2 == 0)) {
+    if (callResult2 != 0) {
         return HavokFileStreambufWriter_ctor(callResult2, apName);
     }
     return callResult2;
@@ -2720,7 +2717,7 @@ void hkMapBase_remove_uint64_hkMapOperations(unsigned __int64, unsigned __int64,
 
 unsigned __int64 hkPointerMap_int_int_hkContainerHeapAllocator_remove(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned int key)
 {
-	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)((unsigned int)key));
+	hkMapBase_remove_uint64_hkMapOperations(auiArg0, auiArg1, (int)(key));
 	return auiArg1;
 }
 }   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_remove
@@ -2834,7 +2831,7 @@ void hkMapBase_insert_uint64(void*, void*, unsigned __int64, unsigned int);
 void HavokError_setEnabled(HavokError* apThis, int id, unsigned char enabled)
 {
 	Local20 kLocal20;
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
 	hkMapBase_remove_uint64_hkMapOperations(&apThis->k20, &kLocal20, (int)((unsigned int)id));
 	return;
@@ -3074,7 +3071,7 @@ void init_bhkConvert_vHk2BSScaleSC_HavokStream()
 // @f4 0x142b70250
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3089,7 +3086,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b702b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream()
 {
@@ -3098,7 +3095,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HavokStream
 
 // @f4 0x142b702c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HavokStream()
 {
@@ -3107,7 +3104,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Havok
 
 // @f4 0x142b702d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream()
 {
@@ -3116,7 +3113,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HavokStream(
 
 // @f4 0x142b702e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream()
 {
@@ -3125,7 +3122,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HavokStream()
 
 // @f4 0x142b702f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream()
 {
@@ -3134,7 +3131,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HavokStream()
 
 // @f4 0x142b70300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HavokStream()
 {

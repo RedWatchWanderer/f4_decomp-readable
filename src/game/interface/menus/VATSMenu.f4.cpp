@@ -1454,7 +1454,6 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_FindNewPartSelection {
 
 
 namespace VATSMenuPrivate {
-
 class VatsMenuObj {
 public:
     enum ArrayIterDirection { ITER_NEXT_ITEM = 0, ITER_PREV_ITEM = 1 };
@@ -1477,7 +1476,7 @@ inline int WrapIndex(int aiIndex, int aiCount)
         if (aiIndex < 0)
             aiIndex = aiCount - (-1 - aiIndex) % aiCount - 1;
         else if (aiIndex >= aiCount)
-            aiIndex = aiIndex % aiCount;
+            aiIndex %= aiCount;
     }
     return aiIndex;
 }
@@ -1496,7 +1495,6 @@ unsigned int VatsMenuObj::FindNewPartSelection(ArrayIterDirection aeIterDir)
     }
     return 0xffffffff;
 }
-
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FindNewPartSelection
 
@@ -1686,7 +1684,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -3798,7 +3796,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else

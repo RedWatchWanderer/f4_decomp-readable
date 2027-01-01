@@ -93,7 +93,7 @@ void* Scaleform::HeapPT::AllocBitSet2::Alloc(unsigned __int64 bytes, unsigned __
     {
         Scaleform::Heap::HeapSegment* pSegment = node->pSegment;
         char* pData = (char*)pSegment->pData;
-        unsigned char* aligned = (unsigned char*)Scaleform_HeapPT_ListBin_GetAlignedPtr(node, alignSize - 1);
+        unsigned char* aligned = Scaleform_HeapPT_ListBin_GetAlignedPtr(node, alignSize - 1);
         unsigned __int64 shortSize = node->ShortSize;
         unsigned __int64 headBytes = (unsigned __int64)((char*)aligned - (char*)node);
         if (shortSize >= 0x41)
@@ -331,9 +331,13 @@ void Scaleform::HeapPT::AllocBitSet2::Free(Scaleform::Heap::HeapSegment* seg, vo
 // @f4 0x14241f0a0  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:265
 extern "C" uint32_t Scaleform_Heap_BitSet2_GetAlignShift(void* params, int64_t value, uint64_t raw);
 
-struct ShiftInfo {
+namespace Scaleform {
+namespace HeapPT {
+struct AllocBitSet2 {
     int64_t MinAlignShift;
 };
+}
+}
 
 struct Params {
     char before[0x38];
@@ -341,7 +345,7 @@ struct Params {
     int64_t result;
 };
 
-uint64_t Scaleform_HeapPT_AllocBitSet2_GetAlignShift(ShiftInfo* info, Params* params, int64_t value, uint64_t raw) {
+uint64_t Scaleform_HeapPT_AllocBitSet2_GetAlignShift(Scaleform::HeapPT::AllocBitSet2* info, Params* params, int64_t value, uint64_t raw) {
     int64_t shift = info->MinAlignShift;
     uint64_t shiftedRaw = raw >> shift;
     uint32_t rounded = Scaleform_Heap_BitSet2_GetAlignShift(&params->result, (value - params->pData) >> shift, shiftedRaw);
@@ -864,17 +868,25 @@ void* AllocBitSet2::ReallocInPlace(HeapSegment* seg, void* oldPtr,
 }   // namespace ns_Scaleform_HeapPT_AllocBitSet2_ReallocInPlace
 
 // @f4 0x14241fac0  Scaleform/kernel/heappt/HeapPT_AllocBitSet2.cpp:40
-struct Arg1;
+namespace Scaleform {
+namespace Heap {
+struct HeapSegment;
+}
+}
 
-struct Arg1
+namespace Scaleform {
+namespace Heap {
+struct HeapSegment
 {
 	char pad00[0x38];
 	unsigned __int64 pData;
 };
+}
+}
 
 void Scaleform_HeapPT_FreeBin_Pull(unsigned __int64, unsigned __int64);
 
-void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(unsigned __int64 auiArg0, Arg1* apArg1)
+void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(unsigned __int64 auiArg0, Scaleform::Heap::HeapSegment* apArg1)
 {
 	Scaleform_HeapPT_FreeBin_Pull(auiArg0 + 0x10, apArg1->pData);
 }

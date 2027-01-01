@@ -101,7 +101,7 @@ public:
 };
 
 // Initialises the AI form.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 TESAIForm::TESAIForm()
 {
     PackageList_ctor(&AIPackList_listPackages_m_item);
@@ -349,7 +349,6 @@ void TESAIForm_SetAggression(uint64_t self, uint64_t acAggression, uint64_t abAd
         return;
     }
     reinterpret_cast<DispatchInterface_23*>((self + 0xffffffffffffff08ULL))->Invoke(8);
-    return;
 }
 
 // @f4 0x14014cab0  shared/formcomponents/TESAIForm.cpp:121
@@ -819,8 +818,8 @@ struct TESAIForm
 
 void TESAIForm::SetNoSlowApproachAggroRadius(bool abSlow)
 {
-	u14 = u14 & 0xfffffffe;
-	u14 = u14 | ((unsigned char)abSlow & 1);
+	u14 &= 0xfffffffe;
+	u14 |= ((unsigned char)abSlow & 1);
 }
 }   // namespace ns_TESAIForm_SetNoSlowApproachAggroRadius
 
@@ -859,26 +858,26 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void HasPackage();
+    void HasPackage(TESPackage* apPack);
 };
 
-void PackageList_HasPackage(void*);
+void PackageList_HasPackage(void*, TESPackage*);
 
-void TESAIForm::HasPackage()
+void TESAIForm::HasPackage(TESPackage* apPack)
 {
-    PackageList_HasPackage(&m18);
+    PackageList_HasPackage(&m18, apPack);
 }
 }   // namespace ns_TESAIForm_HasPackage
 
 // @f4 0x14014cf40  shared/formcomponents/TESAIForm.cpp:445
-class EntryList;
+class PackageList;
 
-extern void PackageList_AddPackage(EntryList* entries, void* item);
+extern void PackageList_AddPackage(PackageList* entries, void* item);
 
 void TESAIForm_AddPackage(void* record, void* apPack)
 {
     char* data = static_cast<char*>(record);
-    EntryList* entries = reinterpret_cast<EntryList*>(data + 0x18);
+    PackageList* entries = reinterpret_cast<PackageList*>(data + 0x18);
     PackageList_AddPackage(entries, apPack);
 }
 
@@ -890,14 +889,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void MovePackage();
+    void MovePackage(TESPackage* apPack, bool abDown);
 };
 
-void PackageList_MovePackage(void*);
+void PackageList_MovePackage(void*, TESPackage*, bool);
 
-void TESAIForm::MovePackage()
+void TESAIForm::MovePackage(TESPackage* apPack, bool abDown)
 {
-    PackageList_MovePackage(&m18);
+    PackageList_MovePackage(&m18, apPack, abDown);
 }
 }   // namespace ns_TESAIForm_MovePackage
 
@@ -908,14 +907,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void InsertPackageAt();
+    void InsertPackageAt(TESPackage* apPack, TESPackage* apInsertAt, bool abAfter);
 };
 
-void PackageList_InsertPackageAt(void*);
+void PackageList_InsertPackageAt(void*, TESPackage*, TESPackage*, bool);
 
-void TESAIForm::InsertPackageAt()
+void TESAIForm::InsertPackageAt(TESPackage* apPack, TESPackage* apInsertAt, bool abAfter)
 {
-    PackageList_InsertPackageAt(&m18);
+    PackageList_InsertPackageAt(&m18, apPack, apInsertAt, abAfter);
 }
 
 // @f4 0x14014cf70  shared/formcomponents/TESAIForm.cpp:483
@@ -926,14 +925,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void DeletePackage();
+    void DeletePackage(TESPackage* apPack);
 };
 
-void PackageList_RemovePackage(void*);
+void PackageList_RemovePackage(void*, TESPackage*);
 
-void TESAIForm::DeletePackage()
+void TESAIForm::DeletePackage(TESPackage* apPack)
 {
-    PackageList_RemovePackage(&m18);
+    PackageList_RemovePackage(&m18, apPack);
 }
 }   // namespace ns_TESAIForm_DeletePackage
 
@@ -957,10 +956,10 @@ public:
     virtual void Unk00C();    virtual void Run();
 };
 
-struct TESAIForm_AddFormChange_Inner;
+struct TESAIForm;
 
 // Reasoned: runs the record a part belongs to (both may be NULL).
-void TESAIForm_AddFormChange(TESAIForm_AddFormChange_Inner* part)
+void TESAIForm_AddFormChange(TESAIForm* part)
 {
     if (part)
     {
@@ -1225,7 +1224,7 @@ void InitINISetting_bFixAIPackagesOnLoad_General()
 
 // @f4 0x142b57890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm()
 {

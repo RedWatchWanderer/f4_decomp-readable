@@ -154,9 +154,7 @@ void hkbGeneratorSyncInfo::computeLocalTimeFromOther(const hkbGeneratorSyncInfo&
 // @f4 0x1418bc230  Havok/behavior/behavior/generator/hkbGeneratorSyncInfo.cpp:256
 float hkbGeneratorSyncInfo_computeActiveIntervalFraction(uint64_t self,float localTime,float endTime,float startTime)
 {
-  float result;
-
-  result = 0.0;
+  float result = 0.0;
   if (0.0 < endTime - startTime) {
     result = (localTime - startTime) / (endTime - startTime);
   }

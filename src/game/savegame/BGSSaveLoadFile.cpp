@@ -58,9 +58,9 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_dtor(char* self)
 {
-    char* oldFile = *reinterpret_cast<char**>((self + 0x108));
-    if (oldFile != 0) {
-        delete reinterpret_cast<NiFile*>(oldFile);
+    char* file = *reinterpret_cast<char**>((self + 0x108));
+    if (file != 0) {
+        delete reinterpret_cast<NiFile*>(file);
     }
 }
 
@@ -152,15 +152,19 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 
 uint64_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* self)
 {
-    if (!(pSaveLoadManager->bSimulatedMode == 0)) {
-        return static_cast<uint64_t>(self->iSimulatedFilePosition);
+    BGSSaveLoadManager* value1 = pSaveLoadManager;
+    const uint8_t value2 = value1->bSimulatedMode;
+    if (value2 != 0) {
+        const uint32_t file = self->iSimulatedFilePosition;
+        return static_cast<uint64_t>(file);
     }
     const uint64_t file = reinterpret_cast<uint64_t>(self->pFile);
     const int32_t auxTrueFilePos = *reinterpret_cast<const int32_t*>(file + 0x60);
-    if (!(static_cast<uint32_t>(static_cast<int64_t>(auxTrueFilePos)) == 0xffffffffu)) {
+    if (static_cast<uint32_t>(static_cast<int64_t>(auxTrueFilePos)) != 0xffffffffu) {
         return static_cast<uint64_t>(static_cast<int64_t>(auxTrueFilePos));
     }
-    return *reinterpret_cast<const uint64_t*>(file + 0x180);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(file + 0x180);
+    return value5;
 }
 }   // namespace ns_BGSSaveLoadFile_GetFilePosition
 
@@ -251,7 +255,6 @@ struct BGSSaveLoadFile
 
 class BSFile
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -270,7 +273,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 {
 	if (pSaveLoadManager->u3c)
 	{
-	iSimulatedFilePosition = iSimulatedFilePosition + (unsigned int)aiPosition;
+	iSimulatedFilePosition += (unsigned int)aiPosition;
 	return;
 	}
 	pFile->Seek((int)((unsigned int)aiPosition), NiFile_ms_iSeekCur);
@@ -357,9 +360,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t aiDeviceID)
 {
-    uint64_t ilength;
-    uint8_t* allocate;
-    *(uint32_t*)((uint8_t*)(self + 0x34) + 4) = (uint32_t)0xffffffff; ((fields::BGSSaveLoadFileEntry *)self)->uiSaveGameNumber = (uint32_t)0xffffffff;
+    *(uint32_t*)((self + 0x34) + 4) = 0xffffffff; ((fields::BGSSaveLoadFileEntry *)self)->uiSaveGameNumber = 0xffffffff;
     *(uint32_t *)&((fields::BGSSaveLoadFileEntry *)self)->iDeviceID = aiDeviceID;
     *(uint64_t *)&((fields::BGSSaveLoadFileEntry *)self)->pPlayerName = (uint64_t)0;
     *(uint64_t *)&((fields::BGSSaveLoadFileEntry *)self)->pPlayerTitle = (uint64_t)0;
@@ -374,11 +375,11 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
     *(uint8_t *)&((fields::BGSSaveLoadFileEntry *)self)->NeedsSync = (uint8_t)0x0;
     *(uint64_t*)(self + 0x50) = (uint64_t)0;
     *(uint64_t*)(self + 0x58) = (uint64_t)0;
-    ilength = strlen((const char*)apFileName);
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    uint64_t ilength = strlen((const char*)apFileName);
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (ilength + (uint64_t)1), 0, false);
+    uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (ilength + (uint64_t)1), 0, false);
     *(uint64_t*)(self) = (uint64_t)allocate;
     strcpy_s((char*)allocate, (ilength + (uint64_t)1), (const char*)apFileName);
     return (uint64_t)self;
@@ -551,7 +552,7 @@ struct BGSSaveLoadFileEntry {
 
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
-// BGSSaveLoadFileEntry_GetPlayerLevel: returns the index, computing it on first use (-1 means not computed).  src: reasoned name (placeholder kept)
+// BGSSaveLoadFileEntry::GetPlayerLevel: returns the index, computing it on first use (-1 means not computed).  src: PDB 1.10.155 (name)
 int BGSSaveLoadFileEntry::GetPlayerLevel()
 {
     if (iPlayerLevel == -1)
@@ -665,7 +666,7 @@ void BGSSaveLoadFileEntry_LoadData();
 unsigned int BGSSaveLoadFileEntry::GetScreenshotHeight(unsigned int type)
 {
 	BGSSaveLoadFileEntry_LoadData();
-	if (!(unsigned int)type)
+	if (!type)
 	{
 	return iScreenshotHeight;
 	}

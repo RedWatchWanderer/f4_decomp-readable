@@ -36,6 +36,8 @@
 #include "layout/BSTArray_unsigned_short.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "BSTArray_inst.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -146,7 +148,7 @@ struct Actor {
     virtual void SetAltered(bool enable);  // slot 0x148
 };
 
-// The owner whose flags word lives at +0x10.  src: reasoned name
+// The owner whose flags word lives at +0x10.  src: PDB 1.10.155 (name)
 struct NavMesh {
     char pad00[0x10];
     uint32_t iFormFlags;  // +0x10
@@ -294,7 +296,6 @@ void TESForm_FinishLoadGame();
 void NavMesh_FinishLoadGame(void)
 {
     TESForm_FinishLoadGame();
-    return;
 }
 
 // @f4 0x14074a3e0  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:1428
@@ -773,44 +774,7 @@ void EntryTable::BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2()
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2
 
 // @f4 0x14074af10  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort
+template void BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableBase::KillTable(void (&)(const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&), bool);
 
 // @f4 0x14074afd0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_ushort {
@@ -990,10 +954,7 @@ struct NavMeshWarningData {
 template void BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear::NavMeshWarningData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14074b430  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort()
-{
-}
+template void BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::NoOpFunctor(const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&);
 
 // @f4 0x14074b440  bspathfinding/BSNavmeshCoverEdge.h:79
 namespace ns_BSNavmeshCoverEdge_QContinuous_uint {
@@ -1088,8 +1049,9 @@ struct Object
 void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apItem1, Arg1* apItem2)
 {
 	unsigned short ctemp = apItem1->u0;
-	apItem1->u0 = (unsigned short)apItem2->u0;
-	apItem2->u0 = (unsigned short)ctemp;
+	unsigned short v1 = apItem2->u0;
+	apItem1->u0 = v1;
+	apItem2->u0 = ctemp;
 }
 
 // @f4 0x142a648f0  bsmain/bspointerhandlemanager.h:615
@@ -1099,7 +1061,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Nav
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1108,7 +1070,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh_LoadSave
 
@@ -1245,7 +1207,7 @@ void init_bhkConvert_vHk2BSScaleSC_NavMesh_LoadSave()
 // @f4 0x142bbd970
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1259,7 +1221,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bbd9d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_LoadSave()
 {
@@ -1267,7 +1229,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh_Loa
 
 // @f4 0x142bbd9e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh_LoadSave()
 {
@@ -1276,7 +1238,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 
 // @f4 0x142bbd9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_LoadSave()
 {
@@ -1285,7 +1247,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh_Load
 
 // @f4 0x142bbda00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave()
 {
@@ -1293,7 +1255,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh_LoadSave
 
 // @f4 0x142bbda10
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSave()
 {
@@ -1301,7 +1263,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh_LoadSa
 
 // @f4 0x142bbda20
 namespace ns_atexit_DeletedNavMeshIDs {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DeletedNavMeshIDs'
 
 extern char DeletedNavMeshIDs_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);

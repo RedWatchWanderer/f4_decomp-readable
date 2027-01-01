@@ -114,7 +114,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -656,7 +656,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -680,8 +680,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;

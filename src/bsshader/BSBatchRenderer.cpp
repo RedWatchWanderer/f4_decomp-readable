@@ -1059,7 +1059,7 @@ struct BSShader
     virtual void RestoreGeometry(BSRenderPass* object);   // +0x40
 };
 
-// One linked node reached through +0x10.  src: reasoned name
+// One linked node reached through +0x10.  src: PDB 1.10.155 (name)
 struct BSShaderProperty
 {
     uint8_t pad000[0x58];
@@ -1076,7 +1076,7 @@ struct Context
     uint32_t field160;  // +0x160
 };
 
-// The object reset here.  src: reasoned name
+// The object reset here.  src: PDB 1.10.155 (name)
 struct BSRenderPass
 {
     uint8_t  pad000[8];
@@ -1205,10 +1205,14 @@ extern unsigned char BSGraphics_gRenderer[];
 
 void BSBatchRenderer_EndPass()
 {
-    if (!(BSBatchRenderer_pLastShader == 0)) {
-        reinterpret_cast<BSShader*>(BSBatchRenderer_pLastShader)->RestoreTechnique(BSBatchRenderer_uiLastPass);
+    const uint64_t value41 = BSBatchRenderer_pLastShader;
+    if (value41 != 0) {
+        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
+        const uint32_t value191 = BSBatchRenderer_uiLastPass;
+        reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
     }
-    if (!(BSBatchRenderer_bPIXEventStarted == 0)) {
+    const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
+    if (value281 != 0) {
         BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
     }
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
@@ -1407,7 +1411,7 @@ struct ActivePassIndexList {
 
 struct IndexHashTable;
 class IndexedHashEntries;
-bool InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
+void InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
 
 class BSBatchRenderer {
 public:
@@ -3371,7 +3375,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
         if (flags & 1)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(header, false);
         }
         return header;
@@ -3386,7 +3390,7 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(data, false);
     }
     return data;
@@ -3939,7 +3943,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(BSTSmallI
 void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -3948,12 +3952,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry
 
@@ -3976,7 +3980,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(BSTSmallIndexScatterTable* t
 void BSTSmallIndexScatterTable_Resize_PassGroup(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -3985,12 +3989,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_PassGroup(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup
 

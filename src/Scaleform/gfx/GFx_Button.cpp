@@ -47,7 +47,7 @@ void InteractiveObject::ModifyOptimizedPlayListLocal()
                 Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(this);
                 break;
             case -1:
-                Flags = Flags | 0x400000u;
+                Flags |= 0x400000u;
                 break;
             }
             return;
@@ -55,7 +55,7 @@ void InteractiveObject::ModifyOptimizedPlayListLocal()
     }
     if (isOptimized != 0)
     {
-        Flags = Flags | 0x400000u;
+        Flags |= 0x400000u;
     }
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button
@@ -2275,18 +2275,14 @@ extern void Scaleform_GFx_InteractiveObject_OnEventLoad(void);
 
 void Scaleform_GFx_Button_OnEventLoad(int64_t self)
 {
-  uint8_t avmObjOffset;
-  int64_t *value2;
-
   Scaleform_GFx_InteractiveObject_OnEventLoad();
-  avmObjOffset = ((Scaleform::GFx::Button*)self)->AvmObjOffset;
+  uint8_t avmObjOffset = ((Scaleform::GFx::Button*)self)->AvmObjOffset;
   if (avmObjOffset == 0) {
     return;
   }
-  value2 = (int64_t *)
-           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)avmObjOffset * 4) + 0x18)))((uint64_t)(self + (uint64_t)avmObjOffset * 4));
+  int64_t *value2 = (int64_t *)
+           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)avmObjOffset * 4) + 0x18)))(self + (uint64_t)avmObjOffset * 4);
                      ((Callback1V)(*(uint64_t *)(*value2 + 0xb0)))((uint64_t)(value2));
-  return;
 }
 }   // namespace ns_Scaleform_GFx_Button_OnEventLoad
 
@@ -2296,13 +2292,12 @@ extern void Scaleform_GFx_Button_UnloadCharactersForState(uint64_t, uint64_t);
 
 void Scaleform_GFx_Button_OnEventUnload(int64_t self)
 {
-  *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x1000;
+  *(uint16_t *)(self + 0x6a) |= 0x1000;
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(0));
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(1));
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(2));
   Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(3));
   Scaleform_GFx_InteractiveObject_OnEventUnload((uint64_t)(self));
-  return;
 }
 
 // @f4 0x142274640  Scaleform/gfx/GFx_Button.cpp:517
@@ -3425,7 +3420,7 @@ void Scaleform::GFx::Button::RemoveDisplayObject(Scaleform::GFx::DisplayObjectBa
         if (i >= sc->m_count) continue;
         size_t off = z;
         do {
-            DisplayObjectBase* ch = *(DisplayObjectBase**)((char*)*((Entry**)&sc->m_entries) + off);
+            DisplayObjectBase* ch = *(DisplayObjectBase**)((char*)*(&sc->m_entries) + off);
             if (ch) {
                 unsigned char f = ch->Flags;
                 unsigned char s = f >> 7;
@@ -3434,7 +3429,7 @@ void Scaleform::GFx::Button::RemoveDisplayObject(Scaleform::GFx::DisplayObjectBa
                 if (match == chToRemove) {
                     PFN* vt = *(PFN**)match;
                     vt[0x258 / 8](match);
-                    DisplayObjectBase** slot = (DisplayObjectBase**)((char*)*((Entry**)&sc->m_entries) + off);
+                    DisplayObjectBase** slot = (DisplayObjectBase**)((char*)*(&sc->m_entries) + off);
                     if (*slot) Scaleform_RefCountNTSImpl_Release(*slot);
                     *slot = 0;
                 }

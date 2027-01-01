@@ -2139,14 +2139,17 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 
 // @f4 0x1411e50e0  game/ai/combat/CombatPathBuilder.cpp:643
 namespace ns_CombatPathBuilder_GetTargetRadius {
-
 float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
-    if (!(self->spSolution.pPtr->bRequestGoalUnused == 0)) {
-        return 10.0f;
+    layout::BSPathingSolution* value1 = self->spSolution.pPtr;
+    const uint8_t value2 = value1->bRequestGoalUnused;
+    if (value2 != 0) {
+        const float value3 = 10.0f;
+        return value3;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->spRequest.pPtr);
-    return *reinterpret_cast<const float*>(value3 + 0x8c);
+    const float value4 = *reinterpret_cast<const float*>(value3 + 0x8c);
+    return value4;
 }
 }   // namespace ns_CombatPathBuilder_GetTargetRadius
 
@@ -2186,7 +2189,7 @@ void CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
 {
     const uint32_t oldState = self->eState;
     if (!(oldState <= 1)) {
-        if (!(oldState != 2)) {
+        if (oldState == 2) {
             self->eState = 0;
             return;
         }
@@ -3811,18 +3814,19 @@ int PathVisitor::CombatPathBuilder_lambda_f0cb45f3_operator_call(const Edge& arE
 namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray {
 struct PathData;
 
-void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathData* data);
+void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathData* data,
+    const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>&);
 
 // Path data that is set up by one helper.
 struct PathData
 {
-    PathData* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray();
+    PathData* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray(const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>& aCopy);
 };
 
 // Initialises the object and returns it.
-PathData* PathData::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray()
+PathData* PathData::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray(const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>& aCopy)
 {
-    BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this);
+    BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this, aCopy);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray
@@ -3935,11 +3939,13 @@ Unknown* Unknown::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_Co
 
 // @f4 0x1411e80a0  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode {
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(void* apThis);
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(void* apThis,
+    const BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode(void* apThis)
+void* BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode(void* apThis,
+    const BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(apThis);
+	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode
@@ -5619,13 +5625,12 @@ extern "C" void BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_f
 
 unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e170(BSFastNavmeshTriLocation* arStart, Object2* arEnd, Object3* ariLastEdge, void* arFunctor)
 {
-    unsigned char tmp;
     StackObj58 traverseFunctor;
     BSFastNavmeshEdgeLocation edgeLocation;
     BSNavmeshRaycast rayCast;
     int tmp5;
     unsigned short value = arStart->usTriangle;
-    tmp = 0;
+    unsigned char tmp = 0;
     if (value == arEnd->usTriangle && arStart->pNavMesh == arEnd->pNavMesh) return true;
     float locationX = arStart->Location_x;
     float locationY = arStart->Location_y;
@@ -6097,7 +6102,7 @@ Object* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBu
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 0x18);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, aiReserveSize, 0x18);
 	return apThis;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBuilder
@@ -6421,22 +6426,22 @@ struct CombatPathingSearchPolicyStandard
     uint8_t  bCanFloat; // 0x1c
 };
 
-void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(CombatPathingSearchPolicyStandard* settings);
+void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(CombatPathingSearchPolicyStandard* settings, CombatPathingRequest*);
 
 // src: RTTI (CheckNavmeshPathFilter, in an anonymous namespace)
 struct CheckNavmeshPathFilter
 {
-    CheckNavmeshPathFilter* CheckNavmeshPathFilter_ctor(); // constructor
+    CheckNavmeshPathFilter* CheckNavmeshPathFilter_ctor(CombatPathingRequest* apRequest); // constructor
 
     void**             vtable;   // 0x00
     CombatPathingSearchPolicyStandard settings; // 0x08
 };
 
-CheckNavmeshPathFilter* CheckNavmeshPathFilter::CheckNavmeshPathFilter_ctor()
+CheckNavmeshPathFilter* CheckNavmeshPathFilter::CheckNavmeshPathFilter_ctor(CombatPathingRequest* apRequest)
 {
     vtable = CheckNavmeshPathFilter_vftable;
     settings.Clear();
-    CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(&settings);
+    CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(&settings, apRequest);
     return this;
 }
 }   // namespace ns_CheckNavmeshPathFilter_ctor
@@ -7215,7 +7220,7 @@ public:
     }
 };
 
-// A point; the by-value copy is a float-wise member copy.  src: reasoned name
+// A point; the by-value copy is a float-wise member copy.  src: PDB 1.10.155 (name)
 struct NiPoint3 {
     float x;
     float y;
@@ -7341,45 +7346,24 @@ void BSPathingNode_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
 void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(layout::BSTArray_BSPathingNode_BSScrapArrayAllocator* self,char abFreeMemory)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
 
   if (value1 != 0) {
-
     if (self->iSize != 0) {
-
       value2 = (uint64_t)self->iSize;
-
       do {
-
         BSPathingNode_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x48;
-
-        value2 = value2 - 1;
-
+        value1 += 0x48;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSScrapArrayAllocator_Deallocate((uint64_t)(self));
-
     }
-
     self->iSize = 0;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1411eb5f0  bscore/bsthashmap.h:283
@@ -8204,7 +8188,6 @@ void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
 {
     CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType
 
@@ -8235,14 +8218,12 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
-    uint64_t outputValue1;
     const uint64_t combatController = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
     if (combatController == 0) {
         return;
     }
-    outputValue1 = apActor;
+    uint64_t outputValue1 = apActor;
     CombatEventSource_NotifyInternal_CombatPathTeleportEvent(combatController, reinterpret_cast<uintptr_t>(&outputValue1));
-    return;
 }
 
 // @f4 0x1411ebd10  bspathfinding/BSPathManager.h:179
@@ -8790,7 +8771,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathBuilder()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8805,7 +8786,7 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder
 
 // @f4 0x142bed8a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathBuilder()
 {
@@ -8813,7 +8794,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathB
 
 // @f4 0x142bed8b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBuilder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBuilder()
 {
@@ -8822,7 +8803,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathBu
 
 // @f4 0x142bed8c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathBuilder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathBuilder()
 {

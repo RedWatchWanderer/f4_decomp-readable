@@ -76,9 +76,9 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
     Object3* sub = (Object3*)&apThis->m10;
     void* value5;
     int value6;
-    if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
+    if ((sub->m10 + (&command->m_sizePaddedTo16)[0]) <= 0xfe0)
     {
-        value5 = (uint8_t*)&sub->m8->m20 + (__int64)sub->m10;
+        value5 = &sub->m8->m20 + (__int64)sub->m10;
         value6 = command->m_sizePaddedTo16;
     }
     else
@@ -95,9 +95,9 @@ void hkBlockStreamCommandWriter_exec(hkBlockStreamCommandWriter* apThis, hkComma
         unsigned __int64 cur2 = (unsigned int)(value6 >> 2);
         do
         {
-            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m_sizePaddedTo16);
+            (*(int*)((uint8_t*)cur + 4 + base - 0x4)) = (*(int*)&cur->m_sizePaddedTo16);
             cur = (hkCommand*)((uint8_t*)cur + 4);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
     }
     sub->m10 += value6;
@@ -140,9 +140,9 @@ void hkBlockStreamCommandWriter::append(hkCommand* command)
     Object3* sub = (Object3*)&m10;
     void* value5;
     int value6;
-    if (((int)(sub->m10 + (&command->m_sizePaddedTo16)[0])) <= 0xfe0)
+    if ((sub->m10 + (&command->m_sizePaddedTo16)[0]) <= 0xfe0)
     {
-        value5 = (uint8_t*)&sub->m8->m20 + (__int64)sub->m10;
+        value5 = &sub->m8->m20 + (__int64)sub->m10;
         value6 = command->m_sizePaddedTo16;
     }
     else
@@ -159,9 +159,9 @@ void hkBlockStreamCommandWriter::append(hkCommand* command)
         unsigned __int64 cur2 = (unsigned int)(value6 >> 2);
         do
         {
-            (*(int*)((uint8_t*)cur + 4 + base + -0x4)) = (*(int*)&cur->m_sizePaddedTo16);
+            (*(int*)((uint8_t*)cur + 4 + base - 0x4)) = (*(int*)&cur->m_sizePaddedTo16);
             cur = (hkCommand*)((uint8_t*)cur + 4);
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
     }
     sub->m10 += value6;
@@ -213,13 +213,13 @@ public:
 
 struct hkPrimaryCommandDispatcher {
     hkSecondaryCommandDispatcher* handlers[1];
-    void* exec(const hkCommand* message) const;
+    void exec(const hkCommand* message) const;
 };
 
-// src: reasoned; passes the message to slot 4 of the handler its kind selects. Name unknown.
-void* hkPrimaryCommandDispatcher::exec(const hkCommand* command) const
+// src: reasoned; passes the message to slot 4 of the handler its kind selects.
+void hkPrimaryCommandDispatcher::exec(const hkCommand* command) const
 {
-    return handlers[command->m_primaryType]->exec(command);
+    handlers[command->m_primaryType]->exec(command);
 }
 }   // namespace ns_hkPrimaryCommandDispatcher_exec
 
@@ -246,7 +246,7 @@ struct hkPrimaryCommandDispatcher {
     void print(const Message* message) const;
 };
 
-// src: reasoned; passes the message to slot 5 of the handler its kind selects. Name unknown.
+// src: reasoned; passes the message to slot 5 of the handler its kind selects.
 void hkPrimaryCommandDispatcher::print(const Message* command) const
 {
     handlers[command->kind]->print(command);
@@ -443,7 +443,7 @@ void RegisterExitDestructor_ErrorCommandDispatcher()
 }
 
 // @f4 0x142bfca80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'g_errorDispatcher'
 
 extern char hkBaseObject_vftable;
 extern void* g_errorDispatcher;

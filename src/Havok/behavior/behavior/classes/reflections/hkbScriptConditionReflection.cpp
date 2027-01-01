@@ -10,7 +10,7 @@
 
 // @f4 0x141de6340  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:79
 namespace ns_finishLoadedObjecthkbScriptCondition {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -18,7 +18,7 @@ extern unsigned char hkbScriptCondition_vftable[];
 
 void finishLoadedObjecthkbScriptCondition(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hkbScriptCondition_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -27,7 +27,7 @@ void finishLoadedObjecthkbScriptCondition(uint64_t p)
 
 // @f4 0x141de6370  Havok/behavior/behavior/classes/reflections/hkbScriptConditionReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbScriptCondition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbScriptCondition;
 

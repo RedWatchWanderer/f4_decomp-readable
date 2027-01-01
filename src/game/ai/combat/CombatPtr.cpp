@@ -98,20 +98,20 @@ char* CombatPtr_GetObjectA(const BasedPosition* position)
 // @f4 0x1409b3c40  game/ai/combat/CombatPtr.cpp:42
 namespace ns_AutoSetCurrentCombatBehaviorThread_ctor {
 // src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
-struct ThreadState;
+struct CombatBehaviorThread;
 
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-// src: reasoned name. A guard that swaps the thread's state object for its lifetime.
+// src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
-    ThreadState* pPreviousThread;  // 00
+    CombatBehaviorThread* pPreviousThread;  // 00
 };
 
 // src: reasoned name (the guard's constructor, written out as a free function). Saves the current state object,
 // installs the given one and returns the guard.
-AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, ThreadState* apThread)
+AutoSetCurrentCombatBehaviorThread* AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, CombatBehaviorThread* apThread)
 {
-    ThreadState* saved = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* saved = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_pCurrentThread = apThread;
     guard->pPreviousThread = saved;
     return guard;
@@ -125,7 +125,7 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-// src: reasoned name. A guard that swaps the thread's state object for its lifetime.
+// src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
     ThreadState* pPreviousThread;  // 00
 };
@@ -439,7 +439,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bc5d00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr()
 {
@@ -448,7 +448,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr()
 
 // @f4 0x142bc5d10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr()
 {
@@ -457,7 +457,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr()
 
 // @f4 0x142bc5d20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr()
 {

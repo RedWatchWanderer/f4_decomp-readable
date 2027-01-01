@@ -330,14 +330,14 @@ extern float CombatUtilities_fWorldGravity;
 float CombatUtilities_FindAngleOfProjectile(float length, float height, float angle, float scale, bool flag);
 }
 
-void CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
+float CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
     float y = akToTarget->y;
     float x = akToTarget->x;
     float fVDistance = akToTarget->z;
     akToTarget->z = 0.0f;
     float length = sqrtf(x * x + y * y);
-    CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
+    return CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
 }
 }   // namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3
 
@@ -1944,7 +1944,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
     delta.z = modifiedAttackerLocation.z - modifiedTargetLocation.z - secondHeight;
   else
     delta.z = 0.0f;
-  delta.z = delta.z * fCombatPathingHeightOffsetMult.value;
+  delta.z *= fCombatPathingHeightOffsetMult.value;
   return delta.SqrLength();
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3

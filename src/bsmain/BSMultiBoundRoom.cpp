@@ -65,7 +65,6 @@ void NiObject_IsEqual();
 void BSMultiBoundRoom_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141caaa80  bsmain/BSMultiBoundRoom.cpp:34
@@ -260,8 +259,7 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 	{
 	unsigned __int64 u1502 = kCuller->u150;
 	unsigned __int64 u1882 = kCuller->u188;
-	unsigned __int64 v2;
-	v2 = 0;
+	unsigned __int64 v2 = 0;
 	if (u1502)
 	{
 	unsigned __int64 visibilityFromMap = BSPortalGraphEntry_GetVisibilityFromMap(u1502, apThis);
@@ -271,7 +269,7 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 	if (v2 || !((kpushcull - 1) & 0xfffffffd))
 	{
 	unsigned int knewcull = apThis->CullingMode;
-	if (((knewcull - 1) & 0xfffffffd))
+	if ((knewcull - 1) & 0xfffffffd)
 	{
 	if (v2)
 	{
@@ -285,8 +283,7 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 	}
 	if (0 < apThis->m_kChildren_m_usSize)
 	{
-	unsigned int i;
-	i = 0;
+	unsigned int i = 0;
 	do
 	{
 	unsigned __int64 v6 = apThis->m_kChildren_m_pBase->a0[(unsigned __int64)i];
@@ -294,11 +291,11 @@ void BSMultiBoundRoom_OnVisible(BSMultiBoundRoom* apThis, Arg1* kCuller)
 	{
 	NiAVObject_Cull(v6, kCuller);
 	}
-	i = i + 1;
+	++i;
 	} while ((i) < apThis->m_kChildren_m_usSize);
 	}
 	kCuller->u158 = kpushcull;
-	if (((kpushcull - 1) & 0xfffffffd))
+	if ((kpushcull - 1) & 0xfffffffd)
 	{
 	kCuller->u188 = u1882;
 	}
@@ -320,13 +317,14 @@ uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
 {
-    if (!(apOccluder == 0)) {
+    if (apOccluder != 0) {
         const uint64_t callResult331 = BSPointerAllocator_Allocate((self + 0x178));
         *reinterpret_cast<uint64_t*>(callResult331 + 0x10) = apOccluder;
         *reinterpret_cast<uint64_t*>(callResult331) = 0;
-        *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x170);
+        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x170);
+        *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = value491;
         const uint64_t oldOccluderListTail = *reinterpret_cast<const uint64_t*>(self + 0x170);
-        if (!(oldOccluderListTail == 0)) {
+        if (oldOccluderListTail != 0) {
             *reinterpret_cast<uint64_t*>(oldOccluderListTail) = callResult331;
         } else {
             *reinterpret_cast<uint64_t*>(self + 0x168) = callResult331;
@@ -908,7 +906,6 @@ void NiNode_UpdateDownwardPass();
 void BSMultiBoundRoom_UpdateDownwardPass(void)
 {
     NiNode_UpdateDownwardPass();
-    return;
 }
 
 // @f4 0x141cab230  bscore/BSTArray.inl:43
@@ -1252,12 +1249,12 @@ void NiTPointerListBase_NewItem_BSOcclusionShape(NiTPointerListBase* apArg1)
 }   // namespace ns_NiTPointerListBase_NewItem_BSOcclusionShape
 
 // @f4 0x141cab6c0  bsmain/BSCullingProcess.h:425
-struct Obj {
+struct BSCullingProcess {
     char m_pad_0x0[0x188];
     void* pCompoundFrustum;
 };
 
-void* BSCullingProcess_QCompoundFrustum(Obj* self) { return self->pCompoundFrustum; }
+void* BSCullingProcess_QCompoundFrustum(BSCullingProcess* self) { return self->pCompoundFrustum; }
 
 // @f4 0x141cab6d0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:323
 namespace ns_NiTPointerListBase_Remove_BSOcclusionShape {

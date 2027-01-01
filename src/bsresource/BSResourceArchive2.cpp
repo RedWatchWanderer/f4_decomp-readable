@@ -80,9 +80,9 @@ void BSResource_RegisterArchiveMemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveMemoryCacheList
@@ -96,9 +96,9 @@ void BSResource_RegisterArchive2MemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchive2MemoryCacheList
@@ -112,9 +112,9 @@ void BSResource_RegisterArchiveRetainFileNameList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_31941621((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_31941621(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveRetainFileNameList
@@ -256,7 +256,7 @@ struct DataReader {
     void* GetData(void* a, void* b);
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_DataLoader_GetData on the owner with this object and the two values.
 void* DataReader::GetData(void* apBuffer, void* aSize)
 {
     return BSResource_Archive2_DataReader_DataLoader_GetData(pDataLoader, this, apBuffer, aSize);
@@ -274,7 +274,7 @@ struct DataReader {
     int NextString();
 };
 
-// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource. Name unknown.
+// src: reasoned; BSResource_Archive2_DataReader_StringLoader_NextString on the resource with this object, or 8 without a resource.
 int DataReader::NextString()
 {
     void* resource = this->pStringLoader;
@@ -328,7 +328,7 @@ struct DataReader {
     unsigned int QCurrentStringLength() const;
 };
 
-// src: reasoned; the resource 16-bit value, or 0 without a resource. Name unknown.
+// src: reasoned; the resource 16-bit value, or 0 without a resource.
 unsigned int DataReader::QCurrentStringLength() const
 {
     StringLoader* resource = this->pStringLoader;
@@ -1066,28 +1066,27 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
 {
   uint64_t value1;
 
-  inflateEnd_2((uint64_t)(*(uint64_t *)(self + 0x18)));
+  inflateEnd_2(*(uint64_t *)(self + 0x18));
   if ((*(uint32_t *)(self + 0x3c) >> 10 & 1) != 0) {
-    BSResource_ReadBuffer_Deallocate((uint64_t)(*(uint64_t *)(self + 0x18)));
+    BSResource_ReadBuffer_Deallocate(*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   if ((*(uint32_t *)(self + 0x3c) >> 0xb & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value1),(uint64_t)(*(uint64_t *)(self + 0x18)));
+    value1 = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(value1,*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   value1 = *(uint64_t *)(self + 0x18);
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),value1,(uint64_t)(0));
   *(uint64_t *)(self + 0x18) = 0;
-  return;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
 
@@ -3175,7 +3174,13 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& arArra
 // @f4 0x141b73980  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_Archive2 {
 // src: reasoned name
-struct Owner;
+namespace BSResource {
+namespace Archive2 {
+struct Index {
+struct Pager;
+};
+}
+}
 
 // A 0x1000-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -3183,7 +3188,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BSResource::Archive2::Index::Pager* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -3194,15 +3199,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BSResource::Archive2::Index::Pager* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -4246,7 +4251,7 @@ struct BSTObjectArena {
 };
 
 // Destroys remaining items and releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) { pCurrHeadPos->~Item(); Page* cur = pHead; ++pCurrHeadPos; if (pCurrHeadPos >= &cur->cBuffer[32]) PopFrontPage(cur, cur->pNext); --Size; }
     while (pHead != NULL) { PopFrontPage(pHead, pHead->pNext); }
@@ -4625,7 +4630,7 @@ Manager::~Manager()
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -4679,7 +4684,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
             expected = old;
             next = old - 0x1000;
         }
-        while ((old = _InterlockedCompareExchange((long*)&object->uiFlags, next, old)) != expected);
+        while ((old = _InterlockedCompareExchange(&object->uiFlags, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
             delete (BSResource::Stream *)object;
@@ -5965,7 +5970,7 @@ struct BSTObjectArena {
 };
 
 // Destroys conditional queued strings and optionally frees active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -6053,7 +6058,7 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
 {
     const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(oldCurrHeadPos + 0xe);
-    if (!(value2 != 0)) {
+    if (value2 == 0) {
         const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x18);
         const uint64_t callResult2 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
         Page* value5 = self->pHead;
@@ -6077,7 +6082,6 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
 
@@ -6094,9 +6098,9 @@ public:
 
 uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, uint64_t arpResult, uint64_t abWritable, uint64_t apTraverser)
 {
-    uint64_t pdummy;
-    pdummy = 0;
-    if (!(apPath == 0)) {
+    uint64_t pdummy = 0;
+    if (apPath != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
     }
@@ -6567,7 +6571,7 @@ void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, CursorWithEntr
 
 void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* arCursor, unsigned __int64 arEntry, bool abKeyFound)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)((unsigned char)abKeyFound));
+	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)abKeyFound);
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsertAt
 
@@ -8027,7 +8031,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_BSResource(BSTSmallIndexScatterTable* 
 void BSTSmallIndexScatterTable_Resize_BSResource(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -8036,12 +8040,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_BSResource(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_BSResource
 
@@ -8594,15 +8598,15 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode
 
 // @f4 0x141b79620  bssystem/BSTBTreeFile.h:1619
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
+    uint64_t    outputValue1 = 0;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    const uint64_t value4 = outputValue1;
+    *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
 }
 

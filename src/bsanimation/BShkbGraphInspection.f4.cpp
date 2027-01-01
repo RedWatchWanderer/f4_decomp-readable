@@ -89,7 +89,7 @@ public:
     }
     __forceinline ~hkLocalArray()
     {
-        if (wasReallocated() != true)
+        if (!wasReallocated())
         {
             hkArray<T, hkContainerHeapAllocator>::clear();
         }

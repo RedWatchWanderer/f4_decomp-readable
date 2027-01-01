@@ -537,8 +537,7 @@ extern void hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage(ui
 
 void hkcdDynamicAabbTree_getClosestPoint(int64_t self,uint64_t point,uint64_t maxDistance,uint64_t closestPointOut)
 {
-  hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage((uint64_t)(*(uint64_t *)&((fields::hkcdDynamicAabbTree *)self)->m_treePtr), (uint64_t)(point), (uint64_t)(maxDistance), (uint64_t)(0), (uint64_t)(closestPointOut));
-  return;
+  hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage(*(uint64_t *)&((fields::hkcdDynamicAabbTree *)self)->m_treePtr, point, maxDistance, (uint64_t)(0), closestPointOut);
 }
 
 // @f4 0x141f361c0  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.inl:240
@@ -626,19 +625,19 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Runs a Havok tree AABB overlap query using a LIFO-backed traversal stack.
 // src: PC_PDB_2019 0x141f361c0
-void TreeQuery(void* tree, const Aabb* aabb, void* query) {
+void TreeQuery(void* tree, const hkAabb* aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = *aabb;
@@ -6764,11 +6763,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdDynamicTree_DefaultTree48Storage_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree48Storage_operator_new
 

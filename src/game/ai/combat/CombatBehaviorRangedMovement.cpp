@@ -254,24 +254,24 @@ void CombatBehaviorContextRangedMovement::SaveGame(unsigned __int64 apSaveGameBu
 namespace ns_CombatBehaviorContextRangedMovement_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
+NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadFormBuffer* a_source);
 
 class CombatBehaviorContextRangedMovement;
 
-void CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement(CombatBehaviorContextRangedMovement* a_object, LoadSource* a_source);
+void CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement(CombatBehaviorContextRangedMovement* a_object, BGSLoadFormBuffer* a_source);
 
 // Loads the first part through CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement, then the object pointer at +0 from the source.
 class CombatBehaviorContextRangedMovement
 {
 public:
-	void CombatBehaviorContextRangedMovement_LoadGame(LoadSource* a_source);
+	void CombatBehaviorContextRangedMovement_LoadGame(BGSLoadFormBuffer* a_source);
 
 	NiPointer<NiRefObject> m_object;  // 00
 };
 
-void CombatBehaviorContextRangedMovement::CombatBehaviorContextRangedMovement_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorContextRangedMovement::CombatBehaviorContextRangedMovement_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement(this, apLoadGameBuffer);
 	m_object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
@@ -1642,23 +1642,22 @@ struct Elem2_0
 
 void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMovement(CombatStaticBlackboardMemberArray* apThis, CombatStaticBlackboardMember* apMember, unsigned int auiOffset)
 {
-	unsigned int uioffset = apThis->uiMemberSize + (unsigned int)auiOffset;
+	unsigned int uioffset = apThis->uiMemberSize + auiOffset;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	apMember->uiOffset = (uioffset + 3) & 0xfffffffc;
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, apThis->k0.capacity, 8);
-	Elem2_0* v3;
-	v3 = (Elem2_0*)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	Elem2_0* v3 = (Elem2_0*)r0;
+	if (r0 != 0xffffffff)
 	{
 	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
-	Elem2_0* v2 = (Elem2_0*)&data2[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v2 = &data2[(unsigned __int64)(r0)];
 	if (v2)
 	{
 	v2->p0 = apMember;
 	}
 	v3 = data2;
 	}
-	apThis->uiMemberSize = apThis->uiMemberSize + ((((uioffset + 3) & 0xfffffffc) - uioffset) + 8);
+	apThis->uiMemberSize += ((((uioffset + 3) & 0xfffffffc) - uioffset) + 8);
 }
 }   // namespace ns_CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMovement
 
@@ -3057,16 +3056,14 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorChangeResourcePriority(uint64_t arData1,uint32_t *arData2)
 {
-  uint64_t *value1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)&MemoryManager_Instance_uiinitFence));
+    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)&MemoryManager_Instance_uiinitFence);
   }
-  value1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint32_t)(0x38), (uint64_t)(0), (uint64_t)(0));
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint32_t)(0x38), (uint64_t)(0), (uint64_t)(0));
+  if (value1 != nullptr) {
     CombatBehaviorTreeNode_ctor((uint64_t)(value1));
     *value1 = (uint64_t)CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorChangeResourcePriority;
-    BSFixedString_ctor_2((uint64_t)(value1 + 5), (uint64_t)(arData1));
+    BSFixedString_ctor_2((uint64_t)(value1 + 5), arData1);
     *(uint32_t *)(value1 + 6) = *arData2;
     return value1;
   }
@@ -3212,7 +3209,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange
@@ -3244,7 +3241,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange
@@ -3277,7 +3274,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority
@@ -3379,7 +3376,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe
@@ -3859,7 +3856,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextRangedMovement;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextRangedMovement
@@ -4189,7 +4186,7 @@ CombatBehaviorTreeValueNodeT* ConstructCombatBehaviorTreeValueNodeT(CombatBehavi
 
 // @f4 0x141192a40  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+// src: PDB 1.10.155 (name). One field of a data layout: it constructs its part of the block (virtual slot 3).
 class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
@@ -5852,7 +5849,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_80_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_80_Deallocate
 
@@ -5959,18 +5955,13 @@ void CombatBehaviorThread_Descend_uint(int64_t a1,uint32_t a2);
 
 void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement(int64_t self,int64_t apThread)
 {
-  int64_t l1;
-  int64_t *pl2;
-  char c3;
-  int64_t *pl4;
-
-  l1 = *(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
-  pl2 = *(int64_t **)(l1 + 0x128);
-  pl4 = pl2 + 3;
+  int64_t l1 = *(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
+  int64_t *pl2 = *(int64_t **)(l1 + 0x128);
+  int64_t *pl4 = pl2 + 3;
   if ((*(uint32_t *)(pl2 + 2) & 0x80000000) == 0) {
     pl4 = (int64_t *)(*(int64_t **)(l1 + 0x128))[3];
   }
-  c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
+  char c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
   if (c3 != '\0') {
     CombatBehaviorThread_Descend_uint(apThread,0);
     return;
@@ -5979,7 +5970,6 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement
     *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
   CombatBehaviorThread_Ascend(apThread);
-  return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextRangedMovement
 
@@ -6049,7 +6039,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorChangeResourcePriority(Co
 	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
 	unsigned __int64 v2 = (unsigned __int64)oldStackSize + apThread->Stack_pBuffer;
-	if ((v2))
+	if (v2)
 	{
 	CombatBehaviorChangeResourcePriority_ctor(v2, &apThis->k28, apThis->u30);
 	}
@@ -6684,7 +6674,7 @@ struct CombatBehaviorThread {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     apThread->Stack_uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit
@@ -6988,7 +6978,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorContextRanged
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement);
     }
@@ -7008,7 +6998,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorCrouch()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch);
     }
@@ -7028,7 +7018,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorComposite()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_2 & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_2 = CombatBehaviorTreeNodeObjectBase_local_static_guard_2 | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_2 |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget);
     }
@@ -7048,7 +7038,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorAcquireOptimal
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange);
     }
@@ -7068,7 +7058,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange);
     }
@@ -7088,7 +7078,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorChangeResource
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority);
     }
@@ -7108,7 +7098,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorMaintainOptima
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange);
     }
@@ -7128,7 +7118,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStrafe);
     }
@@ -7229,7 +7219,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorContextRangedMovem
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorContextRangedMovement |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement);
     }
@@ -7249,7 +7239,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorCrouch()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorCrouch |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch);
     }
@@ -7269,7 +7259,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMovementIdle_Combat
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_2 & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_2 = CombatBehaviorTreeNodeObjectBase_local_static_guard_2 | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_2 |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget);
     }
@@ -7289,7 +7279,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorAcquireOptimalRange
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAcquireOptimalRange |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange);
     }
@@ -7309,7 +7299,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdjustRange_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorAdjustRange |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange);
     }
@@ -7329,7 +7319,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorChangeResourcePrior
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorChangeResourcePriority |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority);
     }
@@ -7349,7 +7339,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorMaintainOptimalRang
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorMaintainOptimalRange |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange);
     }
@@ -7369,7 +7359,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorStrafe |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStrafe);
     }
@@ -7460,8 +7450,8 @@ void CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTar
 {
     const uint64_t callResult1 = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((self + 0x39));
     const uint64_t callResult2 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(self + 0x38);
-    reinterpret_cast<HelperCallback_36>(*reinterpret_cast<const uint64_t*>(self + 0x30))(callResult2, callResult1);
-    return;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    reinterpret_cast<HelperCallback_36>(value3)(callResult2, callResult1);
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTarget
 
@@ -7559,14 +7549,14 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorAcquireO
     CombatBehaviorStack_CheckBuffer(rdi, ebx);
     uint32_t ecx = rdi->Stack.uiSize;
     rdi->Stack.uiSize = ebx;
-    uint8_t* rcx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ecx;
+    uint8_t* rcx = rdi->Stack.pBuffer + ecx;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
         *reinterpret_cast<uint32_t*>(rcx + 8) = 0xff7fffffU;
         *reinterpret_cast<uint32_t*>(rcx + 0xc) = 0xff7fffffU;
     }
     uint32_t ebx2 = rdi->uiStackPosition;
-    void* rbx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ebx2;
+    void* rbx = rdi->Stack.pBuffer + ebx2;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(rsi);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {
@@ -7942,7 +7932,7 @@ void CombatBehaviorComposite_SaveGame_CombatBehaviorMovementIdle_CombatBehaviorC
 // @f4 0x141195960  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement {
 struct CombatObject;
-struct ArchiveWriter;
+struct BGSSaveFormBuffer;
 struct ObjectSerializer;
 
 struct SerializedEntry
@@ -7957,10 +7947,10 @@ struct CombatBehaviorThread
     uint32_t uiStackPosition;
 };
 
-void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(SerializedEntry* entry, ArchiveWriter* archive);
-void CombatObjectT_Save_CombatObject(ArchiveWriter* archive, CombatObject* object);
+void CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(SerializedEntry* entry, BGSSaveFormBuffer* archive);
+void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* archive, CombatObject* object);
 
-void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement(ObjectSerializer*, const CombatBehaviorThread* apThread, ArchiveWriter* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextRangedMovement(ObjectSerializer*, const CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     SerializedEntry* entry = reinterpret_cast<SerializedEntry*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextRangedMovement(entry, apSaveGameBuffer);
@@ -8133,12 +8123,12 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorChangeResourcePrior
 // @f4 0x141195aa0  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorMaintainOptimalRange_SaveGame(char* data, Arg* arg);
+void CombatBehaviorMaintainOptimalRange_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorMaintainOptimalRange(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorMaintainOptimalRange_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -8314,14 +8304,12 @@ extern void CombatBehaviorCheckRangedTarget_Update(uint64_t);
 
 void CombatBehaviorComposite_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget(int64_t self)
 {
-
   CombatBehaviorIdle_Update();
   if (*(int *)(*(int64_t *)
                 &CombatBehaviorController_pCurrentThread + 0x14c) == 1) {
     CombatBehaviorCheckRangedTarget_Update((uint64_t)(self + 8));
     return;
   }
-  return;
 }
 }   // namespace ns_CombatBehaviorComposite_Update_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
 
@@ -9255,7 +9243,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement()
 // @f4 0x142becf70
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9269,7 +9257,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142becfd0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorRangedMovement()
 {
@@ -9277,7 +9265,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142becfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorRangedMovement()
 {
@@ -9286,7 +9274,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRangedMovement()
 {
@@ -9295,7 +9283,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorRanged
 
 // @f4 0x142bed000
 namespace ns_atexit_CrouchRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CrouchRestrictionTimer'
 
 extern char CrouchRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9305,7 +9293,7 @@ void atexit_CrouchRestrictionTimer() { CombatBlackboardMemberBase_dtor(&CrouchRe
 
 // @f4 0x142bed010
 namespace ns_atexit_MaintainOptimalRangeRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MaintainOptimalRangeRestrictionTimer'
 
 extern char MaintainOptimalRangeRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9315,7 +9303,7 @@ void atexit_MaintainOptimalRangeRestrictionTimer() { CombatBlackboardMemberBase_
 
 // @f4 0x142bed020
 namespace ns_atexit_RangedMovementTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'RangedMovementTree'
 
 extern char RangedMovementTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -9325,7 +9313,7 @@ void atexit_RangedMovementTree() { CombatBehaviorTree_dtor(&RangedMovementTree);
 
 // @f4 0x142bed030
 namespace ns_atexit_StrafeRestrictionTimer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'StrafeRestrictionTimer'
 
 extern char StrafeRestrictionTimer;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -9362,7 +9350,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextRangedMovement()
 
 // @f4 0x142bed0a0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextRangedMoveme...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMovement;
 void BSFixedString_dtor(void *object);
@@ -9372,7 +9360,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorContextRangedMo
 
 // @f4 0x142bed0b0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorCrouch,CombatBehaviorCheckRangedTarget> >::Get...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch;
 void BSFixedString_dtor(void *object);
@@ -9382,7 +9370,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorCrouch() { BSFix
 
 // @f4 0x142bed0c0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorCheckRangedTarget>...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorCheckRangedTarget;
 void BSFixedString_dtor(void *object);
@@ -9392,7 +9380,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_Combat
 
 // @f4 0x142bed0d0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireOptimalRange>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRange;
 void BSFixedString_dtor(void *object);
@@ -9402,7 +9390,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAcquireOptimalRa
 
 // @f4 0x142bed0e0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange;
 void BSFixedString_dtor(void *object);
@@ -9412,7 +9400,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorAdjustRange() { 
 
 // @f4 0x142bed0f0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeResourcePriority>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePriority;
 void BSFixedString_dtor(void *object);
@@ -9422,7 +9410,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorChangeResourcePr
 
 // @f4 0x142bed100
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalRange;
 void BSFixedString_dtor(void *object);
@@ -9432,7 +9420,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorMaintainOptimalR
 
 // @f4 0x142bed110
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorStrafe {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetClassType_type;
 void BSFixedString_dtor(void *object);

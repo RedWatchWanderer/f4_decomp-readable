@@ -33,7 +33,6 @@
 #include <wchar.h>
 #include "Setting.h"
 #include <stdlib.h>
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
@@ -41,11 +40,9 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "NiAVObject.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSReadWriteLock.h"
 #include "shared/Sink.h"
 #include "shared/NiColorA.h"
@@ -80,6 +77,7 @@
 #include "enums/BSVisit.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x141d23a20  bsgraphics/BSGraphicsUtility.cpp:102
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -227,7 +225,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     uint64_t uiDesc=0;
     unsigned uistride[2];
     unsigned uiPositionsOffset=0;
-    unsigned uitexcoord0_offset=0;
+    unsigned uiTexCoords0Offset=0;
     unsigned uitexcoord1_offset=0;
     unsigned uinormal_offset=0;
     unsigned uibinormal_offset=0;
@@ -238,7 +236,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     uistride[0]=0;
     uistride[1]=0;
     PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,Position,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords0,uiTexCoords0Offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,Normal,4,auiDynamicFlags);
     PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
@@ -269,7 +267,7 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
 
         if (apTexCoords0 && !((auiDynamicFlags >> 1) & 1))
         {
-            unsigned short* pDst = (unsigned short*)(apBuffer + uitexcoord0_offset);
+            unsigned short* pDst = (unsigned short*)(apBuffer + uiTexCoords0Offset);
             ConvertFloatToHalfStream(pDst, uistride[0], (float*)apTexCoords0, 8, auiNumVertices, apVertexMap);
             ConvertFloatToHalfStream(pDst + 1, uistride[0], (float*)apTexCoords0 + 1, 8, auiNumVertices, apVertexMap);
         }
@@ -832,15 +830,11 @@ void DirectX_PackedVector_XMConvertHalfToFloatStream(uint64_t, uint64_t, uint64_
 void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest,uint32_t auiCount,uint32_t auiStride)
 
 {
-
   DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest),(uint64_t)(0xc),(uint64_t)(apSrc),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
   DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest + 4),(uint64_t)(0xc),(uint64_t)(apSrc + 2),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
   DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest + 8),(uint64_t)(0xc),(uint64_t)(apSrc + 4),(uint64_t)(auiStride),(uint64_t)(auiCount));
-
-  return;
-
 }
 
 // @f4 0x141d279c0  bsgraphics/BSGraphicsUtility.cpp:1015
@@ -1457,7 +1451,7 @@ extern "C" void BSGraphics_Renderer_SetClearColor(void* aLog, float aX, float aY
 // The log channel.  src: reasoned name
 extern "C" char BSGraphics_gRenderer[];
 
-// The four-float point.  src: reasoned name
+// The four-float point.  src: PDB 1.10.155 (name)
 struct NiColorA
 {
     float r;  // 0x00
@@ -1999,8 +1993,9 @@ extern unsigned char CustomizationRemapExtraDataKey[];
 uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t apSrcTriShape)
 {
     const uint64_t callResult1 = NiObjectNET_GetExtraData(apSrcTriShape, reinterpret_cast<uintptr_t>(CustomizationRemapExtraDataKey));
-    if (!(callResult1 == 0)) {
-        return *reinterpret_cast<const uint64_t*>(callResult1 + 0x18);
+    if (callResult1 != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x18);
+        return value2;
     }
     return callResult1;
 }
@@ -3072,6 +3067,14 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSGraphics_Utility_CombineIntoTriShapes {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
@@ -3916,7 +3919,7 @@ void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint3
         *bits = (*bits & keep) | ((uint64_t)current << (index * 4 + 2));
     }
 
-    *bits |= (uint64_t)0x100000000000ull << (index + uistream * 10);
+    *bits |= 0x100000000000ull << (index + uistream * 10);
     *slot += value;
 }
 
@@ -5698,35 +5701,7 @@ BSTArray_BSTriShape_ptr_BSScrapArrayAllocator* BSTArray_BSTriShape_BSScrapArrayA
 }   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_ctor_BSGraphicsUtility
 
 // @f4 0x141d2f120  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x141d2f1e0  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:25
 namespace ns_NiBinaryExtraData_ctor_uint {
@@ -5746,7 +5721,7 @@ void NiExtraData_ctor();
 NiBinaryExtraData* NiBinaryExtraData_ctor_uint(NiBinaryExtraData* apThis, unsigned int uiSize, unsigned __int64 pcBinaryData)
 {
 	NiExtraData_ctor();
-	apThis->m_uiSize = (unsigned int)uiSize;
+	apThis->m_uiSize = uiSize;
 	apThis->pVtable = NiBinaryExtraData_vftable;
 	apThis->m_pcBinaryData = pcBinaryData;
 	return apThis;
@@ -5910,117 +5885,13 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const&);
 
 // @f4 0x141d2f790  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add {
-struct BSTObjectArena_BSTriShape_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unknown000[0x38];
-    uint32_t Size;
-};
-
-struct SourceObject
-{
-    void* unknown000;
-};
-
-struct DestinationObject
-{
-    void* unknown000;
-};
-
-DestinationObject* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_BSTriShape_ptr_BSTObjectArenaScrapAlloc_32* object, SourceObject* source);
-
-uint32_t BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_BSTriShape_ptr_BSTObjectArenaScrapAlloc_32* object, SourceObject* arElem)
-{
-    DestinationObject* result = BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(object, arElem);
-    if (result != NULL)
-        result->unknown000 = arElem->unknown000;
-    return object->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::Add(BSTriShape* const&);
 
 // @f4 0x141d2fa40  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x141d2fab0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Clear {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
-    }
-    arena->head = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* pnext = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x141d2fc00  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -6164,70 +6035,10 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& vOrigin, const __m128& v
 }
 
 // @f4 0x141d30380  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141d30400  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141d30490  bscore/bsstring.h:717
 namespace ns_BSStringT_char_10_FixedLengthMemoryManagementPol_Set {
@@ -6407,7 +6218,7 @@ struct Instance
 void Instance::SetBoneMatrixCache(unsigned __int64 apvMatrices, unsigned int auiAllocatedSize)
 {
 	pvBoneMatrices = apvMatrices;
-	uiAllocatedSize = (unsigned int)auiAllocatedSize;
+	uiAllocatedSize = auiAllocatedSize;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixCache
 
@@ -6425,8 +6236,8 @@ struct Instance
 
 void Instance::SetBoneMatrixInfo(unsigned int auiNumMatrices, unsigned int auiNumRegisters)
 {
-	uiNumMatrices = (unsigned int)auiNumMatrices;
-	uiNumRegisters = (unsigned int)auiNumRegisters;
+	uiNumMatrices = auiNumMatrices;
+	uiNumRegisters = auiNumRegisters;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixInfo
 
@@ -6930,35 +6741,7 @@ namespace DirectX
 }   // namespace ns_DirectX_XMVectorSinCos
 
 // @f4 0x141d30d00  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142af6d30  bsgraphics/BSGraphicsUtility.cpp:2685
 namespace ns_init_BSGraphics_Utility_CustomizationRemapExtraDataKey {
@@ -6995,7 +6778,7 @@ void InitializeCustomizationRemapNewBonesDataFixedString()
 }   // namespace ns_init_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey
 
 // @f4 0x142bff6c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapExtraDataKey'
 
 extern char CustomizationRemapExtraDataKey;
 void BSFixedString_dtor(void *object);
@@ -7004,7 +6787,7 @@ void atexit_BSGraphics_Utility_CustomizationRemapExtraDataKey() { BSFixedString_
 
 // @f4 0x142bff6d0
 namespace ns_atexit_BSGraphics_Utility_CustomizationRemapNewBonesExtraDataKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Utility::CustomizationRemapNewBonesExtraDataKey'
 
 extern char CustomizationRemapNewBonesExtraDataKey;
 void BSFixedString_dtor(void *object);

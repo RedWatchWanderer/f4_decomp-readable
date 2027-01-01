@@ -15,7 +15,7 @@ struct Object
 // Reports a fatal writer error.  src: reasoned name
 extern "C" __declspec(noreturn) void png_error(Object* self, const char* message);
 
-// Calls the object's write function, or reports a missing one.  src: reasoned name
+// Calls the object's write function, or reports a missing one.  src: PDB 1.10.155 (name)
 void png_write_data(Object* self)
 {
     void (*fn)(Object*) = self->field120;
@@ -62,7 +62,7 @@ struct Arg2
 // The C runtime flush.  src: symbol
 extern "C" int fflush(void* stream);
 
-// Flushes the object's stream.  src: reasoned name
+// Flushes the object's stream.  src: PDB 1.10.155 (name)
 void png_default_flush(Object* self, Arg2 arg2)
 {
     if (self == NULL)
@@ -87,12 +87,12 @@ void png_warning(uint8_t*, uint8_t*);
 void png_set_write_fn(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3, Tag)
 {
     uint64_t t0;
-    if (((uint64_t)a0 != (uint64_t)0)) {
+    if ((uint64_t)a0 != (uint64_t)0) {
         *(uint64_t*)(a0 + 0x130) = a1;
         *(uint64_t*)(a0 + 0x120) = ((a2 != (uint64_t)0) ? a2 : (uint64_t)png_default_write_data);
         t0 = *(uint64_t*)(a0 + 0x128);
         *(uint64_t*)(a0 + 0x2a0) = ((a3 != (uint64_t)0) ? a3 : (uint64_t)png_default_flush_address);
-        if ((t0 != (uint64_t)0)) {
+        if (t0 != (uint64_t)0) {
             *(uint64_t*)(a0 + 0x128) = (uint64_t)0;
             png_warning(a0, str_Can_t_set_both_read_data_fn_and_write_da);
         }

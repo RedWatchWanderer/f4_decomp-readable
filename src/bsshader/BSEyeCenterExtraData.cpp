@@ -28,7 +28,6 @@ void NiFloatsExtraData_CopyMembers();
 void BSEyeCenterExtraData_CopyMembers(void)
 {
     NiFloatsExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x1428a2910  bsshader/BSEyeCenterExtraData.cpp:46
@@ -37,7 +36,6 @@ void NiFloatsExtraData_LoadBinary();
 void BSEyeCenterExtraData_LoadBinary(void)
 {
     NiFloatsExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x1428a2920  bsshader/BSEyeCenterExtraData.cpp:51
@@ -46,7 +44,6 @@ void NiFloatsExtraData_LinkObject();
 void BSEyeCenterExtraData_LinkObject(void)
 {
     NiFloatsExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x1428a2930  bsshader/BSEyeCenterExtraData.cpp:56
@@ -55,7 +52,6 @@ void NiFloatsExtraData_RegisterStreamables();
 void BSEyeCenterExtraData_RegisterStreamables(void)
 {
     NiFloatsExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428a2940  bsshader/BSEyeCenterExtraData.cpp:61
@@ -64,7 +60,6 @@ void NiFloatsExtraData_SaveBinary();
 void BSEyeCenterExtraData_SaveBinary(void)
 {
     NiFloatsExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x1428a2950  bsshader/BSEyeCenterExtraData.cpp:66
@@ -190,13 +185,12 @@ BSEyeCenterExtraData* BSEyeCenterExtraData_Construct(BSEyeCenterExtraData* data,
 
 // @f4 0x1428a2ac0  bsshader/BSEyeCenterExtraData.cpp:43
 namespace ns_CreateNS_BSEyeCenterExtraData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSEyeCenterExtraData::Create
 void BSEyeCenterExtraData_CreateObject();
 
 void CreateNS_BSEyeCenterExtraData_Create(void)
 {
     BSEyeCenterExtraData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSEyeCenterExtraData_Create
 
@@ -612,16 +606,13 @@ bool TestBoundsAgainstActivePlanes(const Views *views, const __m128 &lowArg,
       __m128 low = _mm_setzero_ps();
       const __m128 high = highArg;
       low = lowArg;
-      int count;
-      const int *indices;
-      count = volume.activeCount;
-      indices = volume.activePlanes;
+      int count = volume.activeCount;
+      const int *indices = volume.activePlanes;
       if (selection) {
         count = selection->count;
         indices = selection->indices;
       }
       if (count) {
-
         const __m128 lo = _mm_cmpgt_ps(volume.boundsMin, high);
         const __m128 hi = _mm_cmpgt_ps(low, volume.boundsMax);
         const __m128 outside = _mm_or_ps(hi, lo);
@@ -757,7 +748,7 @@ void init_BSEyeCenterExtraData_ms_RTTI()
 
 // @f4 0x142c0b6d0
 namespace ns_atexit_BSEyeCenterExtraData_Key {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSEyeCenterExtraData::Key'
 
 extern char BSEyeCenterExtraData_Key;
 void BSFixedString_dtor(void *object);

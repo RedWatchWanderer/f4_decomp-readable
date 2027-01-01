@@ -803,9 +803,7 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 hkTimeFunctionHelper* hkTimeFunctionHelper_ctor(hkTimeFunctionHelper* self)
 {
-  uint64_t monitorStream;
-
-  monitorStream = (uint64_t)TlsGetValue((uint32_t)(hkMonitorStream_m_instance));
+  uint64_t monitorStream = (uint64_t)TlsGetValue(hkMonitorStream_m_instance);
   self->m_streamPtr = reinterpret_cast<hkMonitorStream*>(monitorStream);
   return self;
 }
@@ -1431,7 +1429,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x14177d260  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.h:66
 namespace ns_hknpBuildConstraintJacobiansTask_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1461,7 +1459,7 @@ void hknpBuildConstraintJacobiansTask_operator_new(unsigned long long nbytes)
 
 // @f4 0x14177d290  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.h:157
 namespace ns_hknpNarrowPhaseTask_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1491,7 +1489,7 @@ void hknpNarrowPhaseTask_operator_new(unsigned long long nbytes)
 
 // @f4 0x14177d2c0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.h:26
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1521,7 +1519,7 @@ void hknpPrepare2ndRoundNarrowPhaseTask_operator_new(unsigned long long nbytes)
 
 // @f4 0x14177d2f0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpConstraintSetupTask.h:29
 namespace ns_hknpPrepareConstraintsTask_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1551,7 +1549,7 @@ void hknpPrepareConstraintsTask_operator_new(unsigned long long nbytes)
 
 // @f4 0x14177d320  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepareNarrowPhaseTask.h:20
 namespace ns_hknpPrepareNarrowPhaseTask_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1581,7 +1579,7 @@ void hknpPrepareNarrowPhaseTask_operator_new(unsigned long long nbytes)
 
 // @f4 0x14177d350  Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask.h:44
 namespace ns_hknpSolverTask_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1648,10 +1646,9 @@ void hknpMultithreadedSimulation_operator_delete(int64_t p)
   int64_t memoryRouter;
 
   if (p != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x1a0);
   }
-  return;
 }
 }   // namespace ns_hknpMultithreadedSimulation_operator_delete
 

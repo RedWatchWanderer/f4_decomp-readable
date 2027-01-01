@@ -478,11 +478,11 @@ uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
   int64_t *value3;
 
   if (self != 0) {
-    for (value1 = (int64_t *)(self + 8); (value1 != (int64_t *)0x0 && (*value1 != 0));
+    for (value1 = (int64_t *)(self + 8); (value1 != nullptr && (*value1 != 0));
         value1 = (int64_t *)value1[1]) {
-      value3 = (int64_t *)TESRegionDataList_Find((uint64_t)(*(uint64_t *)(*value1 + 0x20)), (uint32_t)(aeFind));
-      if ((value3 != (int64_t *)0x0) &&
-         ((abValidate == '\0' || (value2 = (char)((TESRegionData *)value3)->Validate(), value2 != '\0')))) {
+      value3 = (int64_t *)TESRegionDataList_Find(*(uint64_t *)(*value1 + 0x20), aeFind);
+      if ((value3 != nullptr) &&
+         (!abValidate || (value2 = (char)((TESRegionData *)value3)->Validate(), value2 != '\0'))) {
         return 1;
       }
     }
@@ -509,10 +509,11 @@ void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned in
 {
 	TESRegionPoint testpt;
 	TESRegionPoint_ctor(&testpt);
+	float v0 = arPoint.x;
 	float pointY = arPoint.y;
-	testpt.Point_x = arPoint.x;
+	testpt.Point_x = v0;
 	testpt.Point_y = pointY;
-	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &testpt, apWorldSpace);
+	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, aeFind, &testpt, apWorldSpace);
 }
 }   // namespace ns_TESRegionList_GetDerivedData_NiPoint2
 
@@ -534,10 +535,11 @@ void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned in
 {
 	TESRegionPoint testpt;
 	TESRegionPoint_ctor(&testpt);
+	float v0 = arPoint.x;
 	float pointY = arPoint.y;
-	testpt.Point_x = arPoint.x;
+	testpt.Point_x = v0;
 	testpt.Point_y = pointY;
-	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)aeFind, &testpt, apWorldSpace);
+	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, aeFind, &testpt, apWorldSpace);
 }
 }   // namespace ns_TESRegionList_GetDerivedData_NiPoint3
 

@@ -43,7 +43,7 @@ struct HorseCameraState : ThirdPersonState
 // src: PC_PDB_2019 0x141247800
 void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
 {
-    if (*(uint8_t*)((uint8_t*)this + 0x12e) != 0)
+    if (*((uint8_t*)this + 0x12e) != 0)
     {
         uint32_t flags = UserEvents_QTogglePOV_local_static_guard;
         if ((flags & 1) == 0)

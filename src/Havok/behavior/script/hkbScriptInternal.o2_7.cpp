@@ -123,22 +123,21 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
 {
     uint64_t l28[4];
     uint64_t v0;
-    uint64_t t0;
     uint64_t t1;
     uint64_t t2;
-    t0 = *(uint64_t*)(self);
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(self);
+    if (t0 != (uint64_t)0) {
         t1 = ((hkbInternal::lua_State*)t0)->m_global;
-        if (((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590) > 0)) {
-            *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) = (((uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594))[0] + 1);
-            if ((*(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x590))) {
+        if ((int32_t)*(uint32_t*)((uint8_t*)t1 + 0x590) > 0) {
+            *(uint32_t*)((uint8_t*)t1 + 0x594) = (((uint32_t*)((uint8_t*)t1 + 0x594))[0] + 1);
+            if (*(uint32_t*)((uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)t1 + 0x590)) {
                 t2 = *(uint64_t*)(self);
                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
-                *(uint64_t*)(l28) = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
+                *l28 = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
                 *(uint64_t*)((uint8_t*)l28 + 0x10) = t2;
                 hkbInternal_hks_Visitor_visit(((uint8_t*)l28), (uint8_t*)t2);
-                *(uint64_t*)(l28) = (uint64_t)hkbInternal_hks_Visitor_vftable;
-                *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x594) = 0;
+                *l28 = (uint64_t)hkbInternal_hks_Visitor_vftable;
+                *(uint32_t*)((uint8_t*)t1 + 0x594) = 0;
                 hkbInternal_hks_Visitor_reset(((uint8_t*)l28));
             }
         }
@@ -1352,15 +1351,15 @@ uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* data, uint64_t le
         uint32_t shiftedLeft = eax << 5;
         uint32_t shiftedRight = eax >> 2;
         uint32_t sum = (uint32_t)ch + shiftedLeft + shiftedRight;
-        eax = eax ^ sum;
+        eax ^= sum;
     }
 
     uint32_t ecx = eax;
     uint64_t r8 = (uint64_t)eax;
-    r8 = r8 >> 0x1d;
-    r8 = r8 ^ (uint64_t)ecx;
-    r8 = r8 >> 1;
-    r8 = r8 ^ (uint64_t)ecx;
+    r8 >>= 0x1d;
+    r8 ^= (uint64_t)ecx;
+    r8 >>= 1;
+    r8 ^= (uint64_t)ecx;
 
     uint64_t dividend = r8;
     uint64_t quotient = dividend / 23;
@@ -1405,16 +1404,14 @@ extern void hkbInternal_hks_HksCharacterBuffer_ctor(uint64_t, uint64_t, uint64_t
 
 uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *self,uint64_t s,uint64_t *reader,uint64_t sourceName, int64_t *stateInterface)
 {
-  uint64_t value1;
-
   *self = s;
-  hkbInternal_hks_HksCharacterBuffer_ctor((uint64_t)(self + 1), (uint64_t)(s), (uint64_t)(0x400));
+  hkbInternal_hks_HksCharacterBuffer_ctor((uint64_t)(self + 1), s, (uint64_t)(0x400));
   self[5] = *reader;
   self[6] = reader[1];
   self[7] = reader[2];
   self[8] = reader[3];
   self[9] = reader[4];
-  value1 = reader[5];
+  uint64_t value1 = reader[5];
   *(uint32_t *)(self + 0xb) = 1;
   self[10] = value1;
   *(uint32_t *)((int64_t)self + 0x5c) = 1;
@@ -1455,13 +1452,17 @@ void CompilerLexer::readToken()
 }   // namespace ns_hkbInternal_hks_CompilerLexer_readToken
 
 // @f4 0x141a1ecf0  Havok/script/vm/virtualmachine/compiler/CompilerLexer.cpp:380
-struct Obj
+namespace hkbInternal {
+namespace hks {
+struct CompilerLexer
 {
     char pad[96];
     unsigned char m_curToken[0x10];
 };
+}
+}
 
-void* hkbInternal_hks_CompilerLexer_getCurrentToken(Obj* p)
+void* hkbInternal_hks_CompilerLexer_getCurrentToken(hkbInternal::hks::CompilerLexer* p)
 {
     return p->m_curToken;
 }

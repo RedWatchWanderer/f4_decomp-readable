@@ -26,7 +26,6 @@ void NiIntegerExtraData_CopyMembers();
 void BSXFlags_CopyMembers(void)
 {
     NiIntegerExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cadd20  bsmain/BSXFlags.cpp:84
@@ -35,7 +34,6 @@ void NiIntegerExtraData_LoadBinary();
 void BSXFlags_LoadBinary(void)
 {
     NiIntegerExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cadd30  bsmain/BSXFlags.cpp:93
@@ -44,7 +42,6 @@ void NiIntegerExtraData_LinkObject();
 void BSXFlags_LinkObject(void)
 {
     NiIntegerExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cadd40  bsmain/BSXFlags.cpp:105
@@ -62,7 +59,6 @@ void NiIntegerExtraData_SaveBinary();
 void BSXFlags_SaveBinary(void)
 {
     NiIntegerExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cadd70  bsmain/BSXFlags.cpp:124
@@ -71,7 +67,6 @@ void NiIntegerExtraData_IsEqual();
 void BSXFlags_IsEqual(void)
 {
     NiIntegerExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cadd80  bsmain/BSXFlags.cpp:135
@@ -105,7 +100,7 @@ Object* BSXFlags_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* memory = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    Object* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
     Object* result;
     if (memory != 0)
     {
@@ -121,7 +116,7 @@ Object* BSXFlags_CreateObject()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -215,7 +210,6 @@ void BSXFlags_CreateObject();
 void CreateNS_BSXFlags_Create(void)
 {
     BSXFlags_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSXFlags_Create
 
@@ -329,7 +323,7 @@ void init_BSXFlags_ms_RTTI()
 
 // @f4 0x142bfe4e0
 namespace ns_atexit_BSXFlags_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSXFlags::TagS'
 
 extern char BSXFlags_TagS;
 void BSFixedString_dtor(void *object);

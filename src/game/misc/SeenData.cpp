@@ -78,7 +78,7 @@ struct SeenData {
 
 bool SeenData::IsSeenBitTrue(unsigned int aiPos)
 {
-    int iwhichint = (int)((uint32_t)aiPos >> 5);
+    int iwhichint = (int)(aiPos >> 5);
     int ibitoffset = (int)(aiPos - ((uint32_t)iwhichint << 5));
 
     return (words[iwhichint] & (1 << ibitoffset)) != 0;

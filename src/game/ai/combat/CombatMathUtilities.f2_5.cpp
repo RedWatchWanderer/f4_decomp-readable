@@ -26,7 +26,6 @@ float Float(float afMin, float afMax);
 }
 
 namespace CombatMathUtilities {
-
 class Shape {
 public:
   Shape() {}
@@ -168,7 +167,7 @@ float CalculateDistanceSquared(const LineSegment &arSegment1, const LineSegment 
     fT = 1.0f;
     fS = Clamp01((fDirectionsDot - fOffset1) / arSegment1.fSquaredLength);
   } else
-    fT = fT / arSegment2.fSquaredLength;
+    fT /= arSegment2.fSquaredLength;
   NiPoint3 kPoint1 = arSegment1.Start + arSegment1.Vector * fS;
   NiPoint3 kPoint2 = arSegment2.Start + arSegment2.Vector * fT;
   NiPoint3 kDifference = kPoint1 - kPoint2;
@@ -176,7 +175,6 @@ float CalculateDistanceSquared(const LineSegment &arSegment1, const LineSegment 
 }
 
 void UnitTest();
-
 }
 
 // src: PC_PDB_2019 0x1408ca4b0

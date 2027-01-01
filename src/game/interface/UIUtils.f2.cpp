@@ -58,9 +58,9 @@ float UIUtils::GetEffectHPGain(MagicItem* apEffectSource, EffectItem* apEffectIn
         float magnitude = 0.0f;
         float duration = 0.0f;
         nsStatsMenuUtils::GetEffectDisplayInfo(apEffectSource, apEffectInfo, magnitude, duration);
-        magnitude = magnitude * (duration - aElapsedTime);
+        magnitude *= (duration - aElapsedTime);
         const bool bRestoresOverTime = apEffectInfo->pEffectSetting->eArchetype == EffectArchetypes::VALUE_MODIFIER
-            && duration > 0.0f && !((static_cast<unsigned char>(apEffectInfo->pEffectSetting->iFlags >> 1) & 1u) != 0);   // flag bit 1 clear
+            && duration > 0.0f && (static_cast<unsigned char>(apEffectInfo->pEffectSetting->iFlags >> 1) & 1u) == 0;   // flag bit 1 clear
         if (apEffectInfo->pEffectSetting->eArchetype == EffectArchetypes::STIMPAK)
         {
             hpGainResult = magnitude / duration * 0.01f;

@@ -108,7 +108,6 @@ void NiExtraData_LinkObject();
 void NiFloatsExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd17f0  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:142
@@ -117,7 +116,6 @@ void NiExtraData_RegisterStreamables();
 void NiFloatsExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd1800  gamebryo/corelibs/nimain/NiFloatsExtraData.cpp:147
@@ -250,7 +248,7 @@ NiFloatsExtraData* NiFloatsExtraData_ctor_uint(NiFloatsExtraData* apThis, unsign
 	NiExtraData_ctor();
 	apThis->m_pfValue = 0;
 	apThis->pVtable = NiFloatsExtraData_vftable;
-	NiFloatsExtraData_SetArray(apThis, (unsigned int)uiSize, pfValue);
+	NiFloatsExtraData_SetArray(apThis, uiSize, pfValue);
 	return apThis;
 }
 }   // namespace ns_NiFloatsExtraData_ctor_uint
@@ -297,7 +295,7 @@ struct NiFloatsExtraData {
     bool SetValue(unsigned int i, float value);
 };
 
-// src: reasoned; stores value i when it is in range; true on success. Name unknown.
+// src: reasoned; stores value i when it is in range; true on success.
 bool NiFloatsExtraData::SetValue(unsigned int uiIndex, float fValue)
 {
     if (uiIndex < m_uiSize) {
@@ -318,7 +316,7 @@ struct NiFloatsExtraData {
     float GetValue(unsigned int i) const;
 };
 
-// src: reasoned; value i, or 0 out of range. Name unknown.
+// src: reasoned; value i, or 0 out of range.
 float NiFloatsExtraData::GetValue(unsigned int uiIndex) const
 {
     if (uiIndex < m_uiSize) {
@@ -334,7 +332,6 @@ void NiFloatsExtraData_CreateObject();
 void CreateNS_NiFloatsExtraData_Create(void)
 {
     NiFloatsExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd1ba0  gamebryo/corelibs/nimain/NiFloatsExtraData.inl:18

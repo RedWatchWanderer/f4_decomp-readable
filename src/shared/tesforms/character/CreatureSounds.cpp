@@ -660,7 +660,7 @@ void init_awakeTagC()
 }   // namespace ns_init_awakeTagC
 
 // @f4 0x142b6e160
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::awakeTagC'
 
 extern char awakeTagC;
 void BSFixedString_dtor(void *object);

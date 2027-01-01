@@ -1969,19 +1969,19 @@ uint64_t bnet_SessionAuthResult_ctor_2(uint8_t*);
 uint64_t bnet_CallbackWrapper_ctor_4(uint8_t* a0, uint64_t a1)
 {
     *(uint64_t*)(a0 + 0x8) = 0xffffffffffffffffull;
-    *(uint8_t*)(a0 + 0x10) = (uint8_t)0x0;
+    *(a0 + 0x10) = (uint8_t)0x0;
     *(uint64_t*)(a0) = (uint64_t)bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_vftable;
     bnet_SessionAuthResult_ctor_2((a0 + 0x18));
     *(uint64_t*)(a0 + 0xa40) = (uint64_t)0;
     ((uint64_t*)(a0 + 0xa48))[0] = 0xffffffffffffffffull;
     *(uint64_t*)(a0 + 0xa58) = (uint64_t)0;
-    *(uint8_t*)(a0 + 0xa60) = (uint8_t)0x0;
+    *(a0 + 0xa60) = (uint8_t)0x0;
     *(uint64_t*)(a0 + 0xc68) = (uint64_t)0;
-    *(uint8_t*)(a0 + 0xc70) = (uint8_t)0x0;
+    *(a0 + 0xc70) = (uint8_t)0x0;
     *(uint64_t*)(a0) = (uint64_t)bnet_CallbackWrapper_vftable_lambda_588386b9;
-    *(uint64_t*)(a0 + 0xe70) = *(uint64_t*)((uint8_t*)(uint8_t*)a1);
-    *(uint64_t*)(a0 + 0xe78) = *(uint64_t*)((uint8_t*)(uint8_t*)a1 + 0x8);
-    *(uint64_t*)(a0 + 0xe80) = *(uint64_t*)((uint8_t*)(uint8_t*)a1 + 0x10);
+    *(uint64_t*)(a0 + 0xe70) = *(uint64_t*)((uint8_t*)a1);
+    *(uint64_t*)(a0 + 0xe78) = *(uint64_t*)((uint8_t*)a1 + 0x8);
+    *(uint64_t*)(a0 + 0xe80) = *(uint64_t*)((uint8_t*)a1 + 0x10);
     return (uint64_t)a0;
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_5
@@ -2034,7 +2034,7 @@ struct CallbackWrapper : public Base {
 };
 
 // Copies callback wrapper base state, default-constructs slots, and copies trailing handle data.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 CallbackWrapper::CallbackWrapper(const CallbackWrapper& o)
     : Base(o)
     , a40(0)

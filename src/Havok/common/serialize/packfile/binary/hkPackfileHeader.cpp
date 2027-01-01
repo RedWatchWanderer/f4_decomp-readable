@@ -11,11 +11,11 @@ uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData,
     uint32_t v0;
     uint32_t v1;
     uint32_t v2;
-    if ((*(uint32_t*)(packfileData + 0x14) == 0)) {
+    if (*(uint32_t*)(packfileData + 0x14) == 0) {
         return (uint8_t*)0;
     } else {
-        if (((int32_t)*(uint32_t*)(packfileData + 0xc) > 9)) {
-            if (((int32_t)*(uint32_t*)(packfileData + 0xc) <= 0xb)) {
+        if ((int32_t)*(uint32_t*)(packfileData + 0xc) > 9) {
+            if ((int32_t)*(uint32_t*)(packfileData + 0xc) <= 0xb) {
                 v0 = (uint32_t)*(uint16_t*)(packfileData + 0x3e);
             } else {
                 v0 = 0;
@@ -24,7 +24,7 @@ uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* packfileData,
         } else {
             v1 = 0;
         }
-        if (((int32_t)*(uint32_t*)(packfileData + 0xc) <= 0xa)) {
+        if ((int32_t)*(uint32_t*)(packfileData + 0xc) <= 0xa) {
             v2 = 0x30;
         } else {
             v2 = ((*(uint32_t*)(packfileData + 0xc) == 0xb) ? 0x40 : 0);
@@ -39,7 +39,6 @@ void hkPackfileHeader_getSectionHeader();
 void hkPackfileHeader_getSectionHeader_2(void)
 {
     hkPackfileHeader_getSectionHeader();
-    return;
 }
 
 // @f4 0x1417f4c60  Havok/common/serialize/packfile/binary/hkPackfileHeader.cpp:95

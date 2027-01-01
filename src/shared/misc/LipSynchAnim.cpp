@@ -33,6 +33,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1401d5180  shared/misc/LipSynchAnim.cpp:294
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
 extern float pOldPhonemeTranslationTable[];
@@ -948,12 +950,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -977,12 +979,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_LipSynchAnim;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_LipSynchAnim(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_LipSynchAnim(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_LipSynchAnim(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_LipSynchAnim(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_LipSynchAnim(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -1059,12 +1061,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x1401d76f0
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -1920,7 +1922,7 @@ void* BSTObjectArena_ctor_LipSynchAnim(void* apArg1)
 
 // @f4 0x1401d86c0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_LipSynchAnim {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1930,9 +1932,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_LipSynchAnim(void* apArg1)
+void* BSResource_Entry_ctor_LipSynchAnim(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -2483,14 +2485,13 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
     Object3* sub2 = (Object3*)&apArg1->m100;
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 2;
         do
         {
             Object2* sub = (Object2*)sub2;
             BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(&sub->m2600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = cur;
@@ -2500,7 +2501,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
     {
         --cur2;
         BSFixedString_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_LipSynchAnim(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -3507,7 +3508,7 @@ void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned 
 
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0 + 0x100, 0, arNameID, arResult, abCreateIfNotExist, aArgs);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand
 
@@ -3566,7 +3567,7 @@ void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned 
 
 void BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 
 // @f4 0x1401da090  bsresource/BSResourceEntryDB.h:723
@@ -4708,7 +4709,7 @@ void BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned
 
 void BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType
 
@@ -5561,7 +5562,7 @@ void InitINISetting_fDialogueLookingExaggeration_Audio()
 
 // @f4 0x142b5acb0
 namespace ns_atexit_LipSynchAnimDB_AudioInterface {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'LipSynchAnimDB::AudioInterface'
 
 extern char BSExternalAudioIO_ExternalIOInterface_vftable;
 extern void* LipSynchAnimDB_AudioInterface;

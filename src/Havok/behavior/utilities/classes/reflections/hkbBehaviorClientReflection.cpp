@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 
 // @f4 0x141dedde0  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:98
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbClientCharacterState_ctor(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbClientCharacterState(void* apThis)
 
 // @f4 0x141dede00  Havok/behavior/utilities/classes/reflections/hkbBehaviorClientReflection.cpp:104
 namespace ns_cleanupLoadedObjecthkbClientCharacterState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbClientCharacterState;
 

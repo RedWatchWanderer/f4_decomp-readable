@@ -143,7 +143,6 @@ void NiNode_LinkObject();
 void BSRangeNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cbfea0  bsmain/BSRangeNode.cpp:127

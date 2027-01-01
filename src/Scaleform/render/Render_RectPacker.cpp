@@ -103,7 +103,7 @@ void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct(uns
 // @f4 0x142451390  Scaleform/kernel/sf_arraypaged.h:236
 // src: PDB 1.10.155 name Scaleform::ArrayPagedBase::GetCapacity; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t Scaleform_ArrayPagedBase_unsigned_int_AllocatorPagedLH_POD_unsigned_int_GetCapacity(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) << 0x6;
+    return fields[2] << 0x6;
 }
 
 // @f4 0x1424513a0  Scaleform/kernel/sf_arraypaged.h:236
@@ -127,7 +127,7 @@ uint64_t Scaleform_ArrayPagedBase::Scaleform_ArrayPagedBase_GetCapacity_NodeType
 // @f4 0x1424513b0  Scaleform/kernel/sf_arraypaged.h:236
 // src: PDB 1.10.155 name Scaleform::ArrayPagedBase::GetCapacity; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t Scaleform_ArrayPagedBase_PackType_AllocatorPagedLH_POD_PackType_GetCapacity(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) << 0x4;
+    return fields[2] << 0x4;
 }
 
 // @f4 0x1424513c0  Scaleform/kernel/sf_arraypaged.h:236
@@ -218,7 +218,9 @@ extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_RectType(Scaleform_Arra
 
 // @f4 0x142451450  Scaleform/render/Render_RectPacker.cpp:35
 // The object whose element counts determine the total size.  src: reasoned name
-struct SizedObject {
+namespace Scaleform {
+namespace Render {
+struct RectPacker {
     unsigned char pad00[0x28];  // 0x028
     uint64_t SrcRects_NumPages;               // 0x028
     uint64_t SrcRects_MaxPages;               // 0x030
@@ -235,9 +237,11 @@ struct SizedObject {
     uint64_t Failed_NumPages;               // 0x0c8
     uint64_t Failed_MaxPages;               // 0x0d0
 };
+}
+}
 
 // Total size of the object's arrays.  src: reasoned name
-uint64_t Scaleform_Render_RectPacker_GetNumBytes(SizedObject* self)
+uint64_t Scaleform_Render_RectPacker_GetNumBytes(Scaleform::Render::RectPacker* self)
 {
     return (16 * (self->Packs_NumPages + 2 * (self->Failed_NumPages + 28 * self->PackTree_NumPages + 12 * (self->SrcRects_NumPages + self->PackedRects_NumPages)))
             + self->Failed_MaxPages + self->PackTree_MaxPages + self->Packs_MaxPages + self->PackedRects_MaxPages + self->SrcRects_MaxPages) * 8;

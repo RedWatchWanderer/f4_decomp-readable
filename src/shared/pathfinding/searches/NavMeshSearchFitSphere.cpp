@@ -196,14 +196,13 @@ void AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(uint64_t 
     };
     LocalHelperState1 localState1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
-    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(arArray + 0x8);
-    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= allocSize) {
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray + 0x8);
+    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= value2) {
         return;
     }
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), allocSize, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x20);
-    return;
+    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x20);
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator
 
@@ -3060,7 +3059,7 @@ extern "C" void BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap(BST
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Swap
 
 // @f4 0x140789170  bspathfinding/BSPathingActorAttributes.h:212
-// src: reasoned name; flag predicate over two one-byte flag sets.
+// src: PDB 1.10.155 (name); flag predicate over two one-byte flag sets.
 bool TraversalFlagsAreCompatible(uint8_t aucActorTraversalFlags, uint8_t aucNavmeshTraversalFlags)
 {
     bool bactorCanTraverseNoLargeCreature = !((aucActorTraversalFlags >> 4) & 1);

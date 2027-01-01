@@ -170,16 +170,13 @@ void BSResource_EntryBucketQueue_Process_lambda_f0b46634(void*, void**);
 void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
 {
     void* __restrict base;
-    void* current;
-    uint64_t count;
-    Object* waterForms;
 
     DeferredDeleter_DeleteAll();
     BShkbHkxDB_PurgeCache(true);
     BGSMaterialObject_ReleaseAllProperties();
     ShadowSceneNode_ProcessQueuedRemovals(BSShaderManager_St);
 
-    waterForms = (Object*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+    Object* waterForms = (Object*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     for (void** waterPtr = waterForms->waters.begin(), **waterEnd = waterForms->waters.end(); waterPtr != waterEnd; ++waterPtr)
     {
         if (*waterPtr != 0)
@@ -191,10 +188,10 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     NiObjectGarbage_ClearAll(0);
     ModelLoader_ClearUnusedModels(BSTSingletonSDMBase_pinstanceS_ModelLoader, 1);
 
-    count = 0x80;
+    uint64_t count = 0x80;
     auto t3 = (uint8_t*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     base = t3 + 0x100;
-    current = (uint8_t*)base + 0x13600;
+    void* current = (uint8_t*)base + 0x13600;
     do
     {
         BSResource_EntryBucketQueue_Process_lambda_f9a5821f(current, (void**)&base);
@@ -326,9 +323,9 @@ void BSGraphics_Renderer_Lock(uint64_t);
 void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* aFreeData,bool abLockRenderer,bool abPauseIOManager)
 
 {
-  if ((abPauseIOManager != '\0') && (static_cast<char>(self->bBackgroundThreadOOM) == '\0')) {
+  if (abPauseIOManager && !self->bBackgroundThreadOOM) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
     if (cbuffer_1112 == 0) {
       IOManager_Pause((uint64_t)(pIOManager));
@@ -338,11 +335,10 @@ void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* 
   }
   aFreeData->bPausedIOManager = '\0';
 finish:
-  if (abLockRenderer != '\0') {
-    BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
+  if (abLockRenderer) {
+    BSGraphics_Renderer_Lock(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
   }
   aFreeData->bLockedRenderer = abLockRenderer;
-  return;
 }
 }   // namespace ns_MemoryLevelManager_BeginMemoryFree
 
@@ -1385,7 +1381,7 @@ void init_bhkConvert_vHk2BSScaleSC_MemoryLevelManager()
 
 // @f4 0x142bdc180
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevelManager()
 {
@@ -1394,7 +1390,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MemoryLevel
 
 // @f4 0x142bdc190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLevelManager()
 {
@@ -1403,7 +1399,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_MemoryLe
 
 // @f4 0x142bdc1a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager()
 {
@@ -1411,7 +1407,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLeve
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_MemoryLevelManager
 
 // @f4 0x142bdc1b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelManager()
 {
@@ -1419,7 +1415,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_MemoryLevelMan
 
 // @f4 0x142bdc1c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MemoryLevelManager()
 {
@@ -1428,7 +1424,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Memor
 
 // @f4 0x142bdc1d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelManager()
 {
@@ -1437,7 +1433,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MemoryLevelM
 
 // @f4 0x142bdc1e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_MemoryLevelManager()
 {
@@ -1446,7 +1442,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142bdc1f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManager()
 {
@@ -1455,7 +1451,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MemoryLevelManage
 
 // @f4 0x142bdc200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_MemoryLevelManager()
 {
@@ -1464,7 +1460,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142bdc210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelManager()
 {
@@ -1473,7 +1469,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MemoryLevelMan
 
 // @f4 0x142bdc220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MemoryLevelManager()
 {

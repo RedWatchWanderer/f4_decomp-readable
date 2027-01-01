@@ -156,7 +156,7 @@ void ImageSpaceEffectGetHit_dtor(ImageSpaceEffectGetHit* apArg1)
     {
         cur = (uint8_t*)cur - 0x28;
         ImageSpaceTexture_dtor(cur);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     ImageSpaceEffect_dtor(apArg1);
 }
@@ -312,6 +312,7 @@ void ImageSpaceTexture_SetTextureRenderTarget(void*, int);
 void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 {
     void* value;
+    void* value2;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->mb8, 0x46);
     if (2 >= apArg1->pTextures_m_usSize)
     {
@@ -333,8 +334,10 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     else
     if (apArg1->pTextures_m_pBase->m10 != 0)
     {
+        value2 = apArg1->pTextures_m_pBase;
         apArg1->pTextures_m_usESize += 0xffff;
     }
+    void* value3 = apArg1->pTextures_m_pBase;
     (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)
@@ -381,7 +384,7 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
     } else {
         const uint64_t value281 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value281 + 0x10);
-        if (!(value321 == 0)) {
+        if (value321 != 0) {
             self->pTextures.m_usESize = (self->pTextures.m_usESize + static_cast<uint16_t>(0xffff));
         }
     }
@@ -395,7 +398,7 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
     } else {
         const uint64_t value791 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value791 + 0x18);
-        if (!(value831 == static_cast<uint64_t>(0))) {
+        if (value831 != static_cast<uint64_t>(0)) {
             self->pTextures.m_usESize = (self->pTextures.m_usESize + static_cast<uint16_t>(0xffff));
         }
         *reinterpret_cast<uint64_t*>(value791 + 0x18) = static_cast<uint64_t>(0);

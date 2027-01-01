@@ -21,7 +21,7 @@ namespace ns_hkPlatformObjectWriter_Cache_ctor {
 
 struct hkPointerMap_void_ptr_void_ptr
 {
-    hkPointerMap_void_ptr_void_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
+    hkPointerMap_void_ptr_void_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(0xffffffff) {}
 
     uint64_t m_map_m_elem;   // 00
     uint32_t m_map_m_numElems;   // 08
@@ -30,7 +30,7 @@ struct hkPointerMap_void_ptr_void_ptr
 
 struct hkPointerMap_hkClass_ptr_int
 {
-    hkPointerMap_hkClass_ptr_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
+    hkPointerMap_hkClass_ptr_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(0xffffffff) {}
 
     uint64_t m_map_m_elem;   // 00
     uint32_t m_map_m_numElems;   // 08
@@ -39,7 +39,7 @@ struct hkPointerMap_hkClass_ptr_int
 
 struct hkArray_void_ptr
 {
-    hkArray_void_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_void_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -269,7 +269,7 @@ void* hkObjectWriter_dtor(hkObjectWriter* apArg1)
 
 // @f4 0x141935480  Havok/common/serialize/serialize/platform/hkPlatformObjectWriter.h:26
 namespace ns_hkPlatformObjectWriter_Cache_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -299,7 +299,7 @@ void hkPlatformObjectWriter_Cache_operator_new(unsigned long long nbytes)
 
 // @f4 0x1419354b0  Havok/common/serialize/copier/hkObjectCopier.h:26
 namespace ns_hkObjectCopier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

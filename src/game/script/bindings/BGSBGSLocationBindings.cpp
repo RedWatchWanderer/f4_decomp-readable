@@ -25,6 +25,8 @@
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTScatterTableKernel_BGSLocation_bool.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x1413aa5f0  game/script/bindings/BGSBGSLocationBindings.cpp:28
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -697,7 +699,7 @@ bool IsLoaded(BSScript::IVirtualMachine*, unsigned int, BGSLocation* apSelf)
 // @f4 0x1413ab810  game/script/bindings/BGSBGSLocationBindings.cpp:241
 namespace ns_GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset {
 class BGSLocation;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindBGSLocationToScript::mem_Location_Reset::Location_Reset
 
 void BGSLocation_Reset(void*, void*, void*);
 
@@ -1030,185 +1032,19 @@ void BindScriptObjectToNative(BSScript::Object** object, const void* akCObj, BSS
 }   // namespace ns_BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings
 
 // @f4 0x1413abb40  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings {
-// Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
-
-
-struct BSTScatterTableKernel
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    ScatterEntry* pTerminator;
-
-    ScatterEntry* FindEntry(ScatterEntry* entries, unsigned int hash, const unsigned long long& key) const
-    {
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* entry = &entries[hash & (uiSize - 1)];
-            if (entry && entry->next) {
-                do {
-                    if (entry->key == key) {
-                        result = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                    if (!entry)
-                        break;
-                } while (entry != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings(BSTScatterTableKernel* table, ScatterEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey, unsigned char* aValue)
-{
-    ScatterEntry* entry = table->FindEntry(apTable, auiHashValue, *aKey);
-    bool found = entry != 0;
-    if (found)
-        *aValue = entry->value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings
+template bool BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*, unsigned int, BGSLocation* const&, bool&) const;
 
 // @f4 0x1413abbb0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator
+template void BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::KillTable(void (&)(BGSLocation* const&, const bool&), bool);
 
 // @f4 0x1413abef0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_BGSLocation_ptr_bool
-{
-    uint64_t Key;
-    uint8_t Value;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* pTerminator;
-};
-
-extern BSTScatterTableEntry_BGSLocation_ptr_bool* BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSLocation_ptr_bool* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_BGSLocation_ptr_bool* entry, BSTScatterTableEntry_BGSLocation_ptr_bool* next, const uint64_t* key, const uint8_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_BGSLocation_ptr_bool* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSLocation_ptr_bool* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_BGSLocation_ptr_bool* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSLocation_ptr_bool* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint8_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSLocation_ptr_bool* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_BGSLocation_ptr_bool* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_BGSLocation_ptr_bool* pentry = BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSLocation_ptr_bool* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::SetAt(BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*, unsigned int, BGSLocation* const&, const bool&, BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1413ac060  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_BGSLocation_bool(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSLocation_bool(table);
-    }
-}
+template bool BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::SetAtImpl(BGSLocation* const&, const bool&, BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1413ac0f0  bsscript/bsscriptarraywrapper.h:31
 namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_IVirtualMachine {
@@ -1463,72 +1299,7 @@ ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* ob
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_ctor
 
 // @f4 0x1413acdc0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSLocation_bool {
-struct BSTScatterTableEntry_BGSLocation_ptr_bool
-{
-    void* key;
-    void* value;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* pNext;
-};
-
-struct TableSize
-{
-    uint32_t uiSize;
-    uint32_t uiFree;
-};
-
-struct ScatterTable
-{
-    uint32_t allocatorFlags;
-    TableSize size;
-    uint32_t nextFree;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* chainEnd;
-    void* allocator;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* entries;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool(void** key, void** value);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-inline void FreeEntries(BSTScatterTableEntry_BGSLocation_ptr_bool* entries)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
-}
-
-void BSTScatterTableBase_dtor_BGSLocation_bool(ScatterTable* table)
-{
-    BSTScatterTableEntry_BGSLocation_ptr_bool* entry = table->entries;
-    const uint64_t emptySize = 0;
-    if (entry)
-    {
-        uint32_t remaining = table->size.uiSize;
-        while (remaining)
-        {
-            --remaining;
-            if (entry->pNext)
-            {
-                BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool(&entry->key, &entry->value);
-                entry->pNext = 0;
-            }
-            ++entry;
-        }
-        FreeEntries(table->entries);
-        memcpy(&table->size, &emptySize, sizeof(table->size));
-        table->entries = 0;
-    }
-    else
-    {
-        memcpy(&table->size, &emptySize, sizeof(table->size));
-    }
-    table->nextFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSLocation_bool
+template BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1413acf70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_bool {
@@ -1827,25 +1598,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword(
 }
 
 // @f4 0x1413ad3e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool
+template BSTScatterTableEntry<BGSLocation*, bool, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation*, bool, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1413ad6b0  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_0 {
@@ -1907,22 +1660,26 @@ struct Variable
 };
 
 struct ScriptObject;
-struct ScriptVm;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptArguments;
-typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId, ScriptObject* target,
+typedef void (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptObject* target,
                                ScriptArguments* arguments, float input);
 
 extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable* receiver, BSScript::Internal::VirtualMachine* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(const Variable* arSelf, NativeCallback apStub, ScriptArguments* p1,
-                   float p2, ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
+                   float p2, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
     ScriptObject* self = BSScript_TypeTraits_BGSLocation_ExtractFromVariable(arSelf, apVM);
@@ -2231,7 +1988,11 @@ struct Self_1413adb30;
 struct Param_1413adb30;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413adb30;
-struct VirtualMachine_1413adb30;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -2301,7 +2062,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413adb30*, unsigned int, Self_1413adb30*, const Param_1413adb30&), const Param_1413adb30& p1,
-	VirtualMachine_1413adb30* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413adb30* self = reinterpret_cast<Self_1413adb30*>(BSScript_TypeTraits_BGSLocation_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -2332,7 +2093,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_1413adc00;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_1413adc00;
@@ -2397,7 +2162,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_1413adc00*, Param2_1413adc00*),
 	Param1_1413adc00* p1, Param2_1413adc00* p2,
-	VirtualMachine_1413adc00* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_BGSLocation_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -2418,7 +2183,11 @@ struct Self_1413adcd0;
 struct Param_1413adcd0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413adcd0;
-struct VirtualMachine_1413adcd0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -2488,7 +2257,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413adcd0*, unsigned int, Self_1413adcd0*, const Param_1413adcd0&), const Param_1413adcd0& p1,
-	VirtualMachine_1413adcd0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413adcd0* self = reinterpret_cast<Self_1413adcd0*>(BSScript_TypeTraits_BGSLocation_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -2518,23 +2287,7 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue(v
 }   // namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue
 
 // @f4 0x1413ade00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLocation_bool {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSLocation_bool(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLocation_bool
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation*, bool, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSLocation*, bool, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1413ade50  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable {
@@ -2593,81 +2346,10 @@ void* UnpackScriptForm_1413ade50(const void* akVar) {
 }   // namespace ns_BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable
 
 // @f4 0x1413adf20  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2
+template const BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry* BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*, unsigned int, BGSLocation* const&) const;
 
 // @f4 0x1413adf80  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSLocation_bool {
-struct BSTScatterTableEntry_BGSLocation_ptr_bool {
-    uint64_t Key;
-    uint8_t Value;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* pTerminator;
-    uint64_t unk18;
-    BSTScatterTableEntry_BGSLocation_ptr_bool* pTable;
-
-    bool BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const uint64_t* key, uint8_t* outVal);
-};
-
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const uint64_t* aKey, uint8_t* aValue) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableEntry_BGSLocation_ptr_bool* found = 0;
-    if (pTable) {
-        BSTScatterTableEntry_BGSLocation_ptr_bool* nd = &pTable[(uiSize - 1) & hash];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *aKey) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSLocation_bool
+template bool BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::GetAtImpl(BGSLocation* const&, bool&) const;
 
 // @f4 0x1413ae020  bsscript/bsscripttypetraitsobject.inl:340
 // src: PDB 1.10.155 name BSScript::TypeTraits::GetFromStackFrame.
@@ -2686,40 +2368,7 @@ void* BSScript_TypeTraits_BGSLocationRefType_ptr_GetFromStackFrame(BSScriptStack
 }
 
 // @f4 0x1413ae060  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BGSLocation*, bool>: one slot of the hash table.
-struct BGSLocationBoolEntry {
-    void* Key;
-    bool Value;
-    BGSLocationBoolEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BGSLocation* and values bool: the counts of a hash table.
-struct BGSLocationBoolEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BGSLocationBoolEntry* GetNewEntry(BGSLocationBoolEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSLocationBoolEntry* BGSLocationBoolEntryKernel::GetNewEntry(BGSLocationBoolEntry* apTable)
-{
-    BGSLocationBoolEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry* BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*);
 
 // @f4 0x1413ae0c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSLocation_void_HasStub {
@@ -2887,62 +2536,16 @@ bool BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_HasStub(BS
 }   // namespace ns_BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_HasStub
 
 // @f4 0x1413ae170  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings(layout::BSTScatterTableKernel_BGSLocation_bool* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings
+template BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry* BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::HashToEntry(BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*, unsigned int);
 
 // @f4 0x1413ae190  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(layout::BSTScatterTableKernel_BGSLocation_bool* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template const BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry* BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::HashToEntry(const BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*, unsigned int) const;
 
 // @f4 0x1413ae1b0  bscore/BSTScatterTable.h:213
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation_bool {
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSLocation_bool(layout::BSTScatterTableKernel_BGSLocation_bool* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation_bool
+template unsigned int BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1413ae1c0  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t count;
-};
-
-void BSTScatterTableKernel_InitializeTable_BGSLocation_bool(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->count == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->count;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+template void BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::InitializeTable(BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*);
 
 // @f4 0x1413ae1e0  bsscript/bsscripttypetraits.h:94
 namespace ns_BSScript_SelfTraits_BGSLocation_IsValid {
@@ -3169,14 +2772,16 @@ template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType*>::M
 // @f4 0x1413ae350  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword {
 class BGSKeyword;
-struct VMValue;
+namespace BSScript {
+struct Variable;
+}
 struct VMStack;
 struct VirtualMachine;
 
 // One call frame on a script stack; argCount sits at 0x38.
 struct StackFrame
 {
-    VMValue& GetVariable(uint32_t auiIndex, uint32_t auiPageHint);
+    BSScript::Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint);
     VMStack* rkParent;
     uint8_t pad08[0x30];
     uint32_t uiSize;  // 0x38
@@ -3185,10 +2790,10 @@ struct StackFrame
 typedef float (*LocationKeywordCallback)();
 
 uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
-VMValue* BSScript_Stack_GetStackFrameVariable(VMStack* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
-inline VMValue& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
-BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(VMValue* value, VirtualMachine* vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(VMValue* result, LocationKeywordCallback callback, BGSKeyword* keyword, VirtualMachine* vm,
+BSScript::Variable* BSScript_Stack_GetStackFrameVariable(VMStack* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
+inline BSScript::Variable& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
+BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript::Variable* value, VirtualMachine* vm);
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(BSScript::Variable* result, LocationKeywordCallback callback, BGSKeyword* keyword, VirtualMachine* vm,
                    uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding taking one BGSKeyword argument on a BGSLocation and returning a float.
@@ -3197,11 +2802,11 @@ struct BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ptr
     uint8_t pad00[0x50];
     LocationKeywordCallback pStub;  // 0x50
 
-    bool BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
+    bool BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(BSScript::Variable* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
 };
 
 // Unpacks the keyword argument from the frame and invokes the bound callback.
-bool BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ptr::BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
+bool BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ptr::BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(BSScript::Variable* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
                                                   void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
@@ -3758,25 +3363,16 @@ bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::Ma
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_bool_BGSKeyword
 
 // @f4 0x1413ae930  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool()
 {
 }
+template void BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::NoOpFunctor(BGSLocation* const&, const bool&);
 
 // @f4 0x1413ae940  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey {
-// Returns the object it is given. src: reasoned name (identity accessor)
-void* BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey(void* self)
-{
-    return self;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey
+template BGSLocation* const& BSTScatterTableDefaultKVStorage<BGSLocation*, bool>::QKey() const;
 
 // @f4 0x1413ae950  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_BGSLocation_bool(void* value)
-{
-    return value;
-}
+template BGSLocation* const& BSTScatterTableEntry<BGSLocation*, bool, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1413ae960  shared/tesforms/world/BGSLocation.h:284
 // movzx eax, byte ptr [rcx + 0x135]. // src: reasoned name
@@ -3787,44 +3383,13 @@ unsigned char BGSLocation_QLocationEverCleared(void* self, void* a2)
 }
 
 // @f4 0x1413ae970  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_BGSLocation {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_BGSLocation(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSLocation
+template unsigned int BSTHashMap<BGSLocation*, bool>::MapBase::QSize() const;
 
 // @f4 0x1413ae980  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSLocation {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_BGSLocation(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSLocation
+template unsigned int BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::QSizeImpl() const;
 
 // @f4 0x1413ae990  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool {
-extern char BSTScatterTableKernel_deadbeef_BGSLocation_bool;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool() const
-{
-    return &BSTScatterTableKernel_deadbeef_BGSLocation_bool;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool
+template BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry* BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1413aea60  bsscript/bsscripttypetraitsobject.inl:287
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_QTypeInfo_BGSBGSLocationBindings {
@@ -3879,145 +3444,13 @@ char* BSScript_ArrayWrapper_BGSLocation_QVariable(void* p0, char* p1)
 }   // namespace ns_BSScript_ArrayWrapper_BGSLocation_QVariable
 
 // @f4 0x1413aeb50  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSLocation_bool {
-
-struct BSTScatterTableEntry_BGSLocation_ptr_bool
-{
-	void* Key;
-	void* value;
-	BSTScatterTableEntry_BGSLocation_ptr_bool* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_BGSLocation_ptr_bool* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_BGSLocation_ptr_bool* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BGSLocation_ptr_bool* entries, uint32_t hash, BSTScatterTableEntry_BGSLocation_ptr_bool* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BGSLocation_bool(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_BGSLocation_ptr_bool* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_BGSLocation_ptr_bool* entries = static_cast<BSTScatterTableEntry_BGSLocation_ptr_bool*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BGSLocation_ptr_bool), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_BGSLocation_ptr_bool* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_BGSLocation_ptr_bool* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSLocation_bool
+template void BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::Rehash();
 
 // @f4 0x1413aec70  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::SetAt(BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSLocation*, bool>::TableEntry*);
 
 // @f4 0x1413aedc0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSLocation_bool(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSLocation_bool(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSLocation*, bool>::TableBase::SetAtImpl(BGSLocation* const&, const bool&);
 
 // @f4 0x1413aee80  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_TypeMatches {
@@ -4124,7 +3557,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4133,7 +3566,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings() { BSFix
 
 // @f4 0x142bf8a50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4143,7 +3576,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings() { BSFix
 
 // @f4 0x142bf8a60
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4153,7 +3586,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationBindings() { BSFixedS
 
 // @f4 0x142bf8a70
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);
@@ -4162,7 +3595,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings
 
 // @f4 0x142bf8a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocationBindings;
 void BSFixedString_dtor(void *object);

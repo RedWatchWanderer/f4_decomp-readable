@@ -1391,7 +1391,6 @@ static inline const MovementStateMethods *stateMethods(IMovementState *state) {
 }
 extern float IMovementState_DenormalizeSpeed(const IMovementState *, float);
 struct BSTObjectArena;
-extern void BSTObjectArena_dtor_ObstacleMovingSphere(BSTObjectArena *);
 struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
     void *pHead;
     void **ppTail;
@@ -1407,7 +1406,7 @@ struct BSTObjectArena : BSTObjectArenaScrapAllocBase {
         pCurrHeadPos = 0;
         Size = 0;
     }
-    ~BSTObjectArena() { BSTObjectArena_dtor_ObstacleMovingSphere(this); }
+    ~BSTObjectArena();
 };
 struct IMovementMotionDrivenControl : IMovementInterface {
     virtual void getMotion();

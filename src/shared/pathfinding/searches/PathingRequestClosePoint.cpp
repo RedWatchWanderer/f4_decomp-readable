@@ -333,11 +333,13 @@ public:
     virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
-uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
+void PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x178));
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x17c));
+    const float value3 = *reinterpret_cast<const float*>(self + 0x178);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
+    const float value6 = *reinterpret_cast<const float*>(self + 0x17c);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
     const uint8_t preferredTrisOnly = *reinterpret_cast<const uint8_t*>(self + 0x180);
     reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(preferredTrisOnly));
     const uint8_t nonPreferredTrisOnly = *reinterpret_cast<const uint8_t*>(self + 0x181);
@@ -346,15 +348,15 @@ uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
     const uint8_t stochastic = *reinterpret_cast<const uint8_t*>(self + 0x182);
     reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(stochastic));
     const uint8_t succeeded = *reinterpret_cast<const uint8_t*>(self + 0x183);
-    return reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(succeeded));
+    reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(succeeded));
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119
-class Arg1;
+class BSPathingStreamRead;
 struct Object;
 class Type2_140;
 
-class Arg1
+class BSPathingStreamRead
 {
 
 public:
@@ -428,9 +430,9 @@ public:
 };
 
 void PathingRequest_Read();
-void BSPathingLocation_Read(void*, Arg1*);
+void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
+void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* apArg1)
 {
 	PathingRequest_Read();
 	Type2_140* p1402 = apThis->spValidGoalFunc;
@@ -581,9 +583,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosePoint;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -910,7 +911,7 @@ void init_autoRegisterPathingRequestClosePoint()
 
 // @f4 0x142bbe340
 namespace ns_atexit_autoRegisterPathingRequestClosePoint {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestClosePoint'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestClosePoint;

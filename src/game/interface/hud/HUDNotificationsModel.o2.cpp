@@ -22,6 +22,8 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/ExperienceModelData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140a71ef0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_Notify {
@@ -108,14 +110,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDQuestVaultBoySwfName;
 class BSTEventSource_HUDQuestVaultBoySwfName;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDQuestVaultBoySwfName* source) = 0;
+    virtual int ProcessEvent(const HUDQuestVaultBoySwfName* event, BSTEventSource_HUDQuestVaultBoySwfName* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -128,12 +130,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDQuestVaultBoySwfName_Notify(const HUDQuestVaultBoySwfName* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDQuestVaultBoySwfName::BSTEventSource_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDQuestVaultBoySwfName::BSTEventSource_HUDQuestVaultBoySwfName_Notify(const HUDQuestVaultBoySwfName* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -250,14 +252,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDTutorialTextEvent;
 class BSTEventSource_HUDTutorialTextEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDTutorialTextEvent* source) = 0;
+    virtual int ProcessEvent(const HUDTutorialTextEvent* event, BSTEventSource_HUDTutorialTextEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -270,12 +272,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDTutorialTextEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDTutorialTextEvent_Notify(const HUDTutorialTextEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDTutorialTextEvent::BSTEventSource_HUDTutorialTextEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDTutorialTextEvent::BSTEventSource_HUDTutorialTextEvent_Notify(const HUDTutorialTextEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -392,14 +394,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingExperienceEvent;
 class BSTEventSource_ShowingExperienceEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingExperienceEvent* source) = 0;
+    virtual int ProcessEvent(const ShowingExperienceEvent* event, BSTEventSource_ShowingExperienceEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -412,12 +414,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingExperienceEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingExperienceEvent_Notify(const ShowingExperienceEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEvent_Notify(const ShowingExperienceEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1604,84 +1606,10 @@ template void BSTArray<BSTEventSink<HUDTutorialTextEvent>*, BSTArrayHeapAllocato
 template void BSTArray<BSTEventSink<ShowingExperienceEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a74c60  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ExperienceModelData {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct BSTObjectArena_Page {
-    char cBuffer[0x500];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-};
-void BSTObjectArena_RemoveHeadPage_ExperienceModelData(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory) {
-    BSTObjectArena_Page* h = q->pHead;
-    BSTObjectArena_Page* pnext = h->pNext;
-    if (h == q->pCurr) {
-        q->ppTail = &q->pHead;
-        q->pCurrAddPos = 0;
-        q->pCurrHeadPos = 0;
-        q->pCurr = 0;
-    } else {
-        q->pCurrHeadPos = (char*)pnext;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->pHead = pnext;
-    } else {
-        h->pNext = q->pAvail;
-        q->pAvail = q->pHead;
-        q->pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ExperienceModelData
+template void BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140a74ce0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve {
-extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x500];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x500) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaHeapAlloc_Allocate(q, 0x508);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x28;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve
+template void* BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::Reserve();
 
 // @f4 0x140a74d70  bscore/BSTOptional.h:242
 namespace ns_BSTOptional_HUDNotificationDisplayData_SetValue {
@@ -2032,7 +1960,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationsModel()
 // @f4 0x142bca300
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2047,7 +1975,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bca360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationsModel()
 {
@@ -2056,7 +1984,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotifica
 
 // @f4 0x142bca370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationsModel()
 {

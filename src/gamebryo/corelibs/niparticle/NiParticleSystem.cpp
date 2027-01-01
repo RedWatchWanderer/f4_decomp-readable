@@ -136,7 +136,7 @@ void NiParticleSystem::LoadBinary(NiStream& kStream)
 }   // namespace ns_NiParticleSystem_LoadBinary
 
 // @f4 0x141c57430  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:501
-class BinaryStream;
+class NiStream;
 class ParticleModifier {
 public:
     virtual void Slot0();
@@ -168,7 +168,7 @@ public:
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct ParticleModifierEntry {
@@ -188,13 +188,13 @@ struct ModifierList {
     }
 };
 
-struct ParticleSystem {
+struct NiParticleSystem {
     char base[0x170];
     ModifierList m_kModifierList_m_pkHead;
 };
 
-extern bool NiParticles_RegisterStreamables(ParticleSystem*, BinaryStream*);
-bool NiParticleSystem_RegisterStreamables(ParticleSystem* system, BinaryStream* kStream)
+extern bool NiParticles_RegisterStreamables(NiParticleSystem*, NiStream*);
+bool NiParticleSystem_RegisterStreamables(NiParticleSystem* system, NiStream* kStream)
 {
     if (!NiParticles_RegisterStreamables(system, kStream))
         return false;
@@ -624,14 +624,15 @@ uint64_t BSGeometry_UpdateDownwardPass(uint64_t, NiUpdateData*, uint32_t);
 
 void NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
 {
-    if (!((static_cast<uint8_t>((UpdateData->Flags >> 1)) & 1) == 0)) {
-        UpdateData->Flags = (UpdateData->Flags | (1u << 16));
+    const uint32_t value181 = UpdateData->Flags;
+    if ((static_cast<uint8_t>((value181 >> 1)) & 1) != 0) {
+        UpdateData->Flags = (value181 | (1u << 16));
     } else {
         NiParticleSystem_UpdateSystemTransform(self, UpdateData);
         BSGeometry_UpdateDownwardPass(reinterpret_cast<uint64_t>(self), UpdateData, uFlags);
     }
     NiProperty* value661 = self->spProperties[1].m_pObject;
-    if (!(value661 == 0)) {
+    if (value661 != 0) {
         const uint64_t value881 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value661) + 0x30);
         if (!((value881 & 0x4000000000000000ULL) <= 0)) {
             UpdateData->Flags = (UpdateData->Flags | 0x200000);
@@ -1540,7 +1541,6 @@ void NiParticleSystem_CreateObject();
 void CreateNS_NiParticleSystem_Create(void)
 {
     NiParticleSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141c58300  gamebryo/corelibs/nimain/nismartpointer.h:106
@@ -1640,7 +1640,6 @@ void NiTPointerListBase_RemoveAll_NiPSysModifier();
 void NiTPointerList_NiPointer_NiPSysModifier_dtor(void)
 {
     NiTPointerListBase_RemoveAll_NiPSysModifier();
-    return;
 }
 
 // @f4 0x141c58390  gamebryo/corelibs/nimain/nitpointerlistbase.inl:33
@@ -1649,7 +1648,6 @@ void NiTPointerListBase_RemoveAll_NiPSysModifier();
 void NiTPointerListBase_dtor_NiPointer(void)
 {
     NiTPointerListBase_RemoveAll_NiPSysModifier();
-    return;
 }
 
 // @f4 0x141c583a0
@@ -1743,21 +1741,21 @@ OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** 
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiPSysModifier {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiPSysModifier* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, NiPSysModifier* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiPSysModifier* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1836,22 +1834,25 @@ void NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint6
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(element);
-    if (!(value381 == value421)) {
-        if (!(value421 == 0)) {
+    if (value381 != value421) {
+        if (value421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value);
         }
         *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value421;
-        if (!(value381 == 0)) {
+        if (value381 != 0) {
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
-            if (!(atomicValue681 != 0)) {
+            if (atomicValue681 == 0) {
+                const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value381);
                 reinterpret_cast<NiRefObject*>(value381)->DeleteThis();
             }
         }
     }
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(pkNode) = typed1->m_pkHead;
-    if (!(typed1->m_pkHead == 0)) {
-        *reinterpret_cast<uint64_t*>(typed1->m_pkHead + 0x8) = pkNode;
+    const uint64_t value881 = typed1->m_pkHead;
+    *reinterpret_cast<uint64_t*>(pkNode) = value881;
+    const uint64_t value941 = typed1->m_pkHead;
+    if (value941 != 0) {
+        *reinterpret_cast<uint64_t*>(value941 + 0x8) = pkNode;
     } else {
         typed1->m_pkTail = pkNode;
     }
@@ -2072,22 +2073,24 @@ uint64_t NiTPointerListBase_InsertBefore(NiTPointerListBase* typed1, uint64_t kP
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(element);
-    if (!(value361 == value431)) {
-        if (!(value431 == 0)) {
+    if (value361 != value431) {
+        if (value431 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value);
         }
         *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value431;
-        if (!(value361 == 0)) {
+        if (value361 != 0) {
             const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
-            if (!(atomicValue691 != 0)) {
+            if (atomicValue691 == 0) {
+                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value361);
                 reinterpret_cast<NiRefObject*>(value361)->DeleteThis();
             }
         }
     }
     *reinterpret_cast<uint64_t*>(pkNode) = kPos;
-    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
+    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
+    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = value841;
     const uint64_t value921 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
-    if (!(value921 == 0)) {
+    if (value921 != 0) {
         *reinterpret_cast<uint64_t*>(value921) = pkNode;
     } else {
         typed1->m_pkHead = pkNode;

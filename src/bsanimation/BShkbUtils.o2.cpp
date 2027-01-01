@@ -86,15 +86,15 @@ unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 aP
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
 	v1->u8 = aP1;
-	v1->u14 = (unsigned short)((unsigned short)aP3);
-	v1->u10 = (unsigned int)aP2;
+	v1->u14 = aP3;
+	v1->u10 = aP2;
 	}
 	}
 	return iindex;

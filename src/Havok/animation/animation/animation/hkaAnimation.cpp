@@ -283,8 +283,8 @@ void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, 
             {
                 hkaAnnotationTrack_ctor_2(cur, (apArg3 - apArg1) + cur);
             }
-            cur = cur + 0x18;
-            cur2 = cur2 - 1;
+            cur += 0x18;
+            --cur2;
         } while ((cur2) != 0);
     }
 }

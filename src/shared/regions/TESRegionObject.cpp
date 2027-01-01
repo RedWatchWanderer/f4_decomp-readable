@@ -48,8 +48,8 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
     uint32_t t3;
     int32_t islot;
     uint64_t t5;
-    if (((uint64_t)apData != (uint64_t)0)) {
-        if ((*(uint32_t*)(apData + 0x8) == *(uint32_t*)(apData + 0xc))) {
+    if ((uint64_t)apData != (uint64_t)0) {
+        if (*(uint32_t*)(apData + 0x8) == *(uint32_t*)(apData + 0xc)) {
             *(uint32_t*)(apData + 0x10) = (*(uint32_t*)(apData + 0x10) + 1);
             t0 = *(uint32_t*)(apData + 0x10);
             pTemp = *(uint64_t*)(apData);
@@ -58,41 +58,41 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* apData, int32_t aiPa
             t3 = *(uint32_t*)(apData + 0xc);
             *(uint64_t*)(apData) = (uint64_t)r2;
             memcpy_2(r2, pTemp, ((int64_t)t3 * (int64_t)0x34));
-            if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)pTemp, false);
         }
         islot = *(int32_t*)(apData + 0xc);
-        *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x4) = (uint16_t)aiParentIndex;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData))) = *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESRegionObject *)self)->pForm + 0x14);
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x8) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fDensity;
-        *(uint8_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xc) = (uint8_t)((fields::TESRegionObject *)self)->Data_cCluster;
-        *(uint8_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xd) = (uint8_t)((fields::TESRegionObject *)self)->Data_cMinSlopeDegrees;
-        *(uint8_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xe) = (uint8_t)((fields::TESRegionObject *)self)->Data_cMaxSlopeDegrees;
-        *(uint8_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xf) = (uint8_t)((fields::TESRegionObject *)self)->Data_cObjectFlags;
-        *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x10) = (uint16_t)((fields::TESRegionObject *)self)->Data_sParentRadius;
-        *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x12) = (uint16_t)((fields::TESRegionObject *)self)->Data_sGenerateNearRadius;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x14) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fMinimumZ;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x18) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fMaximumZ;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x1c) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fSinkBase;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x20) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fSinkVariance;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x24) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fScaleVariance;
-        *(uint32_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x30) = ((fields::TESRegionObject *)self)->Data_dVertexColor;
-        *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x28) = (uint16_t)*(uint16_t *)&((fields::TESRegionObject *)self)->Data_sXAngleVariance;
-        *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x2a) = (uint16_t)*(uint16_t *)&((fields::TESRegionObject *)self)->Data_sYAngleVariance;
-        *(uint16_t*)(((uint8_t*)(uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x2c) = (uint16_t)*(uint16_t *)&((fields::TESRegionObject *)self)->Data_sZAngleVariance;
+        *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x4) = (uint16_t)aiParentIndex;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData))) = *(uint32_t*)((uint8_t*)*(uint64_t *)&((fields::TESRegionObject *)self)->pForm + 0x14);
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x8) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fDensity;
+        *(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xc) = ((fields::TESRegionObject *)self)->Data_cCluster;
+        *(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xd) = ((fields::TESRegionObject *)self)->Data_cMinSlopeDegrees;
+        *(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xe) = ((fields::TESRegionObject *)self)->Data_cMaxSlopeDegrees;
+        *(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0xf) = ((fields::TESRegionObject *)self)->Data_cObjectFlags;
+        *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x10) = ((fields::TESRegionObject *)self)->Data_sParentRadius;
+        *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x12) = ((fields::TESRegionObject *)self)->Data_sGenerateNearRadius;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x14) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fMinimumZ;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x18) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fMaximumZ;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x1c) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fSinkBase;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x20) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fSinkVariance;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x24) = *(uint32_t *)&((fields::TESRegionObject *)self)->Data_fScaleVariance;
+        *(uint32_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x30) = ((fields::TESRegionObject *)self)->Data_dVertexColor;
+        *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x28) = *(uint16_t *)&((fields::TESRegionObject *)self)->Data_sXAngleVariance;
+        *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x2a) = *(uint16_t *)&((fields::TESRegionObject *)self)->Data_sYAngleVariance;
+        *(uint16_t*)(((uint8_t*)((int64_t)islot * (int64_t)0x34) + *(uint64_t*)(apData)) + 0x2c) = *(uint16_t *)&((fields::TESRegionObject *)self)->Data_sZAngleVariance;
         *(uint32_t*)(apData + 0xc) = (*(uint32_t*)(apData + 0xc) + 1);
         t5 = *(uint64_t *)&((fields::TESRegionObject *)self)->pChildren;
-        if ((t5 != (uint64_t)0)) {
-            if (((t5 + (uint64_t)8) != (uint64_t)0)) {
+        if (t5 != (uint64_t)0) {
+            if ((t5 + (uint64_t)8) != (uint64_t)0) {
                 v0 = (t5 + (uint64_t)8);
                 do {
-                    if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0) != (uint64_t)0)) {
-                        TESRegionObject_AddToSaveArray((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0), apData, (int32_t)islot);
+                    if (*(uint64_t*)((uint8_t*)v0) != (uint64_t)0) {
+                        TESRegionObject_AddToSaveArray((uint8_t*)*(uint64_t*)((uint8_t*)v0), apData, islot);
                     }
-                    v0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x8);
-                } while ((v0 != (uint64_t)0));
+                    v0 = *(uint64_t*)((uint8_t*)v0 + 0x8);
+                } while (v0 != (uint64_t)0);
                 v1 = v0;
             } else {
                 v1 = (t5 + (uint64_t)8);
@@ -170,21 +170,21 @@ TESRegionObject* TESRegionObject_ctor(TESRegionObject* apThis, Arg1* aObject)
 	apThis->pVtable = TESRegionObject_vftable;
 	apThis->pForm = aObject->pForm;
 	apThis->Data_fDensity = aObject->Data_fDensity;
-	apThis->Data_cCluster = (unsigned char)aObject->Data_cCluster;
-	apThis->Data_cMinSlopeDegrees = (unsigned char)aObject->Data_cMinSlopeDegrees;
-	apThis->Data_cMaxSlopeDegrees = (unsigned char)aObject->Data_cMaxSlopeDegrees;
-	apThis->Data_sParentRadius = (unsigned short)aObject->Data_sParentRadius;
-	apThis->Data_sGenerateNearRadius = (unsigned short)aObject->Data_sGenerateNearRadius;
+	apThis->Data_cCluster = aObject->Data_cCluster;
+	apThis->Data_cMinSlopeDegrees = aObject->Data_cMinSlopeDegrees;
+	apThis->Data_cMaxSlopeDegrees = aObject->Data_cMaxSlopeDegrees;
+	apThis->Data_sParentRadius = aObject->Data_sParentRadius;
+	apThis->Data_sGenerateNearRadius = aObject->Data_sGenerateNearRadius;
 	apThis->Data_fMinimumZ = aObject->Data_fMinimumZ;
 	apThis->Data_fMaximumZ = aObject->Data_fMaximumZ;
 	apThis->Data_fSinkBase = aObject->Data_fSinkBase;
 	apThis->Data_fSinkVariance = aObject->Data_fSinkVariance;
 	apThis->Data_fScaleVariance = aObject->Data_fScaleVariance;
-	apThis->Data_cObjectFlags = (unsigned char)aObject->Data_cObjectFlags;
+	apThis->Data_cObjectFlags = aObject->Data_cObjectFlags;
 	apThis->Data_dVertexColor = aObject->Data_dVertexColor;
-	apThis->Data_sXAngleVariance = (unsigned short)aObject->Data_sXAngleVariance;
-	apThis->Data_sYAngleVariance = (unsigned short)aObject->Data_sYAngleVariance;
-	apThis->Data_sZAngleVariance = (unsigned short)aObject->Data_sZAngleVariance;
+	apThis->Data_sXAngleVariance = aObject->Data_sXAngleVariance;
+	apThis->Data_sYAngleVariance = aObject->Data_sYAngleVariance;
+	apThis->Data_sZAngleVariance = aObject->Data_sZAngleVariance;
 	unsigned short u342 = aObject->Data_sZAngleVariance;
 	unsigned __int64 copy = TESRegionObjectList_Copy(aObject->pChildren, 0);
 	apThis->pChildren = copy;
@@ -228,7 +228,8 @@ uint64_t TESRegionObject_ConstrainData();
 uint8_t TESRegionObject_SetCluster(layout::TESRegionObject* self, uint64_t acCluster)
 {
     if (!(static_cast<uint8_t>(acCluster) > 0x64)) {
-        if (!(static_cast<uint8_t>(acCluster) == self->Data.cCluster)) {
+        const uint8_t value1 = self->Data.cCluster;
+        if (static_cast<uint8_t>(acCluster) != value1) {
             self->Data.cCluster = static_cast<uint8_t>(acCluster);
             TESRegionObject_ConstrainData();
             return 1;
@@ -398,8 +399,10 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetParentRadius(layout::TESRegionObject* self, uint64_t asParentRadius)
 {
-    if (!(static_cast<uint16_t>(asParentRadius) < self->Data.sGenerateNearRadius)) {
-        if (!(static_cast<uint16_t>(asParentRadius) == self->Data.sParentRadius)) {
+    const uint16_t value1 = self->Data.sGenerateNearRadius;
+    if (!(static_cast<uint16_t>(asParentRadius) < value1)) {
+        const uint16_t value2 = self->Data.sParentRadius;
+        if (static_cast<uint16_t>(asParentRadius) != value2) {
             self->Data.sParentRadius = static_cast<uint16_t>(asParentRadius);
             TESRegionObject_ConstrainData();
             return 1;
@@ -415,7 +418,8 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetGenerateNearRadius(layout::TESRegionObject* self, uint64_t asGenerateNearRadius)
 {
-    if (!(static_cast<uint16_t>(asGenerateNearRadius) == self->Data.sGenerateNearRadius)) {
+    const uint16_t value1 = self->Data.sGenerateNearRadius;
+    if (static_cast<uint16_t>(asGenerateNearRadius) != value1) {
         self->Data.sGenerateNearRadius = static_cast<uint16_t>(asGenerateNearRadius);
         TESRegionObject_ConstrainData();
         return 1;
@@ -849,7 +853,7 @@ float TESRegionObject::GetSizeVariance()
 // @f4 0x140295a00  shared/regions/TESRegionObject.h:244
 // src: PDB 1.10.155 name TESRegionObject::GetVertColor; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t TESRegionObject_GetVertColor(const layout::TESRegionObject* fields) {
-    return static_cast<uint32_t>(fields->Data.dVertexColor) & 0xffffff;
+    return fields->Data.dVertexColor & 0xffffff;
 }
 
 // @f4 0x140295a10  shared/regions/TESRegionObject.h:239

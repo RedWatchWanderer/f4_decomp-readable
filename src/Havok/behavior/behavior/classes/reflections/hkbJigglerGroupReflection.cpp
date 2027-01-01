@@ -24,13 +24,12 @@ extern uint8_t hkbJigglerGroup_vftable[];
 
 void finishLoadedObjecthkbJigglerGroup(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *(uint32_t *)((int64_t)p + 0x24) = 0x80000000;
     p[3] = 0;
     *(uint32_t *)(p + 4) = 0;
     *p = reinterpret_cast<uint64_t>(hkbJigglerGroup_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkbJigglerGroup
 

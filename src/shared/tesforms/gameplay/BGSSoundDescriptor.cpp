@@ -27,11 +27,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSSoundDescriptor_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(apOwner == 0)) {
+    uint32_t outputValue1 = value61;
+    if (value61 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
@@ -42,9 +41,9 @@ void BGSSoundDescriptor_InitItem(uint64_t self, uint64_t apOwner)
 }
 
 // @f4 0x1404bea00  shared/tesforms/gameplay/BGSSoundDescriptor.cpp:43
-struct RecordReader;
-uint32_t TESFile_GetTESChunk(RecordReader* reader);
-bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
+struct TESFile;
+uint32_t TESFile_GetTESChunk(TESFile* reader);
+bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
 
 struct BGSSoundDescriptor
 {
@@ -52,10 +51,10 @@ struct BGSSoundDescriptor
     uint64_t pCategory;
     uint32_t uiAlternateID;
 
-    void BGSSoundDescriptor_Load(RecordReader* apFile);
+    void BGSSoundDescriptor_Load(TESFile* apFile);
 };
 
-void BGSSoundDescriptor::BGSSoundDescriptor_Load(RecordReader* apFile)
+void BGSSoundDescriptor::BGSSoundDescriptor_Load(TESFile* apFile)
 {
     if (apFile)
     {

@@ -36,7 +36,7 @@ void HUDScreenModel_dtor(void* self)
     if (prenderer)
         Interface3D_Renderer_Release(prenderer);
 
-    void* entry = *(void* *)&((fields::HUDScreenModel *)self)->hModel_pEntry;
+    void* entry = *&((fields::HUDScreenModel *)self)->hModel_pEntry;
     if (entry) {
         void* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {

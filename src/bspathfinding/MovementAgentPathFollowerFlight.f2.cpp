@@ -788,9 +788,7 @@ float fmodf_2(float, float);
 
 bool IsAtGoalAngle(float aAngle,float aGoal)
 {
-    float _Y;
-
-    _Y = DEG_360_MovementAgentPathFollowerFlight;
+    float _Y = DEG_360_MovementAgentPathFollowerFlight;
     if (DEG_360_MovementAgentPathFollowerFlight >= 0.0f) {
         if (!(aAngle <= DEG_360_MovementAgentPathFollowerFlight)) {
             aAngle = fmodf_2(aAngle,DEG_360_MovementAgentPathFollowerFlight);
@@ -798,7 +796,7 @@ bool IsAtGoalAngle(float aAngle,float aGoal)
         else {
             if (aAngle < 0.0f) {
                 aAngle = fmodf_2(aAngle,DEG_360_MovementAgentPathFollowerFlight);
-                aAngle = aAngle + _Y;
+                aAngle += _Y;
             }
         }
         if (0.0f <= _Y) {
@@ -808,7 +806,7 @@ bool IsAtGoalAngle(float aAngle,float aGoal)
             else {
                 if (aGoal < 0.0f) {
                     aGoal = fmodf_2(aGoal,_Y);
-                    aGoal = aGoal + _Y;
+                    aGoal += _Y;
                 }
             }
         }

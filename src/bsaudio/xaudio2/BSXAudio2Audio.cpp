@@ -1,4 +1,6 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -30,6 +32,8 @@
 #include "types/BSAudioListener.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "shared/IBSTCreator.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -245,15 +249,15 @@ void BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice
 // @f4 0x141af1820  bsaudio/xaudio2/BSXAudio2Audio.cpp:969
 namespace ns_BSXAudio2Audio_ApplyReverbType {
 struct EffectDispatcher;
-struct TimedEffect;
+struct BSIReverbType;
 struct EffectManager;
 
 extern EffectDispatcher* spMainGraph;
 extern EffectDispatcher* spProtectedGraph;
 
-void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const TimedEffect* effect, uint64_t duration);
+void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const BSIReverbType* effect, uint64_t duration);
 
-void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, const TimedEffect* apReverb, uint64_t auiTransitionMS)
+void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, const BSIReverbType* apReverb, uint64_t auiTransitionMS)
 {
     if (spMainGraph)
         BSXAudio2Graph_ApplyReverbType(spMainGraph, aucReverbIndex, apReverb, auiTransitionMS);
@@ -709,12 +713,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAudio_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAudio(self);
@@ -901,36 +903,10 @@ TargetObject* BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor(Target
 }   // namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_ctor
 
 // @f4 0x141af2550  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_IBSTCreator_BSAudio_ctor
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<BSAudio> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<BSAudio>* const&);
 
 // @f4 0x141af2580  bscore/BSTScatterTable.h:70
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    PairItem* BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<BSAudio>* const&);
 
 // @f4 0x141af25c0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_XAudio2Monitor_8_ctor {
@@ -2610,7 +2586,7 @@ void* QMonitorVoice(uint32_t auiID)
         {
             if (Cond_1(sign))
                 table = (void**)monitor;
-            { ret_p2 = ((table))[index + index + 1]; goto exit_p2;
+            { ret_p2 = (table)[index + index + 1]; goto exit_p2;
         }
     }
     return 0;
@@ -3208,7 +3184,7 @@ void atexit_InactiveMonitorsA()
 
 // @f4 0x142bfcec0
 namespace ns_atexit_XAudio2Name {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::XAudio2Name'
 
 extern char XAudio2Name;
 void BSFixedString_dtor(void *object);

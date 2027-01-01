@@ -781,7 +781,7 @@ void NiBinaryStream::NiBinaryStreamLoad_NiPoint3(void* apValue, uint32_t auiNumE
 
 // @f4 0x1416af3c0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_char_NiBinaryStream {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -803,7 +803,7 @@ void NiBinaryStream::NiStreamLoadBinary_char_AnimationStanceData(void* value)
 
 // @f4 0x1416af3e0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_AnimationBoneTransform {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -825,7 +825,7 @@ void NiBinaryStream::NiStreamLoadBinary_AnimationBoneTransform(void* value)
 
 // @f4 0x1416af400  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_NiPoint3 {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -960,12 +960,10 @@ struct EntryOwner
 unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IAnimationStanceData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
-    unsigned int index;
-    unsigned char bresult;
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
-    index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
+    unsigned int index = slot;
+    unsigned char bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IAnimationStanceData_4(self);
@@ -1384,7 +1382,7 @@ uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t self)
     BSTArrayBase_dtor(self + 0x38);
     BSTArrayHeapAllocator_dtor(self + 0x28);
     const uint64_t nodeLocationDataArrayBuffer = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(nodeLocationDataArrayBuffer == 0)) {
+    if (nodeLocationDataArrayBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x10);
         *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
     }
@@ -2151,34 +2149,38 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 self, uint32_t auiFireLocationIndex, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
+    uint32_t v1003;
     __int64 fireLocationDataArrayBuffer;
     uint32_t v1006;
     __int64 v1007;
     uint32_t v1008;
     __int64 v1009;
     __int64 v1010;
+    uint32_t v1011;
     uint32_t v1012;
     uint32_t v1013;
     __int64 v1014;
     float v1029;
     float v1030;
     float v1031;
-    v1006 = (uint32_t)(*(signed char*)((char*)((__int64)(arGridLocation))));
-    v1007 = (__int64)auiFireLocationIndex * 6;
-    fireLocationDataArrayBuffer = (__int64)(*(__int64*)((char*)((__int64)(self)) + 0x28));
+    v1003 = auiFireLocationIndex;
+    v1006 = (uint32_t)(*(signed char*)((char*)(arGridLocation)));
+    v1007 = (__int64)v1003 * 6;
+    fireLocationDataArrayBuffer = *(__int64*)((char*)(self) + 0x28);
     v1008 = (uint32_t)(*(signed char*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x15));
-    v1012 = (uint32_t)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
-    v1013 = (uint32_t)((uint32_t)(v1008 * v1006) + v1012);
+    v1011 = v1008 * v1006;
+    v1012 = (uint32_t)(*(signed char*)((char*)(arGridLocation) + 1));
+    v1013 = v1011 + v1012;
     v1014 = (__int64)v1013 + ((__int64)v1013 << 1);
-    v1009 = (__int64)(*(__int64*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x28));
-    v1010 = (__int64)(__int64)&lframe;
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(arFireLocationTransformData), (__int64)(v1010), (__int64)(arGridLocation), (int)(arFireLocationTransformData));
-    v1029 = (float)(*(float*)((char*)((__int64)&lframe) + 16));
-    v1030 = (float)(*(float*)((char*)((__int64)&lframe) + 20));
-    *(float*)((char*)(v1009) + (v1014)*4) = (float)(v1029);
-    v1031 = (float)(*(float*)((char*)((__int64)&lframe) + 24));
-    *(float*)((char*)(v1009) + (v1014)*4 + 4) = (float)(v1030);
-    *(float*)((char*)(v1009) + (v1014)*4 + 8) = (float)(v1031);
+    v1009 = *(__int64*)((char*)(fireLocationDataArrayBuffer) + (v1007)*8 + 0x28);
+    v1010 = (__int64)&lframe;
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(arFireLocationTransformData, v1010, arGridLocation, (int)(arFireLocationTransformData));
+    v1029 = *(float*)((char*)((__int64)&lframe) + 16);
+    v1030 = *(float*)((char*)((__int64)&lframe) + 20);
+    *(float*)((char*)(v1009) + (v1014)*4) = v1029;
+    v1031 = *(float*)((char*)((__int64)&lframe) + 24);
+    *(float*)((char*)(v1009) + (v1014)*4 + 4) = v1030;
+    *(float*)((char*)(v1009) + (v1014)*4 + 8) = v1031;
     return v1031;
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_AddFireLocationData
@@ -2190,32 +2192,22 @@ void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int6
 float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
-    unsigned int v1003;
-    unsigned int v1004;
-    __int64 fireLocationGridArray;
-    unsigned int v1007;
-    __int64 v1008;
-    __int64 v1009;
-    unsigned int uigridOffset;
-    __int64 v1011;
-    float v1025;
-    float v1026;
-    float v1027;
-    v1004 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation))));
-    v1003 = (unsigned int)(*(signed char*)((char*)((__int64)(self)) + 13));
-    v1007 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
-    uigridOffset = (unsigned int)((unsigned int)(v1003 * v1004) + v1007);
-    v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
-    fireLocationGridArray = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-    v1008 = (__int64)(__int64)&lframe;
-    v1009 = (__int64)(__int64)(arFireLocationTransformData);
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(v1009), (__int64)(v1008), (__int64)((__int64)(arFireLocationTransformData)), (int)((int)(uigridOffset)));
-    v1025 = (float)(*(float*)((char*)((__int64)&lframe) + 16));
-    v1026 = (float)(*(float*)((char*)((__int64)&lframe) + 20));
-    *(float*)((char*)(fireLocationGridArray) + (v1011)*4) = (float)(v1025);
-    v1027 = (float)(*(float*)((char*)((__int64)&lframe) + 24));
-    *(float*)((char*)(fireLocationGridArray) + (v1011)*4 + 8) = (float)(v1027);
-    *(float*)((char*)(fireLocationGridArray) + (v1011)*4 + 4) = (float)(v1026);
+    unsigned int v1004 = (unsigned int)(*(signed char*)((char*)(arGridLocation)));
+    unsigned int v1003 = (unsigned int)(*(signed char*)((char*)(self) + 13));
+    unsigned int v1006 = v1003 * v1004;
+    unsigned int v1007 = (unsigned int)(*(signed char*)((char*)(arGridLocation) + 1));
+    unsigned int uigridOffset = v1006 + v1007;
+    __int64 v1011 = (__int64)uigridOffset + ((__int64)uigridOffset << 1);
+    __int64 fireLocationGridArray = *(__int64*)((char*)(self) + 32);
+    __int64 v1008 = (__int64)&lframe;
+    __int64 v1009 = arFireLocationTransformData;
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(v1009, v1008, arFireLocationTransformData, (int)uigridOffset);
+    float v1025 = *(float*)((char*)&lframe + 16);
+    float v1026 = *(float*)((char*)&lframe + 20);
+    *(float*)((char*)(fireLocationGridArray) + (v1011)*4) = v1025;
+    float v1027 = *(float*)((char*)&lframe + 24);
+    *(float*)((char*)(fireLocationGridArray) + (v1011)*4 + 8) = v1027;
+    *(float*)((char*)(fireLocationGridArray) + (v1011)*4 + 4) = v1026;
     return v1027;
 }
 }   // namespace ns_AnimationStanceFireLocationData_NiPoint3_AddFireLocationData
@@ -2275,10 +2267,9 @@ void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t self,uint64_t auiS
   uint32_t niPoint;
   {
     uint8_t buffer38 [48];
-    niPoint = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(self + 0x10)), (uint64_t)(auiStanceKey), (uint64_t)(buffer38));
+    niPoint = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(self + 0x10)), auiStanceKey, (uint64_t)(buffer38));
   }
-  AnimationStanceNodeLocationData_NiPoint3_Init((uint64_t)(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28), (uint64_t)(aTransformDataArray));
-  return;
+  AnimationStanceNodeLocationData_NiPoint3_Init(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28, aTransformDataArray);
 }
 
 // @f4 0x1416b08e0  bscore/BSTArray.inl:731
@@ -3913,7 +3904,7 @@ void InitializeNiPoint3FixedString()
 
 // @f4 0x142bfc6b0
 namespace ns_atexit_AnimationStanceDataType_AnimationBoneTransform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationStanceDataType_AnimationBoneTransform'
 
 extern char AnimationStanceDataType_AnimationBoneTransform;
 void BSFixedString_dtor(void *object);
@@ -3923,7 +3914,7 @@ void atexit_AnimationStanceDataType_AnimationBoneTransform() { BSFixedString_dto
 
 // @f4 0x142bfc6c0
 namespace ns_atexit_AnimationStanceDataType_NiPoint3 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationStanceDataType_NiPoint3'
 
 extern char AnimationStanceDataType_NiPoint3;
 void BSFixedString_dtor(void *object);
@@ -3932,7 +3923,7 @@ void atexit_AnimationStanceDataType_NiPoint3() { BSFixedString_dtor(&AnimationSt
 }   // namespace ns_atexit_AnimationStanceDataType_NiPoint3
 
 // @f4 0x142bfc6d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationStanceDataUtils::InitSDM::registerAnimationStanceData_AnimationBoneTransform'
 
 extern char IBSTCreator_IAnimationStanceData_vftable;
 extern void* registerAnimationStanceData_AnimationBoneTransform;
@@ -3944,7 +3935,7 @@ void atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_Animati
 
 // @f4 0x142bfc6e0
 namespace ns_atexit_AnimationStanceDataUtils_InitSDM_registerAnimationStanceData_NiPoint3 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationStanceDataUtils::InitSDM::registerAnimationStanceData_NiPoint3'
 
 extern char IBSTCreator_IAnimationStanceData_vftable;
 extern void* registerAnimationStanceData_NiPoint3;

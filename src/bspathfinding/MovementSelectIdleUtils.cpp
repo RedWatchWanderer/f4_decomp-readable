@@ -15,6 +15,7 @@
 #include "NiPoint3A.h"
 #include "types/MovementCorrection.h"
 #include "types/IdleResultMovementData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1424f3b40  bspathfinding/MovementSelectIdleUtils.cpp:55
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -187,9 +188,9 @@ extern float fTweeningMaxPercentSpeedDeltaSC_uValue_str;
 
 bool MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(float distance, float speed, float speedFactor, float targetSpeed, float adjustment, float& outA, float& outB, bool flag);
 
-struct ObjectA;
-struct ObjectB;
-struct ObjectC;
+struct IMovementState;
+struct IMovementQueryPathFollowing;
+struct IdleSelectionMovementData;
 
 struct IMovementSelectIdle
 {
@@ -214,9 +215,9 @@ namespace MovementSelectIdleUtils
         virtual void unk00();
         virtual bool SelectIdle();
 
-        ObjectC* rIdleSelectionMovementDataC;
-        ObjectA* rStateC;
-        ObjectB* pPathFollowingInterfaceC;
+        IdleSelectionMovementData* rIdleSelectionMovementDataC;
+        IMovementState* rStateC;
+        IMovementQueryPathFollowing* pPathFollowingInterfaceC;
         float fDistanceToGoalC;
         bool bCheckFinalHeadingC;
         bool bCheckFinalMovementRotationC;
@@ -242,10 +243,10 @@ static inline float ScaledLength(const float* values, __m128 mask)
 }
 
 bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
-    ObjectA* arStateC,
+    IMovementState* arStateC,
     IMovementSelectIdle& arSelectIdleInterface,
-    ObjectB* arPathFollowingInterfaceC,
-    ObjectC* arMovementDataC,
+    IMovementQueryPathFollowing* arPathFollowingInterfaceC,
+    IdleSelectionMovementData* arMovementDataC,
     float afDeceleration,
     float afDistanceToGoal,
     float afSpeedAtGoal,
@@ -674,40 +675,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 }   // namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_deleting_dtor
 
 // @f4 0x1424f5a30  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_IdleResultMovementData {
-struct Page
-{
-    unsigned char cBuffer[0x1c00];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x1c00 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin_IdleResultMovementData() const;
-
-    uint8_t unknown000[0x8];
-    void* pHead;
-    uint8_t unknown010[0x8];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_Begin_IdleResultMovementData() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_Begin_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Begin() const;
 
 // @f4 0x1424f5aa0  bspathfinding/MovementSelectIdleUtils.cpp:203
 namespace ns_MovementSelectIdleUtils_PathStartIdleSelector_BuildCorrectionData {
@@ -1048,7 +1016,8 @@ bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
 }
 
 // @f4 0x1424f5e40  bspathfinding/MovementSelectIdleUtils.cpp:362
-struct UnkObject {
+namespace MovementSelectIdleUtils {
+struct SelectClosestIdleToPath {
     uint64_t unk00;
     uint64_t rState;
     uint64_t rPathFollowingInterface;
@@ -1057,46 +1026,14 @@ struct UnkObject {
     uint8_t bIdleRequired;
     uint8_t bTweenabilityRequired;
 };
+}
 
-unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired(UnkObject* self) {
+unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired(MovementSelectIdleUtils::SelectClosestIdleToPath* self) {
     return self->bTweenabilityRequired;
 }
 
 // @f4 0x1424f5e50  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_IdleResultMovementData {
-struct Page
-{
-    unsigned char cBuffer[0x1c00];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x1c00 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position BSTObjectArena_begin_IdleResultMovementData() const;
-
-    uint8_t unknown000[0x8];
-    void* pHead;
-    uint8_t unknown010[0x8];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_begin_IdleResultMovementData() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::begin() const;
 
 // @f4 0x142b39ae0  bscore/bscoremath.h:47
 extern float DEG_1_MovementSelectIdleUtils;

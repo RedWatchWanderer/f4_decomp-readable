@@ -791,14 +791,13 @@ void BShkbAnimationGraph_SetVariableImpl_int(BShkbAnimationGraph*, __int64, int)
 
 unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::BSTSmartPointer_BShkbAnimationGraph* obj2)
 {
-    __int64 ptr;
     __int64 particles;
     float f;
     float f2;
     float f3;
     float f4;
     BShkbAnimationGraph_SetVariableImpl_int(obj2->pPtr, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
-    ptr = *(__int64 *)&((fields::Projectile *)obj)->spMuzzleFlashArt_m_pObject;
+    __int64 ptr = *(__int64 *)&((fields::Projectile *)obj)->spMuzzleFlashArt_m_pObject;
     if (ptr != 0) {
         particles = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
         f = *(float *)&((fields::Projectile *)obj)->eCastingSource;
@@ -1135,7 +1134,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
+        (spSmartPointerOut.pObject->m_uiRefCount >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }

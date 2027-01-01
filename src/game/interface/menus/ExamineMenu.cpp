@@ -182,7 +182,7 @@ void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 }   // namespace ns_ExamineMenu_VirtualKeyboardDone
 
 // @f4 0x140b19a70  game/interface/menus/ExamineMenu.cpp:846
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched). Original: ExamineMenu::VirtualKeyboardUserCancelled
 
 void ExamineMenu_OnVirtualKeyboardCancel(void* apThis);
 
@@ -238,9 +238,8 @@ char ExamineMenu_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 {
   int64_t *value1;
   int64_t *destination2;
-  char value3;
 
-  value3 = (char)(WorkbenchMenuBase_ShouldHandleEvent());
+  char value3 = (char)(WorkbenchMenuBase_ShouldHandleEvent());
   if (((*(char *)(self + 0x2e1) == '\0') && (*(char *)(self + 0x2e2) == '\0')) &&
      (value3 == '\0')) {
     if (*(char *)(self + 0x5dd) != '\0') {
@@ -700,7 +699,6 @@ void VatsEffectControl_ClearTargets();
 void ExamineMenu_ResetHighlight(void)
 {
     VatsEffectControl_ClearTargets();
-    return;
 }
 
 // @f4 0x140b1d0c0  game/interface/menus/ExamineMenu.cpp:2255
@@ -713,7 +711,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
     TESBoundObject* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
     if (pobj != nullptr) {
-        uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
+        uint8_t value = *(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
             ExamineMenu_SetInspectModeState(self, ::ExamineMenu::IMS_SELECT_NEW_MOD);
         }
@@ -1540,8 +1538,8 @@ void InventoryUserUIUtils_PopulateMenuObj(uint32_t*, void*, void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExamineMenu_PopulateInventoryItemObj(void* self, layout::BSPointerHandle_TESObjectREFR* ahOwner, void* arEntry, void* arItemObj)
 {
-    uint32_t l38;
-    l38 = ahOwner->iBits;
+    uint32_t v1 = ahOwner->iBits;
+    uint32_t l38 = v1;
     InventoryUserUIUtils_PopulateMenuObj(&l38, arEntry, arItemObj);
 }
 
@@ -2974,7 +2972,6 @@ namespace ns_ExamineMenu_lambda_da73b2bc_operator_call {
 
 namespace Scaleform {
 namespace GFx {
-
 class Value {
 public:
     struct ObjectInterface {
@@ -2991,7 +2988,6 @@ public:
     Value() : pObjectInterface(0), Type(0) {}
     Value(const char* text) : pObjectInterface(0), Type(6), mValue((void*)text) {}
 };
-
 } // namespace GFx
 } // namespace Scaleform
 
@@ -3028,12 +3024,11 @@ int ExamineKeywordFunctor::operator()(BGSKeyword* apObj)
     Scaleform::GFx::Value arg(apObj->GetDisplayName());
     tmpObj.pObjectInterface->SetMember(tmpObj.mValue, "text", arg, (tmpObj.Type & 0x8f) == 0xa);
     if (((uint8_t)(arg.Type >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)arg.pObjectInterface)->ObjectRelease(&arg, arg.mValue);
+        (arg.pObjectInterface)->ObjectRelease(&arg, arg.mValue);
 
     pArray->pObjectInterface->PushBack(pArray->mValue, tmpObj);
     if (((uint8_t)(tmpObj.Type >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)tmpObj.pObjectInterface)->ObjectRelease(&tmpObj, tmpObj.mValue);
-
+        (tmpObj.pObjectInterface)->ObjectRelease(&tmpObj, tmpObj.mValue);
     }
     return 1;
 }
@@ -4227,7 +4222,6 @@ void TESObjectREFR_AddInventoryItem(void*, void*, void*, int, __int64, __int64, 
 
 int ExamineMenu_lambda_5b5cf832_operator_call(Object3* apArg1, BSTTuple_TESForm_ptr_unsigned_int* apArg2)
 {
-    void* tmp;
     void* value;
     if (apArg2->First != 0 && apArg2->First->cFormType == 8)
     {
@@ -4246,8 +4240,9 @@ int ExamineMenu_lambda_5b5cf832_operator_call(Object3* apArg1, BSTTuple_TESForm_
         }
         value4 = apArg2->First;
     }
-    tmp = 0;
-    TESObjectREFR_AddInventoryItem(apArg1->arRefToReceiveComponents, value4, &tmp, apArg2->Second, 0, 0, 0);
+    void* value3 = apArg1->arRefToReceiveComponents;
+    void* tmp = 0;
+    TESObjectREFR_AddInventoryItem(value3, value4, &tmp, apArg2->Second, 0, 0, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_5b5cf832_operator_call
@@ -4455,10 +4450,11 @@ uint32_t ExamineMenu_lambda_8ca1d11d_operator_call(uint64_t self, uint64_t arMod
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x460);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x440);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + ((static_cast<uint64_t>(value4) + static_cast<uint64_t>(value4)) * 8) + 0x8);
-    if (!(callResult1 != value6)) {
+    if (callResult1 == value6) {
         const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arMod + 0x10);
-        if (!((static_cast<uint8_t>((value7 >> 7)) & 1) != 0)) {
-            *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8)) = arMod;
+        if ((static_cast<uint8_t>((value7 >> 7)) & 1) == 0) {
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            *reinterpret_cast<uint64_t*>(value8) = arMod;
             return BSContainer::Stop;
         }
         return BSContainer::Continue;
@@ -4772,9 +4768,11 @@ extern char* pPlayer;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_e1ec67da_operator_call(void* self, layout::BSTTuple_TESBoundObject* aItem)
 {
-    uint64_t l58;
-    l58 = 0;
-    TESObjectREFR_AddInventoryItem(pPlayer, aItem->First, &l58, aItem->Second, 0, 0, 0);
+    uint32_t v1 = aItem->Second;
+    char* v2 = pPlayer;
+    TESBoundObject* v3 = aItem->First;
+    uint64_t l58 = 0;
+    TESObjectREFR_AddInventoryItem(v2, v3, &l58, v1, 0, 0, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_e1ec67da_operator_call
@@ -4787,9 +4785,11 @@ extern char* pPlayer;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(layout::BSTTuple_TESBoundObject* aItem)
 {
-    uint64_t l50;
-    l50 = 0;
-    TESObjectREFR_AddInventoryItem(pPlayer, aItem->First, &l50, aItem->Second, 0, 0, 0);
+    uint32_t v1 = aItem->Second;
+    TESBoundObject* v2 = aItem->First;
+    char* v3 = pPlayer;
+    uint64_t l50 = 0;
+    TESObjectREFR_AddInventoryItem(v3, v2, &l50, v1, 0, 0, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_e1ec67da_helper_func_cdecl
@@ -5755,18 +5755,24 @@ uint64_t BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(uint64_t, ui
 
 uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(lambda_7d93f1b6* self, layout::BGSMod_ObjectIndexData* arData)
 {
-    layout::Attachment_Mod* pmod = BGSObjectInstanceExtra_GetModFromID(arData->uiObjectID);
-    if (!(pmod == 0)) {
+    const uint32_t value1 = arData->uiObjectID;
+    layout::Attachment_Mod* pmod = BGSObjectInstanceExtra_GetModFromID(value1);
+    if (pmod != 0) {
+        const uint8_t value3 = arData->bDisabled;
         const lambda_6d6d9cbf* value4 = self->arFunctor;
-        if (!(arData->bDisabled != 0)) {
-            const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value4->abIgnoreCollections);
-            if (!(value6 == 0)) {
-                if (!((static_cast<uint8_t>((pmod->iFormFlags >> 7)) & 1) != 0)) {
+        if (value3 == 0) {
+            const uint64_t value5 = reinterpret_cast<uint64_t>(value4->abIgnoreCollections);
+            const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value5);
+            if (value6 != 0) {
+                const uint32_t value7 = pmod->iFormFlags;
+                if ((static_cast<uint8_t>((value7 >> 7)) & 1) == 0) {
                     const lambda_101bb33b* value8 = value4->arFunctor;
                     const uint64_t callResult2 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(pmod), 0x41505041, reinterpret_cast<uint64_t>(value4));
-                    *reinterpret_cast<uint64_t*>(value8->parray) = callResult2;
-                    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value8->parray);
-                    if (!(value13 == 0)) {
+                    const uint64_t value10 = reinterpret_cast<uint64_t>(value8->parray);
+                    *reinterpret_cast<uint64_t*>(value10) = callResult2;
+                    const uint64_t value12 = reinterpret_cast<uint64_t>(value8->parray);
+                    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
+                    if (value13 != 0) {
                         lambda_aaf486ae* value14 = value8->lambda;
                         const uint64_t callResult3 = BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae((value13 + 8), reinterpret_cast<uint64_t>(value14));
                         return BSContainer::Continue;
@@ -5777,9 +5783,11 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(lambda_7d93f1b6* self, layout
             }
             const uint64_t value7 = reinterpret_cast<uint64_t>(value4->arFunctor);
             const uint64_t callResult2 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(pmod), 0x41505041, reinterpret_cast<uint64_t>(value4));
-            *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(value7)) = callResult2;
-            const uint64_t value12 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value7));
-            if (!(value12 == 0)) {
+            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
+            *reinterpret_cast<uint64_t*>(value9) = callResult2;
+            const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value7);
+            const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
+            if (value12 != 0) {
                 const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value7 + 0x8);
                 const uint64_t callResult3 = BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae((value12 + 8), value13);
                 return BSContainer::Continue;
@@ -5927,58 +5935,76 @@ struct BGSMod_ObjectIndexData {
 
 uint32_t ExamineMenu_lambda_ba38413a_operator_call(lambda_ba38413a* self, const BGSMod_ObjectIndexData* arData)
 {
-    layout::Attachment_Mod* pmod = BGSObjectInstanceExtra_GetModFromID(arData->uiObjectID);
-    if (!(pmod == 0)) {
+    const uint32_t value131 = arData->uiObjectID;
+    layout::Attachment_Mod* pmod = BGSObjectInstanceExtra_GetModFromID(value131);
+    if (pmod != 0) {
+        const uint8_t value311 = arData->bDisabled;
         const lambda_c310b87b* value351 = self->arFunctor;
-        if (!(arData->bDisabled != 0)) {
-            const uint8_t value431 = *reinterpret_cast<const uint8_t*>(value351->abIgnoreCollections);
-            if (!(value431 == 0)) {
-                if (!((static_cast<uint8_t>((pmod->iFormFlags >> 7)) & 1) != 0)) {
+        if (value311 == 0) {
+            const uint64_t value401 = reinterpret_cast<uint64_t>(value351->abIgnoreCollections);
+            const uint8_t value431 = *reinterpret_cast<const uint8_t*>(value401);
+            if (value431 != 0) {
+                const uint32_t value481 = pmod->iFormFlags;
+                if ((static_cast<uint8_t>((value481 >> 7)) & 1) == 0) {
                     const uint64_t value591 = reinterpret_cast<uint64_t>(value351->arFunctor);
-                    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value591));
-                    if (!(reinterpret_cast<uint64_t>(pmod) != value661)) {
+                    const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value591);
+                    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value631);
+                    if (reinterpret_cast<uint64_t>(pmod) == value661) {
                         const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value591 + 0x8);
                         const uint8_t value751 = *reinterpret_cast<const uint8_t*>(value711);
-                        if (!(arData->ucRank != static_cast<uint8_t>(static_cast<uint32_t>(value751)))) {
+                        const uint8_t value781 = arData->ucRank;
+                        if (value781 == static_cast<uint8_t>(static_cast<uint32_t>(value751))) {
                             const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value591 + 0x10);
                             const uint8_t value871 = *reinterpret_cast<const uint8_t*>(value831 + 0x31);
-                            if (!(arData->ucIndex == static_cast<uint8_t>(static_cast<uint32_t>(value871)))) {
-                                if (!(static_cast<uint8_t>(static_cast<uint32_t>(value871)) != 0xff)) {
+                            const uint8_t value911 = arData->ucIndex;
+                            if (value911 != static_cast<uint8_t>(static_cast<uint32_t>(value871))) {
+                                if (static_cast<uint8_t>(static_cast<uint32_t>(value871)) == 0xff) {
                                     const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(value591 + 0x20);
+                                    const uint64_t value1051 = *reinterpret_cast<const uint64_t*>(value591 + 0x18);
                                     const uint32_t value1091 = *reinterpret_cast<const uint32_t*>(value1011);
-                                    *reinterpret_cast<uint32_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x18)) = value1091;
-                                    *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x28)) = 1;
+                                    *reinterpret_cast<uint32_t*>(value1051) = value1091;
+                                    const uint64_t value1131 = *reinterpret_cast<const uint64_t*>(value591 + 0x28);
+                                    *reinterpret_cast<uint8_t*>(value1131) = 1;
                                 }
                             } else {
                                 const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(value591 + 0x20);
+                                const uint64_t value1051 = *reinterpret_cast<const uint64_t*>(value591 + 0x18);
                                 const uint32_t value1091 = *reinterpret_cast<const uint32_t*>(value1011);
-                                *reinterpret_cast<uint32_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x18)) = value1091;
-                                *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x28)) = 1;
+                                *reinterpret_cast<uint32_t*>(value1051) = value1091;
+                                const uint64_t value1131 = *reinterpret_cast<const uint64_t*>(value591 + 0x28);
+                                *reinterpret_cast<uint8_t*>(value1131) = 1;
                             }
                         }
                     }
                 }
             } else {
                 const uint64_t value591 = reinterpret_cast<uint64_t>(value351->arFunctor);
-                const uint64_t value661 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value591));
-                if (!(reinterpret_cast<uint64_t>(pmod) != value661)) {
+                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value591);
+                const uint64_t value661 = *reinterpret_cast<const uint64_t*>(value631);
+                if (reinterpret_cast<uint64_t>(pmod) == value661) {
                     const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value591 + 0x8);
                     const uint8_t value751 = *reinterpret_cast<const uint8_t*>(value711);
-                    if (!(arData->ucRank != static_cast<uint8_t>(static_cast<uint32_t>(value751)))) {
+                    const uint8_t value781 = arData->ucRank;
+                    if (value781 == static_cast<uint8_t>(static_cast<uint32_t>(value751))) {
                         const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value591 + 0x10);
                         const uint8_t value871 = *reinterpret_cast<const uint8_t*>(value831 + 0x31);
-                        if (!(arData->ucIndex == static_cast<uint8_t>(static_cast<uint32_t>(value871)))) {
-                            if (!(static_cast<uint8_t>(static_cast<uint32_t>(value871)) != 0xff)) {
+                        const uint8_t value911 = arData->ucIndex;
+                        if (value911 != static_cast<uint8_t>(static_cast<uint32_t>(value871))) {
+                            if (static_cast<uint8_t>(static_cast<uint32_t>(value871)) == 0xff) {
                                 const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(value591 + 0x20);
+                                const uint64_t value1051 = *reinterpret_cast<const uint64_t*>(value591 + 0x18);
                                 const uint32_t value1091 = *reinterpret_cast<const uint32_t*>(value1011);
-                                *reinterpret_cast<uint32_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x18)) = value1091;
-                                *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x28)) = 1;
+                                *reinterpret_cast<uint32_t*>(value1051) = value1091;
+                                const uint64_t value1131 = *reinterpret_cast<const uint64_t*>(value591 + 0x28);
+                                *reinterpret_cast<uint8_t*>(value1131) = 1;
                             }
                         } else {
                             const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(value591 + 0x20);
+                            const uint64_t value1051 = *reinterpret_cast<const uint64_t*>(value591 + 0x18);
                             const uint32_t value1091 = *reinterpret_cast<const uint32_t*>(value1011);
-                            *reinterpret_cast<uint32_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x18)) = value1091;
-                            *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(value591 + 0x28)) = 1;
+                            *reinterpret_cast<uint32_t*>(value1051) = value1091;
+                            const uint64_t value1131 = *reinterpret_cast<const uint64_t*>(value591 + 0x28);
+                            *reinterpret_cast<uint8_t*>(value1131) = 1;
                         }
                     }
                 }
@@ -6134,54 +6160,68 @@ layout::Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(int);
 int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGSMod_ObjectIndexData* arData)
 {
     int eres;
+    lambda_b79c7cef* v1004;
+    unsigned int v1005;
+    layout::BGSMod_ObjectIndexData* v1006;
     unsigned int v1007;
     layout::Attachment_Mod* pmod;
+    __int64 v1022;
     const lambda_2b2a6e42* v1021;
 
     unsigned int formFlags;
 
     __int64 v1025;
     __int64 v1026;
+    unsigned int v1027;
 
     __int64 v1029;
+    unsigned int v1030;
     unsigned int v1032;
     {
+      unsigned int v1024;
     unsigned char t5;
-    v1007 = (unsigned int)((int)1);
-    pmod = BGSObjectInstanceExtra_GetModFromID((int)((int)(arData->uiObjectID)));
+    v1004 = self;
+    v1005 = (unsigned int)(static_cast<int>(arData->uiObjectID));
+    v1006 = arData;
+    v1007 = (unsigned int)(1);
+    pmod = BGSObjectInstanceExtra_GetModFromID((int)(v1005));
 
         if (pmod != (__int64)0) {
           __int64 v1028;
-            v1021 = self->arFunctor;
-            if ((unsigned char)arData->bDisabled == (unsigned char)0) {
-                if ((unsigned char)*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
+            v1021 = v1004->arFunctor;
+            if (v1006->bDisabled == (unsigned char)0) {
+                v1022 = (__int64)(v1021->abIgnoreCollections);
+                if (*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
                     formFlags = (unsigned int)(static_cast<int>(pmod->iFormFlags));
-                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(formFlags >> (unsigned char)7));
+                    v1024 = formFlags >> (unsigned char)7;
+                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
                     if (t5 != (unsigned char)0) {
                         ;
-        v1032 = (unsigned int)(v1007);
-        { eres = (int)((int)(v1032)); goto exit_p2;
+        v1032 = v1007;
+        { eres = (int)(v1032); goto exit_p2;
                     }
                 }
                 }
               {
                 auto t1 = reinterpret_cast<__int64>(v1021->arFunctor);
-                v1025 = (__int64)(t1);
+                v1025 = t1;
               }
-                if (reinterpret_cast<__int64>(pmod) == (__int64)*(__int64*)((char*)(v1025))) {
-                    v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
-                    if ((unsigned char)*(unsigned char*)((char*)(v1026)) == (unsigned char)(arData->ucRank)) {
-                        v1028 = (__int64)(((*(__int64*)((char*)(v1025) + 16))));
-                        *(unsigned char*)((char*)(v1028)) = (unsigned char)((unsigned char)(v1007));
+                if (reinterpret_cast<__int64>(pmod) == *(__int64*)((char*)(v1025))) {
+                    v1026 = *(__int64*)((char*)(v1025) + 8);
+                    v1027 = (unsigned int)(v1006->ucRank);
+                    if (*(unsigned char*)((char*)(v1026)) == (unsigned char)(v1027)) {
+                        v1028 = (*(__int64*)((char*)(v1025) + 16));
+                        *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
                     }
                 }
-                v1029 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-                v1007 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1029)) == (unsigned char)(0));
+                v1029 = *(__int64*)((char*)(v1025) + 16);
+                v1030 = (unsigned int)0;
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
             }
         }
     } while (0);
-    v1032 = (unsigned int)(v1007);
-    eres = (int)((int)(v1032));
+    v1032 = v1007;
+    eres = (int)(v1032);
     exit_p2:
     return eres;
 }
@@ -6511,13 +6551,13 @@ unsigned int BSTArray_Add_BGSComponent(Object* apThis, unsigned __int64 aP0, uns
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned char)((unsigned char)aP1);
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -7007,17 +7047,15 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 // @f4 0x140b2a4e0  bscore/bstarrayalg.h:197
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
-void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
+unsigned int Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
 {
-  int64_t value2;
   uint64_t entry;
-  uint64_t *entry64 = (uint64_t *)&entry;
-  uint32_t value1;
+  uint64_t *entry64 = &entry;
 
-  value2 = (uint64_t)aiStartIndex;
-  value1 = 4294967295;
+  int64_t value2 = (uint64_t)aiStartIndex;
+  uint32_t value1 = 4294967295;
   if ((uint32_t)value2 < *(uint32_t *)(arArray + 0x2)) {
-    value2 = (int64_t)value2 << 4u;
+    value2 <<= 4u;
     do {
       if (value1 != 0xffffffffull) {
         break;
@@ -7030,7 +7068,7 @@ void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsig
       aiStartIndex = 1 + aiStartIndex;
     } while (aiStartIndex < *(unsigned int *)(0x2 + arArray));
   }
-  return;
+  return value1;
 }
 
 // @f4 0x140b2a530  bscore/bstarrayalg.h:197
@@ -10169,12 +10207,16 @@ struct TableEntry {
     uint8_t unk07;
 };
 
-struct FormRecord {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     void* unk00;
     void* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
 };
+}
+}
 
 struct Result {
     void* unk00;
@@ -10191,7 +10233,7 @@ struct Context {
     Inner* inner;
 };
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t);
-Result* TESForm_GetFormComponent_2(FormRecord* record, uint32_t type);
+Result* TESForm_GetFormComponent_2(BGSMod::Attachment::Mod* record, uint32_t type);
 void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(void* target, void* source);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(void* object, void* arFunctor)
@@ -10234,7 +10276,7 @@ scanEntries:
     for (uint32_t index = 0; index < count; ++index)
     {
         TableEntry* entry = &entries[index];
-        FormRecord* record = reinterpret_cast<FormRecord*>(BGSObjectInstanceExtra_GetModFromID(entry->formId));
+        BGSMod::Attachment::Mod* record = reinterpret_cast<BGSMod::Attachment::Mod*>(BGSObjectInstanceExtra_GetModFromID(entry->formId));
         if (record == 0)
             continue;
 
@@ -13009,12 +13051,12 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint8_t*, uint8_t*, uint8
 
 void ComponentCountVerifyFunc_dtor(uint8_t* self)
 {
-    if (((uint8_t)((uint8_t)(*(uint32_t*)(self + 0x38) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)(*(uint32_t*)(self + 0x38) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(self + 0x30), (self + 0x30), (uint8_t*)*(uint64_t*)(self + 0x40));
         *(uint64_t*)(self + 0x30) = (uint64_t)0;
     }
     *(uint32_t*)(self + 0x38) = 0;
-    if (((uint8_t)((uint8_t)(((uint32_t*)(self + 0x18))[0] >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)(((uint32_t*)(self + 0x18))[0] >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(self + 0x10), (self + 0x10), (uint8_t*)*(uint64_t*)(self + 0x20));
         *(uint64_t*)(self + 0x10) = (uint64_t)0;
     }
@@ -13247,7 +13289,7 @@ void FUN_keep_TwoValueVisitor(TwoValueVisitor<int>* visitor) { visitor->TwoValue
 
 // @f4 0x140b2f890  game/interface/menus/ExamineMenu.h:142
 namespace ns_ExamineMenu_ComponentBuilderFunctor_operator_call {
-// The event the handler receives.  src: reasoned name
+// The event the handler receives.  src: PDB 1.10.155 (name)
 struct TESForm {
     unsigned char pad00[0x1a];  // 0x00
     uint8_t cFormType;               // 0x1a
@@ -13427,7 +13469,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ExamineMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ExamineMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -13863,7 +13905,6 @@ void IMenu_HandleEvent();
 void WorkbenchMenuBase_HandleEvent_ButtonEvent(void)
 {
     IMenu_HandleEvent();
-    return;
 }
 
 // @f4 0x140b30ad0  game/interface/menus/WorkbenchMenuBase.h:103
@@ -14286,7 +14327,7 @@ struct ComponentBuilderFunctor
 };
 
 // Resets the array and stores the new value.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void ComponentBuilderFunctor::ResetItems(TESObjectMISC* apObject)
 {
     pObject = apObject;
@@ -14344,13 +14385,13 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
         Object2* revent = apEvent->QUserEvent();
         if ((UserEvents_QLTrigger_local_static_guard & 1) == 0)
         {
-            UserEvents_QLTrigger_local_static_guard = UserEvents_QLTrigger_local_static_guard | 1;
+            UserEvents_QLTrigger_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if ((void*)revent->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
+        if (revent->m0 != UserEvents_QLTrigger_LTriggerStr)
         {
-            BSFixedString* rTriggerString = (BSFixedString*)UserEvents_QRTrigger();
+            BSFixedString* rTriggerString = UserEvents_QRTrigger();
             if (revent->m0 != (void*)rTriggerString->pData)
             {
                 return false;
@@ -14667,7 +14708,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_Objec
 void Scaleform_GFx_Value_operator_assign(Value* dst,
                    const Value* src);
 
-// FindFormFunc_Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
+// FindFormFunc::Visit: `anonymous namespace'::FindFormFunc::Visit // src: PDB 1.10.155
 void FindFormFunc::Visit(
                    uint32_t idx,
                    const Value* val)
@@ -14870,7 +14911,7 @@ void init_bhkConvert_vHk2BSScaleSC_ExamineMenu()
 // @f4 0x142bcbfb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -14885,7 +14926,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcc070
 namespace ns_atexit_InputRepeatHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::InputRepeatHandler'
 
 extern char BSInputEventUser_vftable;
 extern void* InputRepeatHandler;

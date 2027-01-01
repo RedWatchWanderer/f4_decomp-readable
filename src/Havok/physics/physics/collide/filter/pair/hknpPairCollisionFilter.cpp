@@ -122,7 +122,7 @@ public:
 
 struct hkMap
 {
-    hkMap() : m_elem(0), m_numElems(0), m_hashMod((uint32_t)0xffffffff) {}
+    hkMap() : m_elem(0), m_numElems(0), m_hashMod(0xffffffff) {}
 
     uint64_t m_elem;   // 00
     uint32_t m_numElems;   // 08
@@ -661,7 +661,7 @@ struct hknpCollisionFilter
 
 bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body)
 {
-    hknpCollisionFilter* callback = (hknpCollisionFilter*)object->m_childFilter_m_pntr;
+    hknpCollisionFilter* callback = object->m_childFilter_m_pntr;
     if (callback != NULL)
     {
         if (!callback->unknown038())
@@ -742,11 +742,11 @@ hkMap* hkMap_ctor_hknpPairCollisionFilter(hkMap* self, uint32_t nelem)
 }   // namespace ns_hkMap_ctor_hknpPairCollisionFilter
 
 // @f4 0x1418ec060  Havok/common/base/container/pointermap/hkMap.cxx:33
-void hkMapBase_init_hknpPairCollisionFilter(void*);
+void hkMapBase_init_hknpPairCollisionFilter(void*, void*, int);
 
-void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
+void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1, void* ptr, int sizeInBytes)
 {
-    hkMapBase_init_hknpPairCollisionFilter(apArg1);
+    hkMapBase_init_hknpPairCollisionFilter(apArg1, ptr, sizeInBytes);
     return apArg1;
 }
 

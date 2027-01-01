@@ -265,13 +265,13 @@ unsigned char TargetValueModifierEffect_CheckTarget(CheckTargetArgs* arArgs)
 	if (ptargetActor)
 	{
 	unsigned char checkTarget = ValueModifierEffect_CheckTarget(arArgs);
-	if ((unsigned char)checkTarget)
+	if (checkTarget)
 	{
 	if ((ptargetActor->u130 & 0x1e0000) != 0x20000)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}
@@ -523,7 +523,7 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
     if (p != nullptr) {
         Actor* ptargetActor = MagicTarget_GetTargetAsActor(p);
         if (ptargetActor != nullptr && ptargetActor->pCombatController != nullptr) {
-            reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
+            ptargetActor->StopCombat();
         }
     }
     TargetValueModifierEffect_Start(self);
@@ -1150,15 +1150,15 @@ extern const void* const BanishEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* BanishEffect_ctor();
+    CombatInventoryItem* BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(CombatInventoryItem* item);
+void ValueModifierEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(this);
+    ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = BanishEffect_vftable;
     return this;
 }
@@ -1167,11 +1167,11 @@ CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
 // @f4 0x140c88ab0  game/magic/TargetValueModifierEffect.h:137
 namespace ns_CalmEffect_ctor {
 extern const char CalmEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* CalmEffect_ctor(DispatchObject* self)
+DispatchObject* CalmEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = CalmEffect_vftable;
     return self;
 }
@@ -1180,11 +1180,11 @@ DispatchObject* CalmEffect_ctor(DispatchObject* self)
 // @f4 0x140c88ae0  game/magic/TargetValueModifierEffect.h:96
 namespace ns_DemoralizeEffect_ctor {
 extern const char DemoralizeEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
+DispatchObject* DemoralizeEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = DemoralizeEffect_vftable;
     return self;
 }
@@ -1193,11 +1193,11 @@ DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b30  game/magic/TargetValueModifierEffect.h:155
 namespace ns_FrenzyEffect_ctor {
 extern const char FrenzyEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
+DispatchObject* FrenzyEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = FrenzyEffect_vftable;
     return self;
 }
@@ -1206,11 +1206,11 @@ DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b60  game/magic/TargetValueModifierEffect.h:81
 namespace ns_RallyEffect_ctor {
 extern const char RallyEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* RallyEffect_ctor(DispatchObject* self)
+DispatchObject* RallyEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = RallyEffect_vftable;
     return self;
 }
@@ -1219,11 +1219,11 @@ DispatchObject* RallyEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b90  game/magic/TargetValueModifierEffect.h:59
 namespace ns_TargetValueModifierEffect_ctor {
 extern const char TargetValueModifierEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
+DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = TargetValueModifierEffect_vftable;
     return self;
 }
@@ -1232,11 +1232,11 @@ DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
 // @f4 0x140c88bc0  game/magic/TargetValueModifierEffect.h:109
 namespace ns_TurnUndeadEffect_ctor {
 extern const char TurnUndeadEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self)
+DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = TurnUndeadEffect_vftable;
     return self;
 }
@@ -1271,8 +1271,7 @@ void* Actor_RemoveFleeTarget(void*, void*);
 
 bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
 {
-    void* tmp;
-    tmp = 0;
+    void* tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(apArg2, &tmp);
     void* value8 = tmp;
     if (tmp != 0)
@@ -1753,7 +1752,7 @@ void init_bhkConvert_vHk2BSScaleSC_TargetValueModifierEffect()
 // @f4 0x142bd6330
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1768,7 +1767,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect()
 {
@@ -1777,7 +1776,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValue
 
 // @f4 0x142bd63a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect()
 {
@@ -1786,7 +1785,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueM
 
 // @f4 0x142bd63b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifierEffect()
 {
@@ -1795,7 +1794,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifi
 
 // @f4 0x142bd63c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TargetValueModifierEffect()
 {

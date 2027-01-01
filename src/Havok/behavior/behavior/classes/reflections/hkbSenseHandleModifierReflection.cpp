@@ -28,7 +28,7 @@ void target(hkbClipTrigger* p) {
 
 // @f4 0x141de6ea0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:457
 namespace ns_finishLoadedObjecthkbSenseHandleModifier {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -41,7 +41,7 @@ void finishLoadedObjecthkbSenseHandleModifier(void* p)
 
 // @f4 0x141de6ec0  Havok/behavior/behavior/classes/reflections/hkbSenseHandleModifierReflection.cpp:463
 namespace ns_cleanupLoadedObjecthkbSenseHandleModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSenseHandleModifier;
 
@@ -129,10 +129,9 @@ void hkbSenseHandleModifier_Range_operator_delete(int64_t p)
   int64_t memoryRouter;
 
   if (p != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbSenseHandleModifier_Range_operator_delete
 

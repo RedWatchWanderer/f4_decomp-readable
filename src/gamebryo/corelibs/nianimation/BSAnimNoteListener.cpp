@@ -71,28 +71,26 @@ void NiFree_NiMemoryDefines(__int64);
 
 void BSAnimNoteListener_dtor(__int64 obj)
 {
-    unsigned int uiRecASize;
     __int64 count;
     unsigned int oldReceiverSize;
     __int64 value3;
     __int64 value4;
     __int64 ptr;
-    __int64 value5;
-    uiRecASize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+    unsigned int uiRecASize = *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
     if (uiRecASize != 0) {
         count = uiRecASize;
         do {
-            oldReceiverSize = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+            oldReceiverSize = *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
             if ((unsigned short)oldReceiverSize == 0) {
                 value3 = 0;
             } else {
                 value4 = (unsigned int)(unsigned short)((unsigned short)oldReceiverSize - 1);
                 ptr = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
-                *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
+                *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
                 value3 = *(__int64*)(ptr + value4 * 8);
                 *(__int64*)(ptr + value4 * 8) = 0;
                 if (value3 != 0) {
-                    *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usESize += (unsigned short)65535;
+                    *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usESize += (unsigned short)65535;
                 }
             }
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -102,7 +100,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
             --count;
         } while (count != 0);
     }
-    value5 = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
+    __int64 value5 = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
     *(__int64*)obj = (__int64)NiTArray_vftable_BSAnimNoteListener;
     NiFree_NiMemoryDefines(value5);
 }
@@ -383,11 +381,14 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(ui) * 8));
             const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
-            if (!(value431 != value401)) {
-                reinterpret_cast<DispatchInterface_39*>(*reinterpret_cast<const uint64_t*>(value361 + 0x8))->Update(apNote);
+            if (value431 == value401) {
+                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value361 + 0x8);
+                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
+                reinterpret_cast<DispatchInterface_39*>(value471)->Update(apNote);
             }
+            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(self + 0x12);
             ui = (ui + 1);
-            if (ui < static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0x12))) {
+            if (ui < static_cast<uint32_t>(value601)) {
                 continue;
             } else {
                 return;

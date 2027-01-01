@@ -580,16 +580,14 @@ void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(lambda_b87a6658* self,EquippedItem* arEquippedItem)
 
 {
-  const lambda_83504d80* value1;
   uint32_t bGSEquipIndex;
-  int64_t currentWeaponEnchantment;
 
-  value1 = self->arFunctor;
-  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+  const lambda_83504d80* value1 = self->arFunctor;
+  int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)value1->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
   if (currentWeaponEnchantment == *(int64_t *)value1->penchantment) {
-    Actor_SetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
-    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
-    Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)value1->ptargetActor),(uint64_t)(bGSEquipIndex),(uint64_t)(0));
+    Actor_SetCurrentWeaponEnchantment(*(uint64_t *)value1->ptargetActor,(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)value1->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
+    Actor_SetSelectedSpell(*(uint64_t *)value1->ptargetActor,(uint64_t)(bGSEquipIndex),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
@@ -602,17 +600,13 @@ uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *self,EquippedItem* arEquippedItem)
 
 {
-
-  int64_t currentWeaponEnchantment;
-
   self = (uint64_t *)*self;
 
-  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)self[1]),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+  int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)self[1],(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
 
   *(bool *)*self = currentWeaponEnchantment == 0;
 
   return *(char *)*self == '\0';
-
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call
 
@@ -655,8 +649,8 @@ int EnhanceWeaponEffect_lambda_56082231_operator_call(lambda_56082231* self,layo
 
   if (static_cast<char>(arEquippedItem->Item.pObject->cFormType) == *(char *)self->aeFormType) {
     value1 = self->arFunctor->arFunctor;
-    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1->pcasterActor), (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
-    *(bool *)value1->ballEnchanted = currentWeaponEnchantment != 0;
+    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)value1->pcasterActor, (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
+    *value1->ballEnchanted = currentWeaponEnchantment != 0;
     *(uint8_t *)value1->bfound = 1;
     return *(char *)value1->ballEnchanted != '\0';
   }
@@ -991,7 +985,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -1015,15 +1009,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall EnhanceWeaponEffect_lambda_1214fe9e_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95da9(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -1323,12 +1317,12 @@ struct EnhanceWeaponEffect
 	unsigned __int64 pSecondaryActorValue;
 };
 extern void* EnhanceWeaponEffect_vftable_DualValueModifierEffect[];
-void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis);
+void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis, Actor*, MagicItem*, EffectItem*);
 extern void* EnhanceWeaponEffect_vftable_BSTEventSink[];
 
-EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis)
+EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	DualValueModifierEffect_ctor(apThis);
+	DualValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = EnhanceWeaponEffect_vftable_DualValueModifierEffect;
 	apThis->pSecondaryActorValue = 0;
 	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_BSTEventSink;
@@ -1588,7 +1582,6 @@ void* AIProcess_ForEachEquippedWeapon_lambda_83504d80(void*, void*);
 void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
 {
     Actor* ptargetActor;
-    void* penchantment;
     StackObj20 tmp3;
     void* value5 = 0;
     if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm != 0)
@@ -1596,16 +1589,16 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
         void* associatedForm = 0;
         if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm->cFormType == 0x18)
         {
-            EffectSetting* result3;
-            result3 = ActiveEffect_QEffectSetting(this);
+            EffectSetting* result3 = ActiveEffect_QEffectSetting(this);
             associatedForm = result3->data_pAssociatedForm;
             value5 = associatedForm;
         }
     }
-    penchantment = value5;
-    if (this->pTarget && value5 != 0)
+    void* value6 = this->pTarget;
+    void* penchantment = value5;
+    if (value6 && value5 != 0)
     {
-        Actor* targetAsActor = MagicTarget_GetTargetAsActor(this->pTarget);
+        Actor* targetAsActor = MagicTarget_GetTargetAsActor(value6);
         ptargetActor = targetAsActor;
         if (targetAsActor != 0)
         {
@@ -1768,11 +1761,15 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 {
     layout::EffectSetting* callResult91 = ActiveEffect_QEffectSetting(self);
-    if (!(callResult91->data.pAssociatedForm == 0)) {
+    TESForm* value141 = callResult91->data.pAssociatedForm;
+    if (value141 != 0) {
         layout::EffectSetting* callResult241 = ActiveEffect_QEffectSetting(self);
-        if (!(callResult241->data.pAssociatedForm->cFormType != 0x18)) {
+        TESForm* value291 = callResult241->data.pAssociatedForm;
+        const uint8_t value331 = value291->cFormType;
+        if (value331 == 0x18) {
             layout::EffectSetting* callResult421 = ActiveEffect_QEffectSetting(self);
-            return reinterpret_cast<uint64_t>(callResult421->data.pAssociatedForm);
+            TESForm* value471 = callResult421->data.pAssociatedForm;
+            return reinterpret_cast<uint64_t>(value471);
         } else {
             return static_cast<uint64_t>(0);
         }
@@ -1783,7 +1780,7 @@ uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 }   // namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment
 
 // @f4 0x140d23ca0  game/magic/EnhanceWeaponEffect.cpp:242
-// Same code as 0x140043c10 (matched). Original name unknown.
+// Same code as 0x140043c10 (matched). Original: EnhanceWeaponEffect::GetNoWeaponString
 
 extern void* sMagicEnhanceWeaponNoWeapon_uValue_str;
 
@@ -1860,10 +1857,6 @@ void Actor_SetSelectedSpell(int64_t, uint32_t, uint64_t);
 
 int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& apEvent, void* apSource)
 {
-    Actor* pactor;
-    Object4* sink;
-    ActorValueInfo* psecondaryActorValue;
-    Object3* instance;
     bool bleft;
     uint64_t equipSlot;
     Object5* equipIndex;
@@ -1872,11 +1865,11 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
     Object5* equipIndex2;
     uint32_t equipIndexValue2;
 
-    pactor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
+    Actor* pactor = MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
     uint8_t* base = (uint8_t*)apThis;
-    sink = (Object4*)(base - 0xb8);
-    psecondaryActorValue = (ActorValueInfo *)((EnhanceWeaponEffect *)sink)->GetAdditionalActorValue();
-    instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
+    Object4* sink = (Object4*)(base - 0xb8);
+    ActorValueInfo* psecondaryActorValue = (ActorValueInfo *)((EnhanceWeaponEffect *)sink)->GetAdditionalActorValue();
+    Object3* instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
     if ((*(void**)(base - 0x20) == instance->pLEFT_WEAPON_SPEED_MULT) ||
         ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->pLEFT_WEAPON_SPEED_MULT))))
     {
@@ -2038,7 +2031,6 @@ void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*)
 
 uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 {
-    void* penchantment;
     Actor* ptargetActor;
     unsigned int uiequipMask;
     void* tmp4;
@@ -2056,10 +2048,11 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
             value5 = associatedForm;
         }
     }
-    penchantment = value5;
-    if (pTarget != 0 && value5)
+    void* value6 = pTarget;
+    void* penchantment = value5;
+    if (value6 != 0 && value5)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(pTarget);
+        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
         ptargetActor = result4;
         if (result4 != 0)
         {
@@ -2329,7 +2322,7 @@ void init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect()
 // @f4 0x142bd9510
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2344,7 +2337,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd9570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect()
 {
@@ -2353,7 +2346,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeap
 
 // @f4 0x142bd9580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect()
 {
@@ -2362,7 +2355,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeapo
 
 // @f4 0x142bd9590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect()
 {
@@ -2371,7 +2364,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffe
 
 // @f4 0x142bd95a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 {

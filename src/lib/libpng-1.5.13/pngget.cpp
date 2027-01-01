@@ -171,7 +171,7 @@ unsigned char png_get_compression_type(unsigned __int64 auiArg0, Arg1* apArg1)
 	{
 	if (apArg1)
 	{
-	return (unsigned char)apArg1->u26;
+	return apArg1->u26;
 	}
 	}
 	return 0;
@@ -181,13 +181,14 @@ unsigned char png_get_compression_type(unsigned __int64 auiArg0, Arg1* apArg1)
 // @f4 0x1424657f0
 uint32_t png_get_x_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-            if (!((value1 & 0x80) == 0)) {
+            if ((value1 & 0x80) != 0) {
                 const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x90);
-                if (!(value2 != 1)) {
-                    return *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
+                if (value2 == 1) {
+                    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
+                    return value3;
                 }
                 return 0;
             }
@@ -201,13 +202,14 @@ uint32_t png_get_x_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 // @f4 0x142465820
 uint32_t png_get_y_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-            if (!((value1 & 0x80) == 0)) {
+            if ((value1 & 0x80) != 0) {
                 const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x90);
-                if (!(value2 != 1)) {
-                    return *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
+                if (value2 == 1) {
+                    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
+                    return value3;
                 }
                 return 0;
             }
@@ -222,21 +224,17 @@ uint32_t png_get_y_pixels_per_meter(uint64_t arg1, uint64_t arg2)
 int png_get_pixels_per_meter(int64_t argument1,int64_t argument2)
 
 {
-
   int result;
 
   if ((((argument1 == 0) || (argument2 == 0)) || ((*(uint8_t *)(argument2 + 8) & 0x80) == 0)) ||
 
-     ((*(char *)(argument2 + 0x90) != '\x01' ||
+     (*(char *)(argument2 + 0x90) != '\x01' ||
 
-      (result = *(int *)(argument2 + 0x88), result != *(int *)(argument2 + 0x8c))))) {
-
+      (result = *(int *)(argument2 + 0x88), result != *(int *)(argument2 + 0x8c)))) {
     result = 0;
-
   }
 
   return result;
-
 }
 
 // @f4 0x1424658c0
@@ -268,7 +266,7 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 	{
 	if (apArg1)
 	{
-	if ((apArg1->u8 & 0x80))
+	if (apArg1->u8 & 0x80)
 	{
 	unsigned int u882 = apArg1->u88;
 	if (u882)
@@ -281,7 +279,7 @@ unsigned int png_get_pixel_aspect_ratio_fixed(unsigned __int64 auiArg0, Arg1* ap
 	if (u8c2 <= 0x7fffffff)
 	{
 	unsigned int muldiv = png_muldiv(&kLocal8, u8c2, 0x186a0, u882);
-	if ((unsigned int)muldiv)
+	if (muldiv)
 	{
 	return kLocal8.u0;
 	}
@@ -434,17 +432,22 @@ struct ObservedLayout2 {
 
 uint32_t png_get_iCCP(uint64_t arg1, const ObservedLayout2* typed2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
 {
-    if (!(arg1 == 0)) {
-        if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
-            if (!((typed2->field8 & 0x1000) == 0)) {
-                if (!(arg3 == 0)) {
-                    if (!(arg4 == 0)) {
-                        if (!(arg5 == 0)) {
-                            if (!(arg6 == 0)) {
-                                *reinterpret_cast<uint64_t*>(arg3) = typed2->fieldf8;
-                                *reinterpret_cast<uint64_t*>(arg5) = typed2->field100;
-                                *reinterpret_cast<uint32_t*>(arg6) = typed2->field108;
-                                *reinterpret_cast<uint32_t*>(arg4) = static_cast<uint32_t>(typed2->field10c);
+    if (arg1 != 0) {
+        if (reinterpret_cast<uintptr_t>(typed2) != 0) {
+            const uint32_t value161 = typed2->field8;
+            if ((value161 & 0x1000) != 0) {
+                if (arg3 != 0) {
+                    if (arg4 != 0) {
+                        if (arg5 != 0) {
+                            if (arg6 != 0) {
+                                const uint64_t value551 = typed2->fieldf8;
+                                *reinterpret_cast<uint64_t*>(arg3) = value551;
+                                const uint64_t value701 = typed2->field100;
+                                *reinterpret_cast<uint64_t*>(arg5) = value701;
+                                const uint32_t value801 = typed2->field108;
+                                *reinterpret_cast<uint32_t*>(arg6) = value801;
+                                const uint8_t value891 = typed2->field10c;
+                                *reinterpret_cast<uint32_t*>(arg4) = static_cast<uint32_t>(value891);
                                 return 0x1000;
                             } else {
                                 return 0;
@@ -523,12 +526,13 @@ uint32_t png_get_sPLT(void* owner, UnkRecord* record, uint64_t* out)
 // @f4 0x142466460
 uint32_t png_get_hIST(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-            if (!((value1 & 0x40) == 0)) {
-                if (!(arg3 == 0)) {
-                    *reinterpret_cast<uint64_t*>(arg3) = *reinterpret_cast<const uint64_t*>(arg2 + 0x98);
+            if ((value1 & 0x40) != 0) {
+                if (arg3 != 0) {
+                    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x98);
+                    *reinterpret_cast<uint64_t*>(arg3) = value2;
                     return 0x40;
                 }
                 return 0;
@@ -656,7 +660,7 @@ struct NumericRangeInfo {
 };
 
 // Reads the range type and bounds when the info carries a numeric range
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t png_get_sCAL(void* context, NumericRangeInfo* info, uint32_t* rangeType, double* minValue, double* maxValue)
 {
     if (!context || !info || !(info->flags & 0x4000)) {
@@ -671,11 +675,11 @@ uint32_t png_get_sCAL(void* context, NumericRangeInfo* info, uint32_t* rangeType
 // @f4 0x1424668a0
 uint32_t png_get_sBIT(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-            if (!((value1 & 2) == 0)) {
-                if (!(arg3 == 0)) {
+            if ((value1 & 2) != 0) {
+                if (arg3 != 0) {
                     *reinterpret_cast<uint64_t*>(arg3) = arg2 + 0x58;
                     return 2;
                 }
@@ -743,11 +747,11 @@ unsigned int png_get_text(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, 
 // @f4 0x142466910
 uint32_t png_get_tIME(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
+    if (arg1 != 0) {
+        if (arg2 != 0) {
             const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-            if (!((value1 & 0x200) == 0)) {
-                if (!(arg3 == 0)) {
+            if ((value1 & 0x200) != 0) {
+                if (arg3 != 0) {
                     *reinterpret_cast<uint64_t*>(arg3) = arg2 + 0x50;
                     return 0x200;
                 }
@@ -805,11 +809,13 @@ uint32_t png_get_tRNS(void* context, Obj* obj, void** outFirst, uint32_t* outWor
 // @f4 0x1424669c0
 uint32_t png_get_unknown_chunks(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    if (!(arg1 == 0)) {
-        if (!(arg2 == 0)) {
-            if (!(arg3 == 0)) {
-                *reinterpret_cast<uint64_t*>(arg3) = *reinterpret_cast<const uint64_t*>(arg2 + 0xe8);
-                return *reinterpret_cast<const uint32_t*>(arg2 + 0xf0);
+    if (arg1 != 0) {
+        if (arg2 != 0) {
+            if (arg3 != 0) {
+                const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0xe8);
+                *reinterpret_cast<uint64_t*>(arg3) = value1;
+                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0xf0);
+                return value3;
             }
             return 0;
         }
@@ -832,7 +838,7 @@ unsigned char png_get_rgb_to_gray_status(Object* apThis)
 {
 	if (apThis)
 	{
-	return (unsigned char)apThis->u421;
+	return apThis->u421;
 	}
 	return 0;
 }
@@ -841,8 +847,9 @@ unsigned char png_get_rgb_to_gray_status(Object* apThis)
 // @f4 0x142466a00
 uint64_t png_get_user_chunk_ptr(uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
-        return *reinterpret_cast<const uint64_t*>(arg1 + 0x400);
+    if (arg1 != 0) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x400);
+        return value1;
     }
     return static_cast<uint64_t>(0);
 }

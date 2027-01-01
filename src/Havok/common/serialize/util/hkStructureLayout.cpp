@@ -60,9 +60,8 @@ void retargetClassInplace(uint8_t*, uint8_t*, uint8_t*, uint32_t);
 
 void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* klass, uint8_t* classesDone, uint32_t recurse)
 {
-    uint8_t* uint;
-    uint = hkMapBase_findKey_uint64(classesDone, (uint64_t)klass);
-    if (((int32_t)uint > (int32_t)*(uint32_t*)(classesDone + 0xc))) {
+    uint8_t* uint = hkMapBase_findKey_uint64(classesDone, (uint64_t)klass);
+    if ((int32_t)uint > (int32_t)*(uint32_t*)(classesDone + 0xc)) {
         retargetClassInplace(klass, self, classesDone, recurse);
     }
 }

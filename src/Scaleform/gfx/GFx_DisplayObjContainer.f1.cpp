@@ -73,13 +73,11 @@ extern void Scaleform_GFx_DisplayObjectBase_SetScale9Grid(uint64_t, uint64_t);
 void Scaleform_GFx_DisplayObjContainer_SetScale9Grid(DisplayObjContainer* self,layout::Render_Rect_float* rect)
 {
   bool value1;
-  float *scale9Grid;
   uint8_t buffer48 [32];
   uint8_t buffer28 [16];
-  uint64_t frame18;
 
-  frame18 = security_cookie ^ (uint64_t)buffer48;
-  scale9Grid = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(self), (uint64_t)(buffer28));
+  uint64_t frame18 = security_cookie ^ (uint64_t)buffer48;
+  float *scale9Grid = (float *)Scaleform_GFx_DisplayObjectBase_GetScale9Grid((uint64_t)(self), (uint64_t)(buffer28));
   if ((((rect->x1 == *scale9Grid) && (rect->x2 == scale9Grid[2])) && (rect->y1 == scale9Grid[1])) &&
      (rect->y2 == scale9Grid[3])) {
     value1 = false;
@@ -89,14 +87,13 @@ void Scaleform_GFx_DisplayObjContainer_SetScale9Grid(DisplayObjContainer* self,l
   }
   Scaleform_GFx_DisplayObjectBase_SetScale9Grid((uint64_t)(self), (uint64_t)(rect));
   if ((rect->x2 <= rect->x1) || (rect->y2 <= rect->y1)) {
-    self->Flags = self->Flags & 0xfffe;
+    self->Flags &= 0xfffe;
   }
   else {
-    self->Flags = self->Flags | 1;
+    self->Flags |= 1;
   }
   if (value1) {
     ((Callback1V)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 0xa0)))((uint64_t)(self));
   }
-  return;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_SetScale9Grid

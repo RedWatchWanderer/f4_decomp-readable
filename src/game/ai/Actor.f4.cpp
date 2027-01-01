@@ -85,6 +85,7 @@
 #include "enums/WEAPON_TYPE.h"
 #include "types/ActionInput.h"
 #include "types/MovementMessageFreezeDirection.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -1362,68 +1363,7 @@ private:
     const char* pData;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    class ScrapHeap* heap;
-};
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
-
-template <class T, class Allocator, unsigned int BlockSize>
-class BSTObjectArena : public Allocator {
-    struct Block {
-        T items[BlockSize];
-        Block* next;
-    };
-
-public:
-    struct Iterator {
-        T* item;
-        Block* block;
-        Iterator(T* position, Block* page) : item(position), block(page) {}
-        Iterator(const Iterator& other) : item(other.item), block(other.block) {}
-
-        const T& operator*() const { return *item; }
-        bool operator!=(const Iterator& other) const { return item != other.item; }
-        Iterator& operator++()
-        {
-            ++item;
-            if (item >= block->items + BlockSize) {
-                block = block->next;
-                if (block)
-                    item = block->items;
-            }
-            return *this;
-        }
-    };
-
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), lastBlock(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        T* item = pCurrAddPos;
-        if (lastBlock && item >= lastBlock->items + BlockSize && lastBlock->next)
-            item = lastBlock->next->items;
-        return Iterator(item, 0);
-    }
-
-private:
-    Block* pHead;
-    Block** ppTail;
-    Block* lastBlock;
-    Block* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned int Size;
-};
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> IdleRoots;
 
@@ -9444,12 +9384,12 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
     uint8_t ploc[40];
 
     MemoryContextScope ctx0(0x6d);
-    if ((apTarget != (uint8_t *)0x0) && (pParentCell2 = ((Actor *)apTarget)->IsDead(false), pParentCell2 != '\0')) {
+    if ((apTarget != nullptr) && (pParentCell2 = ((Actor *)apTarget)->IsDead(false), pParentCell2 != '\0')) {
         v5 = TESObjectCELL_GetLocation(*(uint8_t * *)&((fields::Actor *)self)->pParentCell);
         BGSDiscoverDeadBodyEvent_ctor(discoverdeadbody,self,apTarget,v5);
         this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
         BGSStoryEventManager_AddEvent(this_00,BGSDiscoverDeadBodyEvent_uiIndex,discoverdeadbody);
-        if (!((*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference == (uint8_t *)0x0) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference,self), v6 == (uint8_t *)0x0))) {
+        if (!((*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference == nullptr) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference,self), v6 == nullptr))) {
             Actor_EndInterruptPackage(self,false);
             TESPackage_InitializeChosenPackage(v6,self);
             AIProcess_SetCurrentPackage(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,v6,self);
@@ -9460,7 +9400,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
         }
         else {
             v6 = TESPackage_CreatePackage(PTYPE_GREET);
-            *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x400006;
+            *(uint32_t *)(v6 + 0x20) |= 0x400006;
             PackageLocation_ctor(ploc);
             PackageLocation_SetLocType(ploc,PLT_REFERENCE);
             PackageLocation_SetLocReference(ploc,apTarget);
@@ -9473,11 +9413,11 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),apTarget);
             TESPackage_SetIsCreated(v6,true);
             AIProcess_ComputeLastTimeProcessed(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess);
-            if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != (uint8_t *)0x0) {
+            if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != nullptr) {
                 TESPackage_CopyAllFlags(v6,*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20));
             }
             ((Actor *)self)->PutCreatedPackage((TESPackage *)v6, true, true, false);
-            if (*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess != (uint8_t *)0x0) {
+            if (*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess != nullptr) {
                 AIProcess_SetGreetingFlag(*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess,true);
             }
             ((fields::Actor *)apTarget)->fCheckMyDeadBodyTimer = fCheckDeadBodyTimer_uValue_str;
@@ -9485,7 +9425,6 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
             PackageLocation_dtor(ploc);
         }
     }
-    return;
 }
 }   // namespace ns_Actor_InitiateDeadReaction
 
@@ -11708,7 +11647,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -18886,7 +18825,6 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apActor;
     int64_t v2;
-    char isInCombat;
     bool isInterruptPackage;
     uint64_t v5;
     uint8_t *v6;
@@ -18894,7 +18832,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
     uint8_t loc[40];
 
     MemoryContextScope ctx0(0x6d);
-    isInCombat = ((::Actor *)self)->IsInCombat();
+    char isInCombat = ((::Actor *)self)->IsInCombat();
     if (isInCombat == '\0') {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(Actor *)(self));
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), true);
@@ -18903,7 +18841,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         if (v5 > 0) {
             v5 = AIProcess_GetPackageThatIsRunning_2(v5);
             if (v5 != 0) {
-                v6 = (uint8_t *)0x0;
+                v6 = nullptr;
                 if (*(int64_t *)(self + 0x300) != 0) {
                     v6 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300));
                 }
@@ -18915,7 +18853,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         }
         v6 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x23))));
         ((TESPackage *)(v6))->SetPackType((PTYPE)(0x23));
-        *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 6;
+        *(uint32_t *)(v6 + 0x20) |= 6;
         PackageLocation_ctor(loc);
         ((PackageLocation *)(loc))->SetLocReference((TESObjectREFR *)(a1));
         ((TESPackage *)(v6))->SetPackageLocation((PackageLocation const *)(loc));
@@ -18927,10 +18865,10 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargValue(0);
         if (v2 != 0) {
             if (bit_21(*(uint32_t *)(v2 + 0x20))) {
-                *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x200000;
+                *(uint32_t *)(v6 + 0x20) |= 0x200000;
             }
             else {
-                *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) & 0xffdfffff;
+                *(uint32_t *)(v6 + 0x20) &= 0xffdfffff;
             }
         }
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
@@ -18940,7 +18878,6 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }
-    return;
 }
 }   // namespace ns_Actor_InitiatePickPocketWarning
 
@@ -27736,7 +27673,7 @@ struct Scope
     unsigned int saved;
 };
 
-struct AvoidArray
+struct BSPathingAvoidNodeArray
 {
     char Array[0x18];
     volatile long m_uiRefCount;
@@ -27745,7 +27682,7 @@ struct AvoidArray
 struct BSPathingRequest
 {
     char Unk00[0x98];
-    AvoidArray* Restrictions_spAvoidNodeArray;
+    BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray;
 };
 
 struct BSTSmartPointer_BSPathingRequest
@@ -27755,7 +27692,7 @@ struct BSTSmartPointer_BSPathingRequest
 
 struct Mover;
 struct BSTSmartPointer_BSPathingRequest;
-bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray* p);
+bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(BSPathingAvoidNodeArray* p);
 
 class AIProcess;
 struct Actor
@@ -27773,11 +27710,11 @@ bool Actor::SetPathfindingGoal(const BSTSmartPointer_BSPathingRequest& aspPathin
     Scope scope(0x4a);
     if (aspPathingRequest.pPtr && pCurrentProcess)
     {
-        AvoidArray* pavoidNodeArray = aspPathingRequest.pPtr->Restrictions_spAvoidNodeArray;
+        BSPathingAvoidNodeArray* pavoidNodeArray = aspPathingRequest.pPtr->Restrictions_spAvoidNodeArray;
         if (pavoidNodeArray)
             _InterlockedIncrement(&pavoidNodeArray->m_uiRefCount);
         BSPathingRequest* req = aspPathingRequest.pPtr;
-        AvoidArray* old = req->Restrictions_spAvoidNodeArray;
+        BSPathingAvoidNodeArray* old = req->Restrictions_spAvoidNodeArray;
         if (old != pavoidNodeArray)
         {
             if (pavoidNodeArray)
@@ -30465,7 +30402,7 @@ void Actor::InitiateClearMountPosition()
     MemoryContextScope ctx0(0x6d);
     if (*(int64_t *)(self + 0x300) != 0) {
         this_00 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x2b))));
-        *(uint32_t *)(this_00 + 0x20) = *(uint32_t *)(this_00 + 0x20) & 0xfffffff9;
+        *(uint32_t *)(this_00 + 0x20) &= 0xfffffff9;
         PackageLocation_ctor(loc);
         ((PackageLocation *)(loc))->SetLocReference((TESObjectREFR *)(self));
         ((TESPackage *)(this_00))->SetPackageLocation((PackageLocation const *)(loc));
@@ -30474,7 +30411,7 @@ void Actor::InitiateClearMountPosition()
         *(uint32_t *)(this_00 + 0xc0) = 0x20;
         ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
         ((PackageTarget *)(*(uint8_t **)(this_00 + 0x40)))->SetTargReference((TESObjectREFR *)(self));
-        if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != (uint8_t *)0x0) {
+        if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != nullptr) {
             ((TESPackage *)(this_00))->CopyAllFlags((TESPackage *)(*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20)));
         }
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
@@ -30482,7 +30419,6 @@ void Actor::InitiateClearMountPosition()
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }
-    return;
 }
 }   // namespace ns_Actor_InitiateClearMountPosition
 
@@ -38441,16 +38377,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_41326815(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_41326815(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_41326815(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);

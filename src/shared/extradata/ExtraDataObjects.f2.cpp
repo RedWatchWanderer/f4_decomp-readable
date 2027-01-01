@@ -399,13 +399,16 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
     __int64 v1017;
 
     float v1019;
+    float v1020;
+    unsigned char v1021;
+    unsigned char v1022;
     {
     unsigned char t2;
     unsigned char t6;
     v1002 = self->spArrow3D.m_pObject;
     if (v1002 != (__int64)0) {
         __int64 v1018;
-          flags = (unsigned int)(*(unsigned int*)(&v1002->m_uFlags));
+          flags = *(unsigned int*)(&v1002->m_uFlags);
         v1001 = (__int64)((unsigned __int64)(flags) >> (unsigned char)14);
         t2 = (unsigned char)((unsigned char)(v1001) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
@@ -413,25 +416,28 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(layout::ExtraAttachedAr
                   __int64& v1004_in1 = v1004;
                   NiAVObject* v1002_in1 = v1002;
                   __int64& v1001_in1 = v1001;
-                  v1004_in1 = (__int64)(*(__int64*)((char*)(v1002_in1)));
-                  v1001_in1 = (__int64)((NiObject*)(v1002_in1))->IsFadeNode();
+                  v1004_in1 = *(__int64*)((char*)(v1002_in1));
+                  v1001_in1 = ((NiObject*)(v1002_in1))->IsFadeNode();
               }
             if (v1001 != (__int64)0) {
-                v1017 = (__int64)(*(__int64*)((char*)(v1001) + 264));
+                v1017 = *(__int64*)((char*)(v1001) + 264);
                 v1018 = (__int64)((unsigned __int64)(v1017) >> (unsigned char)38);
                 t6 = (unsigned char)((unsigned char)(v1018) & (unsigned char)1);
                 if (t6 == (unsigned char)0) {
-                    v1019 = (float)(*(float*)((char*)(v1001) + 416));
-                    if (v1019 <= (float)((float)0)) goto LocalL;
-                    if (v1019 >= (float)(*(float*)real_3f800000)) goto LocalL;
+                    v1019 = *(float*)((char*)(v1001) + 416);
+                    v1020 = (float)0;
+                    if (v1019 <= v1020) goto LocalL;
+                    if (v1019 >= *(float*)real_3f800000) goto LocalL;
                 }
-                return (unsigned char)(1);
+                v1021 = (unsigned char)1;
+                return v1021;
             }
         }
     }
     }
     LocalL:;
-    return (unsigned char)(0);
+    v1022 = (unsigned char)0;
+    return v1022;
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_IsFadingOut
 

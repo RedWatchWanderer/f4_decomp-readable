@@ -173,7 +173,6 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
 
 // @f4 0x1402fbf80  shared/tesforms/objects/BGSMod_Property.cpp:237
 namespace ns_BGSMod_Property_Mod_Save {
-
 class TESFileArray;
 class TESForm : public BaseFormComponent
 {
@@ -276,7 +275,7 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
     const uint32_t low = Data.words.low;
     const unsigned int target = property.uiTarget;
     const unsigned int operation = property.eOp;
-    arStream << static_cast<unsigned int>(property.eType) << operation << target << low << high;
+    arStream << property.eType << operation << target << low << high;
     arStream << step;
 
     if (pform) {
@@ -287,7 +286,8 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
 
 // @f4 0x1402fc160  shared/tesforms/objects/BGSMod_Property.cpp:268
 // A buffer a saved game is read from.  src: reasoned
-struct LoadBuffer {
+namespace BSStreamer {
+struct ScrapStreamer {
     uint64_t BufferA;
     uint64_t unknown08;
     const uint8_t* pLoc;
@@ -302,6 +302,7 @@ struct LoadBuffer {
             bytes[i] = *pLoc++;
     }
 };
+}
 
 // src: reasoned
 struct SavedState {
@@ -313,7 +314,7 @@ struct SavedState {
     int16_t sStep;
 };
 
-void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
+void BGSMod_Property_Mod_Load(SavedState* state, BSStreamer::ScrapStreamer* buffer)
 {
     float fraction = 0.0f;
     uint32_t etype;

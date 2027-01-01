@@ -87,7 +87,6 @@ void NiBSplineInterpolator_LinkObject();
 void NiBSplineFloatInterpolator_LinkObject(void)
 {
     NiBSplineInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c38700  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:172
@@ -251,7 +250,7 @@ NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSpl
 	NiBSplineInterpolator_ctor(apThis, pkData, pkBasisData);
 	apThis->m_fFloatValue = 0;
 	apThis->pVtable = NiBSplineFloatInterpolator_vftable;
-	apThis->m_kFloatCPHandle = (unsigned int)kFloatCPHandle;
+	apThis->m_kFloatCPHandle = kFloatCPHandle;
 	return apThis;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_ctor_NiBSplineData
@@ -423,7 +422,6 @@ void NiBSplineFloatInterpolator_CreateObject();
 void CreateNS_NiBSplineFloatInterpolator_Create(void)
 {
     NiBSplineFloatInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c38b00
@@ -469,7 +467,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBSplineFloatInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c38b80  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:63
@@ -478,7 +475,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBSplineFloatInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c38b90  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:62
@@ -487,7 +483,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBSplineFloatInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c38ba0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:65
@@ -496,7 +491,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBSplineFloatInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c38bb0  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.h:61
@@ -505,7 +499,6 @@ void NiInterpolator_Update_bool();
 void NiBSplineFloatInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1700  gamebryo/corelibs/nianimation/NiBSplineFloatInterpolator.cpp:20

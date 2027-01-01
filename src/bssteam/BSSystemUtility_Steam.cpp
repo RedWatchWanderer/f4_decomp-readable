@@ -17,7 +17,7 @@ void* BSSystemUtility_QInstance()
 {
     if ((S1_BSSystemUtility_Steam & 1) == 0)
     {
-        S1_BSSystemUtility_Steam = S1_BSSystemUtility_Steam | 1;
+        S1_BSSystemUtility_Steam |= 1;
         BSSteamSystemUtility_ctor(stutility);
         atexit_atonexit(atexit_BSSystemUtility_QInstance_stutility);
     }
@@ -309,7 +309,6 @@ extern void (*imp_SteamAPI_UnregisterCallback)(void);
 void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Unregister(void)
 {
     imp_SteamAPI_UnregisterCallback();
-    return;
 }
 
 // @f4 0x141481630  sdk/steamworks/public/steam/steam_api.h:311

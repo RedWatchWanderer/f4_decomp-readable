@@ -191,7 +191,7 @@ struct ArgsType {
     uint8_t reserved7 : 1;
 };
 
-// A reference-counted object whose second virtual slot releases it.  src: reasoned name
+// A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void slot0();
     virtual void DeleteThis();   // +0x08
@@ -238,16 +238,15 @@ void BGSDebris_TestHavokLayer_char(void* apFilename)
 // @f4 0x1402eb270  shared/tesforms/objects/BGSDebris.cpp:338
 
 class NiAVObject;
-void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** found); // visits the object, setting *found on a hit
+void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** bretVal); // visits the object, setting *bretVal on a hit
 
 // Whether the visit finds anything in the object (false without an object).
 bool BGSDebris::TestHavokLayer(NiAVObject* apObj)
 {
-    bool* pointer;
     bool bretVal = false;
     if (!apObj)
         return false;
-    pointer = &bretVal;
+    bool* pointer = &bretVal;
     BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(apObj, &pointer);
     return bretVal;
 }
@@ -361,11 +360,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -447,7 +450,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -580,7 +583,7 @@ bool BGSDebris::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -884,17 +887,31 @@ void BGSDebris_RemoveDebrisData(__int64 self, __int64 apDebrisData)
 {
     __int64 v1002;
     __int64 v1004;
+    unsigned int v1005;
+    unsigned int v1006;
+    __int64 v1020;
+    __int64 v1034;
     __int64 v1035;
-    v1002 = (__int64)((__int64)(apDebrisData));
-    v1004 = (__int64)((__int64)(self) + (__int64)40);
-    BSSimpleList_BGSDebrisData_Remove((__int64)(v1004), &apDebrisData, (int)((int)(0)), (int)((int)(0)));
+    __int64 v1049;
+    unsigned int v1050;
+    __int64 v1051;
+    v1002 = apDebrisData;
+    v1004 = self + (__int64)40;
+    v1005 = (unsigned int)0;
+    v1006 = (unsigned int)0;
+    BSSimpleList_BGSDebrisData_Remove(v1004, &apDebrisData, (int)(v1006), (int)(v1005));
     if (v1002 != (__int64)0) {
-        BGSDebrisData_dtor((__int64)(v1002));
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1035 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1035), (__int64)(MemoryManager_Instance_uiinitFence));
+        v1020 = v1002;
+        BGSDebrisData_dtor(v1020);
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1034 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1035 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1035, v1034);
         }
-        MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer), (__int64)(v1002), (int)((int)(0)));
+        v1049 = (__int64)MemoryManager_Instance_cbuffer;
+        v1050 = (unsigned int)0;
+        v1051 = v1002;
+        MemoryManager_Deallocate(v1049, v1051, (int)(v1050));
         return;
     }
     return;
@@ -1814,8 +1831,8 @@ void BSSimpleList_BGSDebrisData_RemoveHead(ItemList* list, NodeCallback apDeallo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris);
 }
 
 // @f4 0x1429c1580  bsresource/bsresourcestreamer.h:162
@@ -1823,8 +1840,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDeb
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris
 
@@ -1833,8 +1850,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebri
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris
 
@@ -1843,8 +1860,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris
 
@@ -1875,7 +1892,7 @@ void init_sDebrisFactory()
 
 // @f4 0x142b62b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDebris()
 {
@@ -1884,7 +1901,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDe
 
 // @f4 0x142b62b70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris()
 {
@@ -1892,7 +1909,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDebris
 
 // @f4 0x142b62b80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris()
 {
@@ -1900,7 +1917,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDebris()
 
 // @f4 0x142b62b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDebris()
 {

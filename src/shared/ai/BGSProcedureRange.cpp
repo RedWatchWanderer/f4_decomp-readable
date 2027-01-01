@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
@@ -66,8 +68,6 @@
 #include "NiPointer.h"
 #include "shared/BSPathingRequest.h"
 #include "BSTEventSink.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSProcessParams.h"
 #include "AIProcess.h"
 #include "types/BSNavmeshRaycast.h"
@@ -90,6 +90,14 @@
 #include "layout/BSPointerHandle_Actor.h"
 #include "layout/hknpMaterialId.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSTObjectArena.h"
+
+class RangeLeaderInfo;
+
+class RangeFollowerInfo;
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -408,15 +416,15 @@ void BGSProcedureRange_Process(BGSProcedureRange* self, BGSProcessContext* arCon
 
 // @f4 0x140014d10  shared/ai/BGSProcedureRange.cpp:724
 namespace ns_BGSProcedureRange_ProcessHigh {
-struct FormProcessor;
-struct FormContext;
+struct BGSProcedureRange;
+struct BGSProcessContext;
 
-void BGSProcedureRange_UpdateLeader(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_UpdateStartIdlingCooldown(FormProcessor* processor, FormContext* context);
-bool BGSProcedureRange_DoGuidedRanging(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_DoDynamicRanging(FormProcessor* processor, FormContext* context);
+void BGSProcedureRange_UpdateLeader(BGSProcedureRange* processor, BGSProcessContext* context);
+void BGSProcedureRange_UpdateStartIdlingCooldown(BGSProcedureRange* processor, BGSProcessContext* context);
+bool BGSProcedureRange_DoGuidedRanging(BGSProcedureRange* processor, BGSProcessContext* context);
+void BGSProcedureRange_DoDynamicRanging(BGSProcedureRange* processor, BGSProcessContext* context);
 
-void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* arContext)
+void BGSProcedureRange_ProcessHigh(BGSProcedureRange* processor, BGSProcessContext* arContext)
 {
     BGSProcedureRange_UpdateLeader(processor, arContext);
     BGSProcedureRange_UpdateStartIdlingCooldown(processor, arContext);
@@ -1953,6 +1961,8 @@ void RangeLeaderInfo::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x14001a710  shared/ai/BGSProcedureRange.cpp:2392
 namespace ns_BGSRangeFormationsSingleton_SaveGame {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class TESForm;
 class Actor;
 class RangeFollowerInfo;
@@ -2272,43 +2282,55 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
+    __int64 v1013;
     __int64 v1014;
+    __int64 v1028;
+    unsigned int v1029;
+    __int64 v1030;
+    unsigned int v1045;
     unsigned int v1046;
     __int64 v1047;
     __int64 v1048;
+    unsigned int v1049;
     {
         __int64 v_lh0;
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
-    v1008 = (__int64)((__int64)(self));
+    v1007 = *(__int64*)((char*)(self) + 56);
+    v1008 = self;
     if (v1007 != (__int64)0) {
-        v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 28));
+        v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
         if (v1009 != (unsigned int)0) {
-            v1010 = (__int64)(v1007 + (__int64)16);
-            v1011 = (unsigned int)((unsigned int)0);
+            v1010 = v1007 + (__int64)16;
+            v1011 = (unsigned int)0;
             do {
-                v1009 = (unsigned int)(v1009 - (unsigned int)1);
-                if ((__int64)*(__int64*)((char*)(v1010)) != v1011) {
-                    v1012 = (__int64)(*(__int64*)((char*)(v1010) - 8));
-                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                        v1014 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        MemoryManager_UpdateInitState((__int64)(v1014), (__int64)(MemoryManager_Instance_uiinitFence));
+                v1009 = v1009 - (unsigned int)1;
+                if (*(__int64*)((char*)(v1010)) != v1011) {
+                    v1012 = *(__int64*)((char*)(v1010) - 8);
+                    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                        v1013 = (__int64)MemoryManager_Instance_uiinitFence;
+                        v1014 = (__int64)MemoryManager_Instance_cbuffer;
+                        MemoryManager_UpdateInitState(v1014, v1013);
                     }
-                    MemoryManager_Deallocate((__int64)(MemoryManager_Instance_cbuffer), (__int64)(v1012), (int)((int)(0)));
-                    *(__int64*)((char*)(v1010)) = (__int64)(v1011);
+                    v1028 = (__int64)MemoryManager_Instance_cbuffer;
+                    v1029 = (unsigned int)0;
+                    v1030 = v1012;
+                    MemoryManager_Deallocate(v1028, v1030, (int)(v1029));
+                    *(__int64*)((char*)(v1010)) = v1011;
                 }
-                v1010 = (__int64)(v1010 + (__int64)24);
+                v1010 = v1010 + (__int64)24;
             } while (v1009 != (unsigned int)0);
         }
     } else {
-        *(int*)((char*)((__int64)(self)) + 28) = (int)(0);
+        v1045 = (unsigned int)0;
+        *(int*)((char*)(self) + 28) = (int)(v1045);
     }
     v1046 = (unsigned int)(*(int*)((char*)(v1008) + 28));
-    v1047 = (__int64)(v1008 + (__int64)72);
-    v1048 = (__int64)((__int64)&v_lh0);
+    v1047 = v1008 + (__int64)72;
+    v1048 = (__int64)&v_lh0;
+    v1049 = (unsigned int)0;
     *(int*)((char*)(v1008) + 32) = (int)(v1046);
     *(int*)((char*)(v1008) + 36) = (int)(v1046);
     }
-    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2((__int64)(v1047), (__int64)(v1048), (int)((int)(0)));
+    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(v1047, v1048, (int)(v1049));
     return;
 }
 }   // namespace ns_BGSRangeFormationsSingleton_Revert
@@ -2411,8 +2433,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
 int BGSProcedureRange_lambda_544a6126_operator_call(void* self, layout::BSPointerHandle_Actor* a, layout::BSPointerHandle_Actor* ahActorRight)
 {
-    int v;
-    v = a->iBits;
+    int v = a->iBits;
     RangeFollowerInfo* pleft = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     v = ahActorRight->iBits;
     RangeFollowerInfo* pright = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
@@ -3089,55 +3110,8 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_53988c36
 
 // @f4 0x14001ca10  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14001cb30  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSProcedureRangeExecState {
@@ -3330,92 +3304,12 @@ int Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BST
 }   // namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTArray
 
 // @f4 0x14001d260  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange {
-struct BSTScatterTableEntry
-{
-	uint32_t Key;
-	void* Value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	BSTScatterTableEntry* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_Actor* aKey, void** aValue)
-{
-	BSTScatterTableEntry* found = NULL;
-	if (apTable)
-	{
-		BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == aKey->iBits)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*aValue = found->Value;
-	return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo*&) const;
 
 // @f4 0x14001d2d0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2 {
-struct BSTScatterTableEntry
-{
-	uint32_t Key;
-	void* Value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	BSTScatterTableEntry* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_Actor* aKey, void** aValue)
-{
-	BSTScatterTableEntry* found = NULL;
-	if (apTable)
-	{
-		BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == aKey->iBits)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*aValue = found->Value;
-	return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2
+class RangeLeaderInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo*&) const;
 
 // @f4 0x14001d340  shared/ai/BGSProcedure.h:192
 namespace ns_BGSProcedureBase_GetParam_BGSPackageDataInt_int {
@@ -3870,7 +3764,7 @@ bool BSPathingStreamRead_Read_BSPathingLocation(void* first, void* arRetVal)
 
 // @f4 0x14001dfc0  bscore/bstbtree.h:666
 namespace ns_BSTBTreePolicy_RemoveEntry_BSFixedString_Setting_SettingCollectionMap_BSTObjectArenaHeapAlloc {
-extern "C" bool BSTBTreePolicy_RemoveEntry_Setting(void* self, void* node, uint32_t* changed,
+extern "C" bool BSTBTreePolicy_RemoveEntry_Setting(void* self, void* node, uint32_t* uiheightModified,
                              void* key, void* context);
 
 // src: target disassembly
@@ -3989,12 +3883,12 @@ struct LocalHazard {
     NiRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
     LocalHazard* spForm = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahHandle, &spForm);
@@ -4088,146 +3982,12 @@ bool BSTBTreePolicy_Node::BSTBTreePolicy_Search_Setting(const BSFixedString& arK
 }   // namespace ns_BSTBTreePolicy_Search_Setting
 
 // @f4 0x14001e370  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-
-    BSTScatterTableEntry(const uint32_t& newKey, const uint64_t& newValue, BSTScatterTableEntry* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(ScatterTable* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-
-    // src: reasoned name (insert key-value entry into scatter table without growing)
-    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
-};
-
-bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-
-            if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::SetAt(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14001e4e0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2 {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-
-    BSTScatterTableEntry(const uint32_t& newKey, const uint64_t& newValue, BSTScatterTableEntry* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(ScatterTable* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-
-    // src: reasoned name (insert key-value entry into scatter table without growing)
-    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
-};
-
-bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-
-            if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2
+class RangeLeaderInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::SetAt(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14001e650  bscore/bstbtree.h:251
 namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor {
@@ -4240,56 +4000,12 @@ void BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_B
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSFixedString_Setting_SettingCollectionMap_Entry_BSTObjectArenaHeapAlloc_128_0_NoOpFunctor
 
 // @f4 0x14001e670  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(BSTScatterTableBase* object, void* first, uint32_t key, layout::BSPointerHandle_Actor* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_RangeFollowerInfo(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(BSTScatterTableBase* object, layout::BSPointerHandle_Actor* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_RangeFollowerInfo(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::SetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14001e700  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2 {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(BSTScatterTableBase* object, void* first, uint32_t key, layout::BSPointerHandle_Actor* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_RangeLeaderInfo(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(BSTScatterTableBase* object, layout::BSPointerHandle_Actor* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_RangeLeaderInfo(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2
+class RangeLeaderInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::SetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14001e7b0  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSPathingLocation {
@@ -4568,36 +4284,7 @@ RecordQueue* RecordQueue::BSTHashMapBase_ctor_Setting(unsigned int auiBaseSize)
 }   // namespace ns_BSTHashMapBase_ctor_Setting
 
 // @f4 0x14001ed30  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BSNavmesh {
-struct Node;
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x8];
-    Node* pHead;
-    Node** ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArena* object);
-
-BSTObjectArena* BSTObjectArena_ctor_BSNavmesh(BSTObjectArena* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->pCurr = 0;
-    object->pAvail = 0;
-    object->pHead = 0;
-    object->ppTail = &object->pHead;
-    object->pCurrAddPos = 0;
-    object->pCurrHeadPos = 0;
-    object->Size = 0;
-    return object;
-}
-}   // namespace ns_BSTObjectArena_ctor_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x14001ef00  bsmain/Setting.h:547
 namespace ns_SettingCollectionMap_Setting_ctor {
@@ -4802,38 +4489,12 @@ void* hknpCollisionResult_BodyInfo_ctor(void* object)
 CFilter* CFilter_ctor(CFilter* self, int iV) { self->uiFilter = iV; return self; }
 
 // @f4 0x14001f3c0  bscore/BSTScatterTable.h:851
-namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTScatterTableBase_ConstIterator {
-    void* pCurr;
-    void* pEnd;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTScatterTableBase_ConstIterator* BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo(BSTScatterTableBase_ConstIterator* self, void* apCurr, void* apEnd)
-{
-    self->pCurr = apCurr;
-    self->pEnd = apEnd;
-    return self;
-}
-}   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeFollowerInfo
+class RangeFollowerInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::ConstIterator::ConstIterator(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*);
 
 // @f4 0x14001f3d0  bscore/BSTScatterTable.h:851
-namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeLeaderInfo {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTScatterTableBase_ConstIterator {
-    void* pCurr;
-    void* pEnd;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTScatterTableBase_ConstIterator* BSTScatterTableBase_ConstIterator_ctor_RangeLeaderInfo(BSTScatterTableBase_ConstIterator* self, void* apCurr, void* apEnd)
-{
-    self->pCurr = apCurr;
-    self->pEnd = apEnd;
-    return self;
-}
-}   // namespace ns_BSTScatterTableBase_ConstIterator_ctor_RangeLeaderInfo
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::ConstIterator::ConstIterator(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*);
 
 // @f4 0x14001f3e0  bsmain/Setting.h:603
 namespace ns_SettingCollectionMap_Entry_ctor_BGSProcedureRange {
@@ -4942,7 +4603,7 @@ struct Array {
     ArrayCount count;
 };
 
-// A best value (starts at the lowest float) and an array.  src: reasoned name
+// A best value (starts at the lowest float) and an array.  src: PDB 1.10.155 (name)
 struct RangeLeaderInfo {
     float fExpiration;
     Array FollowersA;
@@ -5720,7 +5381,7 @@ void BSTBTreePolicy_dtor_Setting(BSTBTreePolicy* owner)  // src: reasoned name (
             do {
                 BSTBTreePolicy_ClearNode_Setting(owner, child, &context, true);
                 BSFixedString_dtor(value);
-                value = value + 1;
+                ++value;
                 ++child;
             } while (--count);
             BSTBTreePolicy_ClearNode_Setting(owner, child, &context, true);
@@ -5995,18 +5656,12 @@ void BSTObjectArenaScrapAlloc_dtor()
 }   // namespace ns_BSTObjectArenaScrapAlloc_dtor
 
 // @f4 0x1400202e0  bscore/BSTScatterTable.h:807
-// Does nothing (an empty override or callback).
-void BSTScatterTableBase_ConstIterator_dtor_RangeFollowerInfo()
-{
-}
+class RangeFollowerInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::ConstIterator::~ConstIterator();
 
 // @f4 0x1400202f0  bscore/BSTScatterTable.h:807
-namespace ns_BSTScatterTableBase_ConstIterator_dtor_RangeLeaderInfo {
-// Does nothing (an empty override or callback).
-void BSTScatterTableBase_ConstIterator_dtor_RangeLeaderInfo()
-{
-}
-}   // namespace ns_BSTScatterTableBase_ConstIterator_dtor_RangeLeaderInfo
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::ConstIterator::~ConstIterator();
 
 // @f4 0x140020300
 namespace ns_SettingCollectionMap_Entry_dtor {
@@ -7253,7 +6908,7 @@ uint64_t * hknpClosestHitCollector_scalar_deleting_dtor(uint64_t *argument1,uint
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
@@ -7272,7 +6927,7 @@ uint64_t * hknpCollisionQueryCollector_scalar_deleting_dtor(uint64_t *argument1,
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x20);
   }
   return argument1;
@@ -7372,121 +7027,15 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTArrayHeapAllocator
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_Allocate
 
 // @f4 0x1400222e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, RangeFollowerInfo*>: one slot of the hash table.
-struct BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry {
-    uint32_t key;
-    void* value;
-    BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, RangeFollowerInfo*>>
-struct BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BSPointerHandleActorBSUntypedPointerHandle215RangeFollowerInfoEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeFollowerInfo
+class RangeFollowerInfo;
+template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140022330  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, RangeLeaderInfo*>: one slot of the hash table.
-struct BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry {
-    uint32_t key;
-    void* value;
-    BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, RangeLeaderInfo*>>
-struct BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BSPointerHandleActorBSUntypedPointerHandle215RangeLeaderInfoEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RangeLeaderInfo
+class RangeLeaderInfo;
+template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400224a0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BSNavmesh {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-            where = pCurr->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin_BSNavmesh() const;
-
-    unsigned char unknown000[8];
-    void* pHead;
-    unsigned char unknown010[8];
-    Page* pCurr;
-    unsigned char unknown020[8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_Begin_BSNavmesh() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_Begin_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1400225e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSProcedureRangeExecState {
@@ -7691,30 +7240,12 @@ void InitializeArrayItems(BSTArrayHeapAllocator* allocator, uint32_t aiStartInde
 }   // namespace ns_BSTArray_ConstructDefaultItems_Actor
 
 // @f4 0x1400228e0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_RangeFollowerInfo(void* apEntry, void* apNext, void* aKey, void* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        int value = *(int*)aKey;
-        *(int*)apEntry = value;
-
-        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
-    }
-}
+class RangeFollowerInfo;
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&);
 
 // @f4 0x140022900  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_RangeLeaderInfo(void* apEntry, void* apNext, void* aKey, void* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        int value = *(int*)aKey;
-        *(int*)apEntry = value;
-
-        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
-    }
-}
+class RangeLeaderInfo;
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&);
 
 // @f4 0x1400229c0  bsmain/bspointerhandlemanager.h:269
 namespace ns_BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle {
@@ -7842,44 +7373,12 @@ void BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_Deallocate(BSTArrayAllocator
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_Deallocate
 
 // @f4 0x140022bf0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeFollowerInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_RangeFollowerInfo(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeFollowerInfo
+class RangeFollowerInfo;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140022c30  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeLeaderInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_RangeLeaderInfo(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RangeLeaderInfo
+class RangeLeaderInfo;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140022c70  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_Setting {
@@ -7925,20 +7424,12 @@ void BGSProcedureRangeCreator::BSTDerivedCreator_BGSProcedureRange_IProcedure_De
 }   // namespace ns_BSTDerivedCreator_BGSProcedureRange_IProcedure_Destroy
 
 // @f4 0x140022cd0  bscore/BSTScatterTable.h:211
-void BSTScatterTableKernel_DestructEntry_RangeFollowerInfo(void* apEntry)
-{
-    *(void**)((char*)apEntry + 0x10) = nullptr;
-}
+class RangeFollowerInfo;
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::DestructEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*);
 
 // @f4 0x140022ce0  bscore/BSTScatterTable.h:211
-namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo {
-struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
-
-void BSTScatterTableKernel_DestructEntry_RangeLeaderInfo(BSTScatterTableEntry* apEntry)
-{
-    apEntry->pNext = nullptr;
-}
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_RangeLeaderInfo
+class RangeLeaderInfo;
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::DestructEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*);
 
 // @f4 0x140022cf0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -7996,191 +7487,31 @@ float NiPoint3A::NiPoint3A_Dot(const NiPoint3A& pt)
 }   // namespace ns_NiPoint3A_Dot
 
 // @f4 0x140022d70  bscore/bsthashmap.h:369
-namespace ns_BSTHashMapBase_End_RangeFollowerInfo {
-struct Item
-{
-    uint8_t unknown000[0x18];
-};
-
-struct BSTHashMapBase
-{
-    uint8_t unknown000[0xc];
-    uint32_t uiSize;
-    uint8_t unknown010[0x18];
-    Item* pTable;
-};
-
-struct BSTScatterTableBase_ConstIterator
-{
-    void* pCurr;
-    void* pEnd;
-};
-
-BSTScatterTableBase_ConstIterator* BSTHashMapBase_End_RangeFollowerInfo(BSTHashMapBase* object, BSTScatterTableBase_ConstIterator* result)
-{
-    if (object->pTable != nullptr)
-    {
-        Item* item = &object->pTable[object->uiSize];
-        result->pCurr = item;
-        result->pEnd = item;
-        return result;
-    }
-    result->pCurr = nullptr;
-    result->pEnd = nullptr;
-    return result;
-}
-}   // namespace ns_BSTHashMapBase_End_RangeFollowerInfo
+class RangeFollowerInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::ConstIterator BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::MapBase::End() const;
 
 // @f4 0x140022da0  bscore/bsthashmap.h:361
-namespace ns_BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange {
-void** BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange(char* apThis, void** apOut)
-{
-	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
-	if (pBase)
-	{
-		char* pEnd = pBase + *reinterpret_cast<unsigned int*>(apThis + 0xc) * 24ull;
-		apOut[0] = pEnd;
-		apOut[1] = pEnd;
-		return apOut;
-	}
-	apOut[0] = 0;
-	apOut[1] = 0;
-	return apOut;
-}
-}   // namespace ns_BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Iterator BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::MapBase::End();
 
 // @f4 0x140022dd0  bscore/bsthashmap.h:369
-void** BSTHashMapBase_End_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange_2(char* apThis, void** apOut)
-{
-	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
-	if (pBase)
-	{
-		char* pEnd = pBase + *reinterpret_cast<unsigned int*>(apThis + 0xc) * 24ull;
-		apOut[0] = pEnd;
-		apOut[1] = pEnd;
-		return apOut;
-	}
-	apOut[0] = 0;
-	apOut[1] = 0;
-	return apOut;
-}
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::ConstIterator BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::MapBase::End() const;
 
 // @f4 0x140022e00  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_End_BSNavmesh {
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_End_BSNavmesh() const;
-};
-
-Position BSTObjectArena::BSTObjectArena_End_BSNavmesh() const
-{
-    unsigned char* pcurrPos = pCurrAddPos;
-    if (pCurr && pcurrPos >= pCurr->data + 0x100 && pCurr->next)
-        pcurrPos = pCurr->next->data;
-    return Position(pcurrPos, 0);
-}
-}   // namespace ns_BSTObjectArena_End_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x140022e40  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_RangeFollowerInfo {
-struct Item
-{
-    uint8_t unknown000[0x18];
-};
-
-struct BSTScatterTableBase
-{
-    uint8_t unknown000[0x4];
-    uint32_t uiSize;
-    uint8_t unknown008[0x18];
-    Item* pTable;
-};
-
-struct BSTScatterTableBase_ConstIterator
-{
-    void* pCurr;
-    void* pEnd;
-};
-
-BSTScatterTableBase_ConstIterator* BSTScatterTableBase_EndImpl_RangeFollowerInfo(BSTScatterTableBase* object, BSTScatterTableBase_ConstIterator* result)
-{
-    if (object->pTable != nullptr)
-    {
-        Item* item = &object->pTable[object->uiSize];
-        result->pCurr = item;
-        result->pEnd = item;
-        return result;
-    }
-    result->pCurr = nullptr;
-    result->pEnd = nullptr;
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_RangeFollowerInfo
+class RangeFollowerInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::ConstIterator BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::EndImpl() const;
 
 // @f4 0x140022e70  bscore/BSTScatterTable.h:1354
-namespace ns_BSTScatterTableBase_EndImpl_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange {
-// src: PDB 1.10.155
-// BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,
-// RangeLeaderInfo *,BSTScatterTableDefaultKVStorage,
-// BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,
-// RangeLeaderInfo *,BSTScatterTableDefaultKVStorage> >,8> >::EndImpl
-
-struct BSTScatterTableEntry_ActorHandle_RangeLeaderInfo { // src: PDB 1.10.155
-    char data[0x18];
-};
-
-struct BSTScatterTableBase_Iterator { // src: PDB 1.10.155
-    BSTScatterTableEntry_ActorHandle_RangeLeaderInfo* pCurr; // src: PDB 1.10.155
-    BSTScatterTableEntry_ActorHandle_RangeLeaderInfo* pEnd;  // src: PDB 1.10.155
-};
-
-struct BSTScatterTableBase { // src: PDB 1.10.155
-    char pad0[4];
-    unsigned int uiSize;                                      // src: PDB 1.10.155
-    char pad8[0x18];
-    BSTScatterTableEntry_ActorHandle_RangeLeaderInfo* pTable; // src: PDB 1.10.155
-};
-
-BSTScatterTableBase_Iterator* BSTScatterTableBase_EndImpl_RangeLeaderInfo(
-    BSTScatterTableBase* aThis,
-    BSTScatterTableBase_Iterator* result)
-{
-    BSTScatterTableEntry_ActorHandle_RangeLeaderInfo* pTable = aThis->pTable;
-    if (pTable != nullptr) {
-        BSTScatterTableEntry_ActorHandle_RangeLeaderInfo* end = &pTable[aThis->uiSize];
-        result->pCurr = end;
-        result->pEnd = end;
-    } else {
-        result->pCurr = nullptr;
-        result->pEnd = nullptr;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Iterator BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::EndImpl();
 
 // @f4 0x140022ea0  bscore/BSTScatterTable.h:1340
-// src: PDB 1.10.155 name BSTScatterTableBase::EndImpl.
-void** BSTScatterTableBase_BSPointerHandle_Actor_RangeLeaderInfo_ptr_EndImpl(const uint8_t* self, void** result)
-{
-    typedef uint64_t Item[3];
-    Item* items = *reinterpret_cast<Item* const*>(self + 0x20);
-    if (items) {
-        const uint32_t index = *reinterpret_cast<const uint32_t*>(self + 4);
-        Item* end = items + index;
-        result[0] = end;
-        result[1] = end;
-    } else {
-        result[0] = nullptr;
-        result[1] = nullptr;
-    }
-    return result;
-}
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::ConstIterator BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::EndImpl() const;
 
 // @f4 0x140022ed0  bspathfinding/BSNavmeshRaycast.h:190
 namespace ns_BSNavmeshRaycast_FindExitEdge {
@@ -8251,22 +7582,8 @@ void BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator(v
 }   // namespace ns_BSTHashMapBase_GetAt_Actor_RangeFollowerInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140022f60  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(void*);
-
-void BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo
+class RangeFollowerInfo;
+template bool BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::MapBase::GetAt(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo*&) const;
 
 // @f4 0x140022f70  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_Actor_RangeLeaderInfo_BSTScatterTableHeapAllocator {
@@ -8286,22 +7603,8 @@ void ReadOptionalKeyValue(void* context, KeyValueNode** aWhere, uint32_t* aKey, 
 }   // namespace ns_BSTHashMapBase_GetAt_Actor_RangeLeaderInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x140022f90  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeLeaderInfo {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(void*);
-
-void BSTHashMapBase_GetAt_RangeLeaderInfo(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeLeaderInfo
+class RangeLeaderInfo;
+template bool BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::MapBase::GetAt(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo*&) const;
 
 // @f4 0x140022fa0  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_Setting {
@@ -8323,79 +7626,12 @@ bool BSTHashMapBase_GetAt_Setting(BSTHashMapBase* self, void* aKey, void* aValue
 }   // namespace ns_BSTHashMapBase_GetAt_Setting
 
 // @f4 0x140022fd0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3 {
-
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[0x4];
-    uint32_t uiSize;
-    uint8_t unknown008[0x8];
-    HashMapEntry* pTerminator;
-};
-
-HashMapEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(BSTScatterTableKernel* map, HashMapEntry* apTable, uint32_t aHashValue, layout::BSPointerHandle_Actor* aKey)
-{
-    HashMapEntry* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t mask = map->uiSize - 1;
-        HashMapEntry* pentry = &apTable[mask & aHashValue];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            do
-            {
-                if (pentry->key == aKey->iBits)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            }
-            while (pentry != NULL && pentry != map->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3
+class RangeFollowerInfo;
+template const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x140023030  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4 {
-
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    Form* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct FormTable {
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    BSTScatterTableEntry* endOfChain;
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(const FormTable* table, BSTScatterTableEntry* apTable, uint32_t aHashValue,
-                        const uint32_t& aKey)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (apTable) {
-        const size_t bucket = static_cast<size_t>(table->capacity - 1) & aHashValue;
-        BSTScatterTableEntry* pentry = apTable + bucket;
-        if (pentry && pentry->pNext) {
-            const uint32_t wantedId = aKey;
-            do {
-                if (pentry->Key == wantedId) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->endOfChain);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4
+class RangeLeaderInfo;
+template const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x140023090  bscore/bstbtree.h:338
 namespace ns_BSTBTreePolicy_GetAtImpl_BSFixedString {
@@ -8417,133 +7653,12 @@ bool BSTBTreePolicy_GetAtImpl_BSFixedString(BSTBTreePolicy* self, void* arKey, v
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSFixedString
 
 // @f4 0x1400230e0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_RangeFollowerInfo {
-// Looks a 32-bit key up in a scatter table; when it is there, copies its value out. Returns whether it was found.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-// A BSTScatterTable (field names after CommonLibF4); a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        uint32_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    bool BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(const uint32_t& key, uint64_t& value) const;
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;  // ends every chain
-    unsigned char unknown018[8];
-    Entry* pTable;
-};
-
-bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(const uint32_t& aKey, uint64_t& aValue) const
-{
-    uint32_t hash = HashKey(aKey);
-    Entry* result = 0;
-    if (pTable)
-    {
-        Entry* entry = &pTable[hash & (uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == aKey)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_RangeFollowerInfo
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::GetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo*&) const;
 
 // @f4 0x140023190  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_RangeLeaderInfo {
-struct LookupEntry
-{
-    uint32_t key;
-    void* value;
-    LookupEntry* next;
-};
-
-struct LookupTable
-{
-    uint32_t freeCount;
-    uint32_t capacity;
-    uint32_t count;
-    uint32_t freeIndex;
-    const LookupEntry* end;
-    void* allocator;
-    const LookupEntry* entries;
-
-    bool Find(const uint32_t& key, const LookupEntry*& result) const;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-__forceinline bool LookupTable::Find(const uint32_t& key, const LookupEntry*& result) const
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    result = 0;
-    if (entries)
-    {
-        size_t index = size_t(capacity - 1) & hash;
-        const LookupEntry* entry = entries + index;
-        if (entry && entry->next)
-        {
-            uint32_t searchKey = key;
-            do
-            {
-                if (entry->key == searchKey)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->next;
-            }
-            while (entry && entry != end);
-        }
-    }
-    return result != 0;
-}
-
-bool BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(const LookupTable* table, const uint32_t& aKey, void*& aValue)
-{
-    const LookupEntry* entry;
-    bool found = table->Find(aKey, entry);
-    if (found)
-    {
-        aValue = entry->value;
-    }
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_RangeLeaderInfo
+class RangeLeaderInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::GetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo*&) const;
 
 // @f4 0x1400232b0  bspathfinding/BSNavmesh.inl:107
 namespace ns_BSNavmesh_GetCenter_ushort {
@@ -8699,7 +7814,7 @@ bool TESForm::GetDisabledOrDeleted() const
 
 // @f4 0x140023490  bspathfinding/BSPathingSolution.h:573
 namespace ns_BSPathingSolution_GetFirstNode_BGSProcedureRange {
-// BSPathingSolution_GetFirstNode_BGSProcedureRange: small accessor; the real name is unknown (Q9).
+// BSPathingSolution::GetFirstNode: small accessor; the real name is unknown (Q9).
 // The object stores an entries pointer at +0x90 and a 32-bit count/flag at +0xA0.
 // The accessor yields the pointer only when that count/flag is non-zero.
 struct BSPathingSolution {
@@ -8819,86 +7934,18 @@ struct IMovementState {
 
 float IMovementState_GetMovementSpeed(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IMovementState*)((__int64)(self)))->DoGetMovementSpeed();
+    (*(__int64*)((char*)(self)));
+    return ((IMovementState*)(self))->DoGetMovementSpeed();
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
 
 // @f4 0x140023580  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo {
-// BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, RangeFollowerInfo*>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>> and values RangeFollowerInfo*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo
+class RangeFollowerInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*);
 
 // @f4 0x1400235e0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo {
-// BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, RangeLeaderInfo*>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>> and values RangeLeaderInfo*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry* BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*);
 
 // @f4 0x1400236c0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureRangeParamTypes {
@@ -8934,9 +7981,8 @@ struct IMovementState {
 
 void IMovementState_GetPathingLocation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->DoGetPathingLocation();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((IMovementState*)(self))->DoGetPathingLocation();
 }
 }   // namespace ns_IMovementState_GetPathingLocation
 
@@ -9411,16 +8457,7 @@ void BSTBTreePolicy::RestoreUnderflow(BSTBTreePolicy_Node *apParent, BSTBTreePol
 }   // namespace ns_BSTBTreePolicy_HandleUnderflow_Setting
 
 // @f4 0x140023fe0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_Hash_Actor {
-extern "C" int BSCRC32_GenerateCRC_2(int* out, int val, void* arg);
-
-int BSTScatterTableDefaultHashPolicy_Hash_Actor(void* a, int* aKey)
-{
-    int result;
-    BSCRC32_GenerateCRC_2(&result, *aKey, nullptr);
-    return result;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_Hash_Actor
+template unsigned int BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::Hash(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&) const;
 
 // @f4 0x1400240b0  bsmain/Setting.h:1137
 namespace ns_SettingT_GameSettingCollection_InitCollection {
@@ -9611,9 +8648,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // BSSpinLock::Lock
 void BSSpinLock::Lock(const char* formal)
 {
-    unsigned long currentThread;
-
-    currentThread = GetCurrentThreadId();
+    unsigned long currentThread = GetCurrentThreadId();
     if (owningThread == currentThread) {
         _InterlockedIncrement((long*)&lockCount);
     } else {
@@ -9714,36 +8749,10 @@ extern "C" bool SettingCollection_Setting_Open_BGSProcedureRange(SettingCollecti
 }   // namespace ns_SettingCollection_Setting_Open_BGSProcedureRange
 
 // @f4 0x1400248a0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_PageEnd_BSNavmesh {
-struct Owner {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_PageEnd_BSNavmesh();
-};
-
-// Returns the address of the member block at offset 0x100.
-void* Owner::BSTObjectArena_PageEnd_BSNavmesh()
-{
-    return unk100;
-}
-}   // namespace ns_BSTObjectArena_PageEnd_BSNavmesh
+template const char* BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400248b0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_BSNavmesh {
-struct Owner {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_PageEndT_BSNavmesh();
-};
-
-// Returns the address of the member block at offset 0x100.
-void* Owner::BSTObjectArena_PageEndT_BSNavmesh()
-{
-    return unk100;
-}
-}   // namespace ns_BSTObjectArena_PageEndT_BSNavmesh
+template const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>* BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400248c0  bscore/BSTArray.inl:367
 // A read-only word at offset 8.
@@ -10126,28 +9135,12 @@ void* HandleDetail_AsKeyStorage_QValue_RangeLeaderInfo(UnkObject* self) {
 }   // namespace ns_HandleDetail_AsKeyStorage_QValue_RangeLeaderInfo
 
 // @f4 0x140024d40  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_RangeFollowerInfo {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_RangeFollowerInfo(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_RangeFollowerInfo
+class RangeFollowerInfo;
+template RangeFollowerInfo* const& BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140024d50  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_RangeLeaderInfo {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_RangeLeaderInfo(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_RangeLeaderInfo
+class RangeLeaderInfo;
+template RangeLeaderInfo* const& BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140024d60  bsmain/Setting.h:622
 namespace ns_SettingCollectionMap_Entry_QValue {
@@ -10206,9 +9199,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoRead();
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
 
@@ -10234,9 +9226,8 @@ struct BSPathingStreamRead {
 
 void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->DoReadPathingRequest();
-    return;
+    (*(__int64*)((char*)(arStream)));
+    ((BSPathingStreamRead*)(arStream))->DoReadPathingRequest();
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest
 
@@ -10338,166 +9329,12 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTArrayHeapAllocator
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_Reallocate
 
 // @f4 0x1400251f0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_RangeFollowerInfo {
-struct MemoryManager;
-extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void  MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t      MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(
-    BSTScatterTable*   table,
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    ScatterTableEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t                 tableFlags;
-    uint32_t                 capacity;
-    uint32_t                 freeCount;
-    uint32_t                 lastFree;
-    const ScatterTableEntry* sentinel;
-    uint64_t                 allocatorTag;
-    ScatterTableEntry*       entries;
-
-    // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_RangeFollowerInfo();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_RangeFollowerInfo() {
-    uint32_t           oldCapacity = capacity;
-    ScatterTableEntry* poldTable  = entries;
-    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
-        MemoryManager::GetSingleton(),
-        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
-        0,
-        false));
-    capacity  = uinewsize;
-    freeCount = uinewsize;
-    entries   = newEntries;
-    lastFree  = uinewsize;
-
-    if (newEntries) {
-        ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterTableEntry* pentry     = poldTable;
-        uint32_t           uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_RangeFollowerInfo
+class RangeFollowerInfo;
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::Rehash();
 
 // @f4 0x140025300  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_RangeLeaderInfo {
-struct MemoryManager;
-extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void  MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t      MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(
-    BSTScatterTable*   table,
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    ScatterTableEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t                 tableFlags;
-    uint32_t                 capacity;
-    uint32_t                 freeCount;
-    uint32_t                 lastFree;
-    const ScatterTableEntry* sentinel;
-    uint64_t                 allocatorTag;
-    ScatterTableEntry*       entries;
-
-    // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_RangeLeaderInfo();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_RangeLeaderInfo() {
-    uint32_t           oldCapacity = capacity;
-    ScatterTableEntry* poldTable  = entries;
-    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
-        MemoryManager::GetSingleton(),
-        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
-        0,
-        false));
-    capacity  = uinewsize;
-    freeCount = uinewsize;
-    entries   = newEntries;
-    lastFree  = uinewsize;
-
-    if (newEntries) {
-        ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterTableEntry* pentry     = poldTable;
-        uint32_t           uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_RangeLeaderInfo
+class RangeLeaderInfo;
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Rehash();
 
 // @f4 0x1400254e0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_Setting_Remove {
@@ -10574,91 +9411,12 @@ void BSSimpleList_Setting_Remove(BSSimpleList_Setting_ptr* list, void* const* it
 template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140025670  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_RangeFollowerInfo {
-// Removes a 32-bit key from the owner's scatter table; returns whether it was there.
-
-typedef unsigned int uint32_t;
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class BSTDefaultScatterTable
-{
-public:
-    struct Entry;
-
-    // Removes the key from the chain of its bucket. The last argument is a one-byte out flag that this callee
-    // leaves unset.
-    bool BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(Entry* table, uint32_t hash, const uint32_t& key, bool& flag);
-
-    bool Remove(const uint32_t& key)
-    {
-        uint32_t hash = HashKey(key);
-        bool flag;
-        return BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(pTable, hash, key, flag);
-    }
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-class TableOwner
-{
-public:
-    bool BSTHashMapBase_Remove_RangeFollowerInfo(const uint32_t& key);
-
-    unsigned char unknown000[8];
-    BSTDefaultScatterTable table;
-};
-
-bool TableOwner::BSTHashMapBase_Remove_RangeFollowerInfo(const uint32_t& aKey)
-{
-    return table.Remove(aKey);
-}
-}   // namespace ns_BSTHashMapBase_Remove_RangeFollowerInfo
+class RangeFollowerInfo;
+template bool BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::MapBase::Remove(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x1400256d0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_RangeFollowerInfo {
-// Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
-// value back; returns whether the key was there.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class ScatterTable
-{
-public:
-    struct Pair
-    {
-        uint32_t key;
-        uint64_t value;
-    };
-
-    struct Entry
-    {
-        Pair pair;
-        Entry* pNext;
-    };
-
-    // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_RangeFollowerInfo(Entry* table, uint32_t hash, const uint32_t& key);
-};
-
-bool ScatterTable::BSTScatterTableKernel_Remove_RangeFollowerInfo(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
-{
-    Pair functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_RangeFollowerInfo
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::Remove(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, unsigned int, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x1400256f0  bsmain/Setting.h:872
 namespace ns_SettingCollectionList_Setting_Remove {
@@ -10834,106 +9592,12 @@ template BSTArrayIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >
 }   // namespace ns_BSTArray_RemoveAt_Actor
 
 // @f4 0x1400258d0  bscore/bsthashmap.h:410
-namespace ns_BSTHashMapBase_RemoveAt_RangeLeaderInfo {
-struct Object
-{
-    uint8_t unknown000[8];
-    uint8_t unknown008;
-};
-
-void BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(uint8_t* field, void* value);
-
-void* BSTHashMapBase_RemoveAt_RangeLeaderInfo(Object* object, void* value)
-{
-    BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(&object->unknown008, value);
-    return value;
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_RangeLeaderInfo
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Iterator BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::MapBase::RemoveAt(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Iterator&);
 
 // @f4 0x1400258f0  bscore/BSTScatterTable.h:1442
-namespace ns_BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase_Iterator
-{
-    BSTScatterTableEntry* pCurr;
-    BSTScatterTableEntry* pEnd;
-
-    void Set(BSTScatterTableEntry* current, BSTScatterTableEntry* end)
-    {
-        pCurr = current;
-        pEnd = end;
-    }
-};
-
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    BSTScatterTableEntry* chainEnd;
-    void* allocator;
-    BSTScatterTableEntry* entries;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo(HashTable* table, BSTScatterTableBase_Iterator* result, const BSTScatterTableBase_Iterator& aWhere)
-{
-    BSTScatterTableEntry* entry = aWhere.pCurr;
-    if (entry)
-    {
-        BSTScatterTableEntry* pfree = entry->pNext;
-        if (pfree)
-        {
-            if (pfree == table->chainEnd)
-            {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->Key, 0);
-                const size_t index = size_t(table->capacity - 1) & size_t(hash);
-                BSTScatterTableEntry* head = table->entries + index;
-                if (head != entry)
-                {
-                    BSTScatterTableEntry* predecessor = head;
-                    while (predecessor->pNext != entry)
-                        predecessor = predecessor->pNext;
-                    predecessor->pNext = table->chainEnd;
-                }
-                pfree = entry;
-                ++entry;
-            }
-            else
-            {
-                entry->Key = pfree->Key;
-                entry->Value = pfree->Value;
-                entry->pNext = pfree->pNext;
-                if (pfree < entry)
-                    ++entry;
-            }
-            pfree->pNext = nullptr;
-            ++table->freeCount;
-        }
-
-        BSTScatterTableEntry* limit = aWhere.pEnd;
-        bool occupied = false;
-        while (!occupied && entry < limit)
-        {
-            if (entry->pNext)
-                occupied = true;
-            else
-                ++entry;
-        }
-    }
-    result->Set(entry, aWhere.pEnd);
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_RangeLeaderInfo
+class RangeLeaderInfo;
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Iterator BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::RemoveAtImpl(const BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::Iterator&);
 
 // @f4 0x1400259f0  bscore/bstbtree.h:767
 namespace ns_BSTBTreePolicy_RemoveEntryFromNonLeaf_Setting {
@@ -11033,39 +9697,7 @@ ActorHandleIterator ActorHandleArray::RemoveFast(ActorHandleIterator aWhere)
 template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140025c40  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh
+template void BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140025cc0  bscore/bstbtree.h:326
 namespace ns_BSTBTreePolicy_RemoveImpl_Setting {
@@ -11124,30 +9756,8 @@ bool BSTBTreePolicy::BSTBTreePolicy_RemoveImpl_Setting(const BSFixedString& arKe
 }   // namespace ns_BSTBTreePolicy_RemoveImpl_Setting
 
 // @f4 0x140025d50  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_RangeFollowerInfo {
-// BSCRC32::GenerateCRC  // src: PDB 1.10.155
-void __cdecl BSCRC32_GenerateCRC_2(uint32_t* crcOut, uint32_t key, uint32_t init);
-
-
-// BSTScatterTableKernel<...>::ConditionalRemoveAt  // src: PDB 1.10.155
-bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(void* table, void* pTable, uint32_t crc,
-                           const uint32_t* key, AlwaysMatchFunctor* functor);
-
-// BSTDefaultScatterTable<...>  // src: PDB 1.10.155
-struct BSTScatterTableBase {
-    char pad0[0x20];
-    void* pTable;
-};
-
-// BSTScatterTableBase<...>::RemoveImpl  // src: PDB 1.10.155
-bool BSTScatterTableBase_RemoveImpl_RangeFollowerInfo(BSTScatterTableBase* self, const uint32_t* aKey)
-{
-    uint32_t aiCRC;
-    BSCRC32_GenerateCRC_2(&aiCRC, *aKey, 0);
-    AlwaysMatchFunctor functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_RangeFollowerInfo(self, self->pTable, aiCRC, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_RangeFollowerInfo
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::RemoveImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x140025db0  game/savegame/buffers/BGSSaveGameBuffer.h:87
     struct BGSSaveGameBuffer { char pad[8]; char* Buffer; uint32_t iBufferSize; uint32_t iBufferPosition;
@@ -11181,101 +9791,12 @@ void SettingCollectionMap_Entry_Set(void* self, void* arK, void* apV)
 }
 
 // @f4 0x140025ec0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3 {
-class BSTScatterTable {
-public:
-    struct Entry {
-        uint32_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_RangeFollowerInfo(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::SetAt(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableEntry*);
 
 // @f4 0x140026010  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4 {
-
-
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_RangeLeaderInfo(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4
+class RangeLeaderInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::SetAt(BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableEntry*);
 
 // @f4 0x140026160  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_BGSProcedureRange {
@@ -11315,70 +9836,12 @@ void BSTBTreePolicy_SetAtImpl_BGSProcedureRange(BSTBTreePolicy* self, void* arKe
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BGSProcedureRange
 
 // @f4 0x1400261f0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3 {
-// Inserts a key and its value into a scatter table keyed by 32-bit values, growing the table until the
-// insertion succeeds.
-
-typedef unsigned int uint32_t;
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-class TableValue;  // the value type, passed through by reference only
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry;
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag.
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(Entry* table, uint32_t hash, const uint32_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_RangeFollowerInfo();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(const uint32_t& key, const TableValue& value);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3(const uint32_t& aKey, const TableValue& aValue)
-{
-    uint32_t hash = HashKey(aKey);
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange(pTable, hash, aKey, aValue, functor))
-        BSTScatterTableBase_Rehash_RangeFollowerInfo();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_3
+class RangeFollowerInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::SetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&);
 
 // @f4 0x140026280  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4 {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_RangeLeaderInfo(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_RangeLeaderInfo(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_4
+class RangeLeaderInfo;
+template bool BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::SetAtImpl(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&);
 
 // @f4 0x140026520  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSProcedureRangeExecState {
@@ -11773,34 +10236,4 @@ template BSTArrayConstIterator<ns_BSTArray_begin_BGSProcedureRangeExecState_Wayp
 template BSTArrayIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>> BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140026fe0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSNavmesh {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-            where = pCurr->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_begin_BSNavmesh() const;
-
-    unsigned char unknown000[8];
-    void* pHead;
-    unsigned char unknown010[8];
-    Page* pCurr;
-    unsigned char unknown020[8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_begin_BSNavmesh() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::begin() const;

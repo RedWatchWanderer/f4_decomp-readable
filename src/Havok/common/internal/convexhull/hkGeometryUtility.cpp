@@ -800,7 +800,7 @@ struct ScrapHeap {
 
 void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hkVector4f {
     char m_quad[0x10];
 };

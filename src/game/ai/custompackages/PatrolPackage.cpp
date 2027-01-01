@@ -198,7 +198,6 @@ void PatrolActorPackageData_dtor(uint64_t *self)
   BSTArrayBase_dtor((uint64_t)(self + 5));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
   ActorPackageData_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_PatrolActorPackageData_dtor
 
@@ -279,7 +278,7 @@ struct PatrolActorPackageData {
 // src: reasoned — tests a dword field for non-zero
 bool PatrolActorPackageData::QHasPatrolPoints()
 {
-    return !(References_iSize == 0);
+    return References_iSize != 0;
 }
 }   // namespace ns_PatrolActorPackageData_QHasPatrolPoints
 
@@ -1459,7 +1458,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 
 // @f4 0x142be6960
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage()
 {
@@ -1468,7 +1467,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPacka
 
 // @f4 0x142be6970
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage()
 {
@@ -1477,7 +1476,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackag
 
 // @f4 0x142be6980
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage()
 {

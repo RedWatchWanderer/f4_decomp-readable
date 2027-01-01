@@ -136,16 +136,15 @@ void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
   buffer8[0] = 0;
   if (((*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel != 0) &&
       (buffer8[0] = *(int *)(self + 0x48), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel = value1;
   }
   if (*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions != 0) {
     TESCondition_InitItem((uint64_t)(*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions), (uint64_t)(apOwner));
   }
-  return;
 }
 
 // @f4 0x1404c1f00  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:75
@@ -393,9 +392,9 @@ unsigned char TestConditions(unsigned __int64 apConditions)
 	if (apConditions)
 	{
 	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer, pPlayer);
-	if (!(unsigned char)tESObjectREFR)
+	if (!tESObjectREFR)
 	{
-	return (unsigned char)tESObjectREFR;
+	return tESObjectREFR;
 	}
 	}
 	return 1;
@@ -906,9 +905,8 @@ struct vc0 {
 
 void BSISoundOutputModel_GetAudibility(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetAudibility();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetAudibility();
 }
 
 // @f4 0x1404c2c30  shared/tesforms/gameplay/BGSSoundOutput.h:242
@@ -1108,10 +1106,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef {
 extern float fHk2BSScaleSC_BGSStandardSoundDef;
 extern float fBS2HkScaleSC_BGSStandardSoundDef;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef()
+void init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef()
 {
     fBS2HkScaleSC_BGSStandardSoundDef = 1.0f / fHk2BSScaleSC_BGSStandardSoundDef;
-    return 1.0f / fHk2BSScaleSC_BGSStandardSoundDef;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSStandardSoundDef
 
@@ -1165,7 +1162,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorStandard() {
+void init_registerBGSSoundDescriptorStandard() {
     if (uiStandardSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiStandardSoundDefKey, "BGSStandardSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -1183,7 +1180,7 @@ int init_registerBGSSoundDescriptorStandard() {
         }
     }
     registerBGSSoundDescriptorStandard = &AutoRegisterCreator_vftable_BGSStandardSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorStandard);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorStandard);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorStandard
 
@@ -1194,7 +1191,7 @@ extern "C" float vBS2HkScaleSC_BGSStandardSoundDef;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSStandardSoundDef;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSStandardSoundDef;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef()
 {
     float v = fBS2HkScaleSC_BGSStandardSoundDef;
@@ -1210,7 +1207,7 @@ extern "C" float vHk2BSScaleSC_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSStandardSoundDef;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 {
     float v = fHk2BSScaleSC_BGSStandardSoundDef;
@@ -1222,7 +1219,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 // @f4 0x142b6bff0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1236,7 +1233,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b6c080
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorStandard'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorStandard;

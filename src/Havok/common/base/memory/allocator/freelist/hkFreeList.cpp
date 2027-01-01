@@ -97,13 +97,12 @@ void hkFreeList::freeAllMemory()
 // @f4 0x1419e8e30  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:923
 void hkFreeList_freeAll(uint64_t *self)
 {
-  int64_t *value1;
   int64_t value2;
   uint64_t oldActiveBlocks;
 
   self[0xd] = self[0xc];
-  value1 = (int64_t *)self[3];
-  if (value1 != (int64_t *)0x0) {
+  int64_t *value1 = (int64_t *)self[3];
+  if (value1 != nullptr) {
     *self = 0;
     value2 = *value1;
     while (value2 != 0) {
@@ -118,7 +117,6 @@ void hkFreeList_freeAll(uint64_t *self)
     self[2] = 0;
     self[4] = oldActiveBlocks;
   }
-  return;
 }
 
 // @f4 0x1419e8e80  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:959
@@ -574,11 +572,9 @@ void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 // @f4 0x1419e93c0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:175
 int hkFreeList_calcNumBlocks(layout::hkFreeList_Block* blocks)
 {
-  int result;
-
-  result = 0;
+  int result = 0;
   for (; blocks != 0; blocks = blocks->m_next) {
-    result = result + 1;
+    ++result;
   }
   return result;
 }
@@ -764,17 +760,16 @@ void* hkFreeList::addSpace()
 int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
 {
   uint64_t *value1;
-  int64_t result;
 
-  result = 0;
-  for (value1 = (uint64_t *)*self; value1 != (uint64_t *)0x0; value1 = (uint64_t *)*value1)
+  int64_t result = 0;
+  for (value1 = (uint64_t *)*self; value1 != nullptr; value1 = (uint64_t *)*value1)
   {
-    result = result + 1;
+    ++result;
   }
-  result = result + (uint64_t)(self[9] - self[8]) / (uint64_t)self[1];
-  for (value1 = (uint64_t *)self[4]; value1 != (uint64_t *)0x0;
+  result += (self[9] - self[8]) / self[1];
+  for (value1 = (uint64_t *)self[4]; value1 != nullptr;
       value1 = (uint64_t *)*value1) {
-    result = result + value1[3];
+    result += value1[3];
   }
   return result;
 }
@@ -814,11 +809,9 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 // @f4 0x1419e96d0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:486
 int64_t hkFreeList_calcTotalNumElements(layout::hkFreeList_Block* cur)
 {
-  int64_t result;
-
-  result = 0;
+  int64_t result = 0;
   for (; cur != 0; cur = cur->m_next) {
-    result = result + cur->m_numElements;
+    result += cur->m_numElements;
   }
   return result;
 }
@@ -1328,7 +1321,6 @@ void hkAlgorithm_sortList();
 void hkAlgorithm_sortList_hkFreeList_Block(void)
 {
     hkAlgorithm_sortList();
-    return;
 }
 }   // namespace ns_hkAlgorithm_sortList_hkFreeList_Block
 
@@ -1338,7 +1330,6 @@ void hkAlgorithm_sortList();
 void hkAlgorithm_sortList_hkFreeList_Element(void)
 {
     hkAlgorithm_sortList();
-    return;
 }
 
 // @f4 0x1419ea050  Havok/common/base/types/hkBaseTypes.h:753

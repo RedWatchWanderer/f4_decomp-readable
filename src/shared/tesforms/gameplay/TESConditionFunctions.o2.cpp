@@ -83,7 +83,7 @@ int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, BGSBaseAlias
 
 // @f4 0x1404da6d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -94,7 +94,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias)
+int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -270,21 +270,21 @@ bool CompareRefFilteredEditorLocations(TESObjectREFR* apRef, TESObjectREFR* apCo
 // @f4 0x1404db0e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7936
 namespace ns_CompareRefFilteredCurrentLocations {
 struct ActorBase;
-struct ActorData;
+struct BGSLocation;
 struct Group;
 
-ActorData* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
-Group* BGSLocation_FindLocationWithKeyword(ActorData* a_data, void* a_key);   // the group for a key
+BGSLocation* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
+Group* BGSLocation_FindLocationWithKeyword(BGSLocation* a_data, void* a_key);   // the group for a key
 
 // src: reasoned - true when both actors resolve to the same group for a_key.
 bool CompareRefFilteredCurrentLocations(ActorBase* apRef, ActorBase* apCompRef, void* apFilter)
 {
 	if (apRef && apCompRef) {
-		ActorData* firstData = TESObjectREFR_GetCurrentLocation(apRef);
+		BGSLocation* firstData = TESObjectREFR_GetCurrentLocation(apRef);
 		if (firstData) {
 			Group* group = BGSLocation_FindLocationWithKeyword(firstData, apFilter);
 			if (group) {
-				ActorData* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
+				BGSLocation* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
 				if (secondData)
 					return group == BGSLocation_FindLocationWithKeyword(secondData, apFilter);
 			}
@@ -584,14 +584,14 @@ bool Cond_1(unsigned int v1011, unsigned int v1012)
 
 static __forceinline void Help_1(__int64& v1009, __int64& a0, unsigned int& v1011)
 {
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1011 = (unsigned int)((int)(-1));
+    v1009 = *(__int64*)((char*)(a0) + 8);
+    v1011 = (unsigned int)(-1);
 }
 
 static __forceinline void Help_2(unsigned int& v1011, __int64& v1006, __int64& v1015, __int64& v1013, unsigned int& v1014)
 {
-    v1011 = (unsigned int)(((__int64)*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011);
-    v1014 = (unsigned int)(v1014 + (unsigned int)1);
+    v1011 = (*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011;
+    v1014 = v1014 + (unsigned int)1;
 }
 
 static __forceinline int Body(__int64 a0, __int64 a1)
@@ -609,36 +609,36 @@ static __forceinline int Body(__int64 a0, __int64 a1)
     __int64 v1013;
     __int64 v1015;
     unsigned int v1021;
-    v1004 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
-    auto t1 = *(__int64*)((char*)((__int64)(a1)) + 8);
-    v1005 = (__int64)(t1);
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(a1))));
-    *(__int64*)((char*)(v1004)) = (__int64)(v1005);
+    v1004 = *(__int64*)((unsigned char*)(a0));
+    auto t1 = *(__int64*)((char*)(a1) + 8);
+    v1005 = t1;
+    v1006 = (unsigned int)(*(int*)((char*)(a1)));
+    *(__int64*)((char*)(v1004)) = v1005;
     {
-      v1007 = (__int64)((*(__int64*)((char*)(v1004) + 8)));
+      v1007 = (*(__int64*)((char*)(v1004) + 8));
     }
-    v1008 = (unsigned int)((int)1);
+    v1008 = (unsigned int)(1);
     if (v1007 != (__int64)0) {
-        v1006 = (unsigned int)(((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006));
+        v1006 = ((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006);
         *(int*)((char*)(v1007) + 32) = (int)((unsigned int)(v1006));
     }
-    v1010 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
+    v1010 = *(__int64*)((unsigned char*)(a0));
     Help_1(v1009, a0, v1011);
     v1012 = (unsigned int)(*(int*)((char*)(v1009) + 24));
-    v1013 = (__int64)(*(__int64*)((char*)(v1010)));
-    v1014 = (unsigned int)((unsigned int)0);
+    v1013 = *(__int64*)((char*)(v1010));
+    v1014 = (unsigned int)0;
     if (v1012 != (unsigned int)0) {
-        v1006 = (unsigned int)(v1014);
+        v1006 = v1014;
         LocalL:;
         if (v1011 == (unsigned int)(-1)) {
-            v1015 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+            v1015 = *(__int64*)((char*)(v1009) + 8);
             Help_2(v1011, v1006, v1015, v1013, v1014);
-            v1006 = (__int64)(v1006 + (__int64)8);
+            v1006 = v1006 + (__int64)8;
             if (v1014 < v1012) goto LocalL;
         }
     }
     if (Cond_1(v1011, v1012)) {
-        v1021 = (int)BGSInventoryItem_SumStackCounts((__int64)(v1010), (int)((int)(v1011)), (unsigned int)((int)(v1014)), (__int64)(v1006));
+        v1021 = BGSInventoryItem_SumStackCounts(v1010, (int)(v1011), (unsigned int)((int)(v1014)), v1006);
         *(int*)((char*)(v1009) + 32) += (int)(v1021);
     }
     return (int)v1008;
@@ -647,7 +647,7 @@ static __forceinline int Body(__int64 a0, __int64 a1)
 int TESConditionFunctions_lambda_e89c6a3b_operator_call(__int64 self, __int64 apContObj)
 {
     int ret_p2;
-    if ((__int64)(apContObj) != (__int64)0) {
+    if (apContObj != (__int64)0) {
         ret_p2 = Body(self, apContObj);
     } else {
         ret_p2 = 1;
@@ -744,7 +744,7 @@ int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_
             break;
         void** entries;
         if (object->unknown000 & 0x80000000)
-            entries = (void**)&object->data;
+            entries = &object->data;
         else
             entries = (void**)object->data;
         if (entries[startIndex] == target->value)
@@ -1211,7 +1211,7 @@ void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* arFu
 
 // @f4 0x1404dc7a0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b1f4adc9 {
-struct EntryOwner;
+struct AIProcess;
 struct EntryArray;
 struct ConditionContext;
 
@@ -1242,12 +1242,12 @@ struct BSSpinLock
     }
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner);
-EntryArray* AIProcess_GetEquippedItemArray(EntryOwner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+EntryArray* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 int32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(EntryArray* entries, const EntryCondition& condition);
 
-int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t aeFormType, ConditionContext& arFunctor)
+int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(AIProcess* owner, uint8_t aeFormType, ConditionContext& arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock)
@@ -1744,7 +1744,7 @@ FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigne
 {
 	apThis->pVtable = MiscStatManager_FindStatByCRC_vftable;
 	BSFixedString_ctor(&apThis->strResult);
-	apThis->uiTargetCRC = (unsigned int)auiTargetCRC;
+	apThis->uiTargetCRC = auiTargetCRC;
 	return apThis;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_ctor
@@ -2137,7 +2137,6 @@ struct Object;
 
 class TESForm
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2200,7 +2199,7 @@ unsigned char TESObjectREFR_WearingObject(unsigned __int64, TESForm*, unsigned i
 unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm* apForm)
 {
 	unsigned char r0 = apForm->IsBoundObject();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->rRef, apForm, 0);
 	unsigned __int64 v0 = wearingObject;
@@ -2262,17 +2261,17 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
         }
         else {
             v4 = *(int64_t **)(a1 + 0x20);
-            home_8 = (uint8_t *)0x0;
+            home_8 = nullptr;
             v6 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(a1 + 0x10) + 0x10)))->QString()));
             v2 = (*(char (**)(int64_t *, uint64_t, char *, bool, uint8_t * *, uint8_t))(*v4 + 0xf8))(v4,hcurAlias,v6,true,&home_8,0);
             self = home_8;
-            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == (uint8_t *)0x0) ? 0 : v1);
-            if ((home_8 != (uint8_t *)0x0) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
+            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == nullptr) ? 0 : v1);
+            if ((home_8 != nullptr) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
                 BSScript_Object_dtor(self);
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
+                ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
             }
         }
     }
@@ -2769,7 +2768,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -2936,8 +2935,7 @@ uint64_t AIProcess_ForEachEquippedItem_lambda_82386431(uint64_t, uint64_t, uint6
 
 uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, BSScrapArray_EquippedItem* arEquippedItemArray)
 {
-    uint64_t outputValue1;
-    outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
     AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
     return arEquippedItemArray->iSize;
 }
@@ -2960,7 +2958,7 @@ unsigned ActorState::GetFlyState() const
 
 // @f4 0x1404ddfa0  game/ai/ActorState.h:45
 namespace ns_ActorState_GetFlying {
-// Same code as 0x140dc3af0 (matched). Original name unknown.
+// Same code as 0x140dc3af0 (matched). Original: ActorState::GetFlying
 
 
 extern "C" bool ActorState_GetFlying(TargetStruct* self)
@@ -2986,7 +2984,7 @@ struct IComplexType {
 
 static __forceinline bool Cond_1(unsigned int v1003)
 {
-    return v1003 > (unsigned int)6u;
+    return v1003 > 6u;
 }
 
 static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, unsigned int& v1014)
@@ -2997,14 +2995,14 @@ static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, u
 
 static __forceinline void Help_2(unsigned int& v1026, int v1008, unsigned int& v1027, unsigned int& v1028, int v1025)
 {
-    v1026 = (unsigned int)(((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1027 = (unsigned int)(v1026 & (int)10);
+    v1026 = ((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1027 = v1026 & 10;
     v1028 = (int)(v1027 + v1025);
 }
 
 static __forceinline bool Cond_2(unsigned int v1007)
 {
-    return v1007 > (unsigned int)6u;
+    return v1007 > 6u;
 }
 
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
@@ -3012,7 +3010,9 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     unsigned int v1003;
     __int64 complexTypeInfo;
     __int64 pcomplexType;
+    __int64 v1006;
     int v1008;
+    __int64 v1009;
     unsigned int v1007;
     unsigned int v1014;
     unsigned char v1023;
@@ -3020,45 +3020,49 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     int v1025;
     unsigned int v1028;
     unsigned char t6;
-    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(self))));
+    unsigned int v1029;
+    unsigned int v1002 = *(int*)((char*)(self));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
-        v1003 = (unsigned int)(v1002 + (int)(-11));
+        v1003 = v1002 + -11;
         if (Cond_1(v1003)) {
-            complexTypeInfo = (__int64)(*(__int64*)((char*)((__int64)(self))));
+            complexTypeInfo = *(__int64*)((char*)(self));
             t3 = (unsigned char)((unsigned char)(complexTypeInfo) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
-                pcomplexType = (__int64)(complexTypeInfo);
+                pcomplexType = complexTypeInfo;
                 goto LocalL;
             }
         }
-        complexTypeInfo = (*(__int64*)((char*)((__int64)(self))));
-        pcomplexType = (__int64)((__int64)(complexTypeInfo) & (__int64)(-2));
+        complexTypeInfo = (*(__int64*)((char*)(self)));
+        v1006 = complexTypeInfo;
+        pcomplexType = v1006 & (__int64)(-2);
         LocalL:;
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
+        v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);
         if (Cond_2(v1007)) {
             t6 = (unsigned char)((unsigned char)(complexTypeInfo) & (bool)1u);
             if (t6 == (unsigned char)0) {
-                v1008 = (unsigned int)((unsigned int)0);
+                v1008 = (unsigned int)0;
                 goto LCopy;
             }
         }
-        v1008 = (unsigned int)((int)1);
+        v1008 = (unsigned int)(1);
         LCopy:;
-        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(complexTypeInfo), (int)((unsigned int)(v1002)));
+        v1009 = *(__int64*)((char*)(pcomplexType));
+        v1014 = ((IComplexType*)(pcomplexType))->s1(complexTypeInfo, (int)(v1002));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;
             int& v1025_in1 = v1025;
             unsigned int& v1014_in1 = v1014;
             v1023_in1 = (unsigned char)(-(unsigned char)(v1008_in1));
-            v1025_in1 = (unsigned int)(v1014_in1);
+            v1025_in1 = v1014_in1;
             Help_2(v1026, v1008, v1027, v1028, v1025);
         }
         return ((int)(v1028));
     } else {
-        return (int)((int)(v1002));
+        v1029 = v1002;
+        return (int)(v1029);
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType
@@ -3106,7 +3110,7 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
             uint64_t offset = 0;
             do
             {
-                if (((found) != -0x1))
+                if ((found) != -0x1)
                     break;
                 uint64_t* base;
                 if ((*(uint32_t*)((uint8_t*)self + 0x68) & 0x80000000u) != 0)
@@ -3117,13 +3121,11 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
                     found = (int32_t)index;
                 ++offset;
                 ++index;
-
             } while (index < count);
         }
         if (found != -1)
             { ret_p2 = 1; goto exit_p2;
     }
-
 }
     ret_p2 = 0;
     exit_p2:
@@ -3186,7 +3188,7 @@ struct LockGuard {
     }
 };
 
-// Checks the flag and runs the guarded lookup.  src: reasoned name
+// Checks the flag and runs the guarded lookup.  src: PDB 1.10.155 (name)
 bool Actor::IsSeatedOnMount()
 {
     if ((flags & 0xc0000) == 0x80000) {
@@ -4220,12 +4222,14 @@ public:
   virtual ~NiRefObject();
   long refCount;
 };
-struct CapturedNiPointer {
+namespace BSScript {
+struct Object {
   uint64_t unknown00;
   NiRefObject *value;
 };
+}
 // src: reasoned assignment of a captured intrusive reference.
-void AssignCapturedNiPointer(const CapturedNiPointer *capture,
+void AssignCapturedNiPointer(const BSScript::Object *capture,
                              NiRefObject **arType) {
   NiRefObject *value = capture->value;
   NiRefObject *previous = *arType;
@@ -4765,7 +4769,7 @@ float Actor_QVoiceTimer(const Actor* self)
 // @f4 0x1404deb30  shared/ai/ActorValue.h:308
 namespace ns_ActorValue_QWORKSHOP_PLAYER_OWNED {
 // ActorValue_QWORKSHOP_PLAYER_OWNED: the pointer at +0x3A0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4925,7 +4929,6 @@ void PlayerCharacter_ResetLastPlayingTimeUpdate(layout::PlayerCharacter* self)
     }
     const uint64_t callResult1 = GetTickCount64();
     self->iLastPlayingTimeUpdate = callResult1;
-    return;
 }
 
 // @f4 0x1404dec20  game/ai/PlayerCharacter.h:957
@@ -5257,7 +5260,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5266,7 +5269,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESCon
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESConditionFunctions
 
@@ -5283,7 +5286,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESConditionFunctions {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5511,10 +5514,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions {
 extern float fHk2BSScaleSC_TESConditionFunctions;
 extern float fBS2HkScaleSC_TESConditionFunctions;
 
-float init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions()
+void init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions()
 {
     fBS2HkScaleSC_TESConditionFunctions = 1.0f / fHk2BSScaleSC_TESConditionFunctions;
-    return 1.0f / fHk2BSScaleSC_TESConditionFunctions;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESConditionFunctions
 
@@ -5659,7 +5661,7 @@ extern "C" float vBS2HkScaleSC_TESConditionFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESConditionFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESConditionFunctions;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESConditionFunctions()
 {
     float v = fBS2HkScaleSC_TESConditionFunctions;
@@ -5676,7 +5678,7 @@ extern "C" float vHk2BSScaleSC_TESConditionFunctions;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESConditionFunctions;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESConditionFunctions;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESConditionFunctions()
 {
     float v = fHk2BSScaleSC_TESConditionFunctions;
@@ -5710,7 +5712,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b6c220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionFunctions()
 {
@@ -5719,7 +5721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditio
 
 // @f4 0x142b6c230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionFunctions()
 {
@@ -5728,7 +5730,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCo
 
 // @f4 0x142b6c240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionFunctions()
 {
@@ -5737,7 +5739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
 // @f4 0x142b6c250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESConditionFunctions()
 {
@@ -5746,7 +5748,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TESConditionFunct
 
 // @f4 0x142b6c260
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunctions()
 {
@@ -5755,7 +5757,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionFunct
 
 // @f4 0x142b6c270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions()
 {
@@ -5763,7 +5765,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFu
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionFunctions
 
 // @f4 0x142b6c280
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionFunctions()
 {
@@ -5771,7 +5773,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TESConditionF
 
 // @f4 0x142b6c290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditionFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditionFunctions()
 {
@@ -5780,7 +5782,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TESConditi
 
 // @f4 0x142b6c2a0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_TESConditionFunctions;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -5790,7 +5792,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_TESConditionFunctions() { BSTSca
 
 // @f4 0x142b6c2f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5800,7 +5802,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESConditionFunctions() { BSFixe
 
 // @f4 0x142b6c300
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5810,7 +5812,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESConditionFunctions() { BSFixe
 
 // @f4 0x142b6c310
 namespace ns_atexit_anonymous_namespace_FindPapyrusObjectOnRef_sObjRefTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FindPapyrusObjectOnRef::sObjRefTypeC'
 
 extern char sObjRefTypeC;
 void BSFixedString_dtor(void *object);
@@ -5820,7 +5822,7 @@ void atexit_anonymous_namespace_FindPapyrusObjectOnRef_sObjRefTypeC() { BSFixedS
 
 // @f4 0x142b6c320
 namespace ns_atexit_anonymous_namespace_FindPapyrusObjectOnRef_sRefAliasTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FindPapyrusObjectOnRef::sRefAliasTypeC'
 
 extern char sRefAliasTypeC;
 void BSFixedString_dtor(void *object);
@@ -5830,7 +5832,7 @@ void atexit_anonymous_namespace_FindPapyrusObjectOnRef_sRefAliasTypeC() { BSFixe
 
 // @f4 0x142b6c330
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5840,7 +5842,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESConditionFunctions() { BSFixedSt
 
 // @f4 0x142b6c340
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5850,7 +5852,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESConditionFunctions() { BSFixedS
 
 // @f4 0x142b6c350
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESConditionFunctions;
 void BSFixedString_dtor(void *object);
@@ -5860,7 +5862,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESConditionFunction
 
 // @f4 0x142b6c360
 namespace ns_atexit_ScriptShared_sUserFlagConditional_TESConditionFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_TESConditionFunctions;
 void BSFixedString_dtor(void *object);

@@ -26,7 +26,7 @@ void GameMenuBase_ctor();
 ConsoleNativeUIMenu* ConsoleNativeUIMenu_ctor(ConsoleNativeUIMenu* apThis, const UIMessage&)
 {
 	GameMenuBase_ctor();
-	apThis->uiMenuFlags = apThis->uiMenuFlags | 1;
+	apThis->uiMenuFlags |= 1;
 	apThis->bShiftKeyUpDetected = 0;
 	apThis->pVtable = ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = ConsoleNativeUIMenu_vftable_BSInputEventUser;
@@ -40,8 +40,9 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(ConsoleNativeUIMenu* self, UIMessage
 {
     uint32_t messageType = arMessage->eType;
     if (messageType == 5) {
-        if (self->bShiftKeyUpDetected == 0) {
-            char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
+        uint8_t value2 = self->bShiftKeyUpDetected;
+        if (value2 == 0) {
+            char* result4 = reinterpret_cast<char*>(arMessage->QData());
             char* value5 = *reinterpret_cast<char**>((result4 + 0x18));
             uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
             if (value6 == 6) {
@@ -123,7 +124,7 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu_ScalarDeletingDestructor(ConsoleNativeU
 // @f4 0x142ac7760  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

@@ -224,11 +224,11 @@ BShkNonTransformController* BShkNonTransformController_Create_ConstructionInfo(C
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
 
-inline uint32_t decref_16(uint8_t * v1, uint8_t * v3)
+inline uint32_t decref_16(uint8_t * oldTarget, uint8_t * newTarget)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*v3);
+    uint32_t count = _InterlockedDecrement((long *)&*newTarget);
     if (count == 0) {
-        (*(void (**)(uint8_t *))(*(int64_t *)v1 + 8))(v1);
+        (*(void (**)(uint8_t *))(*(int64_t *)oldTarget + 8))(oldTarget);
     }
     return count;
 }
@@ -244,16 +244,16 @@ bool BShkNonTransformController::FindTarget(char const * apName, NiAVObject * ap
     uint8_t *newTarget;
     uint64_t home_10;
 
-    if ((a1 != (char *)0x0) && (*a1 != '\0')) {
+    if ((a1 != nullptr) && (*a1 != '\0')) {
         v2 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_10),a1);
         newTarget = ((uint8_t *)(BSUtilities::GetObjectByName((NiAVObject *)(a2), *(BSFixedString const *)(v2), true, true)));
         oldTarget = *(uint8_t **)(self + 0x10);
         if (oldTarget != newTarget) {
-            if (newTarget != (uint8_t *)0x0) {
+            if (newTarget != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(newTarget + 8));
             }
             *(uint8_t **)(self + 0x10) = newTarget;
-            if (oldTarget != (uint8_t *)0x0) {
+            if (oldTarget != nullptr) {
                 newTarget = oldTarget + 8;
                 decref_16(oldTarget, newTarget);
             }

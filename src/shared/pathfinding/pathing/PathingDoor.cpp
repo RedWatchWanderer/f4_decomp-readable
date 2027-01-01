@@ -197,7 +197,7 @@ void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& arStream)
 // @f4 0x140777b10  shared/pathfinding/pathing/PathingDoor.cpp:120
 struct PathingDoor_FixupNumericID_Data;
 
-class PathingDoor_FixupNumericID_Visitor
+class BSPathingNumericIDVisitor
 {
 public:
     virtual void Unk00();
@@ -207,13 +207,13 @@ public:
 // Reasoned: hands this object's data (at 0x10) to a visitor.
 struct PathingDoor_FixupNumericID_Owner
 {
-    void PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor);
+    void PathingDoor_FixupNumericID(BSPathingNumericIDVisitor* arVisitor);
 
     uint8_t unk00[0x10];
     uint8_t data[8]; // 0x10
 };
 
-void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(PathingDoor_FixupNumericID_Visitor* arVisitor)
+void PathingDoor_FixupNumericID_Owner::PathingDoor_FixupNumericID(BSPathingNumericIDVisitor* arVisitor)
 {
     arVisitor->FixupNumericID(reinterpret_cast<PathingDoor_FixupNumericID_Data*>(data));
 }
@@ -285,7 +285,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
+        (spSmartPointerOut.pObject->m_uiRefCount >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -814,22 +814,16 @@ __int64 Pathing_GetFormByNumericID(__int64, int);
 
 float PathingDoor_GetAdditionalPathingCost(__int64 obj)
 {
-    unsigned int value;
-    float result;
     __int64 ptr;
     __int64 ptr2;
     unsigned int value2;
     int value3;
-    unsigned int doorHandleBits;
-    __int64 value5;
-    __int64 value6;
     int value7;
     __int64 spdoor;
-    __int64 ptr4;
     __int64 form;
     __int64 ptr6;
-    value = BSUntypedPointerHandle_21_5_hNull;
-    result = (float)0;
+    unsigned int value = BSUntypedPointerHandle_21_5_hNull;
+    float result = (float)0;
     if (*(int *)&((fields::PathingDoor *)obj)->hDoor_iBits == (int)value) {
         ptr = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, (unsigned int)*(int *)&((fields::PathingDoor *)obj)->DoorID);
         ptr2 = 0;
@@ -846,13 +840,13 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         done:
         *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits = value2;
     }
-    doorHandleBits = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
-    value5 = (__int64)&spdoor;
-    value6 = (__int64)&value7;
+    unsigned int doorHandleBits = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
+    __int64 value5 = (__int64)&spdoor;
+    __int64 value6 = (__int64)&value7;
     value7 = doorHandleBits;
     spdoor = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(value6, value5);
-    ptr4 = spdoor;
+    __int64 ptr4 = spdoor;
     if (ptr4 != 0) {
         form = ExpensivePathingDoorDO_SC_pForm;
         if (form == 0 || ((TESForm*)form)->cFormType != 4) {
@@ -1963,20 +1957,16 @@ void init_registerPathingDoor()
 {
     {
         int tmp;
-        int tmp2;
-        void* tmp3;
         int tmp4;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingDoor", BSCRC32::FORCE_CASE_NONE, 0);
-        tmp2 = tmp;
+        int tmp2 = tmp;
         registerPathingDoor = AutoRegisterFactory_vftable_PathingDoor;
-        tmp3 = &registerPathingDoor;
+        void* tmp3 = &registerPathingDoor;
         Object* __restrict result2 = BSTSingletonImplicit_QInstance_BSPathingDoor();
         BSTScatterTableBase* sub = (BSTScatterTableBase*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);
-        int value5;
-        value5 = tmp4;
-        unsigned char result4;
-        result4 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->pTable, tmp4, &tmp2, &tmp3, &tmp);
+        int value5 = tmp4;
+        unsigned char result4 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->pTable, tmp4, &tmp2, &tmp3, &tmp);
         if (0 == result4)
         {
             uint8_t result6;
@@ -2028,7 +2018,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 
 // @f4 0x142bbe100
 namespace ns_atexit_ExpensivePathingDoorDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ExpensivePathingDoorDO_SC'
 
 extern char ExpensivePathingDoorDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2083,7 +2073,7 @@ void DestroyINISetting_fExpensiveDoorCost_Pathfinding()
 }
 
 // @f4 0x142bbe150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingDoor>,64,BSTSingletonImplicit> >::QInstance:...'
 
 extern char instance_at_8_PathingDoor;
 void BSTScatterTableBase_dtor_BSPathingDoor(void *object);
@@ -2092,7 +2082,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingDoor() { BSTScatterTableBase_
 
 // @f4 0x142bbe160
 namespace ns_atexit_registerPathingDoor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPathingDoor'
 
 extern char IBSTCreator_BSPathingDoor_vftable;
 extern void* registerPathingDoor;

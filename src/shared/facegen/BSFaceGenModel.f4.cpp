@@ -239,18 +239,18 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-inline uint32_t decref_17(int64_t * v1, int64_t * v3)
+inline uint32_t decref_17(int64_t * v1, int64_t * returnMesh)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
-        (*(void (**)(int64_t *))(*v3 + 8))(v3);
+        (*(void (**)(int64_t *))(*returnMesh + 8))(returnMesh);
     }
     return count;
 }
 
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
 {
-    int64_t *returnMesh;
+    int64_t *v1;
     uint8_t *v4;
     uint8_t *this_00;
     bool result;
@@ -258,27 +258,27 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
     uint8_t *v7;
     uint8_t *v8;
     uint8_t *this_01;
-    uint8_t *v9;
 
-    v9 = (uint8_t *)0x0;
+    uint8_t *v9 = nullptr;
     MemoryContextScope ctx0(0x4f);
-    returnMesh = *(int64_t **)aspReturnMesh;
-    if (returnMesh != (int64_t *)0x0) {
+    int64_t *returnMesh = *(int64_t **)aspReturnMesh;
+    if (returnMesh != nullptr) {
         *(uint64_t *)aspReturnMesh = 0;
-        decref_17(returnMesh + 1, returnMesh);
+        v1 = returnMesh + 1;
+        decref_17(v1, returnMesh);
     }
-    if ((*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr == 0) || (v4 = *(uint8_t **)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x10), v4 == (uint8_t *)0x0)) {
+    if ((*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr == 0) || (v4 = *(uint8_t **)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x10), v4 == nullptr)) {
         result = false;
         goto LocalLAB;
     }
     v6 = ((uint8_t *)(((NiObject *)(v4))->Clone()));
     v4 = *(uint8_t **)aspReturnMesh;
     if (v4 != v6) {
-        if (v6 != (uint8_t *)0x0) {
+        if (v6 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v6 + 8));
         }
         *(uint8_t **)aspReturnMesh = v6;
-        if (v4 != (uint8_t *)0x0) {
+        if (v4 != nullptr) {
             v6 = v4 + 8;
             if (_InterlockedDecrement((long *)&*v6) == 0) {
                 (*(void (**)(uint8_t *))(*(int64_t *)v4 + 8))(v4);
@@ -286,37 +286,37 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
         }
     }
     this_00 = *(uint8_t **)(*(int64_t *)aspReturnMesh + 0x138);
-    if (this_00 != (uint8_t *)0x0) {
+    if (this_00 != nullptr) {
         ((BSShaderProperty *)(this_00))->SetMaterial((BSShaderMaterial *)(*(uint8_t **)(this_00 + 0x58)), true);
     }
     if (*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
-        if (v7 != (uint8_t *)0x0) {
+        v7 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        if (v7 != nullptr) {
             v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS (v7,*(uint8_t **)aspReturnMesh, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) + 0x20) + 0x10));
 LAB:
-            if (v8 != (uint8_t *)0x0) {
+            if (v8 != nullptr) {
                 ((NiObjectNET *)(*(uint8_t **)aspReturnMesh))->AddExtraData((NiExtraData *)(v8));
             }
         }
     }
     else {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
-        if (v7 != (uint8_t *)0x0) {
+        v7 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        if (v7 != nullptr) {
             v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(v7,*(uint8_t **)aspReturnMesh);
             goto LAB;
         }
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    this_01 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x420, 0, false)));
-    if (this_01 != (uint8_t *)0x0) {
+    this_01 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x420, 0, false)));
+    if (this_01 != nullptr) {
         v9 = (uint8_t *)BSFaceGenModelExtraData_ctor(this_01,self);
     }
     ((NiObjectNET *)(*(uint8_t **)aspReturnMesh))->AddExtraData((NiExtraData *)(v9));

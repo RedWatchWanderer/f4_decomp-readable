@@ -179,7 +179,6 @@ void NiInterpolator_LinkObject();
 void NiLookAtInterpolator_LinkObject(void)
 {
     NiInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c3e2b0  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:383
@@ -379,15 +378,11 @@ namespace ns_NiLookAtInterpolator_IsEqual {
 // NiLookAtInterpolator equality: the interpolator base state, the look-at flags,
 // the looked-at object, the transform value and the three child interpolator
 // slots all have to agree.
-
-
-
 // Base class of the interpolators: a plain NiObject with animation state.
 class NiInterpolator : public NiObject
 {
 public:
     bool NiInterpolator_IsEqual(NiObject* pkObject);
-
     char m_kBase[0x18 - 0x10 - 4];  // 0x10: interpolator state
 };
 
@@ -396,7 +391,6 @@ class NiQuatTransform
 {
 public:
     bool operator!=(const NiQuatTransform& kRhs) const;
-
     float m_afValues[8];        // 0x00
 };
 
@@ -405,7 +399,6 @@ class NiLookAtInterpolator : public NiInterpolator
 {
 public:
     virtual bool IsEqual(NiObject* pkObject);
-
     uint16_t m_uFlags;                            // 0x18: look-at flags
     NiObject* m_pkLookAt;                         // 0x20: the looked-at object
     void* m_kLookAtName;                          // 0x28: name of the looked-at node
@@ -417,21 +410,15 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject)
 {
     if (!NiInterpolator_IsEqual(pkObject))
         return false;
-
     NiLookAtInterpolator* pkDest = (NiLookAtInterpolator*)pkObject;
-
     if (m_uFlags != pkDest->m_uFlags)
         return false;
-
     if ((m_pkLookAt && !pkDest->m_pkLookAt) || (!m_pkLookAt && pkDest->m_pkLookAt))
         return false;
-
     if (m_pkLookAt && pkDest->m_pkLookAt && !m_pkLookAt->IsEqual(pkDest->m_pkLookAt))
         return false;
-
     if (m_kTransformValue != pkDest->m_kTransformValue)
         return false;
-
     for (uint32_t ui = 0; ui < 3; ++ui)
     {
         NiObject* pkA = m_aspInterpolators[ui];
@@ -441,7 +428,6 @@ bool NiLookAtInterpolator::IsEqual(NiObject* pkObject)
         if ((pkA && (!pkB || !pkA->IsEqual(pkB))) || (!pkA && pkB))
             return false;
     }
-
     return true;
 }
 }   // namespace ns_NiLookAtInterpolator_IsEqual
@@ -813,13 +799,12 @@ void NiLookAtInterpolator::SetLookAtName()
 }   // namespace ns_NiLookAtInterpolator_SetLookAtName
 
 // @f4 0x141c3f460  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:359
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiLookAtInterpolator::Create
 void NiLookAtInterpolator_CreateObject();
 
 void CreateNS_NiLookAtInterpolator_Create(void)
 {
     NiLookAtInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c3f470  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -866,7 +851,7 @@ void NiBinaryStream::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtInterpol
 
 // @f4 0x141c3f4b0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -884,7 +869,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtInterpolator(v
 
 // @f4 0x141c3f4e0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtInterpolator {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -988,7 +973,6 @@ void NiInterpolator_Update();
 void NiLookAtInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c3f650  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:88
@@ -997,7 +981,6 @@ void NiInterpolator_Update_NiColorA();
 void NiLookAtInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c3f660  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:87
@@ -1006,7 +989,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiLookAtInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c3f670  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:89
@@ -1015,7 +997,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiLookAtInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c3f680  gamebryo/corelibs/nianimation/NiLookAtInterpolator.h:85
@@ -1024,7 +1005,6 @@ void NiInterpolator_Update_bool();
 void NiLookAtInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1a40  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:23

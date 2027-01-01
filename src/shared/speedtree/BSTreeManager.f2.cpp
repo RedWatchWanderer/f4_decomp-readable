@@ -50,7 +50,7 @@ float GetWindNoise(float value, uint32_t unk);             // the update weight
 void BSTreeManager_UpdateTreeVisibility(BSTreeManager* updater, void* source);    // takes the source in
 void BSTreeManager_UpdateTreeAnimations(BSTreeManager* updater, float frameTime); // runs the update
 
-// src: reasoned name (a time-budgeted update; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a time-budgeted update).
 // Unless skipped or disabled: gives the update what is left of a 35 ms frame (clamped to the maximum, none when
 // updates get no time), runs it and records how long it took.
 void BSTreeManager::Update(BSCullingProcess* apCullingProcess, bool abMenuMode)

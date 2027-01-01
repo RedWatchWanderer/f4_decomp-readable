@@ -89,7 +89,7 @@ void Scaleform_GFx_SwfShapeCharacterDef_dtor(SwfShapeCharacterDef* object)
 
 // @f4 0x142319c20
 namespace ns_Scaleform_GFx_SwfShapeCharacterDef_scalar_deleting_dtor {
-// src: reasoned name unknown; kept as the placeholder.
+// Original: Scaleform::GFx::SwfShapeCharacterDef::scalar deleting destructor. src: reasoned name: a placeholder.
 
 extern const void* Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern const void* Scaleform_GFx_Resource_vftable[];

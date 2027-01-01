@@ -615,68 +615,82 @@ void NiKeyBasedInterpolator_ctor(__int64);
 __int64 NiPathInterpolator_ctor(__int64 self, __int64 pkPathData, __int64 pkPctData)
 {
     unsigned short* vp9000;
+    __int64 v1004;
+    __int64 v1005;
+    __int64 v1006;
     __int64 v1020;
+    __int64 v1021;
     unsigned int v1022;
     unsigned int v1024;
     unsigned int v1025;
     unsigned int v1026;
+    unsigned int v1027;
     float v1028;
     float v1029;
     float v1030;
+    unsigned int v1031;
+    __int64 v1032;
     __int64 t3;
     int t5;
     __int64 t7;
     int t9;
-    NiKeyBasedInterpolator_ctor((__int64)((__int64)(self)));
-    v1020 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)(self)) = (__int64)(NiPathInterpolator_vftable);
-    vp9000 = (unsigned short*)((char*)(self) + 24);
-    *vp9000 = (unsigned short)((unsigned short)(v1020));
-    *(__int64*)((char*)(self) + 40) = (__int64)(pkPathData);
-    if ((__int64)((__int64)(pkPathData)) != (__int64)0) {
-        t3 = (__int64)((__int64)&*(int*)((char*)(pkPathData) + 8));
+    v1004 = pkPctData;
+    v1005 = pkPathData;
+    v1006 = self;
+    NiKeyBasedInterpolator_ctor(self);
+    v1020 = (unsigned int)0;
+    v1021 = (__int64)NiPathInterpolator_vftable;
+    *(__int64*)((char*)(v1006)) = v1021;
+    vp9000 = (unsigned short*)((char*)(v1006) + 24);
+    *vp9000 = (unsigned short)(v1020);
+    *(__int64*)((char*)(v1006) + 40) = v1005;
+    if (v1005 != (__int64)0) {
+        t3 = (__int64)&*(int*)((char*)(v1005) + 8);
         t5 = (int)_InterlockedIncrement((long*)(t3));
     }
-    *(__int64*)((char*)(self) + 48) = (__int64)(pkPctData);
-    if ((__int64)((__int64)(pkPctData)) != (__int64)0) {
-        t7 = (__int64)((__int64)&*(int*)((char*)(pkPctData) + 8));
+    *(__int64*)((char*)(v1006) + 48) = v1004;
+    if (v1004 != (__int64)0) {
+        t7 = (__int64)&*(int*)((char*)(v1004) + 8);
         t9 = (int)_InterlockedIncrement((long*)(t7));
     }
-    v1022 = (unsigned int)((int)(*(int*)NiInterpolator_INVALID_QUATERNION));
-    *(int*)((char*)(self) + 88) = (int)(v1022);
-    v1024 = (unsigned int)((int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fX));
-    *(int*)((char*)(self) + 92) = (int)(v1024);
-    v1025 = (unsigned int)((int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fY));
-    *(int*)((char*)(self) + 96) = (int)(v1025);
-    v1026 = (unsigned int)((int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fZ));
-    *(int*)((char*)(self) + 100) = (int)(v1026);
-    v1028 = (float)((float)(*(float*)NiInterpolator_INVALID_POINT3));
-    *(float*)((char*)(self) + 104) = (float)(v1028);
-    v1029 = (float)((float)(*(float*)NiInterpolator_INVALID_POINT3_y));
-    *(float*)((char*)(self) + 108) = (float)(v1029);
-    v1030 = (float)((float)(*(float*)NiInterpolator_INVALID_POINT3_z));
-    *(float*)((char*)(self) + 112) = (float)(v1030);
-    *vp9000 = (unsigned short)((unsigned short)(v1020));
-    *(__int64*)((char*)(self) + 28) = (__int64)(v1020);
-    *vp9000 &= (unsigned short)(65483);
-    *(__int64*)((char*)(self) + 68) = (__int64)(v1020);
-    *(int*)((char*)(self) + 84) = (int)((int)1);
-    *(unsigned short*)((char*)(self) + 76) = (unsigned short)((unsigned short)(v1020));
-    *vp9000 &= (unsigned short)(65471);
+    v1022 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION);
+    *(int*)((char*)(v1006) + 88) = (int)(v1022);
+    v1024 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fX);
+    *(int*)((char*)(v1006) + 92) = (int)(v1024);
+    v1025 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fY);
+    *(int*)((char*)(v1006) + 96) = (int)(v1025);
+    v1026 = (unsigned int)(*(int*)NiInterpolator_INVALID_QUATERNION_m_fZ);
+    *(int*)((char*)(v1006) + 100) = (int)(v1026);
+    v1027 = (unsigned int)(65483);
+    v1028 = *(float*)NiInterpolator_INVALID_POINT3;
+    *(float*)((char*)(v1006) + 104) = v1028;
+    v1029 = *(float*)NiInterpolator_INVALID_POINT3_y;
+    *(float*)((char*)(v1006) + 108) = v1029;
+    v1030 = *(float*)NiInterpolator_INVALID_POINT3_z;
+    *(float*)((char*)(v1006) + 112) = v1030;
+    *vp9000 = (unsigned short)(v1020);
+    *(__int64*)((char*)(v1006) + 28) = v1020;
+    *vp9000 &= (unsigned short)(v1027);
+    *(__int64*)((char*)(v1006) + 68) = v1020;
+    *(int*)((char*)(v1006) + 84) = 1;
+    *(unsigned short*)((char*)(v1006) + 76) = (unsigned short)(v1020);
+    v1031 = (unsigned int)(65471);
+    *vp9000 &= (unsigned short)(v1031);
     *vp9000 |= (unsigned short)2;
-    *(int*)((char*)(self) + 80) = (int)((unsigned int)(v1020));
-    *(__int64*)((char*)(self) + 56) = (__int64)(v1020);
-    *(int*)((char*)(self) + 64) = (int)((int)(-1082130432));
+    *(int*)((char*)(v1006) + 80) = (int)((unsigned int)(v1020));
+    *(__int64*)((char*)(v1006) + 56) = v1020;
+    *(int*)((char*)(v1006) + 64) = -1082130432;
     *vp9000 |= (unsigned short)1;
-    *(int*)((char*)(self) + 116) = (int)((int)(-8388609));
-    return (__int64)(self);
+    *(int*)((char*)(v1006) + 116) = -8388609;
+    v1032 = v1006;
+    return v1032;
 }
 
 // @f4 0x141c21b00  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:54
 namespace ns_NiPathInterpolator_dtor {
 // A reference-counted payload held by the intrusive pointers below.
 // The second virtual slot frees the object when the count drops to zero.
-// src: reasoned name (count at +0x08, release hook at vtable slot 1).
+// src: PDB 1.10.155 (name) (count at +0x08, release hook at vtable slot 1).
 struct NiRefObject {
     virtual void UnusedSlot() = 0;   // vtable slot 0
     virtual void DeleteThis() = 0;      // vtable slot 1
@@ -804,7 +818,7 @@ void NiPathInterpolator::ReplacePctKeys(NiFloatKey* pkKeys, unsigned int uiNumKe
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, uiNumKeys, eType);
         }
-        Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+        Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
         Object2* value5;
         if (memory != 0)
         {
@@ -1356,7 +1370,7 @@ namespace ns_NiPathInterpolator_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathInterpolator_GetTotalPathLength(void* aSelf);
 
-// The object.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPathInterpolator
 {
     char pad000[0x18];
@@ -1367,7 +1381,7 @@ struct NiPathInterpolator
 };
 
 // Refreshes the value when the object is dirty.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiPathInterpolator::SetConstantVelocityData()
 {
     if (m_uFlags & 1)
@@ -1389,7 +1403,6 @@ void NiPathInterpolator_CreateObject();
 void CreateNS_NiPathInterpolator_Create(void)
 {
     NiPathInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c234c0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -1921,7 +1934,7 @@ void NiPointer_NiPosData_Release(void*, RefCounted* apObject)
 // @f4 0x141c23ad0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:71
 namespace ns_NiPathInterpolator_SetAllowFlip {
 // NiPathInterpolator_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1944,7 +1957,7 @@ void NiPathInterpolator::NiPathInterpolator_SetAllowFlip(bool bAllowFlip)
 // @f4 0x141c23af0  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:81
 namespace ns_NiPathInterpolator_SetBank {
 // NiPathInterpolator_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2010,7 +2023,7 @@ void NiPathInterpolator::SetBit(bool bVal, uint16_t uMask)
 // @f4 0x141c23b60  gamebryo/corelibs/nianimation/NiPathInterpolator.inl:173
 namespace ns_NiPathInterpolator_SetCVDataNeedsUpdate {
 // NiPathInterpolator_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x18.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathInterpolator {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -2068,7 +2081,6 @@ void NiInterpolator_Update();
 void NiPathInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c23cc0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:139
@@ -2077,7 +2089,6 @@ void NiInterpolator_Update_NiColorA();
 void NiPathInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c23cd0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:138
@@ -2086,7 +2097,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiPathInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c23ce0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:140
@@ -2095,7 +2105,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiPathInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c23cf0  gamebryo/corelibs/nianimation/NiPathInterpolator.h:136
@@ -2104,7 +2113,6 @@ void NiInterpolator_Update_bool();
 void NiPathInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0b30  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:21

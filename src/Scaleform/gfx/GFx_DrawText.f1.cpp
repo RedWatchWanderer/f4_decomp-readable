@@ -177,12 +177,11 @@ void Object2::Scaleform_GFx_DrawTextImpl_SetRect(Object* __restrict apArg2)
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     StackObj20 tmp;
-    void* value2;
-    value2 = (&this->pTextNode)[0];
+    void* value2 = (&this->pTextNode)[0];
     (&tmp.m0)[0] = ((&apArg2->m0)[0]) * 2e+01f;
-    tmp.m4 = (((&apArg2->m4)[0])) * 2e+01f;
-    (&tmp.m8)[0] = ((((&apArg2->m8)[0])) * 2e+01f);
-    (&tmp.mc)[0] = (((&apArg2->mc)[0])) * 2e+01f;
+    tmp.m4 = ((&apArg2->m4)[0]) * 2e+01f;
+    (&tmp.m8)[0] = (((&apArg2->m8)[0]) * 2e+01f);
+    (&tmp.mc)[0] = ((&apArg2->mc)[0]) * 2e+01f;
     Scaleform_Render_TreeText_SetBounds(value2, &tmp, 2e+01f);
 }
 

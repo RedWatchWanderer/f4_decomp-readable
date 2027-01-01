@@ -98,7 +98,7 @@ inline NiPoint3 operator*(float scale, const NiPoint3& point)
     return point * scale;
 }
 
-// src: reasoned name (scales each point in the input array)
+// src: PDB 1.10.155 (name) (scales each point in the input array)
 void NiPoint3::PointsEqualFloatTimesPoints(NiPoint3* __restrict pkDst, float f,
                                            const NiPoint3* __restrict pkSrc, unsigned int uiVerts)
 {

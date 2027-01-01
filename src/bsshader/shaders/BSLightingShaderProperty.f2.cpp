@@ -262,16 +262,16 @@ struct BSLightingShaderMaterialLandscape {
     enum { diffuseStart = 0, normalStart = 3, maskStart = 6 };
     TextureRef layerTextures[9];
 };
-struct LandscapeProperty {
+struct BSLightingShaderProperty {
     unsigned char propertyState[0x58];
     BSLightingShaderMaterialLandscape* material;
 };
-struct LandscapeTextureSet;
+struct BSTextureSet;
 struct LandscapeTextureMethods {
     void* precedingMethods[43];
-    void (*GetTexture)(LandscapeTextureSet*, unsigned, TextureRef&, bool);
+    void (*GetTexture)(BSTextureSet*, unsigned, TextureRef&, bool);
 };
-struct LandscapeTextureSet {
+struct BSTextureSet {
     LandscapeTextureMethods* methods;
 };
 struct LandscapeSettings {
@@ -279,7 +279,7 @@ struct LandscapeSettings {
     float wetness[6];
 };
 // src: reasoned from the landscape texture slots, wetness settings and layer count.
-void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned aiIndex, LandscapeTextureSet* apTexSet, const LandscapeSettings& shaderData) {
+void ApplyLandscapeTextureLayer(BSLightingShaderProperty& property, unsigned aiIndex, BSTextureSet* apTexSet, const LandscapeSettings& shaderData) {
     if (aiIndex > 3)
         return;
     BSLightingShaderMaterialLandscape& pmat = *property.material;

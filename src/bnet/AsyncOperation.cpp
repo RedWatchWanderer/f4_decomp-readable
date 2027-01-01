@@ -30,7 +30,7 @@ extern std::atomic<uint64_t> bnet_OperationIdProvider_s_nextId;
 uint64_t bnet_impl_AsyncOperation_ctor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(bnet_impl_AsyncOperation_vftable);
-    const uint64_t atomicValue2 = static_cast<uint64_t>((&bnet_OperationIdProvider_s_nextId)->fetch_add(static_cast<uint64_t>(1)));
+    const uint64_t atomicValue2 = (&bnet_OperationIdProvider_s_nextId)->fetch_add(static_cast<uint64_t>(1));
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = atomicValue2;
     return arg1;
 }

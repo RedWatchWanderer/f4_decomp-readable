@@ -20,6 +20,9 @@
 #include "types/BSPathingSolution.h"
 #include "types/PathingTaskData.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1424aa230
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer {
@@ -248,9 +251,9 @@ inline MemoryManager* GetMemoryManager()
     return (MemoryManager*)MemoryManager_Instance_cbuffer;
 }
 
-// The refcounted pointer held by the object.  src: reasoned name
+// The refcounted pointer held by the object.  Original: PathManagerMessage::scalar deleting destructor. src: reasoned name
 
-// The owning object.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct PathManagerMessage
 {
     RefCounted* spTaskData;  // 0x00
@@ -452,9 +455,10 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->spTaskData;
@@ -466,7 +470,7 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	v2->u8 = aValue->msgType;
 	}
 	}
-	return (unsigned int)iindex;
+	return v1;
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add
 
@@ -634,25 +638,7 @@ struct PathManagerMessage {
 template unsigned int BSTArray<ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_AddUninitialized::PathManagerMessage, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1424aab20  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_PathingTaskData(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingTaskData
+template BSTScatterTableEntry<BSPathingRequest*, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPathingRequest*, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1424aab70  bspathfinding/BSPathManager.cpp:364
 struct Item
@@ -704,33 +690,7 @@ bool PathManagerServer_AttachTask(State* state, Item** item)
 }
 
 // @f4 0x1424aac00  bscore/BSTObjectArena.h:554
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin_PathingTaskData(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+template BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1424aacb0  bspathfinding/BSPathManager.h:178
 struct BSPathManager;
@@ -1017,7 +977,7 @@ void BSTObjectArena_ClearFront_PathingTaskData(BSTObjectArena* self, uint8_t abF
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
         }
     }
-    self->pCurrHeadPos = self->pCurrHeadPos + 1;
+    ++self->pCurrHeadPos;
     if ((uint64_t)self->pCurrHeadPos >= self->pHead + 0x100)
     {
         BSTObjectArena_RemoveHeadPage_PathingTaskData(self, abFreeMemory);

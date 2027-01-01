@@ -118,7 +118,7 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_float(void* self, int64_t lo, in
             int64_t mid = half + pos;
             if (cmp(data[mid], k)) {
                 pos = mid + 1;
-                count = count + (-1 - half);
+                count += (-1 - half);
             } else {
                 count = half;
             }
@@ -154,7 +154,6 @@ void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(uint8_t*);
 uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t* self, uint64_t pglyphs, uint32_t glyphsCount, uint64_t pfmtData, uint64_t highlighter, uint64_t lineStartPos)
 {
     uint64_t l68[12];
-    uint64_t posIterator;
     *(uint64_t*)(self + 0x30) = 0xffffffffffffffffull;
     *(uint64_t*)(self + 0x40) = 0xffffffffffffffffull;
     *(uint64_t*)(self + 0x38) = (uint64_t)0;
@@ -170,20 +169,20 @@ uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t
     *(uint64_t*)(self + 0x80) = (uint64_t)0;
     *(uint64_t*)(self + 0x88) = (uint64_t)0;
     *(uint64_t*)(self + 0x90) = (uint64_t)0;
-    posIterator = Scaleform_Render_Text_Highlighter_GetPosIterator(highlighter, ((uint8_t*)l68), lineStartPos, 0xffffffffffffffffull);
-    *(uint64_t*)(self + 0x18) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator);
-    *(uint64_t*)(self + 0x20) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x8);
-    *(uint64_t*)(self + 0x28) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x10);
-    *(uint64_t*)(self + 0x30) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x18);
-    *(uint64_t*)(self + 0x38) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x20);
-    *(uint64_t*)(self + 0x40) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x28);
-    *(uint64_t*)(self + 0x48) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x30);
-    *(uint64_t*)(self + 0x50) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x38);
-    *(uint32_t*)(self + 0x58) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x40);
-    *(uint32_t*)(self + 0x5c) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x44);
-    *(uint32_t*)(self + 0x60) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x48);
-    *(uint32_t*)(self + 0x64) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x4c);
-    ((uint8_t*)(self + 0x68))[0] = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)posIterator + 0x50);
+    uint64_t posIterator = Scaleform_Render_Text_Highlighter_GetPosIterator(highlighter, ((uint8_t*)l68), lineStartPos, 0xffffffffffffffffull);
+    *(uint64_t*)(self + 0x18) = *(uint64_t*)((uint8_t*)posIterator);
+    *(uint64_t*)(self + 0x20) = *(uint64_t*)((uint8_t*)posIterator + 0x8);
+    *(uint64_t*)(self + 0x28) = *(uint64_t*)((uint8_t*)posIterator + 0x10);
+    *(uint64_t*)(self + 0x30) = *(uint64_t*)((uint8_t*)posIterator + 0x18);
+    *(uint64_t*)(self + 0x38) = *(uint64_t*)((uint8_t*)posIterator + 0x20);
+    *(uint64_t*)(self + 0x40) = *(uint64_t*)((uint8_t*)posIterator + 0x28);
+    *(uint64_t*)(self + 0x48) = *(uint64_t*)((uint8_t*)posIterator + 0x30);
+    *(uint64_t*)(self + 0x50) = *(uint64_t*)((uint8_t*)posIterator + 0x38);
+    *(uint32_t*)(self + 0x58) = *(uint32_t*)((uint8_t*)posIterator + 0x40);
+    *(uint32_t*)(self + 0x5c) = *(uint32_t*)((uint8_t*)posIterator + 0x44);
+    *(uint32_t*)(self + 0x60) = *(uint32_t*)((uint8_t*)posIterator + 0x48);
+    *(uint32_t*)(self + 0x64) = *(uint32_t*)((uint8_t*)posIterator + 0x4c);
+    (self + 0x68)[0] = *((uint8_t*)posIterator + 0x50);
     *(uint64_t*)(self + 0x8) = (pglyphs + ((uint64_t)glyphsCount * (uint64_t)8));
     *(uint64_t*)(self) = pglyphs;
     *(uint64_t*)(self + 0x10) = pfmtData;
@@ -3016,17 +3015,17 @@ void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(uint64_t pglyphs, uint64
         uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(n));
         for (;;) {
             const uint16_t value321 = *reinterpret_cast<const uint16_t*>(loopValue2);
-            if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) >> 14))) & 1) == 0)) {
-                if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value321)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value321)) >> 13))) & 1) == 0)) {
+            if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) >> 14))) & 1) != 0) {
+                if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value321)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value321)) >> 13))) & 1) != 0) {
                     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(loopValue1);
                     Scaleform_RefCountImpl_Release(value551);
                     loopValue1 = (loopValue1 + 8);
                 }
                 const uint16_t value671 = *reinterpret_cast<const uint16_t*>(loopValue2);
-                if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) >> 12))) & 1) == 0)) {
+                if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value671)))) >> 12))) & 1) != 0) {
                     loopValue1 = (loopValue1 + 8);
                 }
-                if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value671)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value671)) >> 11))) & 1) == 0)) {
+                if ((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value671)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value671)) >> 11))) & 1) != 0) {
                     const uint64_t value941 = *reinterpret_cast<const uint64_t*>(loopValue1);
                     Scaleform_RefCountNTSImpl_Release(value941);
                     loopValue1 = (loopValue1 + 8);
@@ -3157,47 +3156,58 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, _
     __int64 v1004;
     __int64 oldSize;
     __int64 v1006;
+    ArrayBase* v1007;
     __int64 v1008;
-    __int64 oldGlobalHeap;
+    __int64 v1009;
+    __int64 globalHeap;
+    __int64 v1011;
+    __int64 v1001;
+    __int64 v1026;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
+    __int64 v1030;
     __int64 v1031;
     __int64 v1032;
     __int64 t3;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)((__int64)(num));
-    oldSize = (__int64)(static_cast<__int64>(self->Data.Size));
-    v1006 = (__int64)((__int64)(index));
+    v1004 = num;
+    oldSize = static_cast<__int64>(self->Data.Size);
+    v1006 = index;
+    v1007 = self;
     if (oldSize == v1004) {
-        v1008 = (unsigned int)((unsigned int)0);
+        v1008 = (unsigned int)0;
         if (oldSize != (__int64)0) {
-            t3 = (__int64)((__int64)self->Data.Policy.Capacity & (__int64)(-2));
+            t3 = (__int64)self->Data.Policy.Capacity & (__int64)(-2);
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                if ((__int64)(self->Data.Data) != (__int64)0) {
-                    oldGlobalHeap = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                    ((MemoryHeap*)(oldGlobalHeap))->Free((__int64)(self->Data.Data), (__int64)(oldSize), (__int64)(v1006));
-                    self->Data.Data = reinterpret_cast<Line**>((__int64)(v1008));
+                v1009 = (__int64)(self->Data.Data);
+                if (v1009 != (__int64)0) {
+                    globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
+                    v1011 = *(__int64*)((char*)(globalHeap));
+                    v1001 = ((MemoryHeap*)(globalHeap))->Free(v1009, oldSize, v1006);
+                    v1007->Data.Data = reinterpret_cast<Line**>(v1008);
                 }
-                self->Data.Policy.Capacity = (__int64)(v1008);
+                v1007->Data.Policy.Capacity = v1008;
             }
         }
         do {
-            self->Data.Size = (__int64)(v1008);
-            v1004 = (__int64)((__int64)0);
+            v1007->Data.Size = v1008;
+            v1004 = (__int64)0;
         } while (v1004 != (__int64)0);
         return;
     }
-    v1027 = (__int64)(oldSize - (__int64)(index));
-    v1028 = (__int64)((__int64)(index) + v1004);
-    t10 = (__int64)(v1028 << (int)3);
-    v1029 = (__int64)((__int64)(self->Data.Data) + t10);
-    t11 = (__int64)(v1006 << (int)3);
-    v1031 = (__int64)((__int64)(self->Data.Data) + t11);
-    v1032 = (__int64)((__int64)(v1027 - v1004) << (unsigned char)3);
+    v1026 = (__int64)(self->Data.Data);
+    v1027 = oldSize - index;
+    v1028 = index + v1004;
+    t10 = v1028 << 3;
+    v1029 = v1026 + t10;
+    v1030 = v1027 - v1004;
+    t11 = v1006 << 3;
+    v1031 = v1026 + t11;
+    v1032 = v1030 << (unsigned char)3;
     memmove((void*)v1031, (void*)v1029, v1032);
-    self->Data.Size -= v1004;
+    v1007->Data.Size -= v1004;
     return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Text

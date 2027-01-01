@@ -402,7 +402,7 @@ uint64_t * hknpBroadPhase_scalar_deleting_dtor(uint64_t *argument1,uint64_t argu
 
   *argument1 = reinterpret_cast<uint64_t>(hknpBroadPhase_vftable);
   if ((argument2 & 1) != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
@@ -1651,7 +1651,7 @@ hkVector4fComparison hkcdIntersectRayAabbBundle(const hkcdRay& ray, const hkFour
 namespace ns_includeCentersToAabb {
 // src: PC_PDB_2019 0x14179d8c0
 
-struct Aabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
@@ -1678,7 +1678,7 @@ struct KeyCenter2 {
     uint32_t m_center2[3];
 };
 
-void target(const KeyCenter2* idxStart, int numIdx, Aabb16* aabbInOut) {
+void target(const KeyCenter2* idxStart, int numIdx, hkAabb16* aabbInOut) {
     for (int i = 0; i < numIdx; ++i) {
         uint32_t center[3];
         center[0] = idxStart[i].m_center2[0] >> 1;

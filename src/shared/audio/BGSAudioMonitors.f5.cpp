@@ -9,15 +9,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fAudioRumbleBigExponent();
 extern "C" uint8_t fAudioRumbleBigExponent[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAudioRumbleBigExponent'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fAudioRumbleBigExponent);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fAudioRumbleBigExponent);
     etMemContextS = prev;
     atexit_atonexit(atexit_fAudioRumbleBigExponent);
 }
@@ -30,15 +30,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fAudioRumbleSmallExponent();
 extern "C" uint8_t fAudioRumbleSmallExponent[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAudioRumbleSmallExponent'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fAudioRumbleSmallExponent);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fAudioRumbleSmallExponent);
     etMemContextS = prev;
     atexit_atonexit(atexit_fAudioRumbleSmallExponent);
 }
@@ -51,15 +51,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fBigRumbleDecayHalflife();
 extern "C" uint8_t fBigRumbleDecayHalflife[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBigRumbleDecayHalflife'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fBigRumbleDecayHalflife);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fBigRumbleDecayHalflife);
     etMemContextS = prev;
     atexit_atonexit(atexit_fBigRumbleDecayHalflife);
 }
@@ -72,15 +72,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSidechainDecayHalflife();
 extern "C" uint8_t fSidechainDecayHalflife[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSidechainDecayHalflife'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSidechainDecayHalflife);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSidechainDecayHalflife);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSidechainDecayHalflife);
 }
@@ -92,15 +92,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSmallRumbleDecayHalflife();
 extern "C" uint8_t fSmallRumbleDecayHalflife[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSmallRumbleDecayHalflife'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSmallRumbleDecayHalflife);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSmallRumbleDecayHalflife);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSmallRumbleDecayHalflife);
 }

@@ -328,7 +328,7 @@ bool HasRepairKits(const TESObjectREFR& ref);
 void* TESObjectREFR_HasContainer(TESObjectREFR* ref);   // TESObjectREFR::HasContainer
 
 extern PlayerCharacter* pPlayer;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 extern SettingT<GameSettingCollection> sHUDCommandAttack;
 extern SettingT<GameSettingCollection> sHUDCommandCall;
@@ -527,7 +527,6 @@ transcode: {
         UTFString.GetBuffer()[iUTFSize] = '\0';
         arMovie.CreateString(apDestVal, UTFString.GetBuffer());
     }
-    return;
 }
 }
 }   // namespace ns_UIUtils_CreateManagedString

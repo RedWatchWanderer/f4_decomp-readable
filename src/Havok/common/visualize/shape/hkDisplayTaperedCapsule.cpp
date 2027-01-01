@@ -95,20 +95,17 @@ struct Obj_hkDisplayTaperedCapsule_buildGeometry : Base_hkDisplayTaperedCapsule_
 void hkDisplayTaperedCapsule::buildGeometry()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t * memoryRouter;
-    uint8_t *v2;
 
-    memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    v2 = (uint8_t *)(*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockAlloc(0x30);
-    if (v2 != (uint8_t *)0x0) {
+    uint8_t * memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    uint8_t *v2 = (uint8_t *)(*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockAlloc(0x30);
+    if (v2 != nullptr) {
         new (v2) Obj_hkDisplayTaperedCapsule_buildGeometry();
     }
     else {
-        v2 = (uint8_t *)0x0;
+        v2 = nullptr;
     }
     *(uint8_t **)(self + 0x10) = v2;
-    hkGeometryUtils_createTaperedCapsuleGeometry ((uint8_t *)(self + 0x70),(uint8_t *)(self + 0x80),*(float *)(self + 0x90), *(float *)(self + 0x94),*(int *)(self + 0x9c),*(int *)(self + 0x98), (uint8_t *)&g_vectorfConstants_29_m128_f32_0,v2);
-    return;
+    hkGeometryUtils_createTaperedCapsuleGeometry (self + 0x70,self + 0x80,*(float *)(self + 0x90), *(float *)(self + 0x94),*(int *)(self + 0x9c),*(int *)(self + 0x98), &g_vectorfConstants_29_m128_f32_0,v2);
 }
 }   // namespace ns_hkDisplayTaperedCapsule_buildGeometry
 
@@ -123,7 +120,6 @@ void hkDisplayGeometry_dtor();
 void hkDisplayTaperedCapsule_dtor(void)
 {
     hkDisplayGeometry_dtor();
-    return;
 }
 
 // @f4 0x141aac080  Havok/common/visualize/shape/hkDisplayTaperedCapsule.h:17

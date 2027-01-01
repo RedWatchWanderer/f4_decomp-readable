@@ -430,13 +430,12 @@ void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t self,int queueIndex
     value1 = data + (int64_t)queueIndex * 2;
     value2 = *(short *)(value1 + 0x2a);
     if (value2 != 0) {
-      *(short *)(value1 + 0x2a) = value2 + -1;
-      hkSemaphore_release_hkWin32Semaphore_2((uint64_t)(*(uint64_t *)(self + 0xa0 + (int64_t)queueIndex * 8)), (uint64_t)(1));
+      *(short *)(value1 + 0x2a) = value2 - 1;
+      hkSemaphore_release_hkWin32Semaphore_2(*(uint64_t *)(self + 0xa0 + (int64_t)queueIndex * 8), (uint64_t)(1));
       return;
     }
   }
   hkJobQueue_releaseOneWaitingThread((uint64_t)(self), (uint64_t)(data));
-  return;
 }
 
 // @f4 0x1418f05c0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:1467
@@ -529,7 +528,7 @@ namespace ns_hkJobQueue_lockQueue {
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 void* hkJobQueue_lockQueue(void* self) {
     EnterCriticalSection(self);
-    return *(void* *)&((fields::hkJobQueue *)self)->m_data;
+    return *&((fields::hkJobQueue *)self)->m_data;
 }
 }   // namespace ns_hkJobQueue_lockQueue
 
@@ -539,7 +538,6 @@ extern void (*imp_LeaveCriticalSection)(void);
 void hkJobQueue_unlockQueue(void)
 {
     imp_LeaveCriticalSection();
-    return;
 }
 
 // @f4 0x1418f06f0  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:84
@@ -1132,11 +1130,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkJobQueue_DynamicData_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x220);
-  return;
 }
 }   // namespace ns_hkJobQueue_DynamicData_operator_new
 
@@ -1147,11 +1142,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSemaphore_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(8);
-  return;
 }
 }   // namespace ns_hkSemaphore_operator_new
 
@@ -1195,10 +1187,9 @@ void hkSemaphore_operator_delete(int64_t p)
   int64_t memoryRouter;
 
   if (p != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkSemaphore_operator_delete
 
@@ -2062,13 +2053,13 @@ struct Data
     uint64_t m_finishJobFunc;
 };
 
-struct Table
+struct hkJobQueue
 {
     uint8_t unk00[0x148];
     Data rows[1];
 };
 
-void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
+void hkJobQueue_registerJobHandler(hkJobQueue* table, int index, Data* source)
 {
     table->rows[index] = *source;
 }

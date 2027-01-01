@@ -27,8 +27,8 @@ private:
 
 extern char bUseDialogueCursor_uValue_str;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;

@@ -41,6 +41,7 @@
 #include "enums/BSVisit.h"
 #include "types/hknpCollisionFilter.h"
 #include "types/hknpCollisionQueryType.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141d6c590  bshavok/bhkWorld.cpp:3405
 namespace ns_hclBSWorld_AddClothInstances {
@@ -869,7 +870,7 @@ public:
     uint64_t m_commandDispatcher;
     uint64_t m_traceDispatcher_m_pntr;
     uint64_t m_userData;
-    hkVector4f m_gravity;  // src: reasoned name
+    hkVector4f m_gravity;  // src: PDB 1.10.155 (name)
     uint64_t m_defaultModifierSet_m_pntr;
     uint64_t m_materialLibrary_m_pntr;
     uint64_t m_motionPropertiesLibrary_m_pntr;
@@ -896,7 +897,7 @@ public:
     uint64_t m_simulationContext;
     uint64_t m_actionManager;
     uint64_t unk688;
-    mutable hknpThreadSafetyCheck m_threadSafetyCheck;  // src: reasoned name
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -918,7 +919,7 @@ public:
     uint64_t unk6C0;
     uint64_t unk6C8;
     uint64_t m_userData;
-    BSReadWriteLock WorldLock;  // src: reasoned name
+    BSReadWriteLock WorldLock;  // src: PDB 1.10.155 (name)
 };
 
 // Set while the current thread must not take world marks.
@@ -1830,65 +1831,6 @@ private:
 };
 
 
-
-template <class T, class Alloc, unsigned int N>
-class BSTObjectArena : public Alloc
-{
-    struct Page
-    {
-        T aItems[N];
-        Page* pNext;
-    };
-
-public:
-    struct iterator
-    {
-        iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-
-        iterator& operator++()
-        {
-            T* pPageEnd = pPage->aItems + N;
-            ++pCurrent;
-            if (pCurrent >= pPageEnd)
-            {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pCurrent = pPage->aItems;
-            }
-            return *this;
-        }
-
-        T& operator*() const { return *pCurrent; }
-        T* pCurrent;
-        Page* pPage;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pTail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    __forceinline iterator end() const
-    {
-        T* p = pCurrAddPos;
-        if (pTail && p >= pTail->aItems + N && pTail->pNext)
-            p = pTail->pNext->aItems;
-        return iterator(p, 0);
-    }
-
-    __forceinline iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-private:
-    Page* pHead;
-    Page** ppTail;
-    Page* pTail;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned int Size;
-};
 
 typedef BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32> CollisionObjectArena;
 
@@ -2978,18 +2920,6 @@ extern bool bhkWorld_bInitGroupDuringAdd;
 extern const __m128 vBS2HkScaleSC_bhkWorld;
 
 
-template <class T, class Alloc, unsigned int N> class BSTObjectArena {
-private:
-  void *Reserve();
-
-public:
-  __forceinline void push_back(const T &arValue) {
-    void *pSlot = Reserve();
-    if (pSlot)
-      new (pSlot) T(arValue);
-  }
-};
-
 struct Closure {
   BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32>
       &arColObjs;
@@ -3002,7 +2932,7 @@ struct Closure {
 // The anonymous call operator receives its captures before the collision object.
 // src: PC_PDB_2019 0x141d73bc0
 int bhkWorld_lambda_298d2b16_operator_call(Closure *self, bhkNPCollisionObject *apColObj) {
-  self->arColObjs.push_back(apColObj);
+  self->arColObjs.Add(apColObj);
 
   NiAVObject *pObject = apColObj->m_pkSceneObject;
   pObject->SetSelectiveUpdateRigid(false);

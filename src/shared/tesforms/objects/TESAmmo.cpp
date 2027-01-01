@@ -197,7 +197,6 @@ void TESAmmo_dtor(uint64_t *self)
   BSFixedStringCS_dtor((uint64_t)(self + 0xe));
   self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
   TESBoundObject_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_TESAmmo_dtor
 
@@ -513,10 +512,10 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x160);
         outputValue1 = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint64_t callResult581 = TESForm_GetFormByNumericID(outputValue1);
@@ -1088,7 +1087,7 @@ void TESAmmo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14030d290  shared/tesforms/objects/TESAmmo.cpp:297
 namespace ns_TESAmmo_LoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 
 
 // An object with a member at +0xe0.  src: reasoned name
@@ -1096,14 +1095,14 @@ struct TESAmmo {
     char unknown000[0xe0];
     TESValueForm member;
 
-    void TESAmmo_LoadGame(Arg* arg);
+    void TESAmmo_LoadGame(BGSLoadFormBuffer* arg);
 };
 
-void TESForm_LoadGame(TESAmmo* owner, Arg* arg);
-void TESValueForm_LoadGame(TESValueForm* member, Arg* arg);
+void TESForm_LoadGame(TESAmmo* owner, BGSLoadFormBuffer* arg);
+void TESValueForm_LoadGame(TESValueForm* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void TESAmmo::TESAmmo_LoadGame(Arg* apLoadGameBuffer)
+void TESAmmo::TESAmmo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm_LoadGame(this, apLoadGameBuffer);
     TESValueForm_LoadGame(&member, apLoadGameBuffer);
@@ -1575,11 +1574,14 @@ static __forceinline void Help_1(__int64& v1009, __int64& a0, __int64& v1010, __
 int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 {
     int ret_p2;
+    __int64 v1011;
     __int64 v1010;
+    unsigned int v1113;
     struct { __int64 q[3]; } lframe;
     __int64 v1009;
 
 
+    __int64 v1012;
     __int64 v1013;
     __int64 v1018;
     __declspec(align(8)) __int64 pnewSystem;
@@ -1595,9 +1597,13 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
     __int64 v1035;
 
     __int64 v1041;
+    __int64 v1050;
+    __int64 v1051;
     unsigned int v1056;
     __int64 v1065;
+    __int64 v1066;
 
+    __int64 v1080;
     unsigned int v1081;
     unsigned int v1082;
     __int64 v1083;
@@ -1605,67 +1611,79 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 
 
     int ad6e;
+    int v1106;
+    unsigned int v1109;
 
     {
         __int64& v1009_in1 = v1009;
         __int64& a0_in1 = self;
         __int64& v1010_in1 = v1010;
         __int64& a1_in1 = arData;
-        v1010_in1 = (__int64)(*(__int64*)((char*)((__int64)(a1_in1))));
-        v1009_in1 = ((__int64)(a0_in1));
-        v1010_in1 = (__int64)(*(__int64*)((char*)((__int64)(a1_in1))));
+        v1010_in1 = *(__int64*)((char*)(a1_in1));
+        v1009_in1 = a0_in1;
+        v1010_in1 = *(__int64*)((char*)(a1_in1));
     }
-    v1013 = (__int64)((__int64)(arData) + (__int64)8);
-    v1018 = (__int64)((bhkPhysicsSystem*)(v1010))->s40((__int64)(v1013));
-    pnewSystem = (__int64)(v1018);
+    v1011 = arData;
+    v1012 = *(__int64*)((char*)(v1010));
+    v1013 = arData + (__int64)8;
+    v1018 = ((bhkPhysicsSystem*)(v1010))->s40(v1013);
+    pnewSystem = v1018;
     __int64 v1071;
+    __int64 v1036;
 
     __int64 v1027;
     __int64 v1033;
     if (v1018 != (__int64)0) {
         __int64 v1086;
+        __int64 v1031;
         __int64 v1085;
-        v1027 = (__int64)(*(__int64*)((char*)(v1009)));
+        v1027 = *(__int64*)((char*)(v1009));
         *(unsigned char*)((char*)(v1027)) = (bool)((unsigned char)1);
-        v1028 = (__int64)(*(__int64*)((char*)(v1009) + 8));
-        uicurrentBodyIdx = (unsigned int)((int)0);
-        v1029 = (__int64)(v1028 + (__int64)8);
+        v1028 = *(__int64*)((char*)(v1009) + 8);
+        uicurrentBodyIdx = (unsigned int)(0);
+        v1029 = v1028 + (__int64)8;
         if (v1028 != v1029) {
             do {
-                v1030 = (__int64)(*(__int64*)((char*)(v1028)));
-                v1032 = (unsigned int)((unsigned int)0);
-                *(__int64*)((char*)((__int64)&lframe) + 8u) = (__int64)(&uicurrentBodyIdx);
-                v1033 = (__int64)((__int64)&pnewSystem);
-                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(arData);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1033);
+                v1030 = *(__int64*)((char*)(v1028));
+                v1031 = (__int64)&uicurrentBodyIdx;
+                v1032 = (unsigned int)0;
+                *(__int64*)((char*)((__int64)&lframe) + 8u) = v1031;
+                v1033 = (__int64)&pnewSystem;
+                *(__int64*)((char*)((__int64)&lframe)) = v1011;
+                *(__int64*)((char*)((__int64)&lframe) + 16) = v1033;
                 if (v1030 != (__int64)0) {
-                    v1034 = (__int64)(*(__int64*)((char*)(v1030) + 256));
+                    v1034 = *(__int64*)((char*)(v1030) + 256);
                     if (v1034 != (__int64)0) {
-                        v1035 = (__int64)(*(__int64*)((char*)(v1034)));
-                        v1041 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1035) + 200)))((__int64)(v1034));
+                        v1035 = *(__int64*)((char*)(v1034));
+                        v1036 = v1034;
+                        v1041 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1035) + 200)))(v1036);
                         if (v1041 != (__int64)0) {
-                            v1056 = (int)TESAmmo_lambda_ad6e5855_operator_call((__int64)(&lframe), (__int64)(v1034));
-                            v1032 = (unsigned int)(v1056);
+                            v1051 = v1034;
+                            v1050 = (__int64)&lframe;
+                            v1056 = TESAmmo_lambda_ad6e5855_operator_call(v1050, v1051);
+                            v1032 = v1056;
                         }
                     }
                     if (v1032 != (unsigned int)2) {
-                    v1065 = (__int64)(*(__int64*)((char*)(v1030)));
-                    v1071 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1065) + 32)))((__int64)(v1030));
+                    v1065 = *(__int64*)((char*)(v1030));
+                    v1066 = v1030;
+                    v1071 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1065) + 32)))(v1066);
+                    v1080 = v1071;
                     if (v1071 != (__int64)0) {
                         v1081 = (int)(*(unsigned short*)((char*)(v1071) + 306));
-                        v1082 = (unsigned int)((unsigned int)0);
+                        v1082 = (unsigned int)0;
                         if (v1081 != (unsigned int)0) {
-                            v1083 = (unsigned int)((unsigned int)0);
+                            v1083 = (unsigned int)0;
                             LocalL:;
                             if (v1032 != (unsigned int)1) {
-                                v1084 = (*(__int64*)((char*)(v1071) + 296));
-                                v1086 = (__int64)(*(__int64*)((char*)(v1083) + v1084));
-                                v1085 = (__int64)((__int64)&lframe);
-                                v1086 = (__int64)(*(__int64*)((char*)(v1083) + v1084));
-                                ad6e = (int)BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855((__int64)(v1086), (__int64)(v1085));
+                                v1084 = (*(__int64*)((char*)(v1080) + 296));
+                                v1086 = *(__int64*)((char*)(v1083) + v1084);
+                                v1085 = (__int64)&lframe;
+                                v1086 = *(__int64*)((char*)(v1083) + v1084);
+                                ad6e = BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(v1086, v1085);
                                 v1032 = (unsigned int)(ad6e);
-                                v1082 = (unsigned int)(v1082 + (int)1);
-                                v1083 = (__int64)(v1083 + (__int64)8);
+                                v1082 = v1082 + 1;
+                                v1083 = v1083 + (__int64)8;
 
                                 if (v1082 < v1081) goto LocalL;
                             }
@@ -1673,7 +1691,7 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
                     }
                     }
                 }
-                v1028 = (__int64)(v1028 + (__int64)8);
+                v1028 = v1028 + (__int64)8;
             } while (v1028 != v1029);
         }
     }
@@ -2220,20 +2238,19 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor(int64_
       value1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
-        if (*(int64_t *)(value1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
+        if (*(int64_t *)(value1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 - 6));
           *value1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1));
-        value1 = value1 + 10;
-        value2 = value2 - 1;
+        value1 += 10;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     *(uint32_t *)(self + 0x18) = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor
 
@@ -2505,13 +2522,13 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
       destination1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
-        if (*(int64_t *)(destination1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(destination1 + -6));
+        if (*(int64_t *)(destination1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(destination1 - 6));
           *destination1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(destination1));
-        destination1 = destination1 + 10;
-        value2 = value2 - 1;
+        destination1 += 10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2519,7 +2536,6 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear
 
@@ -2800,7 +2816,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2809,7 +2825,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmmo
 
@@ -2817,8 +2833,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESAmm
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESAmmo(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c3130  bsresource/bsresourcestreamer.h:162
@@ -2826,8 +2842,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo
 
@@ -2836,8 +2852,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmm
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo
 
@@ -2845,8 +2861,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo(void)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo);
 }
 
 // @f4 0x1429c3160  shared/tesforms/objects/TESAmmo.cpp:49
@@ -2933,7 +2949,7 @@ void init_sAmmoFactory()
 // @f4 0x142b63ad0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2947,7 +2963,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b63b30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 {
@@ -2955,7 +2971,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESAmmo()
 
 // @f4 0x142b63b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 {
@@ -2964,7 +2980,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESAmmo()
 
 // @f4 0x142b63b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 {
@@ -2973,7 +2989,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESAmmo()
 
 // @f4 0x142b63b60
 namespace ns_atexit_AmmoJunkJet_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoJunkJet_DO'
 
 extern char AmmoJunkJet_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2983,7 +2999,7 @@ void atexit_AmmoJunkJet_DO() { BGSDefaultObject_dtor(&AmmoJunkJet_DO); }
 
 // @f4 0x142b63b70
 namespace ns_atexit_AmmoSyringer_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoSyringer_DO'
 
 extern char AmmoSyringer_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -2993,7 +3009,7 @@ void atexit_AmmoSyringer_DO() { BGSDefaultObject_dtor(&AmmoSyringer_DO); }
 
 // @f4 0x142b63b80
 namespace ns_atexit_NotJunkJetAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NotJunkJetAmmo_DO'
 
 extern char NotJunkJetAmmo_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3003,7 +3019,7 @@ void atexit_NotJunkJetAmmo_DO() { BGSDefaultObject_dtor(&NotJunkJetAmmo_DO); }
 
 // @f4 0x142b63b90
 namespace ns_atexit_ObjectTypeSyringerAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ObjectTypeSyringerAmmo_DO'
 
 extern char ObjectTypeSyringerAmmo_DO;
 void BGSDefaultObject_dtor(void *object);

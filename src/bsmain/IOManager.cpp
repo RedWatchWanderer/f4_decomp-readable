@@ -112,7 +112,7 @@ struct BSTaskThread {
     void SignalTask();
 };
 
-// src: Windows imports (GetCurrentThreadId, SetEvent); wakes the thread unless called from it. Name unknown.
+// src: Windows imports (GetCurrentThreadId, SetEvent); wakes the thread unless called from it.
 void BSTaskThread::SignalTask()
 {
     if (GetCurrentThreadId() != m_ThreadID) {
@@ -244,7 +244,7 @@ struct BSTaskThread {
     void WaitTask(unsigned int milliseconds) const;
 };
 
-// src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
+// src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable.
 void BSTaskThread::WaitTask(unsigned int aTimeoutMS) const
 {
     WaitForSingleObjectEx(TaskEvent, aTimeoutMS, 0);
@@ -673,40 +673,38 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(uint8_t *)
 
 void IOManager_dtor(uint8_t *self)
 {
-    uint64_t *thread;
     struct { uint8_t *v; } w_v2;
 
     *(uint8_t ***)self = (uint8_t **)(&IOManager_vftable);
     if (uiIOManagerShutdown == 0) {
         ((IOManager *)(self))->Shutdown();
     }
-    thread = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
-    if (thread != (uint64_t *)0x0) {
+    uint64_t *thread = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
+    if (thread != nullptr) {
         (*(void (**)(uint64_t *, uint64_t))*thread)(thread,1);
     }
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
-    DeleteCriticalSection((uint8_t *)(self + 0x1398));
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
+    DeleteCriticalSection(self + 0x1398);
     if (*(int64_t *)&((fields::IOManager *)self)->ResourceDBA_pBuffer != 0) {
-        BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x1380));
+        BSTArrayHeapAllocator_Deallocate(self + 0x1380);
         ((fields::IOManager *)self)->ResourceDBA_iSize = 0;
     }
-    BSTArrayBase_dtor((uint8_t *)(self + 0x1390));
-    BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x1380));
-    ((IOManager::ProcessQueue *)((uint8_t *)(self + 0x100)))->RemoveAll();
+    BSTArrayBase_dtor(self + 0x1390);
+    BSTArrayHeapAllocator_dtor(self + 0x1380);
+    ((IOManager::ProcessQueue *)(self + 0x100))->RemoveAll();
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->PostProcessQueue_pMemoryRoot;
-    if (w_v2.v != (uint8_t *)0x0) {
+    if (w_v2.v != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
+        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
     }
-    BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor ((uint8_t *)(self + 0x60));
-    BSTEventSource_BSTaskManagerWaitAction_dtor((uint8_t *)(self + 8));
-    return;
+    BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor (self + 0x60);
+    BSTEventSource_BSTaskManagerWaitAction_dtor(self + 8);
 }
 }   // namespace ns_IOManager_dtor
 
@@ -1330,7 +1328,7 @@ struct IOManager {
     void UnregisterAllResourceDB();
 };
 
-// src: reasoned; clears the count when there is a buffer. Name unknown.
+// src: reasoned; clears the count when there is a buffer.
 void IOManager::UnregisterAllResourceDB()
 {
     if (ResourceDBA_pBuffer) {
@@ -3376,15 +3374,15 @@ unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 aP0, unsign
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned int)aP1;
-	v1->uc = (unsigned int)aP2;
-	v1->u10 = (unsigned int)aP1;
+	v1->u8 = aP1;
+	v1->uc = aP2;
+	v1->u10 = aP1;
 	v1->u14 = 0;
 	}
 	}
@@ -5059,7 +5057,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_IOManager()
 
 // @f4 0x142bfe390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_IOManager()
 {

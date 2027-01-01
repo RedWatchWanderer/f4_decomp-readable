@@ -95,7 +95,7 @@ void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, P
     if (source != 0)
     {
         uint32_t* pu6 = source->m_occupancy.m_storage.m_words.m_data;
-        int count = (int)source->m_occupancy.m_storage.m_words.m_size;
+        int count = source->m_occupancy.m_storage.m_words.m_size;
         if (rdx[2] < count) count = rdx[2];
         {
           int* srcPtr = (int*)pu6;
@@ -1077,7 +1077,7 @@ struct ActiveBodyArray
     int32_t m_size;  // 0x08
 };
 
-struct BodyManager
+struct hknpBodyManager
 {
     uint8_t pad00[0x68];             // 0x00
     ActiveBodyArray m_activeBodyIds; // 0x68
@@ -1085,7 +1085,7 @@ struct BodyManager
 
 // hknpBodyManager::getActiveBodies  // src: PDB 1.10.155
 // Temporarily grows the active-body array, zeroes four slots, then shrinks it back.
-ActiveBodyArray* hknpBodyManager_getActiveBodies(BodyManager* self)
+ActiveBodyArray* hknpBodyManager_getActiveBodies(hknpBodyManager* self)
 {
     int32_t size = self->m_activeBodyIds.m_size;
     ActiveBodyArray* array = &self->m_activeBodyIds;
@@ -1972,9 +1972,8 @@ struct hkMemoryAllocator {
 
 void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->blockAlloc();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((hkMemoryAllocator*)(self))->blockAlloc();
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
 
@@ -1989,9 +1988,8 @@ struct hkMemoryAllocator {
 
 void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->blockFree();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((hkMemoryAllocator*)(self))->blockFree();
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
 
@@ -2164,11 +2162,11 @@ hkMap::hkMap(int32_t nelem) : m_elem(NULL), m_numElems(0), m_hashMod(0xFFFFFFFF)
 
 // @f4 0x1416e55c0  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_ctor_ushort {
-void hkMapBase_init_ushort(void* apThis);
+void hkMapBase_init_ushort(void* apThis, void*, int);
 
-void* hkMapBase_ctor_ushort(void* apThis)
+void* hkMapBase_ctor_ushort(void* apThis, void* ptr, int sizeInBytes)
 {
-	hkMapBase_init_ushort(apThis);
+	hkMapBase_init_ushort(apThis, ptr, sizeInBytes);
 	return apThis;
 }
 }   // namespace ns_hkMapBase_ctor_ushort
@@ -2338,41 +2336,21 @@ template void hkArrayBase<hkAabb16>::_setSize(hkMemoryAllocator&, int);
 namespace ns_hkMapBase_clear_ushort {
 struct Pair;
 struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
-
 void hkMapBase_clear_ushort(hkMapBase* self)
-
 {
-
-  int value1;
-
   int64_t index;
-
-  int64_t value3;
-
-  value1 = self->m_hashMod + 1;
-
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
 
   if (0 < value1) {
-
     index = 0;
-
     do {
-
       *(uint16_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffff;
-
-      value3 = value3 + -1;
-
-      index = index + 0x10;
-
+      --value3;
+      index += 0x10;
     } while (value3 != 0);
-
   }
-
-  self->m_numElems = self->m_numElems & 0x80000000;
-
-  return;
-
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_ushort
 

@@ -227,7 +227,6 @@ struct MeshKeySet
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -260,7 +259,7 @@ MeshKeySet* Scaleform_Render_MeshKeySet_scalar_deleting_dtor(MeshKeySet* apThis,
 	Scaleform_RefCountImpl_Release(u182);
 	}
 	apThis->p0 = Scaleform_Render_MeshProvider_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -435,7 +434,6 @@ void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
     }
     reinterpret_cast<DispatchInterface_15*>(oldProvider)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
-    return;
 }
 
 // @f4 0x14236de40  Scaleform/render/Render_MeshKey.cpp:344
@@ -551,14 +549,14 @@ void Scaleform_Render_MeshKeySet_CreateKey(unsigned __int64, unsigned __int64, u
 
 void Scaleform_Render_MeshKeyManager_CreateMatchingKey(void*, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
-	Result0* findMatchingKey = Scaleform_Render_MeshKeySet_findMatchingKey(auiArg1, (unsigned int)auiArg2, (unsigned int)auiArg3, auiArg4, auiArg5);
+	Result0* findMatchingKey = Scaleform_Render_MeshKeySet_findMatchingKey(auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	Result0* v0 = findMatchingKey;
 	if (v0)
 	{
 	++v0->UseCount;
 	return;
 	}
-	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, (unsigned int)auiArg3);
+	Scaleform_Render_MeshKeySet_CreateKey(auiArg1, auiArg4, auiArg3);
 }
 
 // @f4 0x14236e190  Scaleform/render/Render_MeshKey.cpp:386
@@ -591,7 +589,7 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -1324,13 +1322,13 @@ struct MeshKeySet
 	void* pManager;                  // 18
 	MeshProvider_KeySupport* pDelegate;  // 20
 
-	void Scaleform_Render_MeshKeySet_GetLayerCount();
+	unsigned int Scaleform_Render_MeshKeySet_GetLayerCount();
 };
 
 // Forwards to slot 9 of the shared part's interface.
-void MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
+unsigned int MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
 {
-	pDelegate->m_interface.GetLayerCount();
+	return pDelegate->m_interface.GetLayerCount();
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetLayerCount
 
@@ -1911,7 +1909,7 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
           ValueType* GetFirst()       { return Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -2520,20 +2518,19 @@ void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(value1 + 0x20) = 0;
-    const uint64_t atomicValue3 = static_cast<uint64_t>(reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0)));
+    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0));
     if (atomicValue3 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
         return;
     }
     Scaleform_RefCountImpl_Release(atomicValue3);
     *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
-    return;
 }
 
 // @f4 0x142b31850  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

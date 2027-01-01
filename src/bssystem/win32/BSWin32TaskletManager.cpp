@@ -1133,7 +1133,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -1265,9 +1264,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -1280,7 +1277,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -1291,7 +1288,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -2676,7 +2673,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -2808,9 +2804,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -2823,7 +2817,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -2834,7 +2828,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -2904,7 +2898,6 @@ local void gen_codes(ct_data *tree, int max_code, ushf *bl_count)
 int detect_data_type(deflate_state *s)
 
 {
-
     unsigned long black_mask = 0xf3ffc07fUL;
     int n;
 
@@ -4226,7 +4219,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -4358,9 +4350,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -4373,7 +4363,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -4384,7 +4374,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -5820,7 +5810,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -5952,9 +5941,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -5967,7 +5954,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -5978,7 +5965,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -7350,7 +7337,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -7482,9 +7468,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -7497,7 +7481,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -7508,7 +7492,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -8893,7 +8877,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -9025,9 +9008,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -9040,7 +9021,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -9051,7 +9032,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -9098,7 +9079,6 @@ void pqdownheap(deflate_state *s, ct_data *tree, int k)
     int v = s->heap[k];
     int j = k << 1;
     while (j <= s->heap_len) {
-
         if (j < s->heap_len &&
             smaller(tree, s->heap[j+1], s->heap[j], s->depth)) {
             j++;
@@ -10443,7 +10423,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -10575,9 +10554,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -10590,7 +10567,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -10601,7 +10578,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -12011,7 +11988,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -12143,9 +12119,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -12158,7 +12132,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -12169,7 +12143,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -13565,7 +13539,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -13697,9 +13670,7 @@ local void tr_static_init(void)
     static int static_init_done = 0;
     int n;
     int bits;
-    int length;
     int code;
-    int dist;
     ush bl_count[MAX_BITS+1];
 
     if (static_init_done) return;
@@ -13712,7 +13683,7 @@ extern static_d_desc.extra_bits;
 extern static_bl_desc.extra_bits;
 #endif
 
-    length = 0;
+    int length = 0;
     for (code = 0; code < LENGTH_CODES-1; code++) {
 extern base_length[code];
         for (n = 0; n < (1<<extra_lbits[code]); n++) {
@@ -13723,7 +13694,7 @@ extern base_length[code];
 
     length_code[length-1] = (uch)code;
 
-    dist = 0;
+    int dist = 0;
     for (code = 0 ; code < 16; code++) {
 extern base_dist[code];
         for (n = 0; n < (1<<extra_dbits[code]); n++) {
@@ -13809,17 +13780,14 @@ void send_tree(deflate_state *s, ct_data *tree, int max_code)
             continue;
         } else if (count < min_count) {
             do { send_code(s, curlen, s->bl_tree); } while (--count != 0);
-
         } else if (curlen != 0) {
             if (curlen != prevlen) {
                 send_code(s, curlen, s->bl_tree); count--;
             }
             Assert(count >= 3 && count <= 6, " 3_6?");
             send_code(s, REP_3_6, s->bl_tree); send_bits(s, count-3, 2);
-
         } else if (count <= 10) {
             send_code(s, REPZ_3_10, s->bl_tree); send_bits(s, count-3, 3);
-
         } else {
             send_code(s, REPZ_11_138, s->bl_tree); send_bits(s, count-11, 7);
         }
@@ -14318,7 +14286,6 @@ void BSTaskletManager_QInstance();
 void BSWin32TaskletManager_QWin32Instance(void)
 {
     BSTaskletManager_QInstance();
-    return;
 }
 
 // @f4 0x141b6bd80  bssystem/win32/BSWin32TaskletManager.cpp:307
@@ -14770,7 +14737,7 @@ struct BSWin32TaskletManager {
     void ResumeTaskletThreads();
 };
 
-// src: Windows import (ResumeThread); resumes every worker thread. Name unknown.
+// src: Windows import (ResumeThread); resumes every worker thread.
 void BSWin32TaskletManager::ResumeTaskletThreads()
 {
     for (unsigned int i = 0; i < uiNumThreadsCreated; ++i) {
@@ -14961,7 +14928,7 @@ struct BSCountedSemaphore {
     void Wait();
 };
 
-// src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it. Name unknown.
+// src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it.
 void BSCountedSemaphore::Wait()
 {
     if (WaitForSingleObject(hSemaphore, 0xffffffff) == 0) {

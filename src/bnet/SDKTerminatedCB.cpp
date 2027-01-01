@@ -43,20 +43,26 @@ struct ObservedLayout1 {
 
 uint64_t bnet_SDKTerminatedCB_Call(ObservedLayout1* typed1)
 {
-    if (!(typed1->field0 == 0)) {
-        *reinterpret_cast<uint64_t*>(typed1->field0 + 0x8) = 0xfffffffffffffffeULL;
+    const uint64_t value61 = typed1->field0;
+    if (value61 != 0) {
+        *reinterpret_cast<uint64_t*>(value61 + 0x8) = 0xfffffffffffffffeULL;
         const uint64_t value251 = typed1->field0;
         *reinterpret_cast<uint8_t*>(value251 + 0x10) = 1;
         *reinterpret_cast<uint64_t*>(value251 + 0x18) = 0;
-        reinterpret_cast<DispatchInterface_2e*>(typed1->field0)->Invoke();
-        if (!(typed1->field8 == 0)) {
-            reinterpret_cast<HelperCallback_3d>(typed1->field8)(typed1->field0);
+        const uint64_t value401 = typed1->field0;
+        const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value401);
+        reinterpret_cast<DispatchInterface_2e*>(value401)->Invoke();
+        const uint64_t value491 = typed1->field8;
+        if (value491 != 0) {
+            const uint64_t value581 = typed1->field0;
+            reinterpret_cast<HelperCallback_3d>(value491)(value581);
         }
         typed1->field0 = 0;
     }
-    bnet_InternalBNet_ShutdownQueueThreads(bnet_g_bnet);
+    const uint64_t value701 = bnet_g_bnet;
+    bnet_InternalBNet_ShutdownQueueThreads(value701);
     const uint64_t value821 = bnet_g_bnet;
-    if (!(value821 == 0)) {
+    if (value821 != 0) {
         bnet_InternalBNet_dtor(value821);
         bnet_impl_detail_ToValue_ctor_helper_address(value821);
     }

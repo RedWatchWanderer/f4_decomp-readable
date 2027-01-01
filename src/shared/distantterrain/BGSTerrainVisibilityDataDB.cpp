@@ -26,6 +26,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1407cbca0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:92
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
 extern int MemoryManager_Instance_uiinitFence;
@@ -238,12 +240,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -267,12 +269,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BGSTerrainVisibilityData(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_BGSTerrainVisibilityData(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_BGSTerrainVisibilityData(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -349,12 +351,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x1407cc070
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -1243,7 +1245,7 @@ void* BSTObjectArena_ctor_BGSTerrainVisibilityData(void* apArg1)
 
 // @f4 0x1407cd000  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSTerrainVisibilityData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1253,9 +1255,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSTerrainVisibilityData(void* apArg1)
+void* BSResource_Entry_ctor_BGSTerrainVisibilityData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -1776,13 +1778,12 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainVisibilityDataDB(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x80;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_6c1d3102(&sub2->m2600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB = (void*)cur;
@@ -1792,7 +1793,7 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(Object* apArg1)
     {
         --cur2;
         BSFixedString_dtor(cur2);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_BGSTerrainVisibilityData(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);

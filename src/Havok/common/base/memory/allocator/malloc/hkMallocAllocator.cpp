@@ -136,7 +136,6 @@ void hkMemoryAllocator_dtor();
 void hkMallocAllocator_dtor(void)
 {
     hkMemoryAllocator_dtor();
-    return;
 }
 
 // @f4 0x1417fb1c0
@@ -159,7 +158,7 @@ void init_s_defaultMallocAllocator()
 }
 
 // @f4 0x142bfcab0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 's_defaultMallocAllocator'
 
 extern char s_defaultMallocAllocator;
 void hkMemoryAllocator_dtor(void *object);

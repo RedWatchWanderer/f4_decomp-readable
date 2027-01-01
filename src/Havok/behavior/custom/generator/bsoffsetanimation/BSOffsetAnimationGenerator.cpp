@@ -176,7 +176,6 @@ void BSOffsetAnimationGenerator_SetupOffset();
 void BSOffsetAnimationGenerator_activate(void)
 {
     BSOffsetAnimationGenerator_SetupOffset();
-    return;
 }
 
 // @f4 0x141f6fef0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:88
@@ -213,7 +212,6 @@ void GetNumberOfChildren();
 void BSOffsetAnimationGenerator_getMaxNumChildren(void)
 {
     GetNumberOfChildren();
-    return;
 }
 
 // @f4 0x141f6ff70  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:126

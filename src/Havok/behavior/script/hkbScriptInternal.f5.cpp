@@ -1472,7 +1472,6 @@ static void hkbInternal_hks_dlmalloc_init_bins(malloc_state* m)
 malloc_state* hkbInternal_hks_dlmalloc_init_user_mstate(char* tbase, size_t tsize)
 {
     size_t msize = pad_request(sizeof(malloc_state));
-    malloc_chunk* mn;
     malloc_chunk* msp = align_as_chunk(tbase);
     malloc_state* m = (malloc_state*)(chunk2mem(msp));
     memset(m, 0, msize);
@@ -1492,7 +1491,7 @@ malloc_state* hkbInternal_hks_dlmalloc_init_user_mstate(char* tbase, size_t tsiz
     m->hks_size = tsize;
     hkbInternal_hks_dlmalloc_init_bins(m);
     // next_chunk(mem2chunk(m)), written out (Q14: the order of the additions).
-    mn = (malloc_chunk*)((char*)m - 16 + (mem2chunk(m)->head & ~(size_t)7));
+    malloc_chunk* mn = (malloc_chunk*)((char*)m - 16 + (mem2chunk(m)->head & ~(size_t)7));
     hkbInternal_hks_dlmalloc_init_top(m, mn, (size_t)((tbase + tsize) - (char*)mn) - TOP_FOOT_SIZE);
     return m;
 }
@@ -2418,7 +2417,7 @@ namespace hks
 // src: PC_PDB_2019 (hkbInternal::hks::HashTable, 0x48)
 struct HashTable : public ChunkHeader
 {
-    // src: reasoned name (a hash node: key, then value)
+    // src: PDB 1.10.155 (name) (a hash node: key, then value)
     struct Node
     {
         HksObject m_key;
@@ -4643,7 +4642,7 @@ struct ChunkHeader
 // src: PC_PDB_2019 (hkbInternal::hks::HashTable, 0x48)
 struct HashTable : public ChunkHeader
 {
-    // src: reasoned name (a hash node: key, then value)
+    // src: PDB 1.10.155 (name) (a hash node: key, then value)
     struct Node
     {
         HksObject m_key;

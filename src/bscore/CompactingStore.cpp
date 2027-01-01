@@ -26,6 +26,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/HeapStats.h"
 
+namespace CompactingStore { class BatchDeallocateOperation; }
+
 // @f4 0x141b16bb0  bscore/CompactingStore.cpp:254
 namespace ns_CompactingStore_HandleType_Access {
 namespace CompactingStore
@@ -123,12 +125,14 @@ struct Counted {
     volatile long uiAccessFlags;  // 08
 };
 
-struct Holder {
+namespace CompactingStore {
+struct Accessor {
     Counted* pStoreBlock;  // 00
 };
+}
 
 // src: reasoned; drops one reference from the held object when there is one. Name unknown.
-void CompactingStore_Accessor_dtor(const Holder* holder)
+void CompactingStore_Accessor_dtor(const CompactingStore::Accessor* holder)
 {
     Counted* object = holder->pStoreBlock;
     if (object) {
@@ -341,8 +345,10 @@ extern "C" void* (__stdcall *imp_VirtualAlloc)(void*, uintptr_t, uintptr_t, uint
 
 Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecommit)
 {
+    void* value3 = auiPrecommit;
+    void* value2 = auiSize;
     Store* result = apArg1;
-    IMemoryStoreBase_ctor(result, auiSize, auiPrecommit);
+    IMemoryStoreBase_ctor(result, value2, value3);
     int zero = 0;
     *(void**)result = CompactingStore_Store_vftable;
     (&result->Lock)[0] = zero;
@@ -367,22 +373,22 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
 
     uint32_t value6;
     uint32_t value7;
-    if ((uint64_t)auiSize <= 0x10000)
+    if ((uint64_t)value2 <= 0x10000)
     {
         value6 = 0x20000;
         value7 = 0x10000;
     }
     else
     {
-        value6 = ((uint32_t)(uint64_t)auiSize + 0xffff) & 0xffff0000;
-        if ((uint64_t)auiPrecommit <= 0x10000)
+        value6 = ((uint32_t)(uint64_t)value2 + 0xffff) & 0xffff0000;
+        if ((uint64_t)value3 <= 0x10000)
         {
             value7 = 0x10000;
         }
         else
         {
-            value7 = ((uint32_t)(uint64_t)auiPrecommit + 0xffff) & 0xffff0000;
-            value7 = value7 - 0x10000;
+            value7 = ((uint32_t)(uint64_t)value3 + 0xffff) & 0xffff0000;
+            value7 -= 0x10000;
         }
     }
 
@@ -394,7 +400,8 @@ Store* CompactingStore_Store_ctor(Store* apArg1, void* auiSize, void* auiPrecomm
     (&result->pAllocEndMin)[0] = value9;
     imp_VirtualAlloc(virtualAlloc, value7, 0x1000, 4);
 
-    void* value12 = (uint8_t*)result->pAllocBase + value8save;
+    CompactingStore_FreeBlock* value11 = result->pAllocBase;
+    void* value12 = (uint8_t*)value11 + value8save;
     (&result->pStoreEnd)[0] = value12;
     (&result->pNextStoreBlock)[0] = (uint8_t*)value12 - 0x10;
     void* value13 = (uint8_t*)value12 - 0x10000;
@@ -943,7 +950,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 // Runs the locked update step of the object.  src: reasoned name
 extern "C" void CompactingStore_Store_RequestCompact(void* self, uint64_t value);
 
-// A one-word busy flag.  src: reasoned name
+// A one-word busy flag.  src: PDB 1.10.155 (name)
 struct BSNonReentrantSpinLock {
     volatile long uiLock;  // 0x00
 };
@@ -1584,15 +1591,17 @@ struct FreeNode {
     FreeNode* pRight; // here a list link: next
 };
 
-struct FreeBins {
+namespace CompactingStore {
+struct Store {
     char unk0[0x38];
     FreeNode* pSmallFreeA[0x42];
     FreeNode* pCurrentFree;
     char unk250[0x40];
     unsigned int uiNumFreeBlocks;
 };
+}
 
-void __fastcall CompactingStore_Store_InsertFreeBlock(FreeBins* self, FreeNode* node, unsigned long long size) {
+void __fastcall CompactingStore_Store_InsertFreeBlock(CompactingStore::Store* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
@@ -1616,18 +1625,18 @@ void __fastcall CompactingStore_Store_InsertFreeBlock(FreeBins* self, FreeNode* 
 namespace ns_CompactingStore_Store_EndBatchDeallocate {
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
-void CompactingStore_Store_ProcessBatchDeallocate(void* store);
+void CompactingStore_Store_ProcessBatchDeallocate(void* store, CompactingStore::BatchDeallocateOperation&);
 
 struct Store {
     char unk000[0x298];
     unsigned long tlsIndex;  // 298
-    void EndBatchDeallocate();
+    void EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch);
 };
 
-// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
-void Store::EndBatchDeallocate()
+// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot.
+void Store::EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch)
 {
-    CompactingStore_Store_ProcessBatchDeallocate(this);
+    CompactingStore_Store_ProcessBatchDeallocate(this, arBatch);
     TlsSetValue(tlsIndex, 0);
 }
 }   // namespace ns_CompactingStore_Store_EndBatchDeallocate
@@ -2131,9 +2140,9 @@ namespace CompactingStore
                     {
                         unsigned int uiRemaining = uiFreeSize - (static_cast<unsigned int>(uiHeader) & BLOCK_SIZE_MASK);
                         if (uiRemaining <= uiFreeSize && (uiRemaining == 0 || uiRemaining >= sizeof(FreeBlock)) &&
-                            static_cast<unsigned int>(_InterlockedCompareExchange(
+                            _InterlockedCompareExchange(
                                 (&powner->uiAccessFlags),
-                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags))) == uiaccessFlags)
+                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags)) == uiaccessFlags)
                         {
                             void* pDest = pMoved + 1;
                             RemoveFreeBlock(pFree, uiFreeSize);
@@ -2325,67 +2334,79 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
     __int64 v1003;
     __int64 v1004;
     __int64 storeBlockMin;
+    unsigned int v1006;
     unsigned char v1007;
     __int64 v1008;
+    __int64 v1009;
     __int64 v1010;
+    __int64 v1011;
     __int64 v1012;
     __int64 allocBase;
     __int64 v1014;
     __int64 v1015;
     __int64 v1016;
     __int64 v1017;
+    __int64 v1018;
     __int64 v1019;
+    unsigned char v1020;
+    unsigned char v1021;
     unsigned char t1;
     unsigned char t5;
     unsigned char t13;
     unsigned char t23;
     unsigned char t25;
-    size = (__int64)(*(__int64*)((char*)((__int64)(apBlock))));
+    size = *(__int64*)((char*)(apBlock));
     t1 = (unsigned char)((unsigned char)(size) & (unsigned char)1);
     if (t1 != (unsigned char)0) {
-        if ((unsigned __int64)((__int64)(apBlock)) < (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 16)) goto LocalL;
-        v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-        if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1003)) goto LocalL;
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
-        storeBlockMin = (__int64)(*(__int64*)((char*)((__int64)(self)) + 600));
-        v1007 = (unsigned char)((unsigned char)(v1004) - (unsigned char)(storeBlockMin));
+        if ((unsigned __int64)(apBlock) < (unsigned __int64)*(__int64*)((char*)(self) + 16)) goto LocalL;
+        v1003 = *(__int64*)((char*)(self) + 32);
+        if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1003)) goto LocalL;
+        v1004 = *(__int64*)((char*)(apBlock) + 8);
+        storeBlockMin = *(__int64*)((char*)(self) + 600);
+        v1006 = (unsigned int)((unsigned char)(v1004));
+        v1007 = (unsigned char)((unsigned char)(v1006) - (unsigned char)(storeBlockMin));
         t5 = (unsigned char)(v1007 & (unsigned char)15);
         if (t5 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1004) < (unsigned __int64)(storeBlockMin)) goto LocalL;
-        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 40)) goto LocalL;
-        v1008 = (__int64)(*(__int64*)((char*)(v1004)));
-        if ((__int64)(v1008 - (__int64)16) != (__int64)(apBlock)) goto LocalL;
-        v1010 = (unsigned int)((int)(-4));
-        v1012 = (__int64)((__int64)(size & v1010) + (__int64)(apBlock));
+        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)(self) + 40)) goto LocalL;
+        v1008 = *(__int64*)((char*)(v1004));
+        v1009 = v1008 - (__int64)16;
+        if (v1009 != apBlock) goto LocalL;
+        v1010 = (unsigned int)(-4);
+        v1011 = size & v1010;
+        v1012 = v1011 + apBlock;
         if ((unsigned __int64)(v1012) > (unsigned __int64)(v1003)) goto LocalL;
     } else {
-        allocBase = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-        if ((unsigned __int64)((__int64)(apBlock)) < (unsigned __int64)(allocBase)) goto LocalL;
-        v1014 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-        if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1014)) goto LocalL;
+        allocBase = *(__int64*)((char*)(self) + 16);
+        if ((unsigned __int64)(apBlock) < (unsigned __int64)(allocBase)) goto LocalL;
+        v1014 = *(__int64*)((char*)(self) + 32);
+        if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1014)) goto LocalL;
         t13 = (unsigned char)((unsigned char)(size) & (unsigned char)3);
         if (t13 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(size) < (unsigned __int64)24) goto LocalL;
-        if ((unsigned __int64)(size) > (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 648)) goto LocalL;
-        v1015 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 16));
+        if ((unsigned __int64)(size) > (unsigned __int64)*(__int64*)((char*)(self) + 648)) goto LocalL;
+        v1015 = *(__int64*)((char*)(apBlock) + 16);
         if ((unsigned __int64)(v1015) < (unsigned __int64)(allocBase)) goto LocalL;
         if ((unsigned __int64)(v1015) > (unsigned __int64)(v1014)) goto LocalL;
-        v1016 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
+        v1016 = *(__int64*)((char*)(apBlock) + 8);
         if ((unsigned __int64)(v1016) < (unsigned __int64)(allocBase)) goto LocalL;
         if ((unsigned __int64)(v1016) > (unsigned __int64)(v1014)) goto LocalL;
-        if ((__int64)*(__int64*)((char*)(v1015) + 8) != (__int64)(apBlock)) goto LocalL;
-        if ((__int64)*(__int64*)((char*)(v1016) + 16) != (__int64)(apBlock)) goto LocalL;
-        t23 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1016)) & (unsigned char)1);
+        if (*(__int64*)((char*)(v1015) + 8) != apBlock) goto LocalL;
+        if (*(__int64*)((char*)(v1016) + 16) != apBlock) goto LocalL;
+        t23 = (unsigned char)(*(unsigned char*)((char*)(v1016)) & (unsigned char)1);
         if (t23 != (unsigned char)0) goto LocalL;
-        t25 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
+        t25 = (unsigned char)(*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
         if (t25 != (unsigned char)0) goto LocalL;
-        v1017 = (unsigned int)((int)(-4));
-        v1019 = (__int64)((__int64)(size & v1017) + (__int64)(apBlock));
+        v1017 = (unsigned int)(-4);
+        v1018 = size & v1017;
+        v1019 = v1018 + apBlock;
         if ((unsigned __int64)(v1019) > (unsigned __int64)(v1014)) goto LocalL;
     }
-    return (unsigned char)(1);
+    v1020 = (unsigned char)1;
+    return v1020;
     LocalL:;
-    return (unsigned char)(0);
+    v1021 = (unsigned char)0;
+    return v1021;
 }
 }   // namespace ns_CompactingStore_Store_QBlockIsValid
 
@@ -2419,8 +2440,6 @@ bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* apBlock)
 
 // @f4 0x141b19420  bscore/CompactingStore.cpp:1833
 namespace ns_CompactingStore_Store_ValidateBlocks {
-
-
 struct CompactingStoreBlockHeader {
     uint64_t size;
     uint64_t prev;
@@ -2461,12 +2480,10 @@ struct CompactingStoreStore {
 };
 
 namespace CompactingStore {
-
 class Store {
 public:
     void ValidateBlocks() const;
 };
-
 }
 
 
@@ -2491,7 +2508,7 @@ void CompactingStore::Store::ValidateBlocks() const
             uint64_t base;
             valid = current >= store->pAllocBase
                  && current <= store->pAllocEnd
-                 && ((owner = (uint64_t)current->prev, base = (uint64_t)store->pStoreBlockMin),
+                 && ((owner = current->prev, base = (uint64_t)store->pStoreBlockMin),
                      (((uint8_t)(owner - base)) & 0xf) == 0)
                  && owner >= base
                  && owner < (uint64_t)store->pStoreEnd
@@ -2724,7 +2741,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued pointer slots and frees all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3065,7 +3082,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint64 items and optionally releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         *pCurrHeadPos = 0;
@@ -3112,7 +3129,7 @@ extern "C" void BSTObjectArena_ClearFront_CompactingStore(Cls* self)
 {
     *self->unk30 = 0;
     uint64_t limit = self->unk08 + 0x100;
-    self->unk30 = self->unk30 + 1;
+    ++self->unk30;
     if (self->unk30 >= reinterpret_cast<uint64_t*>(limit)) {
         BSTObjectArena_RemoveHeadPage_CompactingStore(self);
     }
@@ -3212,7 +3229,7 @@ int RegisterExitDestructor_std_Generic_error_category()
 
 // @f4 0x142bfd3b0
 namespace ns_atexit_CompactingStore_NoopMoveCallback_instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'CompactingStore::NoopMoveCallback::instance'
 
 extern char CompactingStore_MoveCallback_vftable;
 extern void* CompactingStore_NoopMoveCallback_instance;

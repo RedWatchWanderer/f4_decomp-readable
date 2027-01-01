@@ -118,18 +118,16 @@ extern uint64_t hkProcessFactory_createProcess_int(uint64_t, uint32_t, uint64_t)
 
 uint64_t hkProcessFactory_createProcess_char(int64_t self,uint64_t processName,uint64_t contexts)
 {
-  uint64_t criticalSection;
-  int processId;
   uint64_t result;
 
-  criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
+  uint64_t criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
   EnterCriticalSection((void *)(criticalSection));
-  processId = (int)hkProcessFactory_getProcessId((uint64_t)(self), (uint64_t)(processName));
+  int processId = (int)hkProcessFactory_getProcessId((uint64_t)(self), processName);
   if (processId < 0) {
     result = 0;
   }
   else {
-    result = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), (uint64_t)(contexts));
+    result = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), contexts);
   }
   LeaveCriticalSection((void *)(criticalSection));
   return result;
@@ -144,12 +142,9 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
 uint64_t hkProcessFactory_createProcess_int(int64_t self,int tag,uint64_t contexts)
 {
-  uint64_t criticalSection;
-  uint64_t value2;
-
-  criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
+  uint64_t criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
   EnterCriticalSection((void *)(criticalSection));
-  value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)&((fields::hkProcessFactory *)self)->m_name2creationFunction_m_data + 8 + (int64_t)tag * 0x18)))((uint64_t)(contexts));
+  uint64_t value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)&((fields::hkProcessFactory *)self)->m_name2creationFunction_m_data + 8 + (int64_t)tag * 0x18)))(contexts);
   LeaveCriticalSection((void *)(criticalSection));
   return value2;
 }
@@ -163,15 +158,12 @@ extern void hkProcessFactory_ctor(uint64_t);
 
 void hkProcessFactorycreate(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
   if (value1 == 0) {
     return;
   }
   hkProcessFactory_ctor((uint64_t)(value1));
-  return;
 }
 }   // namespace ns_hkProcessFactorycreate
 
@@ -292,7 +284,7 @@ template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::~hk
 
 // @f4 0x1419d13d0  Havok/common/visualize/hkProcessFactory.h:28
 namespace ns_hkProcessFactory_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

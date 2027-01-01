@@ -38,7 +38,6 @@ void std_vector_Tidy_Job();
 void bnet_ProducerConsumerQueue_QueueInternal_dtor(void)
 {
     std_vector_Tidy_Job();
-    return;
 }
 
 // @f4 0x1425fc920

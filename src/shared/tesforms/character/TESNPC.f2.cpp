@@ -41,19 +41,28 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, unsigned __int
 void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
 {
     struct { __int64 q[2]; } lframe;
+    float v1004;
     unsigned int v1005;
+    __int64 v1006;
+    unsigned int v1022;
     __int64 v1023;
+    unsigned int v1024;
     unsigned int v1025;
     __int64 v1030;
     __int64 v1039;
     __int64 v1040;
     __int64 v1041;
+    __int64 v1042;
+    unsigned int v1043;
+    unsigned int v1044;
     __int64 v1045;
     unsigned int v1059;
     __int64 v1060;
     __int64 v1061;
     __int64 v1062;
+    unsigned int v1063;
     __int64 v1064;
+    __int64 v1065;
     unsigned char noOpPreviousValueFunctor;
     __int64 v1079;
     __int64 v1093;
@@ -82,89 +91,98 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     unsigned int v1150;
     __int64 v_lh3;
     if ((unsigned int)(auiSliderID) < (unsigned int)(-1)) {
-        afValue = (float)((float)(afValue));
+        afValue = afValue;
+        v1004 = (float)0;
         v1005 = ((unsigned int)(auiSliderID));
-        if (!((float)(afValue) == (float)((float)0))) {
-            if ((__int64)*(__int64*)((char*)((__int64)(self)) + 760) == (__int64)0) {
-                if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
+        v1006 = self;
+        if (afValue != v1004) {
+            if (*(__int64*)((char*)(self) + 760) == (__int64)0) {
+                if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
-                v1023 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                v1025 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)48);
-                v1030 = (__int64)MemoryManager_Allocate((void *)((__int64)(v1023)), (int)((int)(v1025)), (int)((int)(0)), (int)((int)(0)));
-                v1039 = (unsigned int)((unsigned int)0);
+                v1022 = (unsigned int)0;
+                v1023 = (__int64)MemoryManager_Instance_cbuffer;
+                v1024 = (unsigned int)0;
+                v1025 = v1022 + (unsigned int)48;
+                v1030 = (__int64)MemoryManager_Allocate((void *)(v1023), (int)(v1025), (int)(v1024), (int)(v1022));
+                v1039 = (unsigned int)0;
                 if (v1030 != (__int64)0) {
-                    v1040 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_uint_float);
-                    *(__int64*)((unsigned char*)(v1030) + 12) = (__int64)(v1039);
+                    v1040 = (__int64)BSTScatterTableKernel_deadbeef_uint_float;
+                    *(__int64*)((unsigned char*)(v1030) + 12) = v1039;
                     *(int*)((char*)(v1030) + 20) = (int)((unsigned int)(v1039));
-                    *(__int64*)((char*)(v1030) + 24) = (__int64)(v1040);
-                    *(__int64*)((char*)(v1030) + 40) = (__int64)(v1039);
+                    *(__int64*)((char*)(v1030) + 24) = v1040;
+                    *(__int64*)((char*)(v1030) + 40) = v1039;
                 } else {
-                    v1030 = (__int64)(v1039);
+                    v1030 = v1039;
                 }
-                *(__int64*)((char*)(self) + 760) = (__int64)(v1030);
+                *(__int64*)((char*)(v1006) + 760) = v1030;
             }
-            v1041 = (__int64)(*(__int64*)((char*)(self) + 760));
-            v1045 = (__int64)(v1041 + (__int64)8);
-            BSCRC32_GenerateCRC_2((void *)((__int64)(&lframe)), (int)((int)(v1005)), (int)((int)(0)));
+            v1041 = *(__int64*)((char*)(v1006) + 760);
+            v1042 = (__int64)&lframe;
+            v1043 = (unsigned int)0;
+            v1044 = v1005;
+            v1045 = v1041 + (__int64)8;
+            BSCRC32_GenerateCRC_2((void *)(v1042), (int)(v1044), (int)(v1043));
             v1059 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
-            v1060 = (__int64)(*(__int64*)((char*)(v1045) + 32));
-            v1061 = (__int64)((__int64)&v_lh3);
-            v1062 = (__int64)((__int64)&auiSliderID);
-            v1064 = (__int64)((__int64)&afValue);
-            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1045), (__int64)(v1060), (int)((int)(v1059)), (__int64)(v1062), (__int64)(v1064), (__int64)(v1061));
+            v1060 = *(__int64*)((char*)(v1045) + 32);
+            v1061 = (__int64)&v_lh3;
+            v1062 = (__int64)&auiSliderID;
+            v1063 = v1059;
+            v1064 = (__int64)&afValue;
+            v1065 = v1045;
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1063), v1062, v1064, v1061);
             while (!noOpPreviousValueFunctor) {
-                v1079 = (__int64)(v1045);
-                BSTScatterTableBase_Rehash_uint_float((__int64)(v1079));
-                v1093 = (__int64)(*(__int64*)((char*)(v1045) + 32));
-                v1094 = (__int64)((__int64)&v_lh3);
-                v1095 = (__int64)((__int64)&afValue);
-                v1096 = (__int64)((__int64)&auiSliderID);
-                v1097 = (unsigned int)(v1059);
-                v1098 = (__int64)(v1045);
-                noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1098), (__int64)(v1093), (int)((int)(v1097)), (__int64)(v1096), (__int64)(v1095), (__int64)(v1094));
+                v1079 = v1045;
+                BSTScatterTableBase_Rehash_uint_float(v1079);
+                v1093 = *(__int64*)((char*)(v1045) + 32);
+                v1094 = (__int64)&v_lh3;
+                v1095 = (__int64)&afValue;
+                v1096 = (__int64)&auiSliderID;
+                v1097 = v1059;
+                v1098 = v1045;
+                noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
             }
         } else {
-        v1115 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 760));
+        v1115 = *(__int64*)((char*)(self) + 760);
         if (v1115 != (__int64)0) {
-            v1116 = (__int64)((__int64)&auiSliderID);
-            v1117 = (unsigned int)((unsigned int)0);
-            BSCRC32_GenerateCRC_2((void *)((__int64)(v1116)), (int)((int)(auiSliderID)), (int)((int)(v1117)));
-            table = (__int64)(*(__int64*)((char*)(v1115) + 40));
+            v1116 = (__int64)&auiSliderID;
+            v1117 = (unsigned int)0;
+            BSCRC32_GenerateCRC_2((void *)(v1116), auiSliderID, (int)(v1117));
+            table = *(__int64*)((char*)(v1115) + 40);
             if (table != (__int64)0) {
                 size = (unsigned int)(*(int*)((char*)(v1115) + 12));
-                v1133 = (unsigned int)((int)(auiSliderID));
-                v1134 = (unsigned int)(size - (unsigned int)1);
-                v1135 = (__int64)(v1134 & v1133);
-                v1136 = (__int64)(v1135 << (unsigned char)4);
-                v1137 = (__int64)(v1136 + table);
-                if ((__int64)*(__int64*)((char*)(v1137) + 8) != (__int64)0) {
-                    v1138 = (unsigned int)((unsigned int)0);
-                    v1139 = (unsigned int)((unsigned int)(v1138));
+                v1133 = (unsigned int)(auiSliderID);
+                v1134 = size - (unsigned int)1;
+                v1135 = v1134 & v1133;
+                v1136 = v1135 << (unsigned char)4;
+                v1137 = v1136 + table;
+                if (*(__int64*)((char*)(v1137) + 8) != (__int64)0) {
+                    v1138 = (unsigned int)0;
+                    v1139 = (unsigned int)(v1138);
                     LocalL:;
-                    if ((int)*(int*)((char*)(v1137)) != (int)(v1005)) {
-                        v1139 = (__int64)(v1137);
-                        v1137 = (__int64)(*(__int64*)((char*)(v1137) + 8));
-                        if (v1137 != (__int64)*(__int64*)((char*)(v1115) + 24)) goto LocalL;
+                    if (*(int*)((char*)(v1137)) != (int)(v1005)) {
+                        v1139 = v1137;
+                        v1137 = *(__int64*)((char*)(v1137) + 8);
+                        if (v1137 != *(__int64*)((char*)(v1115) + 24)) goto LocalL;
                         return;
                     } else {
-                      v1143 = (__int64)(*(__int64*)((char*)(v1137) + 8));
-                      terminator = (__int64)(*(__int64*)((char*)(v1115) + 24));
+                      v1143 = *(__int64*)((char*)(v1137) + 8);
+                      terminator = *(__int64*)((char*)(v1115) + 24);
                       if (v1143 == terminator) {
                           if (v1139 != (__int64)0) {
-                              *(__int64*)((char*)(v1139) + 8) = (__int64)(terminator);
+                              *(__int64*)((char*)(v1139) + 8) = terminator;
                           }
-                          *(__int64*)((char*)(v1137) + 8) = (__int64)(v1138);
-                          *(int*)((char*)(v1115) + 16) += (int)1;
+                          *(__int64*)((char*)(v1137) + 8) = v1138;
+                          *(int*)((char*)(v1115) + 16) += 1;
                           return;
                       }
-                      v1148 = (unsigned int)((int)16);
-                      v1149 = (__int64)(v1143);
-                      *(__int64*)((char*)(v1137) + 8) = (__int64)(v1138);
-                      v1150 = (unsigned int)(v1148);
+                      v1148 = (unsigned int)(16);
+                      v1149 = v1143;
+                      *(__int64*)((char*)(v1137) + 8) = v1138;
+                      v1150 = v1148;
                       memcpy_s((void*)(v1137), (unsigned __int64)(v1150), (const void*)(v1149), (unsigned __int64)(v1148));
-                      *(__int64*)((char*)(v1143) + 8) = (__int64)(v1138);
-                      *(int*)((char*)(v1115) + 16) += (int)1;
+                      *(__int64*)((char*)(v1143) + 8) = v1138;
+                      *(int*)((char*)(v1115) + 16) += 1;
                     }
                 }
             }
@@ -463,7 +481,7 @@ public:
     float fHeightMax;    // +0x288
 };
 
-// src: reasoned name. The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
+// src: PDB 1.10.155 (name). The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
 // scaled by the race's height for the NPC's sex (the player's base NPC, form 7, keeps the default scale).
 float TESNPC::GetHeight(const TESObjectREFR& arRef, const TESRace* apOverrideRace)
 {
@@ -1035,15 +1053,14 @@ void BSFixedString_dtor(uint8_t *);
 uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,float afValue)
 {
     uint32_t length;
-    uint8_t *morphPreset;
     char *morphName;
     float morphSliderValue;
     uint64_t home_8;
 
-    morphPreset = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
-    if (morphPreset != (uint8_t *)0x0) {
+    uint8_t *morphPreset = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
+    if (morphPreset != nullptr) {
         morphSliderValue = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(morphPreset + 0x1c));
-        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(morphPreset + 8), morphSliderValue);
+        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],morphPreset + 8, morphSliderValue);
     }
     else {
         morphName = ((char *)(((TESNPC *)(self[1]))->GetMorphNameForSlider(auiID, afValue)));

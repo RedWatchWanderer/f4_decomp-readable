@@ -164,7 +164,7 @@ void* nsHUDModes_QHealthMeterModesA()
     {
         HealthMeterModesSC_NumHUDModes = 8;
         HealthMeterModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S52_HUDModes = S52_HUDModes | 1;
+        S52_HUDModes |= 1;
         HealthMeterModesSC = pHealthMeterModesA;
     }
     return &HealthMeterModesSC;
@@ -185,7 +185,7 @@ void* nsHUDModes_QActionPointsMeterModesA()
     {
         ActionPointsMeterModesSC_NumHUDModes = 7;
         ActionPointsMeterModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S38_HUDModes = S38_HUDModes | 1;
+        S38_HUDModes |= 1;
         ActionPointsMeterModesSC = pActionPointsMeterModesA;
     }
     return &ActionPointsMeterModesSC;
@@ -224,7 +224,7 @@ void* nsHUDModes_QAmmoTextModesA()
     {
         AmmoTextModesSC_NumHUDModes = 8;
         AmmoTextModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S40_HUDModes = S40_HUDModes | 1;
+        S40_HUDModes |= 1;
         AmmoTextModesSC = pAmmoTextModesA;
     }
     return &AmmoTextModesSC;
@@ -245,7 +245,7 @@ void* nsHUDModes_QCompassModesA()
     {
         CompassModesSC_NumHUDModes = 4;
         CompassModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S41_HUDModes = S41_HUDModes | 1;
+        S41_HUDModes |= 1;
         CompassModesSC = pCompassModesA;
     }
     return &CompassModesSC;
@@ -473,7 +473,7 @@ void* nsHUDModes_QFlashLightWidgetModesA()
     {
         FlashLightWidgetModesSC_NumHUDModes = 8;
         FlashLightWidgetModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S51_HUDModes = S51_HUDModes | 1;
+        S51_HUDModes |= 1;
         FlashLightWidgetModesSC = pFlashLightWidgetModesA;
     }
     return &FlashLightWidgetModesSC;
@@ -548,7 +548,7 @@ void* nsHUDModes_QPowerArmorGeometryModesA()
     {
         PowerArmorGeometryModesSC_NumHUDModes = 9;
         PowerArmorGeometryModesSC_ePowerArmorHUDVisibilityRule = 1;
-        S56_HUDModes = S56_HUDModes | 1;
+        S56_HUDModes |= 1;
         PowerArmorGeometryModesSC = pPowerArmorGeometryModesA;
     }
     return &PowerArmorGeometryModesSC;
@@ -605,7 +605,7 @@ void* nsHUDModes_QRadiationMeterModesA()
     {
         RadiationMeterModesSC_NumHUDModes = 0xa;
         RadiationMeterModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S59_HUDModes = S59_HUDModes | 1;
+        S59_HUDModes |= 1;
         RadiationMeterModesSC = pRadiationMeterModesA;
     }
     return &RadiationMeterModesSC;
@@ -713,7 +713,7 @@ void* nsHUDModes_QVaultBoyConditionImageModesA()
     {
         VaultBoyConditionImageModesSC_NumHUDModes = 6;
         VaultBoyConditionImageModesSC_ePowerArmorHUDVisibilityRule = 2;
-        S64_HUDModes = S64_HUDModes | 1;
+        S64_HUDModes |= 1;
         VaultBoyConditionImageModesSC = pVaultBoyConditionImageModesA;
     }
     return &VaultBoyConditionImageModesSC;
@@ -732,7 +732,7 @@ void* HUDMode_QActivateTypeMode()
 {
     if ((S2_HUDModes & 1) == 0)
     {
-        S2_HUDModes = S2_HUDModes | 1;
+        S2_HUDModes |= 1;
         BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
@@ -752,7 +752,7 @@ void* HUDMode_QAll()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
@@ -772,7 +772,7 @@ void* HUDMode_QAutoVanity()
 {
     if ((S4_HUDModes & 1) == 0)
     {
-        S4_HUDModes = S4_HUDModes | 1;
+        S4_HUDModes |= 1;
         BSFixedString_ctor_char(AutoVanityMode, "AutoVanity");
         atexit_atonexit(atexit_HUDMode_QAutoVanity_AutoVanityMode);
     }
@@ -792,7 +792,7 @@ void* HUDMode_QBookMode()
 {
     if ((S5_HUDModes & 1) == 0)
     {
-        S5_HUDModes = S5_HUDModes | 1;
+        S5_HUDModes |= 1;
         BSFixedString_ctor_char(BookModeMode, "BookMode");
         atexit_atonexit(atexit_HUDMode_QBookMode_BookModeMode);
     }
@@ -812,7 +812,7 @@ void* HUDMode_QCharGen_Init()
 {
     if ((S6_HUDModes & 1) == 0)
     {
-        S6_HUDModes = S6_HUDModes | 1;
+        S6_HUDModes |= 1;
         BSFixedString_ctor_char(CharGen_InitMode, "CharGen_Init");
         atexit_atonexit(atexit_HUDMode_QCharGen_Init_CharGen_InitMode);
     }
@@ -832,7 +832,7 @@ void* HUDMode_QCharGen_WalkingToVault()
 {
     if ((S7_HUDModes & 1) == 0)
     {
-        S7_HUDModes = S7_HUDModes | 1;
+        S7_HUDModes |= 1;
         BSFixedString_ctor_char(CharGen_WalkingToVaultMode, "CharGen_WalkingToVault");
         atexit_atonexit(atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode);
     }
@@ -852,7 +852,7 @@ void* HUDMode_QContainerMode()
 {
     if ((S8_HUDModes & 1) == 0)
     {
-        S8_HUDModes = S8_HUDModes | 1;
+        S8_HUDModes |= 1;
         BSFixedString_ctor_char(ContainerModeMode, "ContainerMode");
         atexit_atonexit(atexit_HUDMode_QContainerMode_ContainerModeMode);
     }
@@ -872,7 +872,7 @@ void* HUDMode_QDialogueCameraMode()
 {
     if ((S9_HUDModes & 1) == 0)
     {
-        S9_HUDModes = S9_HUDModes | 1;
+        S9_HUDModes |= 1;
         BSFixedString_ctor_char(DialogueCameraModeMode, "DialogueCameraMode");
         atexit_atonexit(atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode);
     }
@@ -892,7 +892,7 @@ void* HUDMode_QDialogueMode()
 {
     if ((S10_HUDModes & 1) == 0)
     {
-        S10_HUDModes = S10_HUDModes | 1;
+        S10_HUDModes |= 1;
         BSFixedString_ctor_char(DialogueModeMode, "DialogueMode");
         atexit_atonexit(atexit_HUDMode_QDialogueMode_DialogueModeMode);
     }
@@ -912,7 +912,7 @@ void* HUDMode_QFavor()
 {
     if ((S11_HUDModes & 1) == 0)
     {
-        S11_HUDModes = S11_HUDModes | 1;
+        S11_HUDModes |= 1;
         BSFixedString_ctor_char(FavorMode, "Favor");
         atexit_atonexit(atexit_HUDMode_QFavor_FavorMode);
     }
@@ -932,7 +932,7 @@ void* HUDMode_QFurnitureEnterExit()
 {
     if ((S12_HUDModes & 1) == 0)
     {
-        S12_HUDModes = S12_HUDModes | 1;
+        S12_HUDModes |= 1;
         BSFixedString_ctor_char(FurnitureEnterExitMode, "FurnitureEnterExit");
         atexit_atonexit(atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode);
     }
@@ -952,7 +952,7 @@ void* HUDMode_QHolotape()
 {
     if ((S13_HUDModes & 1) == 0)
     {
-        S13_HUDModes = S13_HUDModes | 1;
+        S13_HUDModes |= 1;
         BSFixedString_ctor_char(HolotapeMode, "Holotape");
         atexit_atonexit(atexit_HUDMode_QHolotape_HolotapeMode);
     }
@@ -972,7 +972,7 @@ void* HUDMode_QInsideMemory()
 {
     if ((S15_HUDModes & 1) == 0)
     {
-        S15_HUDModes = S15_HUDModes | 1;
+        S15_HUDModes |= 1;
         BSFixedString_ctor_char(InsideMemoryMode, "InsideMemory");
         atexit_atonexit(atexit_HUDMode_QInsideMemory_InsideMemoryMode);
     }
@@ -992,7 +992,7 @@ void* HUDMode_QInspectMode()
 {
     if ((S14_HUDModes & 1) == 0)
     {
-        S14_HUDModes = S14_HUDModes | 1;
+        S14_HUDModes |= 1;
         BSFixedString_ctor_char(InspectModeMode, "InspectMode");
         atexit_atonexit(atexit_HUDMode_QInspectMode_InspectModeMode);
     }
@@ -1012,7 +1012,7 @@ void* HUDMode_QIronSights()
 {
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
@@ -1032,7 +1032,7 @@ void* HUDMode_QLoading()
 {
     if ((S17_HUDModes & 1) == 0)
     {
-        S17_HUDModes = S17_HUDModes | 1;
+        S17_HUDModes |= 1;
         BSFixedString_ctor_char(LoadingMode, "Loading");
         atexit_atonexit(atexit_HUDMode_QLoading_LoadingMode);
     }
@@ -1052,7 +1052,7 @@ void* HUDMode_QLockpickingMode()
 {
     if ((S18_HUDModes & 1) == 0)
     {
-        S18_HUDModes = S18_HUDModes | 1;
+        S18_HUDModes |= 1;
         BSFixedString_ctor_char(LockpickingModeMode, "LockpickingMode");
         atexit_atonexit(atexit_HUDMode_QLockpickingMode_LockpickingModeMode);
     }
@@ -1072,7 +1072,7 @@ void* HUDMode_QLooksMenu()
 {
     if ((S19_HUDModes & 1) == 0)
     {
-        S19_HUDModes = S19_HUDModes | 1;
+        S19_HUDModes |= 1;
         BSFixedString_ctor_char(LooksMenuMode, "LooksMenu");
         atexit_atonexit(atexit_HUDMode_QLooksMenu_LooksMenuMode);
     }
@@ -1114,7 +1114,7 @@ void* HUDMode_QMovementDisabled()
 {
     if ((S21_HUDModes & 1) == 0)
     {
-        S21_HUDModes = S21_HUDModes | 1;
+        S21_HUDModes |= 1;
         BSFixedString_ctor_char(MovementDisabledMode, "MovementDisabled");
         atexit_atonexit(atexit_HUDMode_QMovementDisabled_MovementDisabledMode);
     }
@@ -1134,7 +1134,7 @@ void* HUDMode_QNone()
 {
     if ((S22_HUDModes & 1) == 0)
     {
-        S22_HUDModes = S22_HUDModes | 1;
+        S22_HUDModes |= 1;
         BSFixedString_ctor_char(NoneMode, "None");
         atexit_atonexit(atexit_HUDMode_QNone_NoneMode);
     }
@@ -1154,7 +1154,7 @@ void* HUDMode_QPauseMode()
 {
     if ((S23_HUDModes & 1) == 0)
     {
-        S23_HUDModes = S23_HUDModes | 1;
+        S23_HUDModes |= 1;
         BSFixedString_ctor_char(PauseModeMode, "PauseMode");
         atexit_atonexit(atexit_HUDMode_QPauseMode_PauseModeMode);
     }
@@ -1174,7 +1174,7 @@ void* HUDMode_QPipboy()
 {
     if ((S24_HUDModes & 1) == 0)
     {
-        S24_HUDModes = S24_HUDModes | 1;
+        S24_HUDModes |= 1;
         BSFixedString_ctor_char(PipboyMode, "Pipboy");
         atexit_atonexit(atexit_HUDMode_QPipboy_PipboyMode);
     }
@@ -1194,7 +1194,7 @@ void* HUDMode_QPowerArmor()
 {
     if ((S25_HUDModes & 1) == 0)
     {
-        S25_HUDModes = S25_HUDModes | 1;
+        S25_HUDModes |= 1;
         BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
@@ -1214,7 +1214,7 @@ void* HUDMode_QScopeMenu()
 {
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -1234,7 +1234,7 @@ void* HUDMode_QSitWaitMode()
 {
     if ((S27_HUDModes & 1) == 0)
     {
-        S27_HUDModes = S27_HUDModes | 1;
+        S27_HUDModes |= 1;
         BSFixedString_ctor_char(SitWaitModeMode, "SitWaitMode");
         atexit_atonexit(atexit_HUDMode_QSitWaitMode_SitWaitModeMode);
     }
@@ -1254,7 +1254,7 @@ void* HUDMode_QSleepWaitMode()
 {
     if ((S28_HUDModes & 1) == 0)
     {
-        S28_HUDModes = S28_HUDModes | 1;
+        S28_HUDModes |= 1;
         BSFixedString_ctor_char(SleepWaitModeMode, "SleepWaitMode");
         atexit_atonexit(atexit_HUDMode_QSleepWaitMode_SleepWaitModeMode);
     }
@@ -1274,7 +1274,7 @@ void* HUDMode_QSpecialMode()
 {
     if ((S29_HUDModes & 1) == 0)
     {
-        S29_HUDModes = S29_HUDModes | 1;
+        S29_HUDModes |= 1;
         BSFixedString_ctor_char(SpecialModeMode, "SpecialMode");
         atexit_atonexit(atexit_HUDMode_QSpecialMode_SpecialModeMode);
     }
@@ -1294,7 +1294,7 @@ void* HUDMode_QTerminalMode()
 {
     if ((S30_HUDModes & 1) == 0)
     {
-        S30_HUDModes = S30_HUDModes | 1;
+        S30_HUDModes |= 1;
         BSFixedString_ctor_char(TerminalModeMode, "TerminalMode");
         atexit_atonexit(atexit_HUDMode_QTerminalMode_TerminalModeMode);
     }
@@ -1314,7 +1314,7 @@ void* HUDMode_QVATS()
 {
     if ((S31_HUDModes & 1) == 0)
     {
-        S31_HUDModes = S31_HUDModes | 1;
+        S31_HUDModes |= 1;
         BSFixedString_ctor_char(VATSMode, "VATS");
         atexit_atonexit(atexit_HUDMode_QVATS_VATSMode);
     }
@@ -1334,7 +1334,7 @@ void* HUDMode_QVATSPlayback()
 {
     if ((S32_HUDModes & 1) == 0)
     {
-        S32_HUDModes = S32_HUDModes | 1;
+        S32_HUDModes |= 1;
         BSFixedString_ctor_char(VATSPlaybackMode, "VATSPlayback");
         atexit_atonexit(atexit_HUDMode_QVATSPlayback_VATSPlaybackMode);
     }
@@ -1354,7 +1354,7 @@ void* HUDMode_QVertibirdMode()
 {
     if ((S33_HUDModes & 1) == 0)
     {
-        S33_HUDModes = S33_HUDModes | 1;
+        S33_HUDModes |= 1;
         BSFixedString_ctor_char(VertibirdModeMode, "VertibirdMode");
         atexit_atonexit(atexit_HUDMode_QVertibirdMode_VertibirdModeMode);
     }
@@ -1374,7 +1374,7 @@ void* HUDMode_QWorkshopMode()
 {
     if ((S34_HUDModes & 1) == 0)
     {
-        S34_HUDModes = S34_HUDModes | 1;
+        S34_HUDModes |= 1;
         BSFixedString_ctor_char(WorkshopModeMode, "WorkshopMode");
         atexit_atonexit(atexit_HUDMode_QWorkshopMode_WorkshopModeMode);
     }
@@ -1394,7 +1394,7 @@ void* HUDMode_QWorkshopCaravanMode()
 {
     if ((S35_HUDModes & 1) == 0)
     {
-        S35_HUDModes = S35_HUDModes | 1;
+        S35_HUDModes |= 1;
         BSFixedString_ctor_char(WorkshopCaravanModeMode, "WorkshopCaravanMode");
         atexit_atonexit(atexit_HUDMode_QWorkshopCaravanMode_WorkshopCaravanModeMode);
     }
@@ -1414,7 +1414,7 @@ void* HUDMode_QEndingVideo()
 {
     if ((S36_HUDModes & 1) == 0)
     {
-        S36_HUDModes = S36_HUDModes | 1;
+        S36_HUDModes |= 1;
         BSFixedString_ctor_char(EndingVideoMode, "EndingVideo");
         atexit_atonexit(atexit_HUDMode_QEndingVideo_EndingVideoMode);
     }
@@ -1434,7 +1434,7 @@ void* HUDMode_QInvalid()
 {
     if ((S37_HUDModes & 1) == 0)
     {
-        S37_HUDModes = S37_HUDModes | 1;
+        S37_HUDModes |= 1;
         BSFixedString_ctor_char(InvalidMode, "Invalid");
         atexit_atonexit(atexit_HUDMode_QInvalid_InvalidMode);
     }
@@ -1461,11 +1461,11 @@ void* HUDModeType_ctor_HUDModes(void* apThis)
 
 // @f4 0x140a50aa0  game/interface/hud/HUDModes.h:32
 namespace ns_HUDModeType_ctor_char {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* HUDModeType_ctor_char(void* apArg1)
+void* HUDModeType_ctor_char(void* apArg1, const char* apMode)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apMode);
     return apArg1;
 }
 }   // namespace ns_HUDModeType_ctor_char
@@ -2113,7 +2113,7 @@ void init_pDefaultModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
@@ -2152,35 +2152,35 @@ void init_pDirectionalHitIndicatorsModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pDirectionalHitIndicatorsModesA, AllMode);
     if ((S2_HUDModes & 1) == 0)
     {
-        S2_HUDModes = S2_HUDModes | 1;
+        S2_HUDModes |= 1;
         BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
     BSFixedString_ctor_2(pDirectionalHitIndicatorsModesA_1_ModeString_pData, ActivateTypeModeMode);
     if ((S25_HUDModes & 1) == 0)
     {
-        S25_HUDModes = S25_HUDModes | 1;
+        S25_HUDModes |= 1;
         BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
     BSFixedString_ctor_2(pDirectionalHitIndicatorsModesA_2_ModeString_pData, PowerArmorMode);
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pDirectionalHitIndicatorsModesA_3_ModeString_pData, IronSightsMode);
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -2629,35 +2629,35 @@ void init_pExplosiveIndicatorsModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pExplosiveIndicatorsModesA, AllMode);
     if ((S2_HUDModes & 1) == 0)
     {
-        S2_HUDModes = S2_HUDModes | 1;
+        S2_HUDModes |= 1;
         BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
     BSFixedString_ctor_2(pExplosiveIndicatorsModesA_1_ModeString_pData, ActivateTypeModeMode);
     if ((S25_HUDModes & 1) == 0)
     {
-        S25_HUDModes = S25_HUDModes | 1;
+        S25_HUDModes |= 1;
         BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
     BSFixedString_ctor_2(pExplosiveIndicatorsModesA_2_ModeString_pData, PowerArmorMode);
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pExplosiveIndicatorsModesA_3_ModeString_pData, IronSightsMode);
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -3024,28 +3024,28 @@ void init_pHitIndicatorModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pHitIndicatorModesA, AllMode);
     if ((S25_HUDModes & 1) == 0)
     {
-        S25_HUDModes = S25_HUDModes | 1;
+        S25_HUDModes |= 1;
         BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
     BSFixedString_ctor_2(pHitIndicatorModesA_1_ModeString_pData, PowerArmorMode);
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pHitIndicatorModesA_2_ModeString_pData, IronSightsMode);
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -3089,42 +3089,42 @@ void init_pItemInfoListModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pItemInfoListModesA, AllMode);
     if ((S10_HUDModes & 1) == 0)
     {
-        S10_HUDModes = S10_HUDModes | 1;
+        S10_HUDModes |= 1;
         BSFixedString_ctor_char(DialogueModeMode, "DialogueMode");
         atexit_atonexit(atexit_HUDMode_QDialogueMode_DialogueModeMode);
     }
     BSFixedString_ctor_2(pItemInfoListModesA_1_ModeString_pData, DialogueModeMode);
     if ((S9_HUDModes & 1) == 0)
     {
-        S9_HUDModes = S9_HUDModes | 1;
+        S9_HUDModes |= 1;
         BSFixedString_ctor_char(DialogueCameraModeMode, "DialogueCameraMode");
         atexit_atonexit(atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode);
     }
     BSFixedString_ctor_2(pItemInfoListModesA_2_ModeString_pData, DialogueCameraModeMode);
     if ((S25_HUDModes & 1) == 0)
     {
-        S25_HUDModes = S25_HUDModes | 1;
+        S25_HUDModes |= 1;
         BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
     BSFixedString_ctor_2(pItemInfoListModesA_3_ModeString_pData, PowerArmorMode);
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pItemInfoListModesA_4_ModeString_pData, IronSightsMode);
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -3874,35 +3874,35 @@ void init_pStealthMeterModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pStealthMeterModesA, AllMode);
     if ((S2_HUDModes & 1) == 0)
     {
-        S2_HUDModes = S2_HUDModes | 1;
+        S2_HUDModes |= 1;
         BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
     BSFixedString_ctor_2(pStealthMeterModesA_1_ModeString_pData, ActivateTypeModeMode);
     if ((S25_HUDModes & 1) == 0)
     {
-        S25_HUDModes = S25_HUDModes | 1;
+        S25_HUDModes |= 1;
         BSFixedString_ctor_char(PowerArmorMode, "PowerArmor");
         atexit_atonexit(atexit_HUDMode_QPowerArmor_PowerArmorMode);
     }
     BSFixedString_ctor_2(pStealthMeterModesA_2_ModeString_pData, PowerArmorMode);
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pStealthMeterModesA_3_ModeString_pData, IronSightsMode);
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -4245,42 +4245,42 @@ void init_pVaultBoyConditionImageModesA()
 {
     if ((S3_HUDModes & 1) == 0)
     {
-        S3_HUDModes = S3_HUDModes | 1;
+        S3_HUDModes |= 1;
         BSFixedString_ctor_char(AllMode, "All");
         atexit_atonexit(atexit_HUDMode_QAll_AllMode);
     }
     BSFixedString_ctor_2(pVaultBoyConditionImageModesA, AllMode);
     if ((S2_HUDModes & 1) == 0)
     {
-        S2_HUDModes = S2_HUDModes | 1;
+        S2_HUDModes |= 1;
         BSFixedString_ctor_char(ActivateTypeModeMode, "ActivateTypeMode");
         atexit_atonexit(atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode);
     }
     BSFixedString_ctor_2(pVaultBoyConditionImageModesA_1_ModeString_pData, ActivateTypeModeMode);
     if ((S27_HUDModes & 1) == 0)
     {
-        S27_HUDModes = S27_HUDModes | 1;
+        S27_HUDModes |= 1;
         BSFixedString_ctor_char(SitWaitModeMode, "SitWaitMode");
         atexit_atonexit(atexit_HUDMode_QSitWaitMode_SitWaitModeMode);
     }
     BSFixedString_ctor_2(pVaultBoyConditionImageModesA_2_ModeString_pData, SitWaitModeMode);
     if ((S33_HUDModes & 1) == 0)
     {
-        S33_HUDModes = S33_HUDModes | 1;
+        S33_HUDModes |= 1;
         BSFixedString_ctor_char(VertibirdModeMode, "VertibirdMode");
         atexit_atonexit(atexit_HUDMode_QVertibirdMode_VertibirdModeMode);
     }
     BSFixedString_ctor_2(pVaultBoyConditionImageModesA_3_ModeString_pData, VertibirdModeMode);
     if ((S16_HUDModes & 1) == 0)
     {
-        S16_HUDModes = S16_HUDModes | 1;
+        S16_HUDModes |= 1;
         BSFixedString_ctor_char(IronSightsMode, "IronSights");
         atexit_atonexit(atexit_HUDMode_QIronSights_IronSightsMode);
     }
     BSFixedString_ctor_2(pVaultBoyConditionImageModesA_4_ModeString_pData, IronSightsMode);
     if ((S26_HUDModes & 1) == 0)
     {
-        S26_HUDModes = S26_HUDModes | 1;
+        S26_HUDModes |= 1;
         BSFixedString_ctor_char(ScopeMenuMode, "ScopeMenu");
         atexit_atonexit(atexit_HUDMode_QScopeMenu_ScopeMenuMode);
     }
@@ -4291,7 +4291,7 @@ void init_pVaultBoyConditionImageModesA()
 
 // @f4 0x142bc9760
 namespace ns_atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QActivateTypeMode::ActivateTypeModeMode'
 
 extern char ActivateTypeModeMode;
 void BSFixedString_dtor(void *object);
@@ -4301,7 +4301,7 @@ void atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode() { BSFixedString_dto
 
 // @f4 0x142bc9770
 namespace ns_atexit_HUDMode_QAll_AllMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QAll::AllMode'
 
 extern char AllMode;
 void BSFixedString_dtor(void *object);
@@ -4311,7 +4311,7 @@ void atexit_HUDMode_QAll_AllMode() { BSFixedString_dtor(&AllMode); }
 
 // @f4 0x142bc9780
 namespace ns_atexit_HUDMode_QAutoVanity_AutoVanityMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QAutoVanity::AutoVanityMode'
 
 extern char AutoVanityMode;
 void BSFixedString_dtor(void *object);
@@ -4321,7 +4321,7 @@ void atexit_HUDMode_QAutoVanity_AutoVanityMode() { BSFixedString_dtor(&AutoVanit
 
 // @f4 0x142bc9790
 namespace ns_atexit_HUDMode_QBookMode_BookModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QBookMode::BookModeMode'
 
 extern char BookModeMode;
 void BSFixedString_dtor(void *object);
@@ -4331,7 +4331,7 @@ void atexit_HUDMode_QBookMode_BookModeMode() { BSFixedString_dtor(&BookModeMode)
 
 // @f4 0x142bc97a0
 namespace ns_atexit_HUDMode_QCharGen_Init_CharGen_InitMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QCharGen_Init::CharGen_InitMode'
 
 extern char CharGen_InitMode;
 void BSFixedString_dtor(void *object);
@@ -4341,7 +4341,7 @@ void atexit_HUDMode_QCharGen_Init_CharGen_InitMode() { BSFixedString_dtor(&CharG
 
 // @f4 0x142bc97b0
 namespace ns_atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QCharGen_WalkingToVault::CharGen_WalkingToVaultMode'
 
 extern char CharGen_WalkingToVaultMode;
 void BSFixedString_dtor(void *object);
@@ -4351,7 +4351,7 @@ void atexit_HUDMode_QCharGen_WalkingToVault_CharGen_WalkingToVaultMode() { BSFix
 
 // @f4 0x142bc97c0
 namespace ns_atexit_HUDMode_QContainerMode_ContainerModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QContainerMode::ContainerModeMode'
 
 extern char ContainerModeMode;
 void BSFixedString_dtor(void *object);
@@ -4361,7 +4361,7 @@ void atexit_HUDMode_QContainerMode_ContainerModeMode() { BSFixedString_dtor(&Con
 
 // @f4 0x142bc97d0
 namespace ns_atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QDialogueCameraMode::DialogueCameraModeMode'
 
 extern char DialogueCameraModeMode;
 void BSFixedString_dtor(void *object);
@@ -4371,7 +4371,7 @@ void atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode() { BSFixedString
 
 // @f4 0x142bc97e0
 namespace ns_atexit_HUDMode_QDialogueMode_DialogueModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QDialogueMode::DialogueModeMode'
 
 extern char DialogueModeMode;
 void BSFixedString_dtor(void *object);
@@ -4381,7 +4381,7 @@ void atexit_HUDMode_QDialogueMode_DialogueModeMode() { BSFixedString_dtor(&Dialo
 
 // @f4 0x142bc97f0
 namespace ns_atexit_HUDMode_QEndingVideo_EndingVideoMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QEndingVideo::EndingVideoMode'
 
 extern char EndingVideoMode;
 void BSFixedString_dtor(void *object);
@@ -4391,7 +4391,7 @@ void atexit_HUDMode_QEndingVideo_EndingVideoMode() { BSFixedString_dtor(&EndingV
 
 // @f4 0x142bc9800
 namespace ns_atexit_HUDMode_QFavor_FavorMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QFavor::FavorMode'
 
 extern char FavorMode;
 void BSFixedString_dtor(void *object);
@@ -4401,7 +4401,7 @@ void atexit_HUDMode_QFavor_FavorMode() { BSFixedString_dtor(&FavorMode); }
 
 // @f4 0x142bc9810
 namespace ns_atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QFurnitureEnterExit::FurnitureEnterExitMode'
 
 extern char FurnitureEnterExitMode;
 void BSFixedString_dtor(void *object);
@@ -4411,7 +4411,7 @@ void atexit_HUDMode_QFurnitureEnterExit_FurnitureEnterExitMode() { BSFixedString
 
 // @f4 0x142bc9820
 namespace ns_atexit_HUDMode_QHolotape_HolotapeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QHolotape::HolotapeMode'
 
 extern char HolotapeMode;
 void BSFixedString_dtor(void *object);
@@ -4421,7 +4421,7 @@ void atexit_HUDMode_QHolotape_HolotapeMode() { BSFixedString_dtor(&HolotapeMode)
 
 // @f4 0x142bc9830
 namespace ns_atexit_HUDMode_QInsideMemory_InsideMemoryMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QInsideMemory::InsideMemoryMode'
 
 extern char InsideMemoryMode;
 void BSFixedString_dtor(void *object);
@@ -4431,7 +4431,7 @@ void atexit_HUDMode_QInsideMemory_InsideMemoryMode() { BSFixedString_dtor(&Insid
 
 // @f4 0x142bc9840
 namespace ns_atexit_HUDMode_QInspectMode_InspectModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QInspectMode::InspectModeMode'
 
 extern char InspectModeMode;
 void BSFixedString_dtor(void *object);
@@ -4441,7 +4441,7 @@ void atexit_HUDMode_QInspectMode_InspectModeMode() { BSFixedString_dtor(&Inspect
 
 // @f4 0x142bc9850
 namespace ns_atexit_HUDMode_QInvalid_InvalidMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QInvalid::InvalidMode'
 
 extern char InvalidMode;
 void BSFixedString_dtor(void *object);
@@ -4451,7 +4451,7 @@ void atexit_HUDMode_QInvalid_InvalidMode() { BSFixedString_dtor(&InvalidMode); }
 
 // @f4 0x142bc9860
 namespace ns_atexit_HUDMode_QIronSights_IronSightsMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QIronSights::IronSightsMode'
 
 extern char IronSightsMode;
 void BSFixedString_dtor(void *object);
@@ -4461,7 +4461,7 @@ void atexit_HUDMode_QIronSights_IronSightsMode() { BSFixedString_dtor(&IronSight
 
 // @f4 0x142bc9870
 namespace ns_atexit_HUDMode_QLoading_LoadingMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QLoading::LoadingMode'
 
 extern char LoadingMode;
 void BSFixedString_dtor(void *object);
@@ -4471,7 +4471,7 @@ void atexit_HUDMode_QLoading_LoadingMode() { BSFixedString_dtor(&LoadingMode); }
 
 // @f4 0x142bc9880
 namespace ns_atexit_HUDMode_QLockpickingMode_LockpickingModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QLockpickingMode::LockpickingModeMode'
 
 extern char LockpickingModeMode;
 void BSFixedString_dtor(void *object);
@@ -4481,7 +4481,7 @@ void atexit_HUDMode_QLockpickingMode_LockpickingModeMode() { BSFixedString_dtor(
 
 // @f4 0x142bc9890
 namespace ns_atexit_HUDMode_QLooksMenu_LooksMenuMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QLooksMenu::LooksMenuMode'
 
 extern char LooksMenuMode;
 void BSFixedString_dtor(void *object);
@@ -4491,7 +4491,7 @@ void atexit_HUDMode_QLooksMenu_LooksMenuMode() { BSFixedString_dtor(&LooksMenuMo
 
 // @f4 0x142bc98a0
 namespace ns_atexit_HUDMode_QMessageMode_MessageModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QMessageMode::MessageModeMode'
 
 extern char MessageModeMode;
 void BSFixedString_dtor(void *object);
@@ -4501,7 +4501,7 @@ void atexit_HUDMode_QMessageMode_MessageModeMode() { BSFixedString_dtor(&Message
 
 // @f4 0x142bc98b0
 namespace ns_atexit_HUDMode_QMovementDisabled_MovementDisabledMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QMovementDisabled::MovementDisabledMode'
 
 extern char MovementDisabledMode;
 void BSFixedString_dtor(void *object);
@@ -4511,7 +4511,7 @@ void atexit_HUDMode_QMovementDisabled_MovementDisabledMode() { BSFixedString_dto
 
 // @f4 0x142bc98c0
 namespace ns_atexit_HUDMode_QNone_NoneMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QNone::NoneMode'
 
 extern char NoneMode;
 void BSFixedString_dtor(void *object);
@@ -4521,7 +4521,7 @@ void atexit_HUDMode_QNone_NoneMode() { BSFixedString_dtor(&NoneMode); }
 
 // @f4 0x142bc98d0
 namespace ns_atexit_HUDMode_QPauseMode_PauseModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QPauseMode::PauseModeMode'
 
 extern char PauseModeMode;
 void BSFixedString_dtor(void *object);
@@ -4531,7 +4531,7 @@ void atexit_HUDMode_QPauseMode_PauseModeMode() { BSFixedString_dtor(&PauseModeMo
 
 // @f4 0x142bc98e0
 namespace ns_atexit_HUDMode_QPipboy_PipboyMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QPipboy::PipboyMode'
 
 extern char PipboyMode;
 void BSFixedString_dtor(void *object);
@@ -4541,7 +4541,7 @@ void atexit_HUDMode_QPipboy_PipboyMode() { BSFixedString_dtor(&PipboyMode); }
 
 // @f4 0x142bc98f0
 namespace ns_atexit_HUDMode_QPowerArmor_PowerArmorMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QPowerArmor::PowerArmorMode'
 
 extern char PowerArmorMode;
 void BSFixedString_dtor(void *object);
@@ -4580,7 +4580,7 @@ extern "C" void atexit_HUDModes_PowerArmorCanBeVisible_PowerArmorModesS()
 
 // @f4 0x142bc9970
 namespace ns_atexit_HUDMode_QScopeMenu_ScopeMenuMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QScopeMenu::ScopeMenuMode'
 
 extern char ScopeMenuMode;
 void BSFixedString_dtor(void *object);
@@ -4590,7 +4590,7 @@ void atexit_HUDMode_QScopeMenu_ScopeMenuMode() { BSFixedString_dtor(&ScopeMenuMo
 
 // @f4 0x142bc9980
 namespace ns_atexit_HUDMode_QSitWaitMode_SitWaitModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QSitWaitMode::SitWaitModeMode'
 
 extern char SitWaitModeMode;
 void BSFixedString_dtor(void *object);
@@ -4600,7 +4600,7 @@ void atexit_HUDMode_QSitWaitMode_SitWaitModeMode() { BSFixedString_dtor(&SitWait
 
 // @f4 0x142bc9990
 namespace ns_atexit_HUDMode_QSleepWaitMode_SleepWaitModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QSleepWaitMode::SleepWaitModeMode'
 
 extern char SleepWaitModeMode;
 void BSFixedString_dtor(void *object);
@@ -4610,7 +4610,7 @@ void atexit_HUDMode_QSleepWaitMode_SleepWaitModeMode() { BSFixedString_dtor(&Sle
 
 // @f4 0x142bc99a0
 namespace ns_atexit_HUDMode_QSpecialMode_SpecialModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QSpecialMode::SpecialModeMode'
 
 extern char SpecialModeMode;
 void BSFixedString_dtor(void *object);
@@ -4620,7 +4620,7 @@ void atexit_HUDMode_QSpecialMode_SpecialModeMode() { BSFixedString_dtor(&Special
 
 // @f4 0x142bc99b0
 namespace ns_atexit_HUDMode_QTerminalMode_TerminalModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QTerminalMode::TerminalModeMode'
 
 extern char TerminalModeMode;
 void BSFixedString_dtor(void *object);
@@ -4630,7 +4630,7 @@ void atexit_HUDMode_QTerminalMode_TerminalModeMode() { BSFixedString_dtor(&Termi
 
 // @f4 0x142bc99c0
 namespace ns_atexit_HUDMode_QVATS_VATSMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QVATS::VATSMode'
 
 extern char VATSMode;
 void BSFixedString_dtor(void *object);
@@ -4640,7 +4640,7 @@ void atexit_HUDMode_QVATS_VATSMode() { BSFixedString_dtor(&VATSMode); }
 
 // @f4 0x142bc99d0
 namespace ns_atexit_HUDMode_QVATSPlayback_VATSPlaybackMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QVATSPlayback::VATSPlaybackMode'
 
 extern char VATSPlaybackMode;
 void BSFixedString_dtor(void *object);
@@ -4650,7 +4650,7 @@ void atexit_HUDMode_QVATSPlayback_VATSPlaybackMode() { BSFixedString_dtor(&VATSP
 
 // @f4 0x142bc99e0
 namespace ns_atexit_HUDMode_QVertibirdMode_VertibirdModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QVertibirdMode::VertibirdModeMode'
 
 extern char VertibirdModeMode;
 void BSFixedString_dtor(void *object);
@@ -4660,7 +4660,7 @@ void atexit_HUDMode_QVertibirdMode_VertibirdModeMode() { BSFixedString_dtor(&Ver
 
 // @f4 0x142bc99f0
 namespace ns_atexit_HUDMode_QWorkshopCaravanMode_WorkshopCaravanModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QWorkshopCaravanMode::WorkshopCaravanModeMode'
 
 extern char WorkshopCaravanModeMode;
 void BSFixedString_dtor(void *object);
@@ -4670,7 +4670,7 @@ void atexit_HUDMode_QWorkshopCaravanMode_WorkshopCaravanModeMode() { BSFixedStri
 
 // @f4 0x142bc9a00
 namespace ns_atexit_HUDMode_QWorkshopMode_WorkshopModeMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HUDMode::QWorkshopMode::WorkshopModeMode'
 
 extern char WorkshopModeMode;
 void BSFixedString_dtor(void *object);
@@ -4811,7 +4811,7 @@ extern "C" void atexit_pCrosshairModesA()
 
 // @f4 0x142bc9bd0
 namespace ns_atexit_pDefaultModesA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::pDefaultModesA'
 
 extern char pDefaultModesA;
 void BSFixedString_dtor(void *object);

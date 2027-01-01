@@ -25,9 +25,8 @@ uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 {
   PathingRequest_ctor();
   *self = (uint64_t)&DAT_13f798bed[0x142d01328u - 0x13f798bed];
-  uint8_t *bytes;
-  bytes = (uint8_t *)self;
-  bytes[0x83] = bytes[0x83] & 0xfe;
+  uint8_t *bytes = (uint8_t *)self;
+  bytes[0x83] &= 0xfe;
   bytes[131] = bytes[0x83] | 2;
   *(uint32_t *)(bytes + 0x8c) = 0x7f7fffff;
   ((uint32_t *)bytes)[0x36] |= 0x200u;
@@ -212,9 +211,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestStopMoving(Fa
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestStopMoving;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -389,16 +387,17 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(BSPathingGoal* self, float afR
 {
     self->Location.uiClientData = (self->Location.uiClientData & 0xfc);
     self->Location.uiClientData = (self->Location.uiClientData | static_cast<uint8_t>(aeType));
-    if (!(static_cast<uint32_t>(aeType) == 0)) {
+    if (static_cast<uint32_t>(aeType) != 0) {
         if (!(!(afRadius > _mm_cvtss_f32(_mm_setzero_ps())))) {
             self->fGoalRadius = afRadius;
             return;
         }
-        self->fGoalRadius = real_7f7fffff;
+        const float value3 = real_7f7fffff;
+        self->fGoalRadius = value3;
         return;
     }
-    self->fGoalRadius = real_7f7fffff;
-    return;
+    const float value3 = real_7f7fffff;
+    self->fGoalRadius = value3;
 }
 
 // @f4 0x142a665f0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:18
@@ -423,7 +422,7 @@ void init_autoRegisterPathingRequestStopMoving()
 
 // @f4 0x142bbe5e0
 namespace ns_atexit_autoRegisterPathingRequestStopMoving {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestStopMoving'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestStopMoving;

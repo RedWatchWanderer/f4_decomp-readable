@@ -65,14 +65,15 @@ void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
 {
     uint32_t outputValue1;
     const uint64_t oldTransform = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(oldTransform == 0)) {
-        if (!(apForm == 0)) {
+    if (oldTransform != 0) {
+        if (apForm != 0) {
             const uint32_t value241 = *reinterpret_cast<const uint32_t*>(self + 0x8);
             outputValue1 = value241;
-            if (!(value241 == 0)) {
+            if (value241 != 0) {
                 const uint64_t callResult411 = TESForm_GetFile(apForm, (static_cast<uint32_t>(apForm) | 0xffffffffu));
                 TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult411);
-                const uint64_t callResult631 = TESForm_GetFormByNumericID(outputValue1);
+                const uint32_t value591 = outputValue1;
+                const uint64_t callResult631 = TESForm_GetFormByNumericID(value591);
                 const uint64_t callResult951 = RTDynamicCast(callResult631, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTransform_RTTI_Type_Descriptor), 0);
                 *reinterpret_cast<uint64_t*>(self + 0x8) = callResult951;
             }
@@ -292,7 +293,7 @@ void init_DefaultPreviewTransform()
 
 // @f4 0x142b52960
 namespace ns_atexit_DefaultPreviewTransform {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultPreviewTransform'
 
 extern char DefaultPreviewTransform;
 void BGSDefaultObject_dtor(void *object);

@@ -24,58 +24,12 @@
 #include "types/CollisionData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "BSTSet.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400b5a30  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), value, sizeof(*value));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), value, sizeof(*value));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
+template bool BSTSet<unsigned int>::TableKernel::SetAt(BSTSet<unsigned int>::TableEntry*, unsigned int, BSTSet<unsigned int>::TableEntry*);
 
 // @f4 0x1400b5bd0  bscore/bstbtree.h:291
 struct BTreeNode
@@ -166,43 +120,7 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
 }
 
 // @f4 0x1400b5d00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct FormIdEntry
-{
-    uint32_t Item;
-    FormIdEntry* pNext;
-};
-
-struct FormIdSet;
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t id, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(FormIdSet* set, FormIdEntry* buckets, uint32_t hash,
-                   const uint32_t& id, void* insertionContext, bool* inserted);
-void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(FormIdSet* set);
-
-struct FormIdSet
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    FormIdEntry* chainEnd;
-    void* allocator;
-    FormIdEntry* buckets;
-
-    void BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& id, void* insertionContext);
-};
-
-void FormIdSet::BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& aKey, void* aValue)
-{
-    uint32_t hashOutput;
-    BSCRC32_GenerateCRC_2(&hashOutput, aKey, 0);
-    uint32_t hash = hashOutput;
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, buckets, hash, aKey, aValue, &functor))
-        BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(this);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<unsigned int>::TableBase::SetAtImpl(const unsigned int&, const unsigned int&);
 
 // @f4 0x1400b5df0  game/magic/MagicCaster.h:189
 class MagicCaster;
@@ -264,8 +182,8 @@ void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30  shared/extradata/ExtraDataObjects.h:3202
-struct Flags18 { char pad[0x18]; uint32_t uiFlags; };
-void SetFlagMask(Flags18* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
+struct ExtraFlags { char pad[0x18]; uint32_t uiFlags; };
+void SetFlagMask(ExtraFlags* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
 
 // @f4 0x1400b5e40  shared/extradata/ExtraDataList.h:749
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
@@ -273,7 +191,6 @@ void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
   ((fields::BSExtraData *)self)->usFlags = abTF != '\0'
     ? (((fields::BSExtraData *)self)->usFlags | ausFlags)
     : (((fields::BSExtraData *)self)->usFlags & ~ausFlags);
-  return;
 }
 
 // @f4 0x1400b5e60  shared/extradata/MapMarkerData.h:172
@@ -327,7 +244,7 @@ void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char abVal)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 4, (unsigned char)abVal);
+	TESForm_SetInGameFormFlags(auiArg0, 4, abVal);
 }
 
 // @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157
@@ -458,7 +375,7 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 }   // namespace ns_BGSLoadFormData_SetOldChangeFlags
 
 // @f4 0x1400b5f70  shared/extradata/ExtraDataObjects.h:872
-// ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
+// ExtraReferenceHandles::SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
     void* f00; void* pNext; void* f10;
@@ -556,7 +473,7 @@ void BGSLoadFormData::SetReconstructedForm(bool abValue)
 }
 
 // @f4 0x1400b5ff0  shared/extradata/ExtraDataObjects.h:548
-// ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
+// ExtraOriginalReference::SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
     void* f00; void* pNext; void* f10;
@@ -1105,22 +1022,10 @@ struct ExtraSayToTopicInfo {
 void ExtraSayToTopicInfo::SetSoundID(unsigned int aiId) { SoundID = aiId; }
 
 // @f4 0x1400b6820  bscore/BSTScatterTable.h:221
-struct ThreeInts {
-    int first;
-    int second;
-    int third;
-    int fourth;
-};
-
-void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ThreeInts* ptr, int value)
-{
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
-}
+template void BSTSet<unsigned int>::TableKernel::SetTableCounters(unsigned int);
 
 // @f4 0x1400b6830  shared/extradata/ExtraDataObjects.h:1839
-// ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
+// ExtraHeadingTarget::SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
     void* f00; void* pNext; void* f10;
@@ -1254,58 +1159,7 @@ void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t acType )
 }   // namespace ns_ExtraDataList_UnlinkExtra
 
 // @f4 0x1400b6ca0  bscore/BSTObjectArena.h:555
-struct IteratorOwner;
-
-struct EntryBlock
-{
-    void* cBuffer[32];
-    void* pNext;
-};
-
-struct EntryIterator
-{
-    void* entry;
-    IteratorOwner* owner;
-
-    explicit EntryIterator(void* position) : entry(position), owner(0) {}
-    EntryIterator(void* position, IteratorOwner* source)
-        : entry(source ? position : 0), owner(source) {}
-};
-
-struct IteratorOwner
-{
-    void* virtualFunctions;
-    IteratorOwner* nextOwner;
-    void* allocationContext;
-    EntryBlock* block;
-    void* blockCursor;
-    void* current;
-    void* limit;
-
-    EntryIterator BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin();
-};
-
-inline void* ResolvePosition(EntryBlock* block, void* position)
-{
-    if (block && position >= &block->pNext)
-    {
-        void* continuation = block->pNext;
-        if (continuation)
-        {
-            position = continuation;
-        }
-    }
-    return position;
-}
-
-EntryIterator IteratorOwner::BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_begin()
-{
-    void* end = limit;
-    void* position = current;
-    return end == position
-        ? EntryIterator(ResolvePosition(block, position))
-        : EntryIterator(end, nextOwner);
-}
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1400b6fb0  bscore/newoverloads.inl:22
 void* ourMemcpy(void* apDest, const void* apSrc, size_t aCount)
@@ -1496,7 +1350,7 @@ extern "C" float vBS2HkScaleSC_ExtraDataList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_ExtraDataList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_ExtraDataList()
 {
     float v = fBS2HkScaleSC_ExtraDataList;
@@ -1511,7 +1365,7 @@ extern "C" float vHk2BSScaleSC_ExtraDataList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_ExtraDataList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_ExtraDataList()
 {
     float v = fHk2BSScaleSC_ExtraDataList;
@@ -1538,7 +1392,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1554,49 +1408,49 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExtraDataList
 
 // @f4 0x142b54380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraDataList()
 {
 }
 
 // @f4 0x142b54390
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ExtraDataList()
 {
 }
 
 // @f4 0x142b543a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraDataList()
 {
 }
 
 // @f4 0x142b543b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ExtraDataList()
 {
 }
 
 // @f4 0x142b543c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ExtraDataList()
 {
 }
 
 // @f4 0x142b543d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ExtraDataList()
 {
 }
 
 // @f4 0x142b543e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocalizedString::QEmptyString::empty'
 
 extern char BGSLocalizedString_QEmptyString_empty;
 void BSFixedStringCS_dtor(void *object);
@@ -1604,7 +1458,7 @@ void BSFixedStringCS_dtor(void *object);
 void atexit_BGSLocalizedString_QEmptyString_empty() { BSFixedStringCS_dtor(&BGSLocalizedString_QEmptyString_empty); }
 
 // @f4 0x142b543f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFixedStringCS::QEmptyString::empty'
 
 extern char BSFixedStringCS_QEmptyString_empty;
 void BSFixedStringCS_dtor(void *object);

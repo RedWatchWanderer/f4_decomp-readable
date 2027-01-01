@@ -741,11 +741,13 @@ extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 
 uint32_t BSGraphics_RenderTargetManager_QCurrentRenderTarget()
 {
-    if (!(BSGraphics_pCurContext == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(BSGraphics_pCurContext + 0x1bf4);
+    const uint64_t value241 = BSGraphics_pCurContext;
+    if (value241 != 0) {
+        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bf4);
         return value331;
     } else {
-        const uint32_t currentRenderTargetIndex = BSGraphics_pDefaultContext->ShadowState.CurrentRenderTargetIndex;
+        layout::BSGraphics_Context* value401 = BSGraphics_pDefaultContext;
+        const uint32_t currentRenderTargetIndex = value401->ShadowState.CurrentRenderTargetIndex;
         return currentRenderTargetIndex;
     }
 }
@@ -1441,11 +1443,13 @@ extern layout::BSGraphics_Context* BSGraphics_pDefaultContext;
 
 uint32_t BSGraphics_RenderTargetManager_QCurrentCubeMapRenderTarget()
 {
-    if (!(BSGraphics_pCurContext == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(BSGraphics_pCurContext + 0x1bfc);
+    const uint64_t value241 = BSGraphics_pCurContext;
+    if (value241 != 0) {
+        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(value241 + 0x1bfc);
         return value331;
     } else {
-        const uint32_t currentCubeMapRenderTargetIndex = BSGraphics_pDefaultContext->ShadowState.CurrentCubeMapRenderTargetIndex;
+        layout::BSGraphics_Context* value401 = BSGraphics_pDefaultContext;
+        const uint32_t currentCubeMapRenderTargetIndex = value401->ShadowState.CurrentCubeMapRenderTargetIndex;
         return currentCubeMapRenderTargetIndex;
     }
 }
@@ -3793,7 +3797,7 @@ public:
         }
     }
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     void SetTextureRenderTarget(uint32_t slot, int target, TextureAddressMode addressMode, bool copy)
     {
         SetTextureRenderTarget(slot, target, copy);
@@ -4795,7 +4799,7 @@ public:
     CubeMapRenderTargetData cubeMapRenderTargets[1];   // 2540
     uint64_t unk2580;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     void SetTextureCubeMap(uint32_t slot, int target)
     {
         void* view = cubeMapRenderTargets[target].resourceView;
@@ -7649,7 +7653,7 @@ public:
     CubeMapRenderTargetData cubeMapRenderTargets[1];   // 2540
     uint64_t unk2580;
 
-    // src: reasoned name
+    // src: PDB 1.10.155 (name)
     void SetCSTextureRenderTarget(uint32_t slot, uint32_t target, bool copy)
     {
         void* view = copy ? renderTargets[target].copyResourceView : renderTargets[target].resourceView;
@@ -7947,8 +7951,8 @@ void BSGraphics_RenderTargetManager_AliasRenderTarget(void* rcx, int aTargetSrc,
     };
 
     ParamStruct* self = static_cast<ParamStruct*>(rcx);
-    int32_t idx_r8 = static_cast<int32_t>(aTargetAlias);
-    int32_t idx_edx = static_cast<int32_t>(aTargetSrc);
+    int32_t idx_r8 = aTargetAlias;
+    int32_t idx_edx = aTargetSrc;
 
     uint32_t val_r8 = self->data[idx_r8];
     uint32_t val_edx = self->data[idx_edx];
@@ -8315,7 +8319,7 @@ struct RenderTargetManager {
     bool QIsAcquiredRenderTarget(int i) const;
 };
 
-// src: reasoned; true when id i is set (not -1). Name unknown.
+// src: reasoned; true when id i is set (not -1).
 bool RenderTargetManager::QIsAcquiredRenderTarget(int aRenderTarget) const
 {
     return ids[aRenderTarget] != -1;
@@ -8330,7 +8334,7 @@ struct RenderTargetManager {
     bool QIsAcquiredDepthStencil(int i) const;
 };
 
-// src: reasoned; true when id i of the second table is set (not -1). Name unknown.
+// src: reasoned; true when id i of the second table is set (not -1).
 bool RenderTargetManager::QIsAcquiredDepthStencil(int aDepthStencilTarget) const
 {
     return ids[aDepthStencilTarget] != -1;
@@ -8345,7 +8349,7 @@ struct RenderTargetManager {
     bool QIsAcquiredCubemap(int i) const;
 };
 
-// src: reasoned; true when id i of the third table is set (not -1). Name unknown.
+// src: reasoned; true when id i of the third table is set (not -1).
 bool RenderTargetManager::QIsAcquiredCubemap(int aCubemapTarget) const
 {
     return CubeMapRenderTargetIdA[aCubemapTarget] != -1;
@@ -8919,20 +8923,21 @@ unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object*
 	{
 	if (apHandles->Properties_uiMultiSample == props->uiMultiSample)
 	{
-	if (apHandles->Properties_bCopyable == (unsigned char)props->bCopyable)
+	if (apHandles->Properties_bCopyable == props->bCopyable)
 	{
-	if (apHandles->Properties_bSupportUnorderedAccess == (unsigned char)props->bSupportUnorderedAccess)
+	if (apHandles->Properties_bSupportUnorderedAccess == props->bSupportUnorderedAccess)
 	{
-	if (apHandles->Properties_bAllowMipGeneration == (unsigned char)props->bAllowMipGeneration)
+	if (apHandles->Properties_bAllowMipGeneration == props->bAllowMipGeneration)
 	{
-	if (apHandles->Properties_bForceLinear == (unsigned char)props->bForceLinear)
+	if (apHandles->Properties_bForceLinear == props->bForceLinear)
 	{
 	if (apHandles->Properties_iMipLevel == props->iMipLevel)
 	{
 	if (apHandles->Properties_uiTextureTarget == props->uiTextureTarget)
 	{
-	if (apHandles->Properties_bEnableFastClear == (unsigned char)props->bEnableFastClear)
+	if (apHandles->Properties_bEnableFastClear == props->bEnableFastClear)
 	{
+	Type3_8* v1 = apThis->aprHandles;
 	apThis->aprHandles->p0 = apHandles;
 	return BSContainer::Stop;
 	}
@@ -9024,14 +9029,15 @@ unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object*
 	{
 	if (apHandles->Properties_iAlias == props->iAlias)
 	{
-	if (apHandles->Properties_bSampleable == (unsigned char)props->bSampleable)
+	if (apHandles->Properties_bSampleable == props->bSampleable)
 	{
-	if (apHandles->Properties_bHTILE == (unsigned char)props->bHTILE)
+	if (apHandles->Properties_bHTILE == props->bHTILE)
 	{
-	if (apHandles->Properties_Stencil == (unsigned char)props->Stencil)
+	if (apHandles->Properties_Stencil == props->Stencil)
 	{
-	if (apHandles->Properties_Use16BitsDepth == (unsigned char)props->Use16BitsDepth)
+	if (apHandles->Properties_Use16BitsDepth == props->Use16BitsDepth)
 	{
+	Type3_8* v1 = apThis->aprHandles;
 	apThis->aprHandles->p0 = apHandles;
 	return BSContainer::Stop;
 	}
@@ -9954,39 +9960,49 @@ extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 inline __int64 ehdtor(__int64 a0)
 {
     __int64 v1001;
-    v1001 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
-    return (__int64)(v1001);
+    v1001 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
+    *(__int64*)((char*)(a0)) = v1001;
+    return v1001;
 }
 struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor((__int64)this); } };
 
 __int64 BSTArray_Add_CubeMapRenderTargetProperties(BSTArray* self, __int64 aValue)
 {
+    __int64 v1003;
+    BSTArray* v1004;
     __int64 v1005;
     __int64 v1006;
+    unsigned int v1007;
     unsigned int allocSize;
+    __int64 v1009;
     __int64 addUninitialized;
     __int64 v1023;
+    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 t6;
-    v1005 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
+    v1003 = aValue;
+    v1004 = self;
+    v1005 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     {
         LFrame lframe(v1005, (__int64)(self));
-        v1006 = (__int64)((__int64)(self) + (__int64)16);
-        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(8)));
+        v1006 = (__int64)(self) + (__int64)16;
+        v1007 = (unsigned int)(8);
+        allocSize = (unsigned int)(static_cast<int>(v1004->iAllocSize));
+        v1009 = (__int64)&lframe;
+        addUninitialized = BSTArrayBase_AddUninitialized(v1006, v1009, (int)(allocSize), (int)(v1007));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
-        v1023 = (unsigned int)((unsigned int)(addUninitialized));
-        t6 = (__int64)(v1023 << (int)3);
-        v1025 = (__int64)((__int64)(self->pBuffer) + t6);
+        v1023 = (unsigned int)(addUninitialized);
+        v1024 = (__int64)(v1004->pBuffer);
+        t6 = v1023 << 3;
+        v1025 = v1024 + t6;
         if (v1025 != (__int64)0) {
-            v1026 = (__int64)(*(__int64*)((char*)(aValue)));
-            *(__int64*)((char*)(v1025)) = (__int64)(v1026);
+            v1026 = *(__int64*)((char*)(v1003));
+            *(__int64*)((char*)(v1025)) = v1026;
         }
     }
-    return (__int64)(addUninitialized);
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_Add_CubeMapRenderTargetProperties
 
@@ -10001,39 +10017,49 @@ extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 inline __int64 ehdtor(__int64 a0)
 {
     __int64 v1001;
-    v1001 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
-    return (__int64)(v1001);
+    v1001 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
+    *(__int64*)((char*)(a0)) = v1001;
+    return v1001;
 }
 struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor((__int64)this); } };
 
 __int64 BSTArray_Add_DepthStencilTargetProperties(BSTArray* self, __int64 aValue)
 {
+    __int64 v1003;
+    BSTArray* v1004;
     __int64 v1005;
     __int64 v1006;
+    unsigned int v1007;
     unsigned int allocSize;
+    __int64 v1009;
     __int64 addUninitialized;
     __int64 v1023;
+    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 t6;
-    v1005 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
+    v1003 = aValue;
+    v1004 = self;
+    v1005 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     {
         LFrame lframe(v1005, (__int64)(self));
-        v1006 = (__int64)((__int64)(self) + (__int64)16);
-        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(8)));
+        v1006 = (__int64)(self) + (__int64)16;
+        v1007 = (unsigned int)(8);
+        allocSize = (unsigned int)(static_cast<int>(v1004->iAllocSize));
+        v1009 = (__int64)&lframe;
+        addUninitialized = BSTArrayBase_AddUninitialized(v1006, v1009, (int)(allocSize), (int)(v1007));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
-        v1023 = (unsigned int)((unsigned int)(addUninitialized));
-        t6 = (__int64)(v1023 << (int)3);
-        v1025 = (__int64)((__int64)(self->pBuffer) + t6);
+        v1023 = (unsigned int)(addUninitialized);
+        v1024 = (__int64)(v1004->pBuffer);
+        t6 = v1023 << 3;
+        v1025 = v1024 + t6;
         if (v1025 != (__int64)0) {
-            v1026 = (__int64)(*(__int64*)((char*)(aValue)));
-            *(__int64*)((char*)(v1025)) = (__int64)(v1026);
+            v1026 = *(__int64*)((char*)(v1003));
+            *(__int64*)((char*)(v1025)) = v1026;
         }
     }
-    return (__int64)(addUninitialized);
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_Add_DepthStencilTargetProperties
 
@@ -10048,39 +10074,49 @@ extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 inline __int64 ehdtor(__int64 a0)
 {
     __int64 v1001;
-    v1001 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
-    return (__int64)(v1001);
+    v1001 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
+    *(__int64*)((char*)(a0)) = v1001;
+    return v1001;
 }
 struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor((__int64)this); } };
 
 __int64 BSTArray_Add_RenderTargetProperties(BSTArray* self, __int64 aValue)
 {
+    __int64 v1003;
+    BSTArray* v1004;
     __int64 v1005;
     __int64 v1006;
+    unsigned int v1007;
     unsigned int allocSize;
+    __int64 v1009;
     __int64 addUninitialized;
     __int64 v1023;
+    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     __int64 t6;
-    v1005 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
+    v1003 = aValue;
+    v1004 = self;
+    v1005 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     {
         LFrame lframe(v1005, (__int64)(self));
-        v1006 = (__int64)((__int64)(self) + (__int64)16);
-        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
-        addUninitialized = (__int64)BSTArrayBase_AddUninitialized((__int64)(v1006), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(8)));
+        v1006 = (__int64)(self) + (__int64)16;
+        v1007 = (unsigned int)(8);
+        allocSize = (unsigned int)(static_cast<int>(v1004->iAllocSize));
+        v1009 = (__int64)&lframe;
+        addUninitialized = BSTArrayBase_AddUninitialized(v1006, v1009, (int)(allocSize), (int)(v1007));
     }
     if ((unsigned int)(addUninitialized) != (unsigned int)(-1)) {
-        v1023 = (unsigned int)((unsigned int)(addUninitialized));
-        t6 = (__int64)(v1023 << (int)3);
-        v1025 = (__int64)((__int64)(self->pBuffer) + t6);
+        v1023 = (unsigned int)(addUninitialized);
+        v1024 = (__int64)(v1004->pBuffer);
+        t6 = v1023 << 3;
+        v1025 = v1024 + t6;
         if (v1025 != (__int64)0) {
-            v1026 = (__int64)(*(__int64*)((char*)(aValue)));
-            *(__int64*)((char*)(v1025)) = (__int64)(v1026);
+            v1026 = *(__int64*)((char*)(v1003));
+            *(__int64*)((char*)(v1025)) = v1026;
         }
     }
-    return (__int64)(addUninitialized);
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_Add_RenderTargetProperties
 
@@ -11057,7 +11093,7 @@ struct RendererShadowState {
     void SetCSTextureDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +0x1c mask. Name unknown.
+// src: reasoned; sets bit n of the +0x1c mask.
 void RendererShadowState::SetCSTextureDirty(int aiFlag)
 {
     uiCSTextureDirty |= 1 << aiFlag;
@@ -12504,7 +12540,7 @@ struct RendererShadowState {
     void SetCSTextureStateDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +0x20 mask. Name unknown.
+// src: reasoned; sets bit n of the +0x20 mask.
 void RendererShadowState::SetCSTextureStateDirty(int aiFlag)
 {
     uiCSTextureStateDirty |= 1 << aiFlag;
@@ -12519,7 +12555,7 @@ struct RendererShadowState {
     void SetCSUAVDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +0x24 mask. Name unknown.
+// src: reasoned; sets bit n of the +0x24 mask.
 void RendererShadowState::SetCSUAVDirty(int aiFlag)
 {
     uiCSUAVDirty |= 1 << aiFlag;
@@ -12587,19 +12623,18 @@ void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,ui
     aeMode = BSGraphics::SRTM_NO_CLEAR;
     value1 = *(int64_t **)
               &BSGraphics_pContext;
-    ((Callback3V)(*(uint64_t *)(*value1 + 0x178)))((uint64_t)(value1), (uint64_t)(*(uint64_t *)(self + 0xa70 + (int64_t)(int)aiTarget * 0x30)), (uint64_t)(*(uint64_t *)(self + 0xa68 + (int64_t)(int)aiTarget * 0x30)));
+    ((Callback3V)(*(uint64_t *)(*value1 + 0x178)))((uint64_t)(value1), *(uint64_t *)(self + 0xa70 + (int64_t)aiTarget * 0x30), *(uint64_t *)(self + 0xa68 + (int64_t)aiTarget * 0x30));
   }
   if (((arShadowState[(uint64_t)auiIndex + 0xb] != aiTarget) ||
       (arShadowState[(uint64_t)auiIndex + 0x17] != aeMode)) || (aeMode != BSGraphics::SRTM_NO_CLEAR)) {
     arShadowState[(uint64_t)auiIndex + 0xb] = aiTarget;
     arShadowState[0x15] = 0xffffffff;
     arShadowState[(uint64_t)auiIndex + 0x17] = aeMode;
-    *arShadowState = *arShadowState | 1;
+    *arShadowState |= 1;
   }
   if (auiIndex == 0) {
-    BSGraphics_gState_uiFrameID = BSGraphics_gState_uiFrameID + 1;
+    ++BSGraphics_gState_uiFrameID;
   }
-  return;
 }
 }   // namespace ns_BSGraphics_Renderer_SetRenderTarget
 
@@ -16662,7 +16697,7 @@ struct RendererShadowState {
     void SetVSTextureStateDirty(int n);
 };
 
-// src: reasoned; sets bit n of the +8 mask. Name unknown.
+// src: reasoned; sets bit n of the +8 mask.
 void RendererShadowState::SetVSTextureStateDirty(int aiFlag)
 {
     uiVSTextureStateDirty |= 1 << aiFlag;
@@ -16882,7 +16917,7 @@ void atexit_bForceAllRenderTarget()
 
 // @f4 0x142bff850
 namespace ns_atexit_BSGraphics_gRenderTargetManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSGraphics::gRenderTargetManager'
 
 void atexit_BSGraphics_gRenderTargetManager()
 {

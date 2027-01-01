@@ -175,7 +175,6 @@ void Scaleform_RefCountImplCore_dtor();
 void Scaleform_RefCountBase_Scaleform_Render_RenderBufferManager_72_dtor(void)
 {
     Scaleform_RefCountImplCore_dtor();
-    return;
 }
 
 // @f4 0x14233cdd0
@@ -524,18 +523,21 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_Render_RBGenericImpl_RenderTarget_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_RenderBuffer_vftable);
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
+        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value291);
         delete reinterpret_cast<RenderTargetData*>(value291);
         *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
     }
     Scaleform_RefCountImplCore_dtor(arg1);
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
+        const uint64_t value801 = Scaleform_Memory_pGlobalHeap;
+        const uint64_t value901 = *reinterpret_cast<const uint64_t*>(value801);
+        reinterpret_cast<MemoryHeap*>(value801)->Free(arg1);
     }
     return arg1;
 }
@@ -845,14 +847,20 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
 
 // @f4 0x14233d790  Scaleform/render/Render_BufferGeneric.h:276
 // A node of a linked structure; only the leading links are modelled here.
-struct LinkedNodeE
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+struct CacheData
 {
     void* unk00;  // 0x00
     void* unk08;  // 0x08
     void* pBuffer;  // 0x10
 };
+}
+}
+}
 
-void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(LinkedNodeE* node)
+void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(Scaleform::Render::RBGenericImpl::CacheData* node)
 {
     return node->pBuffer;
 }
@@ -1142,7 +1150,7 @@ void Scaleform_List_PushFront_RBGenericImpl_Node::Scaleform_List_PushFront_RBGen
 void Scaleform_List_PushListToFront(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    if (!(value1 == src)) {
+    if (value1 != src) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(src);
         *reinterpret_cast<uint64_t*>(src + 0x8) = src;
         *reinterpret_cast<uint64_t*>(src) = src;
@@ -2423,36 +2431,35 @@ uint8_t * Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(uint8_t *
 uint32_t Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace(uint8_t *self,uint8_t **pdata,uint8_t *size, uint32_t type,uint32_t format,uint64_t requestSize)
 {
     bool v1;
-    uint8_t *findMatch;
 
     if ((*(uint64_t *)(self + 0x28) != 0) && (requestSize > *(uint64_t *)(self + 0x28))) {
         return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Fail;
     }
-    findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_LRU,size,type,format);
+    uint8_t *findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_LRU,size,type,format);
     *pdata = findMatch;
-    if (findMatch == (uint8_t *)0x0) {
+    if (findMatch == nullptr) {
         findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_ThisFrame,size,type,format);
         *pdata = findMatch;
-        if (findMatch == (uint8_t *)0x0) {
+        if (findMatch == nullptr) {
             v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_LRU,requestSize);
             if (!v1) {
                 findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_LRU,size,type,format);
                 *pdata = findMatch;
-                if (findMatch != (uint8_t *)0x0) {
+                if (findMatch != nullptr) {
                     return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                 }
                 v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_LRU,requestSize);
                 if ((!v1) && (v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_ThisFrame,requestSize), !v1)) {
                     findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_PrevFrame,size,type,format);
                     *pdata = findMatch;
-                    if (findMatch != (uint8_t *)0x0) {
+                    if (findMatch != nullptr) {
                         return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                     }
                     v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_PrevFrame,requestSize);
                     if (!v1) {
                         findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_ThisFrame,size,type,format);
                         *pdata = findMatch;
-                        if (findMatch != (uint8_t *)0x0) {
+                        if (findMatch != nullptr) {
                             return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                         }
                         v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_ThisFrame,requestSize);

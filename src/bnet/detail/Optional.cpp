@@ -234,7 +234,7 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 void bnet_detail_Optional_DestroyData_FixedString(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         bnet_impl_detail_ToValue_ctor_helper(value1);
         *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
@@ -243,7 +243,6 @@ void bnet_detail_Optional_DestroyData_FixedString(uint64_t arg1)
         return;
     }
     *reinterpret_cast<uint8_t*>(arg1 + 0xa0) = 0;
-    return;
 }
 
 // @f4 0x14260e8d0

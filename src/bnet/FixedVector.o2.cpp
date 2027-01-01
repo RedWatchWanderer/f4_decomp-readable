@@ -964,7 +964,6 @@ void Holder::ReserveAndCopy(size_t cap) {
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_128_16 {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
-
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
@@ -994,7 +993,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x199999999999999ULL)) {
+        if (newCap > 0x199999999999999ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_128(this, newCap);
@@ -1040,7 +1039,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xfffffffffffffffULL)) {
+        if (newCap > 0xfffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_JsonSubString(this, newCap);
@@ -1104,7 +1103,6 @@ void bnet_impl_FixedVector_CopyStaticToDynamic_Price(RecordSet* set, size_t capa
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_UgcAuthor {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
-
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
@@ -1134,7 +1132,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x38e38e38e38e38eULL)) {
+        if (newCap > 0x38e38e38e38e38eULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_UgcAuthor(this, newCap);
@@ -1181,7 +1179,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x3759f22983759fULL)) {
+        if (newCap > 0x3759f22983759fULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_UgcComment(this, newCap);
@@ -1223,7 +1221,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x1558e42606566ULL)) {
+        if (newCap > 0x1558e42606566ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_UgcContent(this, newCap);
@@ -1308,7 +1306,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x50505050505050ULL)) {
+        if (newCap > 0x50505050505050ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_UgcReleaseNote(this, newCap);
@@ -3429,7 +3427,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xffffffffffffffffULL)) {
+        if (newCap > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(this, newCap);
@@ -3481,7 +3479,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xffffffffffffffffULL)) {
+        if (newCap > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate(this, newCap);
@@ -3533,7 +3531,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xffffffffffffffffULL)) {
+        if (newCap > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate(this, newCap);
@@ -3734,7 +3732,6 @@ void bnet_impl_FixedVector_resize_uchar_8096(DynArray_1426b7360* array, uint64_t
         return;
     }
     array->m18 = count;
-    return;
 }
 }   // namespace ns_bnet_impl_FixedVector_resize_uchar_8096
 
@@ -4415,7 +4412,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x239e0d5b450239ULL)) {
+        if (newCap > 0x239e0d5b450239ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_Mapping(this, newCap);
@@ -4674,7 +4671,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x62b2e43dafcea6ULL)) {
+        if (newCap > 0x62b2e43dafcea6ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_Fulfillment(this, newCap);
@@ -4893,7 +4890,7 @@ Element* bnet_impl_FixedVector_emplace_back_Price(Container* container)
     {
         std_vector_emplace_back_Price(self);
         uint8_t* end = self->current;
-        self->count = (int64_t)(end - self->begin) / (int64_t)sizeof(Element);
+        self->count = (end - self->begin) / (int64_t)sizeof(Element);
         return reinterpret_cast<Element*>(end) - 1;
     }
 
@@ -4903,7 +4900,7 @@ Element* bnet_impl_FixedVector_emplace_back_Price(Container* container)
         bnet_impl_FixedVector_CopyStaticToDynamic_Price(self, next);
         std_vector_emplace_back_Price(self);
         uint8_t* end = self->current;
-        self->count = (int64_t)(end - self->begin) / (int64_t)sizeof(Element);
+        self->count = (end - self->begin) / (int64_t)sizeof(Element);
         return reinterpret_cast<Element*>(end) - 1;
     }
 
@@ -4989,7 +4986,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x33d91d2a2067b2ULL)) {
+        if (newCap > 0x33d91d2a2067b2ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_MediaImage(this, newCap);
@@ -5005,7 +5002,6 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_MediaImageFile {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
-
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
@@ -5035,7 +5031,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xae4c415c9882b9ULL)) {
+        if (newCap > 0xae4c415c9882b9ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_MediaImageFile(this, newCap);
@@ -5361,7 +5357,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xdd67c8a60dd67cULL)) {
+        if (newCap > 0xdd67c8a60dd67cULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_LegalDocument(this, newCap);

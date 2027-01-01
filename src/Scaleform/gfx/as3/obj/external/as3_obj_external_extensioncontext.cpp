@@ -18,6 +18,9 @@
 #include "shared/ASStringNode.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
 
@@ -686,15 +689,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_vftable;
     return this;
 }
@@ -752,13 +755,13 @@ struct ExtensionContext {
     ASStringNode* second;      // +0x60
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ExtensionContext* self);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ExtensionContext* self, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 extern "C" char Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable[];
 
 // src: reasoned name
-ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor(ExtensionContext* self)
+ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor(ExtensionContext* self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self, t);
     self->vfptr = Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable;
 
     ASStringNode* first = self->owner->source->slot->value;
@@ -803,15 +806,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_vftable;
     return this;
 }
@@ -1207,7 +1210,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -1505,14 +1508,14 @@ Pickable<Instances::fl_external::ExtensionContext> ExtensionContext::MakeInstanc
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_MakeInstance
 
 // @f4 0x142401d60  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:56
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::actionScriptDataGet
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet()
 {
 }
 
 // @f4 0x142401d70  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::actionScriptDataSet
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet()
 {
@@ -1636,28 +1639,28 @@ void ExternalInterface::availableGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet
 
 // @f4 0x142401dd0  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:101
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::call
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call()
 {
 }
 
 // @f4 0x142401ff0  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:235
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext::createExtensionContext
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext()
 {
 }
 
 // @f4 0x142402000  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:158
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::dispose
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose()
 {
 }
 
 // @f4 0x142402010  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:260
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext::getExtensionDirectory
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory()
 {
@@ -1951,7 +1954,7 @@ void ExternalInterface::objectIDGet(ASString& result)
 // @f4 0x142b36630  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

@@ -7,7 +7,7 @@
 
 // @f4 0x1418e1bc0  Havok/behavior/behavior/classes/reflections/hkbBehaviorReferenceGeneratorReflection.cpp:77
 namespace ns_finishLoadedObjecthkbBehaviorReferenceGenerator {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbBehaviorReferenceGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthkbBehaviorReferenceGenerator(void* p)
 
 // @f4 0x1418e1be0  Havok/behavior/behavior/classes/reflections/hkbBehaviorReferenceGeneratorReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkbBehaviorReferenceGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorReferenceGenerator;
 

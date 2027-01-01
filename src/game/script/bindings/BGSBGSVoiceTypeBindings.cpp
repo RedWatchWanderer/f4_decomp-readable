@@ -93,7 +93,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSVoiceTypeBinding
 
 // @f4 0x142bf9330
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSVoiceTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSVoiceTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -103,7 +103,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSVoiceTypeBindings() { BSFi
 
 // @f4 0x142bf9340
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSVoiceTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSVoiceTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -112,7 +112,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSVoiceTypeBindings() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSVoiceTypeBindings
 
 // @f4 0x142bf9350
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSVoiceTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -121,7 +121,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSVoiceTypeBindings() { BSFixed
 
 // @f4 0x142bf9360
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSVoiceTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSVoiceTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -131,7 +131,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSVoiceTypeBindings() { BSFixe
 
 // @f4 0x142bf9370
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSVoiceTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSVoiceTypeBindings;
 void BSFixedString_dtor(void *object);

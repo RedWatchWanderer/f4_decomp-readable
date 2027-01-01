@@ -54,8 +54,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     if (MemoryManager_Instance_uiinitFence != 2u) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    NiPSysRotationModifier* pkObject;
-    pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
+    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
     if (pkObject) {
         NiPSysModifier_ctor(pkObject);
         pkObject->vtable = &NiPSysRotationModifier_vftable;
@@ -69,7 +68,6 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     }
     return pkObject;
 }
-
 }   // namespace ns_NiPSysRotationModifier_CreateObject
 
 // @f4 0x141c78500  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:35
@@ -113,8 +111,8 @@ NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apTh
 	apThis->m_kInitialAxis_x = kInitialAxis->x;
 	apThis->m_kInitialAxis_y = kInitialAxis->y;
 	apThis->m_kInitialAxis_z = kInitialAxis->z;
-	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)bRandomInitialAxis);
-	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)bRandomRotSpeedSign);
+	apThis->m_bRandomInitialAxis = (unsigned char)bRandomInitialAxis;
+	apThis->m_bRandomRotSpeedSign = (unsigned char)bRandomRotSpeedSign;
 	return apThis;
 }
 }   // namespace ns_NiPSysRotationModifier_ctor_char

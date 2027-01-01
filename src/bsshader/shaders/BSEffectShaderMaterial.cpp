@@ -308,84 +308,74 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t3;
-    uint64_t t4;
-    uint64_t t6;
-    uint64_t t7;
-    uint64_t t9;
-    uint64_t t10;
-    uint64_t t12;
-    uint64_t t13;
     BSShaderMaterial_CopyMembers(self, apSource);
-    t0 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spBaseTexture_m_pObject;
-    t1 = *(uint64_t*)(apSource + 0x58);
-    if ((t0 != t1)) {
-        if ((t1 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+    uint64_t t0 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spBaseTexture_m_pObject;
+    uint64_t t1 = *(uint64_t*)(apSource + 0x58);
+    if (t0 != t1) {
+        if (t1 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spBaseTexture_m_pObject = v0;
-        if ((t0 != (uint64_t)0)) {
+        if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    t3 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject;
-    t4 = *(uint64_t*)(apSource + 0x60);
-    if ((t3 != t4)) {
-        if ((t4 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+    uint64_t t3 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject;
+    uint64_t t4 = *(uint64_t*)(apSource + 0x60);
+    if (t3 != t4) {
+        if (t4 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject = v1;
-        if ((t3 != (uint64_t)0)) {
+        if (t3 != (uint64_t)0) {
             ((NiRefObject *)t3)->DecRefCount();
         }
     }
-    t6 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject;
-    t7 = *(uint64_t*)(apSource + 0x68);
-    if ((t6 != t7)) {
-        if ((t7 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
+    uint64_t t6 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject;
+    uint64_t t7 = *(uint64_t*)(apSource + 0x68);
+    if (t6 != t7) {
+        if (t7 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t7 + 0x8));
             v2 = t7;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject = v2;
-        if ((t6 != (uint64_t)0)) {
+        if (t6 != (uint64_t)0) {
             ((NiRefObject *)t6)->DecRefCount();
         }
     }
-    t9 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject;
-    t10 = *(uint64_t*)(apSource + 0x70);
-    if ((t9 != t10)) {
-        if ((t10 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
+    uint64_t t9 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject;
+    uint64_t t10 = *(uint64_t*)(apSource + 0x70);
+    if (t9 != t10) {
+        if (t10 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t10 + 0x8));
             v3 = t10;
         } else {
             v3 = (uint64_t)0;
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject = v3;
-        if ((t9 != (uint64_t)0)) {
+        if (t9 != (uint64_t)0) {
             ((NiRefObject *)t9)->DecRefCount();
         }
     }
-    t12 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject;
-    t13 = *(uint64_t*)(apSource + 0x78);
-    if ((t12 != t13)) {
-        if ((t13 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
+    uint64_t t12 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject;
+    uint64_t t13 = *(uint64_t*)(apSource + 0x78);
+    if (t12 != t13) {
+        if (t13 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t13 + 0x8));
             v4 = t13;
         } else {
             v4 = (uint64_t)0;
         }
         *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject = v4;
-        if ((t12 != (uint64_t)0)) {
+        if (t12 != (uint64_t)0) {
             ((NiRefObject *)t12)->DecRefCount();
         }
     }
@@ -404,9 +394,9 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     BSFixedString_operator_assign((self + 0x98), (apSource + 0x98));
     BSFixedString_operator_assign((self + 0xa8), (apSource + 0xa8));
     BSFixedString_operator_assign((self + 0xa0), (apSource + 0xa0));
-    ((fields::BSEffectShaderMaterial *)self)->ucTextureClampMode = (uint8_t)*(uint8_t*)(apSource + 0xb4);
-    ((fields::BSEffectShaderMaterial *)self)->ucLightingInfluence = (uint8_t)*(uint8_t*)(apSource + 0xb5);
-    ((fields::BSEffectShaderMaterial *)self)->ucEnvmapMinLOD = (uint8_t)*(uint8_t*)(apSource + 0xb6);
+    ((fields::BSEffectShaderMaterial *)self)->ucTextureClampMode = *(apSource + 0xb4);
+    ((fields::BSEffectShaderMaterial *)self)->ucLightingInfluence = *(apSource + 0xb5);
+    ((fields::BSEffectShaderMaterial *)self)->ucEnvmapMinLOD = *(apSource + 0xb6);
     *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fEnvmapScale = *(uint32_t*)(apSource + 0xb0);
 }
 
@@ -470,9 +460,8 @@ uint32_t BSShaderMaterial_ComputeCRC32(void*);
 
 uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uint32_t auiUnique, bool aCombining)
 {
-    uint32_t CRC;
     StackObj20 db;
-    CRC = BSShaderMaterial_ComputeCRC32(apArg1);
+    uint32_t CRC = BSShaderMaterial_ComputeCRC32(apArg1);
     const char* text = BSFixedString_QString(&apArg1->m88);
     BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     text = BSFixedString_QString(&apArg1->m90);
@@ -681,7 +670,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial()
 
 // @f4 0x142c0ae00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial()
 {

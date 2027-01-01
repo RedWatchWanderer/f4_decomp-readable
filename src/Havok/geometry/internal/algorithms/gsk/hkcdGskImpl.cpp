@@ -485,7 +485,7 @@ void hkcdWingedEdge::allocateTriangles(int numRequired, Triangle** newTrianglesB
     for (int i = m_numFreeTriangle - 1; numRequired != 0 && i >= 0; --i)
     {
         newTrianglesBuffer[numTriangles++] = m_freeTriangle[i];
-        m_numFreeTriangle = m_numFreeTriangle - 1;
+        --m_numFreeTriangle;
         --numRequired;
     }
 

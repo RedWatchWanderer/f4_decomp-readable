@@ -845,7 +845,6 @@ void VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
 void VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(void)
 {
     VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
-    return;
 }
 
 // @f4 0x142564d10  bscore/BSTObjectArena.h:195
@@ -1513,13 +1512,13 @@ unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_8* v1 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aValue->pNavMesh;
-	v1->u8 = (unsigned short)aValue->usVertex;
+	v1->u8 = aValue->usVertex;
 	}
 	}
 	return iindex;

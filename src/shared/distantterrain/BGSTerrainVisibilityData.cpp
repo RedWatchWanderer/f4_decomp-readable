@@ -62,7 +62,7 @@ struct HeapArray {
     BSTArrayBase base;                // +0x10
 };
 
-// The owner of the optional array.  src: reasoned name
+// The owner of the optional array.  src: PDB 1.10.155 (name)
 struct BGSTerrainVisibilityData {
     HeapArray* pVisData;   // +0x00
 };
@@ -472,7 +472,7 @@ void BSBitField_BSBitFieldHeapAllocator_InitArray(uint64_t self, uint64_t auiSiz
         return;
     }
     BSBitFieldHeapAllocator_Allocate(self, ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5));
-    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(self);
-    return;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_InitArray

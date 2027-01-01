@@ -24,6 +24,8 @@
 #include "types/hkDataArray_Value.h"
 #include "types/hkXmlStreamParser.h"
 
+class Dummy;
+
 // @f4 0x1417ecdb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1289
 namespace ns_hkXmlTagfileReader_load {
 void Reader_ctor_hkXmlTagfileReader(__int64, __int64, __int64);
@@ -85,8 +87,8 @@ uint64_t hkXmlTagfileReader_readHeader(uint64_t argument1,uint64_t argument2,uin
 {
   uint8_t buffer148 [320];
 
-  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), (uint64_t)(argument3), (uint64_t)(0));
-  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), (uint64_t)(argument2), (uint64_t)(argument4));
+  Reader_ctor_hkXmlTagfileReader((uint64_t)(buffer148), argument3, (uint64_t)(0));
+  Reader_readHeader_hkXmlTagfile((uint64_t)(buffer148), argument2, argument4);
   Reader_dtor_hkXmlTagfileReader((uint64_t)(buffer148));
   return argument2;
 }
@@ -2133,11 +2135,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void ReferenceInfo_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
-  return;
 }
 }   // namespace ns_ReferenceInfo_operator_new
 
@@ -2663,11 +2662,11 @@ void* hkStorageStringMap_int_hkContainerHeapAllocator_insert(void* context, void
 }
 
 // @f4 0x1417f09a0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_ReferenceInfo_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

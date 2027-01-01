@@ -185,7 +185,7 @@ struct BSCompanionAutodiscover {
     void Initialize();
 };
 
-// src: a string in the executable ("Auto-discover"); starts the discovery thread. Name unknown.
+// src: a string in the executable ("Auto-discover"); starts the discovery thread.
 void BSCompanionAutodiscover::Initialize()
 {
     bShouldRun = true;
@@ -205,7 +205,7 @@ struct BSCompanionAutodiscover {
     void Shutdown();
 };
 
-// src: reasoned; clears the running flag and stops the discovery thread. Name unknown.
+// src: reasoned; clears the running flag and stops the discovery thread.
 void BSCompanionAutodiscover::Shutdown()
 {
     bShouldRun = false;
@@ -360,7 +360,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     void* writerThis = Json_StyledWriter_ctor(&writer);
     void* vtable = *reinterpret_cast<void**>(writerThis);
     typedef void (__fastcall *WriteFn)(void*, char*, const void*);
-    WriteFn writeFn = (reinterpret_cast<WriteFn*>(vtable))[1];
+    WriteFn writeFn = reinterpret_cast<WriteFn*>(vtable)[1];
     writeFn(writerThis, reply.buffer, &jsonReply);
     Json_StyledWriter_dtor(&writer);
 
@@ -637,7 +637,7 @@ void InitializeMachineTypeFixedString()
 
 // @f4 0x142bfd130
 namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCompanionAutodiscover::IS_BUSY_KEY'
 
 extern char BSCompanionAutodiscover_IS_BUSY_KEY;
 void BSFixedString_dtor(void *object);
@@ -646,7 +646,7 @@ void atexit_BSCompanionAutodiscover_IS_BUSY_KEY() { BSFixedString_dtor(&BSCompan
 }   // namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY
 
 // @f4 0x142bfd140
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCompanionAutodiscover::MACHINE_TYPE_KEY'
 
 extern char BSCompanionAutodiscover_MACHINE_TYPE_KEY;
 void BSFixedString_dtor(void *object);

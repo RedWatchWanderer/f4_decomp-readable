@@ -86,7 +86,7 @@ void SWFToCodeFunctionHandler::RegisterCodeObject(void* arMovie, Value* arMenuOb
                 }
                 nsSWFFunctionHandler_spMovie = 0;
                 unsigned int flags = nsSWFFunctionHandler_CodeObj_Type;
-                if ((((uint8_t)(flags >> 6) & 1)) != 0)
+                if (((uint8_t)(flags >> 6) & 1) != 0)
                 {
                     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsSWFFunctionHandler_CodeObj, &nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue);
                     nsSWFFunctionHandler_CodeObj = 0;
@@ -140,7 +140,7 @@ void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apA
                     void* result5 = BSFixedString_QString(strCleanupFuncName);
                     Scaleform_GFx_Value_ObjectInterface_Invoke(arMenuObj->pObjectInterface, arMenuObj->mValue, 0, result5, 0, 0, (((*(int*)&arMenuObj->m8) & 0x8f) == 0xa));
                 }
-                if ((((uint8_t)(nsSWFFunctionHandler_CodeObj_Type >> 6) & 1)) != 0)
+                if (((uint8_t)(nsSWFFunctionHandler_CodeObj_Type >> 6) & 1) != 0)
                 {
                     Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsSWFFunctionHandler_CodeObj, &nsSWFFunctionHandler_CodeObj, nsSWFFunctionHandler_CodeObj_mValue_IValue);
                     nsSWFFunctionHandler_CodeObj = 0;
@@ -306,7 +306,7 @@ void atexit_nsSWFFunctionHandler_CodeObj()
 
 // @f4 0x142c011d0
 namespace ns_atexit_nsSWFFunctionHandler_spMovie {
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'nsSWFFunctionHandler::spMovie'
 
 extern void* nsSWFFunctionHandler_spMovie;
 
@@ -322,7 +322,7 @@ void atexit_nsSWFFunctionHandler_spMovie()
 
 // @f4 0x142c011f0
 namespace ns_atexit_nsSWFFunctionHandler_strCleanupFuncName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsSWFFunctionHandler::strCleanupFuncName'
 
 extern char strCleanupFuncName;
 void BSFixedString_dtor(void *object);
@@ -332,7 +332,7 @@ void atexit_nsSWFFunctionHandler_strCleanupFuncName() { BSFixedString_dtor(&strC
 
 // @f4 0x142c01200
 namespace ns_atexit_nsSWFFunctionHandler_strCodeObjName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsSWFFunctionHandler::strCodeObjName'
 
 extern char strCodeObjName;
 void BSFixedString_dtor(void *object);
@@ -342,7 +342,7 @@ void atexit_nsSWFFunctionHandler_strCodeObjName() { BSFixedString_dtor(&strCodeO
 
 // @f4 0x142c01210
 namespace ns_atexit_nsSWFFunctionHandler_strCreateFuncName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsSWFFunctionHandler::strCreateFuncName'
 
 extern char strCreateFuncName;
 void BSFixedString_dtor(void *object);

@@ -341,19 +341,21 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value61 == 0)) {
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
+    if (value61 != 0) {
+        const uint64_t value401 = CombatBehaviorController_pCurrentThread;
+        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401 + 0x158);
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0x68);
         const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value511 + 0x50);
-        const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, *reinterpret_cast<const uint32_t*>(self));
-        if (!(callResult611 == 0)) {
+        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(self);
+        const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, value591);
+        if (callResult611 != 0) {
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t callResult821 = CombatInventoryItemSlot_GetSlotIndex(value711 + 0x28, callResult611);
-            if (!(static_cast<uint32_t>(callResult821) != 0)) {
+            if (static_cast<uint32_t>(callResult821) == 0) {
                 const uint32_t value911 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);
                 return (static_cast<uint32_t>((static_cast<int32_t>(value911) >> 8)) & 15);
             } else {
-                if (!(static_cast<uint32_t>(callResult821) != 1)) {
+                if (static_cast<uint32_t>(callResult821) == 1) {
                     const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);
                     return (static_cast<uint32_t>((static_cast<int32_t>(value1111) >> 12)) & 15);
                 } else {
@@ -430,13 +432,13 @@ void CombatBehaviorEquipContext::CombatBehaviorEquipContext_SaveGame(OutputStrea
 namespace ns_CombatBehaviorEquipContext_LoadGame {
 
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
 struct CombatBehaviorEquipContext;
 
-void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(CombatBehaviorEquipContext* a_record, LoadSource* a_source);
-NiRefObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(LoadSource* a_source);
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(CombatBehaviorEquipContext* a_record, BGSLoadFormBuffer* a_source);
+NiRefObject* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(BGSLoadFormBuffer* a_source);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
 
 // A value, a reference-counted object and a flag, loaded in that order after the record's first part.
 struct CombatBehaviorEquipContext
@@ -445,10 +447,10 @@ struct CombatBehaviorEquipContext
 	NiPointer<NiRefObject> spItem;  // 08
 	bool                   bEquipped;    // 10
 
-	void CombatBehaviorEquipContext_LoadGame(LoadSource* a_source);
+	void CombatBehaviorEquipContext_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(LoadSource* apLoadGameBuffer)
+void CombatBehaviorEquipContext::CombatBehaviorEquipContext_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(this, apLoadGameBuffer);
 	spItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
@@ -463,7 +465,6 @@ void CombatBehaviorEquipObject_Enter();
 void CombatBehaviorEquipRangedWeapon_Enter(void)
 {
     CombatBehaviorEquipObject_Enter();
-    return;
 }
 
 // @f4 0x1411069a0  game/ai/combat/CombatBehaviorEquip.cpp:195
@@ -1240,7 +1241,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bebfc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorEquip()
 {
@@ -1249,7 +1250,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bebfd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorEquip()
 {
@@ -1258,7 +1259,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bebfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEquip()
 {
@@ -1267,7 +1268,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorEqu
 
 // @f4 0x142bebff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorEquip()
 {

@@ -124,7 +124,6 @@ void NiObject_LinkObject();
 void BSSkin_BoneData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 }   // namespace ns_BSSkin_BoneData_LinkObject
 
@@ -135,7 +134,6 @@ void NiObject_RegisterStreamables();
 void BSSkin_BoneData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 }   // namespace ns_BSSkin_BoneData_RegisterStreamables
 
@@ -267,7 +265,7 @@ public:
     uint64_t unk390;
     uint64_t m_pkIstr;
 
-    NiBinaryStream* m_pkOstr;  // src: reasoned name
+    NiBinaryStream* m_pkOstr;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -358,7 +356,6 @@ void NiObject_IsEqual();
 void BSSkin_BoneData_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 }   // namespace ns_BSSkin_BoneData_IsEqual
 
@@ -470,15 +467,17 @@ NiObject* BSSkin::BoneData::CreateObject()
 }
 }   // namespace ns_BSSkin_BoneData_CreateObject
 
-// @f4 0x141bb2840  gamebryo/corelibs/nimain/BSSkinInstance.cpp:555
+// @f4 0x141bb2840  gamebryo/corelibs/nimain/BSSkin::Instance.cpp:555
 namespace ns_BSSkin_Instance_CreateClone {
-class BSSkinInstance;
+namespace BSSkin {
+class Instance;
+}
 
-bool BSSkin_Instance_NeedClone(BSSkinInstance* instance, void* description);
-BSSkinInstance* BSSkin_Instance_MakeClone(BSSkinInstance* instance, void* description);
+bool BSSkin_Instance_NeedClone(BSSkin::Instance* instance, void* description);
+BSSkin::Instance* BSSkin_Instance_MakeClone(BSSkin::Instance* instance, void* description);
 
 // BSSkin::Instance, virtual function slot 26.
-BSSkinInstance* BSSkin_Instance_CreateClone(BSSkinInstance* instance, void* arProcess)
+BSSkin::Instance* BSSkin_Instance_CreateClone(BSSkin::Instance* instance, void* arProcess)
 {
     if (BSSkin_Instance_NeedClone(instance, arProcess))
         return BSSkin_Instance_MakeClone(instance, arProcess);
@@ -1087,7 +1086,6 @@ void NiObject_IsEqual();
 void BSSkin_Instance_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 }   // namespace ns_BSSkin_Instance_IsEqual
 
@@ -1389,13 +1387,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 struct Created;
-struct Owner;
+namespace BSSkin {
+struct Instance;
+}
 
 Created* BSSkin_Instance_ctor(void* a_memory);
-void BSSkin_Instance_CopyMembers(Owner* a_owner, Created* a_created, void* a_context);
-void BSSkin_Instance_PostCopy(Owner* a_owner, Created* a_created, void* a_context);
+void BSSkin_Instance_CopyMembers(BSSkin::Instance* a_owner, Created* a_created, void* a_context);
+void BSSkin_Instance_PostCopy(BSSkin::Instance* a_owner, Created* a_created, void* a_context);
 
-Created* BSSkin_Instance_MakeClone(Owner* a_owner, void* arProcess)
+Created* BSSkin_Instance_MakeClone(BSSkin::Instance* a_owner, void* arProcess)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1631,11 +1631,12 @@ void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 void Instance::SetNumBones(unsigned int auiBones)
 {
 	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&k10);
-	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, (unsigned int)auiBones);
+	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&k28, auiBones);
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
-	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiBones);
+	unsigned __int64 v1 = setSize;
+	BSTArray_SetSize_BSSkin(u402 + 0x10, auiBones);
 	}
 }
 }   // namespace ns_BSSkin_Instance_SetNumBones
@@ -2691,7 +2692,7 @@ BoneData* BSSkin_BoneData_ctor(BoneData* apThis, unsigned int auiSize)
 	apThis->pVtable = BSSkin_BoneData_vftable;
 	BSTAlignedHeapArrayAllocatorBase_ctor(&apThis->k10);
 	BSTArrayBase_ctor(&apThis->k20);
-	BSTArray_InitialSetup_BSSkin(&apThis->k10, (unsigned int)auiSize, (unsigned int)auiSize);
+	BSTArray_InitialSetup_BSSkin(&apThis->k10, auiSize, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSSkin_BoneData_ctor_uint

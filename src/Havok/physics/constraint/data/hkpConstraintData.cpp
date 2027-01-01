@@ -222,7 +222,6 @@ void hkpConstraintData_addInstance(uint64_t self,int64_t runtime)
     return;
   }
   hkString_memSet((uint64_t)(runtime), (uint64_t)(0));
-  return;
 }
 
 // @f4 0x1419c8390  Havok/physics/constraint/data/hkpConstraintData.cpp:243

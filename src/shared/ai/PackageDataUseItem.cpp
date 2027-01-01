@@ -196,8 +196,7 @@ void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __in
 	Local18 bhasLocation;
 	bhasLocation.u0 = 0;
 	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
-	unsigned __int64 v1;
-	v1 = loadDataEndian;
+	unsigned __int64 v1 = loadDataEndian;
 	if (bhasLocation.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -205,8 +204,7 @@ void TESUseItemPackageData_LoadGame(TESUseItemPackageData* apThis, unsigned __in
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
-	unsigned __int64 v0;
-	v0 = r2;
+	unsigned __int64 v0 = r2;
 	if (r2)
 	{
 	unsigned __int64 r3 = PackageLocation_ctor(r2);

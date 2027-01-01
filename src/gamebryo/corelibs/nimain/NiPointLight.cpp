@@ -235,7 +235,6 @@ void NiLight_LinkObject();
 void NiPointLight_LinkObject(void)
 {
     NiLight_LinkObject();
-    return;
 }
 
 // @f4 0x141ba85d0  gamebryo/corelibs/nimain/NiPointLight.cpp:74
@@ -244,7 +243,6 @@ void NiLight_RegisterStreamables();
 void NiPointLight_RegisterStreamables(void)
 {
     NiLight_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141ba85e0  gamebryo/corelibs/nimain/NiPointLight.cpp:82
@@ -263,7 +261,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -271,14 +269,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -337,11 +335,11 @@ struct NiPointLightStreamView {
     uint32_t m_fAtten2;  // 178
 };
 
-void NiLight_SaveBinary(NiPointLightStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiLight_SaveBinary(NiPointLightStreamView* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPointLight) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void SaveBinary(NiPointLightStreamView* object, PairStream& stream)
+void SaveBinary(NiPointLightStreamView* object, NiStream& stream)
 {
     NiLight_SaveBinary(object, stream);
     PairSaveBinary(stream, object->m_fAtten0);

@@ -65,7 +65,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendColorInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c31ba0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:181
@@ -223,7 +222,7 @@ extern "C" NiBlendColorInterpolator* NiBlendColorInterpolator_ctor(NiBlendColorI
 }   // namespace ns_NiBlendColorInterpolator_ctor
 
 // @f4 0x141c31e60  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:43
-// NiBlendColorInterpolator_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
+// NiBlendColorInterpolator_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner_141c31e60 {
 public:
@@ -283,22 +282,21 @@ public:
 struct Object_141c31e60 {
     uint64_t unk00;  // 00
 
-    void NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object);
+    bool NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object);
 };
 
-void Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object)
+bool Object_141c31e60::NiBlendColorInterpolator_InterpolatorIsCorrectType(Inner_141c31e60* a_object)
 {
-    a_object->IsColorAValueSupported();
+    return a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c32190  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:156
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendColorInterpolator::Create
 void NiBlendColorInterpolator_CreateObject();
 
 void CreateNS_NiBlendColorInterpolator_Create(void)
 {
     NiBlendColorInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c32230
@@ -345,7 +343,6 @@ void NiInterpolator_Update();
 void NiBlendColorInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c322b0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.h:44
@@ -354,7 +351,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBlendColorInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c322c0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.h:45
@@ -363,7 +359,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBlendColorInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c322d0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.h:46
@@ -372,7 +367,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendColorInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c322e0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.h:42
@@ -381,7 +375,6 @@ void NiInterpolator_Update_bool();
 void NiBlendColorInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af14c0  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:21

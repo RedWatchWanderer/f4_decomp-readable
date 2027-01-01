@@ -380,17 +380,21 @@ extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Console_KillSDM()
 {
-    if (Console_pVMBridge != 0) {
-        (*reinterpret_cast<void (***)(char*)>(Console_pVMBridge))[3](Console_pVMBridge);
+    char* value1 = Console_pVMBridge;
+    if (value1 != 0) {
+        char* value2 = *reinterpret_cast<char**>(value1);
+        (*reinterpret_cast<void (***)(char*)>(value1))[3](value1);
     }
-    if (BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager != 0) {
-        *reinterpret_cast<char**>(BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager) = ConsoleHotkeyManager_vftable;
+    char* value4 = BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
+    if (value4 != 0) {
+        *reinterpret_cast<char**>(value4) = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = 0;
     }
     char* oldCompiler = Console_pCompiler;
     if (oldCompiler != 0) {
         ScriptCompiler_dtor(oldCompiler);
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value7 = MemoryManager_Instance_uiinitFence;
+        if (value7 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(oldCompiler, false);
@@ -523,7 +527,8 @@ bool Console_lambda_bdaf523c_helper_func_cdecl(char* arMacro)
     char* value1 = *reinterpret_cast<char**>(arMacro);
     char* value2 = value1 != 0 ? value1 : "";
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
-    return result3 == 0;
+    bool value4 = result3 == 0;
+    return value4;
 }
 }   // namespace ns_Console_lambda_bdaf523c_helper_func_cdecl
 
@@ -709,7 +714,8 @@ bool Console_lambda_e1b042e3_helper_func_cdecl(char* arHotkey)
     char* value1 = *reinterpret_cast<char**>(arHotkey);
     char* value2 = value1 != 0 ? value1 : "";
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
-    return result3 == 0;
+    bool value4 = result3 == 0;
+    return value4;
 }
 
 // @f4 0x14125e010  game/interface/menus/Console.cpp:357
@@ -779,8 +785,8 @@ void ReadConsoleFiles(uint8_t *apUserName)
       value3 = ConsoleMacroArray;
       do {
         ConsoleMacro_dtor((uint64_t)(value3));
-        value3 = value3 + 0x30;
-        value2 = value2 - 1;
+        value3 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleMacroArray));
@@ -792,19 +798,18 @@ void ReadConsoleFiles(uint8_t *apUserName)
       value3 = ConsoleHotkeyArray;
       do {
         ConsoleHotkey_dtor((uint64_t)(value3));
-        value3 = value3 + 0x30;
-        value2 = value2 - 1;
+        value3 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray));
     ConsoleHotkeyArray_iSize = 0;
   }
-  while ((apUserName != (uint8_t *)0x0 && (isWhitespace = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), isWhitespace != '\0'))) {
-    apUserName = apUserName + 1;
+  while (apUserName != nullptr && (isWhitespace = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), isWhitespace != '\0')) {
+    ++apUserName;
   }
-  ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(1));
-  ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(0));
-  return;
+  ReadConsoleFile_2(sConsoleDefaultINIFile_uValue_str, (uint64_t)(apUserName), (uint8_t)(1));
+  ReadConsoleFile_2(sConsoleINIFile_uValue_str, (uint64_t)(apUserName), (uint8_t)(0));
 }
 }   // namespace ns_ReadConsoleFiles
 
@@ -1214,10 +1219,9 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 
 unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* ahRef, void* apArg3)
 {
-    Object* spref;
     NiRefObject* sub;
     long oldRefCount;
-    spref = 0;
+    Object* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     unsigned char result;
     if (spref != 0)
@@ -1270,10 +1274,10 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg2)
 {
-    Object* tmp;
     NiRefObject* sub;
     long oldRefCount;
-    tmp = 0;
+    void* result3;
+    Object* tmp = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &tmp);
     unsigned char result;
     if (tmp != 0)
@@ -1295,7 +1299,7 @@ unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* ahRef, void* apArg
         oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            sub->DeleteThis();
+            result3 = sub->DeleteThis();
         }
     }
     return result;
@@ -2258,21 +2262,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -2743,8 +2747,10 @@ ConsoleCommand* ConsoleCommand_ctor(ConsoleCommand* self)
     Script_ctor((reinterpret_cast<char*>(&self->ForEachCommand)));
     TESForm_SetTemporary(reinterpret_cast<char*>(self));
     TESForm_SetTemporary((reinterpret_cast<char*>(&self->ForEachCommand)));
-    self->Command.pParentQuest = reinterpret_cast<TESQuest*>(Console_pScopeQuest);
-    self->ForEachCommand.pParentQuest = reinterpret_cast<TESQuest*>(Console_pScopeQuest);
+    char* v5 = Console_pScopeQuest;
+    self->Command.pParentQuest = reinterpret_cast<TESQuest*>(v5);
+    char* v6 = Console_pScopeQuest;
+    self->ForEachCommand.pParentQuest = reinterpret_cast<TESQuest*>(v6);
     return self;
 }
 }   // namespace ns_ConsoleCommand_ctor
@@ -2818,18 +2824,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(BSTArray_ConsoleCommand* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         Script_dtor((uint64_t)(value1 + 0x80));
         Script_dtor((uint64_t)(value1));
-        value1 = value1 + 0x100;
-        value2 = value2 - 1;
+        value1 += 0x100;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2837,7 +2842,6 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(BSTArray_ConsoleCommand*
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor
 
@@ -2853,17 +2857,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         ConsoleHotkey_dtor((uint64_t)(value1));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
+        value1 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2871,7 +2874,6 @@ void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor
 
@@ -2887,17 +2889,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         ConsoleMacro_dtor((uint64_t)(value1));
-        value1 = value1 + 0x30;
-        value2 = value2 - 1;
+        value1 += 0x30;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2905,7 +2906,6 @@ void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor
 
@@ -2945,7 +2945,8 @@ void ConsoleHotkey_dtor(ConsoleHotkey* self)
 {
     char* value1 = self->Command.pString;
     if (value1 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value2 = MemoryManager_Instance_uiinitFence;
+        if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -2953,7 +2954,8 @@ void ConsoleHotkey_dtor(ConsoleHotkey* self)
     }
     char* value5 = self->Hotkey.pString;
     if (value5 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value6 = MemoryManager_Instance_uiinitFence;
+        if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -2977,7 +2979,8 @@ void ConsoleMacro_dtor(ConsoleMacro* self)
 {
     char* value1 = self->Text.pString;
     if (value1 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value2 = MemoryManager_Instance_uiinitFence;
+        if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -2985,7 +2988,8 @@ void ConsoleMacro_dtor(ConsoleMacro* self)
     }
     char* value5 = self->Macro.pString;
     if (value5 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value6 = MemoryManager_Instance_uiinitFence;
+        if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -3214,13 +3218,14 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char ConsoleHotkeyManager_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: (anonymous namespace)::ConsoleHotkeyManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* ConsoleHotkeyManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ConsoleHotkeyManager_vftable;
     BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = 0;
     if ((arg1 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value1 = MemoryManager_Instance_uiinitFence;
+        if (value1 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
@@ -3613,7 +3618,8 @@ uint32_t ButtonEvent_GetBSButtonCode(layout::ButtonEvent* self)
     uint32_t device = self->eDevice;
     uint32_t value2 = device == 2 ? 0x10000 : 0;
     uint32_t idCode = self->iIDCode;
-    return value2 | idCode;
+    uint32_t value4 = value2 | idCode;
+    return value4;
 }
 
 // @f4 0x141262560  bscore/BSTArray.inl:519
@@ -3776,7 +3782,7 @@ void* UserEvents_QPickPrevious()
 {
     if ((UserEvents_QPickPrevious_local_static_guard & 1) == 0)
     {
-        UserEvents_QPickPrevious_local_static_guard = UserEvents_QPickPrevious_local_static_guard | 1;
+        UserEvents_QPickPrevious_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPickPrevious_PickPreviousStr, "PickPrevious");
         atexit_atonexit(atexit_UserEvents_QPickPrevious_PickPreviousStr);
     }
@@ -4624,7 +4630,7 @@ void atexit_ConsoleMacroArray()
 
 // @f4 0x142bf0bf0
 namespace ns_atexit_UserEvents_QPickNext_PickNextStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickNext::PickNextStr'
 
 extern char UserEvents_QPickNext_PickNextStr;
 void BSFixedString_dtor(void *object);
@@ -4634,7 +4640,7 @@ void atexit_UserEvents_QPickNext_PickNextStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf0c00
 namespace ns_atexit_UserEvents_QPickPrevious_PickPreviousStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickPrevious::PickPreviousStr'
 
 extern char UserEvents_QPickPrevious_PickPreviousStr;
 void BSFixedString_dtor(void *object);
@@ -4782,7 +4788,7 @@ public:
 
 extern SettingT<INISettingCollection> rConsoleHistoryTextColor;
 
-// Exit-time destructor of one INI setting; its name is not known yet.
+// Original: dynamic atexit destructor for '(anonymous namespace)::rConsoleHistoryTextColor'. Exit-time destructor of one INI setting.
 void atexit_rConsoleHistoryTextColor()
 {
     rConsoleHistoryTextColor.~SettingT();

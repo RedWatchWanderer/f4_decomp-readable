@@ -44,6 +44,11 @@
 #include "layout/fl_geom_Vector3D.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Vector3D; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObject; } } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
@@ -1675,9 +1680,8 @@ extern "C" void Scaleform_GFx_AS3_Class_ctor(void* object, void* first);
 // Creates the two paired objects, links them, and registers a third helper.  src: reasoned name (call site).
 Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits(Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* __restrict result, Scaleform_GFx_AS3_VM* __restrict vm)
 {
-    void* first;
     MemoryHeap* allocator = vm->MHeap;
-    first = allocator->Allocate(0xd0, 0);
+    void* first = allocator->Allocate(0xd0, 0);
     if (first)
     {
         Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(first, vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DCI);
@@ -1690,8 +1694,7 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_Class
 
     result->pV = first;
 
-    void* second;
-    second = allocator->Allocate(0xf0, 0);
+    void* second = allocator->Allocate(0xf0, 0);
     if (second)
     {
         Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(second, vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DCI);
@@ -1784,7 +1787,7 @@ inline bool IsPointerTagged(const void* p) { return ((uintptr_t)p & 1) != 0; }
 inline void ReleaseRef(Counted* object)
 {
     if (object && !IsPointerTagged(object) && (object->RefCount & 0x3fffff) != 0) {
-        object->RefCount = object->RefCount - 1;
+        --object->RefCount;
         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
     }
 }
@@ -1812,12 +1815,12 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_SPtr(void* context, VM* target, Value* ob
         Counted* object = result.r;
         void* link = result.link;
         if (object) {
-            object->RefCount = object->RefCount + 1;
+            ++object->RefCount;
             object->RefCount &= 0x8fbfffff;
         }
         Scaleform_GFx_AS3_Value_AssignUnsafe_Object(link, object);
         if (object && !IsPointerTagged(object) && (object->RefCount & 0x3fffff) != 0) {
-            object->RefCount = object->RefCount - 1;
+            --object->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }
@@ -2233,7 +2236,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2242,7 +2245,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2251,7 +2254,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2260,7 +2263,7 @@ void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __in
 
 unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
 	return auiArg1;
 }
 
@@ -2855,17 +2858,17 @@ public:
 class Object;
 extern const char Scaleform_GFx_AS3_fl_geom_Matrix3DTI[];
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Value& result) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Value& result, const Scaleform::GFx::AS3::Value&) throw();
 
 struct ObjectSlot
 {
-    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result);
+    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result, const Scaleform::GFx::AS3::Value& from);
 };
 
-ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, void** to)
+ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, void** to, const Scaleform::GFx::AS3::Value& from)
 {
     Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, r, from);
     *to = r.value;
     return *this;
 }
@@ -2902,12 +2905,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -4809,15 +4812,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable;
     return this;
 }
@@ -5068,8 +5071,7 @@ static inline void release_ref(Object4*& ref, void* __restrict newValue)
             }
             else
             {
-                uint32_t count;
-                count = (&old->RefCount)[0];
+                uint32_t count = (&old->RefCount)[0];
                 if (0 != (count & 0x3fffff))
                 {
                     (&old->RefCount)[0] = count - 1;
@@ -5132,7 +5134,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(inst, traits);
         ((void**)inst)[0] = (void*)&Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         ((Object3*)inst)->m40 = 0;
-        ((((Object3*)inst)))->m48 = 0;
+        (((Object3*)inst))->m48 = 0;
         ((Object3*)inst)->m50 = 0;
         ((Object3*)inst)->m58 = 0;
         value = inst;
@@ -5141,9 +5143,9 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
     }
     release_ref(*(Object4**)&((void**)apArg1)[12], value);
 
-    ((Object3*)*(void**)&((void**)apArg1)[10])->m40 = 0x3ff0000000000000ui64;
-    ((Object3*)*(void**)&((void**)apArg1)[11])->m48 = 0x3ff0000000000000ui64;
-    ((Object3*)*(void**)&((void**)apArg1)[12])->m50 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[10])->m40 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[11])->m48 = 0x3ff0000000000000ui64;
+    ((Object3*)*&((void**)apArg1)[12])->m50 = 0x3ff0000000000000ui64;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor
@@ -7195,14 +7197,17 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::ASString* r)
 {
     uint64_t outputValue1;
-    const uint32_t nodeSize = r->pNode->Size;
-    const uint64_t value231 = reinterpret_cast<uint64_t>(r->pNode->pData);
+    layout::ASStringNode* value101 = r->pNode;
+    const uint32_t nodeSize = value101->Size;
+    const uint64_t value231 = reinterpret_cast<uint64_t>(value101->pData);
     const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, nodeSize);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
-    const uint32_t atomicValue591 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue591 != 0)) {
-        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value501 & 0xfffffffffffffffcULL));
+    const uint32_t atomicValue591 = reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+    if (atomicValue591 == 0) {
+        const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
+        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);
+        reinterpret_cast<MemoryHeap*>(value651)->Free((value501 & 0xfffffffffffffffcULL));
     }
     return arg1;
 }
@@ -7300,7 +7305,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::ColorTransform::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -7455,7 +7460,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix3D::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -7574,7 +7579,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -7693,7 +7698,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::PerspectiveProjection::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -7844,7 +7849,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Point::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -7963,7 +7968,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Rectangle::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -8082,7 +8087,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Transform::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -8240,7 +8245,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -8708,7 +8713,7 @@ struct PerspectiveProjection
 };
 
 // Reports the angle in degrees from the ratio.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 double PerspectiveProjection::CalculateFOV(float stageWidth)
 {
     return atan((double)stageWidth / (focalLength * 2.0)) * 114.59155902616465;
@@ -9285,7 +9290,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_v
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x58) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
@@ -9470,7 +9475,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable[];
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x40) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable);
@@ -11775,22 +11780,25 @@ void Vector3D::decrementBy(void* unused, Vector3D* v)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy
 
 // @f4 0x1423cf170  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:273
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut, point);
 	return apOut;
 }
 
 // @f4 0x1423cf2c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:541
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* v)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut, v);
 	return apOut;
 }
 
@@ -12366,12 +12374,14 @@ void PerspectiveProjection::focalLengthGet(unsigned __int64* result) const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet
 
 // @f4 0x1423cfa30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:465
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* relativeTo)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut, relativeTo);
 	return apOut;
 }
 
@@ -12592,7 +12602,7 @@ extern "C" void Scaleform_GFx_AS3_VM_ThrowError(void* owner, Scaleform_GFx_AS3_V
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* object);
 
 // Resolves the table's entry 1001, stores it and releases the temporary
-// reference.  src: reasoned name
+// reference.  src: PDB 1.10.155 (name)
 void Matrix3D::interpolate()
 {
     void* owner = pTraits->owner;
@@ -12765,7 +12775,7 @@ struct Point
 };
 
 // Reports the length of the two components.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Point::lengthGet(double* result)
 {
     *result = sqrt(x * x + y * y);
@@ -13020,7 +13030,6 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(layout::fl_geom_Vect
     self->y = (value7 / value9);
     const double value12 = *reinterpret_cast<const double*>(result);
     self->z = (value10 / value12);
-    return;
 }
 
 // @f4 0x1423d1690  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:116
@@ -13264,7 +13273,7 @@ void Vector3D::project(const Scaleform::GFx::AS3::Value& result)
 {
     double value = m58;
     double value2 = m48 / m58;
-    m40 = m40 / m58;
+    m40 /= m58;
     double value3 = m50;
     m48 = value2;
     m50 = value3 / value;
@@ -13673,7 +13682,7 @@ void Vector3D::scaleBy(const Value&, double s)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy
 
 // @f4 0x1423d3c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:418
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_geom::Rectangle::setEmpty
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty()
 {
@@ -14714,13 +14723,14 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet(Scaleform_GFx_AS3_Inst
 // @f4 0x1423d6160  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:279
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Self* self, Result** out, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Self* self, Result** out,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out, point);
     return out;
 }
 
@@ -14846,13 +14856,14 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(void
 // @f4 0x1423d62c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:547
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Self* self, Result** out, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Self* self, Result** out,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* v)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out, v);
     return out;
 }
 
@@ -15378,7 +15389,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet(Scaleform_GFx_AS3_Instanc
 // @f4 0x142b33b00  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

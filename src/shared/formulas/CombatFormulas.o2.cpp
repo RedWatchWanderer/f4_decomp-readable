@@ -631,7 +631,7 @@ float CombatFormulas_CalcBlock(float afRating, float afBlockSkill, float afShiel
     }
 
     if (abIncomingPowerAttack)
-        value = value * fBlockPowerAttackMult_uValue_str;
+        value *= fBlockPowerAttackMult_uValue_str;
 
     return value;
 }
@@ -654,8 +654,9 @@ extern float fCombatExplosionStaggerPowerThreshold_uValue_str;
 uint64_t CombatFormulas_CalcExplosionStagger(uint64_t apTarget, uint64_t apExplosion, float afPower, uint64_t arg4)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apExplosion + 0x140);
-    if (!(value1 == 0)) {
-        if (!(!(afPower > fCombatExplosionStaggerPowerThreshold_uValue_str))) {
+    if (value1 != 0) {
+        const float value2 = fCombatExplosionStaggerPowerThreshold_uValue_str;
+        if (!(!(afPower > value2))) {
             return CombatFormulas_CalcStagger(0, apTarget, value1, arg4);
         }
         return static_cast<uint64_t>(0);
@@ -1264,8 +1265,9 @@ float CombatFormulas_GetGrenadeBounceTime(ActorValueOwner*)
 
 // @f4 0x140660bd0  shared/formulas/CombatFormulas.cpp:1078
 // Does nothing (an empty override or callback).
-void CombatFormulas_GetBaseChanceToHitFromSize(float afScreenPercentage)
+float CombatFormulas_GetBaseChanceToHitFromSize(float afScreenPercentage)
 {
+    return afScreenPercentage;
 }
 
 // @f4 0x140660c80  shared/formulas/CombatFormulas.cpp:1157
@@ -2298,9 +2300,8 @@ extern SettingT<GameSettingCollection> fDispRangeMaxRangeMult;
 
 // src: PC_PDB_2019 0x140661dd0
 float CombatFormulas::GetWeaponDisplayRange(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) {
-    float fminRange;
     float fmaxRange;
-    fminRange = fmaxRange = 0.0f;
+    float fminRange = fmaxRange = 0.0f;
     if (arWeapon.pObject) {
         float fRangeMult = 1.0f;
         if (pPlayer) {
@@ -2683,39 +2684,22 @@ namespace ns_CombatFormulas_lambda_3309ef2b_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t self,int64_t apInfo)
-
 {
-
-  int64_t instance;
-
-  instance = BSTSingletonImplicit_ActorValue_QInstance();
+  int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
   if (*(int64_t *)(instance + 0x1f8) != apInfo) {
-
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-
     if (*(int64_t *)(instance + 0x118) != apInfo) {
-
       instance = BSTSingletonImplicit_ActorValue_QInstance();
-
       if (*(int64_t *)(instance + 0x328) != apInfo) {
-
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-
         if (*(int64_t *)(instance + 0x330) != apInfo) {
-
           return 0;
-
         }
-
       }
-
     }
-
   }
-
   return 1;
-
 }
 }   // namespace ns_CombatFormulas_lambda_3309ef2b_operator_call
 
@@ -2724,39 +2708,22 @@ namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t apInfo)
-
 {
-
-  int64_t instance;
-
-  instance = BSTSingletonImplicit_ActorValue_QInstance();
+  int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
   if (*(int64_t *)(instance + 0x1f8) != apInfo) {
-
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-
     if (*(int64_t *)(instance + 0x118) != apInfo) {
-
       instance = BSTSingletonImplicit_ActorValue_QInstance();
-
       if (*(int64_t *)(instance + 0x328) != apInfo) {
-
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-
         if (*(int64_t *)(instance + 0x330) != apInfo) {
-
           return 0;
-
         }
-
       }
-
     }
-
   }
-
   return 1;
-
 }
 }   // namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl
 
@@ -2772,17 +2739,20 @@ typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 uint64_t CombatFormulas_lambda_ccbd8470_operator_call(lambda_ccbd8470* self, BGSBodyPart* arBodyPart)
 {
     ActorValueInfo* actorValue = arBodyPart->Data.pActorValue;
-    if (!(actorValue == 0)) {
-        if (!(actorValue != self->arActorValue)) {
+    if (actorValue != 0) {
+        const ActorValueInfo* value211 = self->arActorValue;
+        if (actorValue == value211) {
             const Actor* actor = self->arActor;
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(actor) + 0x58);
             const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((reinterpret_cast<uint64_t>(actor) + 0x58), reinterpret_cast<uint64_t>(actorValue));
             if (!(callResult391 > _mm_cvtss_f32(_mm_setzero_ps()))) {
-                *reinterpret_cast<uint8_t*>(self->bcrippled) = 1;
+                const uint64_t value501 = reinterpret_cast<uint64_t>(self->bcrippled);
+                *reinterpret_cast<uint8_t*>(value501) = 1;
             }
         }
     }
-    const uint8_t value611 = *reinterpret_cast<const uint8_t*>(self->bcrippled);
+    const uint64_t value561 = reinterpret_cast<uint64_t>(self->bcrippled);
+    const uint8_t value611 = *reinterpret_cast<const uint8_t*>(value561);
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
 }   // namespace ns_CombatFormulas_lambda_ccbd8470_operator_call
@@ -2965,11 +2935,10 @@ uint64_t Actor_IsCrippled(uint64_t, uint64_t);
 uint8_t CombatFormulas_lambda_057807cb_operator_call(lambda_057807cb* self,BGSBodyPart* arBodyPart)
 
 {
-  ActorValueInfo* pinfo;
   char crippled;
   int64_t value3;
 
-  pinfo = arBodyPart->Data.pActorValue;
+  ActorValueInfo* pinfo = arBodyPart->Data.pActorValue;
   if (pinfo != 0) {
     value3 = BSTSingletonImplicit_ActorValue_QInstance();
     if ((((*(int64_t *)(value3 + 0x1f8) != reinterpret_cast<int64_t>(pinfo)) &&
@@ -2980,7 +2949,7 @@ uint8_t CombatFormulas_lambda_057807cb_operator_call(lambda_057807cb* self,BGSBo
     }
     crippled = (char)(Actor_IsCrippled((uint64_t)(self->arActor),(uint64_t)(pinfo)));
     if (crippled != '\0') {
-      *(int *)self->uicount = *(int *)self->uicount + 1;
+      ++*(int *)self->uicount;
     }
   }
   return static_cast<uint8_t>(1);
@@ -3154,15 +3123,12 @@ void BGSBodyPartData_ForEachPart_lambda_057807cb(BGSBodyPartData* owner, CountSt
 namespace ns_BGSBodyPartData_ForEachPart_lambda_ccbd8470 {
 void BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 arFunctor)
 {
-    unsigned char result;
-    unsigned int index;
-    __int64 cursor;
     __int64 ptr;
     __int64 value;
     __int64 actor;
-    result = 1;
-    index = 0;
-    cursor = obj + 88;
+    unsigned char result = 1;
+    unsigned int index = 0;
+    __int64 cursor = obj + 88;
     again:
     if (result != 0) {
         ptr = *(__int64*)cursor;
@@ -3248,8 +3214,7 @@ uint32_t GetCount_lambda_3309ef2b(uint64_t arFunc, uint64_t arActor)
         uint64_t value3;
     };
     LocalHelperState1 numCrippled;
-    uint32_t uicount;
-    uicount = 0;
+    uint32_t uicount = 0;
     const uint64_t callResult1 = Actor_GetBodyPartData(arActor);
     if (callResult1 == 0) {
         return uicount;
@@ -3269,24 +3234,22 @@ uint64_t Actor_IsCrippled(uint64_t, uint64_t);
 
 int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
 {
-  int64_t value1;
   uint64_t value2;
   int64_t *value3;
   int64_t value4;
-  int result;
 
-  result = 0;
-  value1 = Actor_GetBodyPartData((uint64_t)(arActor));
+  int result = 0;
+  int64_t value1 = Actor_GetBodyPartData(arActor);
   if (value1 != 0) {
     value4 = 0x1a;
     value3 = (int64_t *)(value1 + 0x58);
     do {
       if ((((*value3 != 0) && (value1 = *(int64_t *)(*value3 + 0x100), value1 != 0)) &&
-          (value1 == *arFunc)) && (value2 = Actor_IsCrippled((uint64_t)(arActor), (uint64_t)(value1)), (char)value2 != 0)) {
-        result = result + 1;
+          (value1 == *arFunc)) && (value2 = Actor_IsCrippled(arActor, (uint64_t)(value1)), (char)value2 != 0)) {
+        ++result;
       }
-      value3 = value3 + 1;
-      value4 = value4 + -1;
+      ++value3;
+      --value4;
     } while (value4 != 0);
   }
   return result;
@@ -3325,7 +3288,7 @@ struct TESObjectWEAP
 };
 
 // Picks the value and divides it by the matching scale.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 float TESObjectWEAP::GetFireTime(InstanceData* apData)
 {
     float v = TESObjectWEAP_fDefaultFireSeconds;
@@ -3604,7 +3567,7 @@ void* ActorValue_QAIM_STABILITY()
 // @f4 0x140663590  shared/ai/ActorValue.h:293
 namespace ns_ActorValue_QATTACK_CONDITION_ALT1 {
 // ActorValue_QATTACK_CONDITION_ALT1: the pointer at +0x328 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3721,7 +3684,7 @@ void* ActorValue_QATTACK_CONDITION_ALT1()
 // @f4 0x1406635b0  shared/ai/ActorValue.h:294
 namespace ns_ActorValue_QATTACK_CONDITION_ALT2 {
 // ActorValue_QATTACK_CONDITION_ALT2: the pointer at +0x330 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3861,7 +3824,7 @@ void* ActorValue_QBLOCK() { return *(void**)((char*)BSTSingletonImplicit_ActorVa
 // @f4 0x140663630  shared/ai/ActorValue.h:211
 namespace ns_ActorValue_QCRITICAL_CHANCE {
 // ActorValue_QCRITICAL_CHANCE: the pointer at +0xA0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -3914,7 +3877,7 @@ ActorValue* ActorValue_QELECTRICAL_RESISTANCE()
 // @f4 0x1406636b0  shared/ai/ActorValue.h:291
 namespace ns_ActorValue_QENERGY_RESISTANCE {
 // ActorValue_QENERGY_RESISTANCE: the pointer at +0x318 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4029,7 +3992,7 @@ void* ActorValue_QENERGY_RESISTANCE()
 // @f4 0x1406636e0  shared/ai/ActorValue.h:284
 namespace ns_ActorValue_QFIRE_RESISTANCE {
 // ActorValue_QFIRE_RESISTANCE: the pointer at +0x2E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4137,7 +4100,7 @@ void* ActorValue_QFIRE_RESISTANCE()
 // @f4 0x140663700  shared/ai/ActorValue.h:286
 namespace ns_ActorValue_QFROST_RESISTANCE {
 // ActorValue_QFROST_RESISTANCE: the pointer at +0x2F0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4247,7 +4210,7 @@ void* ActorValue_QFROST_RESISTANCE()
 // @f4 0x140663720  shared/ai/ActorValue.h:226
 namespace ns_ActorValue_QLEFT_ATTACK_CONDITION {
 // ActorValue_QLEFT_ATTACK_CONDITION: the pointer at +0x118 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4298,7 +4261,7 @@ void* ActorValue_QLEFT_ATTACK_CONDITION()
 // @f4 0x140663740  shared/ai/ActorValue.h:229
 namespace ns_ActorValue_QLEFT_WEAPON_SPEED_MULT {
 // ActorValue_QLEFT_WEAPON_SPEED_MULT: the pointer at +0x130 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4409,7 +4372,7 @@ extern "C" uint64_t ActorValue_QMELEE_DAMAGE()
 // @f4 0x1406637b0  shared/ai/ActorValue.h:237
 namespace ns_ActorValue_QPERCEPTION {
 // ActorValue_QPERCEPTION: the pointer at +0x170 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4471,7 +4434,7 @@ void* ActorValue_QPERCEPTION()
 // @f4 0x1406637d0  shared/ai/ActorValue.h:240
 namespace ns_ActorValue_QPOISON_RESISTANCE {
 // ActorValue_QPOISON_RESISTANCE: the pointer at +0x188 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4536,7 +4499,7 @@ void* ActorValue_QPOISON_RESISTANCE()
 // @f4 0x140663800  shared/ai/ActorValue.h:289
 namespace ns_ActorValue_QRAD_EXPOSURE_RESISTANCE {
 // ActorValue_QRAD_EXPOSURE_RESISTANCE: the pointer at +0x308 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -4760,7 +4723,7 @@ extern "C" uint64_t ActorValue_QRAD_INGESTION_RESISTANCE()
 // @f4 0x140663840  shared/ai/ActorValue.h:255
 namespace ns_ActorValue_QRIGHT_ATTACK_CONDITION {
 // ActorValue_QRIGHT_ATTACK_CONDITION: the pointer at +0x1F8 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -5469,7 +5432,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142b92330
 namespace ns_atexit_ActionAttackMissed {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionAttackMissed'
 
 extern char ActionAttackMissed;
 void BGSDefaultObject_dtor(void *object);
@@ -5479,7 +5442,7 @@ void atexit_ActionAttackMissed() { BGSDefaultObject_dtor(&ActionAttackMissed); }
 
 // @f4 0x142b92340
 namespace ns_atexit_ActionLegsCritical {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionLegsCritical'
 
 extern char ActionLegsCritical;
 void BGSDefaultObject_dtor(void *object);
@@ -5489,7 +5452,7 @@ void atexit_ActionLegsCritical() { BGSDefaultObject_dtor(&ActionLegsCritical); }
 
 // @f4 0x142b92350
 namespace ns_atexit_ActionLegsHeal {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActionLegsHeal'
 
 extern char ActionLegsHeal;
 void BGSDefaultObject_dtor(void *object);
@@ -5499,7 +5462,7 @@ void atexit_ActionLegsHeal() { BGSDefaultObject_dtor(&ActionLegsHeal); }
 
 // @f4 0x142b92360
 namespace ns_atexit_ActorAllowSubsegmentDamage_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorAllowSubsegmentDamage_DO'
 
 extern char ActorAllowSubsegmentDamage_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5509,7 +5472,7 @@ void atexit_ActorAllowSubsegmentDamage_DO() { BGSDefaultObject_dtor(&ActorAllowS
 
 // @f4 0x142b92370
 namespace ns_atexit_ActorPreventSubsegmentDamage_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActorPreventSubsegmentDamage_DO'
 
 extern char ActorPreventSubsegmentDamage_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5519,7 +5482,7 @@ void atexit_ActorPreventSubsegmentDamage_DO() { BGSDefaultObject_dtor(&ActorPrev
 
 // @f4 0x142b92380
 namespace ns_atexit_AttackInjuredAlt1 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AttackInjuredAlt1'
 
 extern char AttackInjuredAlt1;
 void BGSDefaultObject_dtor(void *object);
@@ -5529,7 +5492,7 @@ void atexit_AttackInjuredAlt1() { BGSDefaultObject_dtor(&AttackInjuredAlt1); }
 
 // @f4 0x142b92390
 namespace ns_atexit_AttackInjuredAlt2 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AttackInjuredAlt2'
 
 extern char AttackInjuredAlt2;
 void BGSDefaultObject_dtor(void *object);
@@ -5539,7 +5502,7 @@ void atexit_AttackInjuredAlt2() { BGSDefaultObject_dtor(&AttackInjuredAlt2); }
 
 // @f4 0x142b923a0
 namespace ns_atexit_AttackInjuredLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AttackInjuredLeft'
 
 extern char AttackInjuredLeft;
 void BGSDefaultObject_dtor(void *object);
@@ -5549,7 +5512,7 @@ void atexit_AttackInjuredLeft() { BGSDefaultObject_dtor(&AttackInjuredLeft); }
 
 // @f4 0x142b923b0
 namespace ns_atexit_AttackInjuredRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AttackInjuredRight'
 
 extern char AttackInjuredRight;
 void BGSDefaultObject_dtor(void *object);
@@ -5559,7 +5522,7 @@ void atexit_AttackInjuredRight() { BGSDefaultObject_dtor(&AttackInjuredRight); }
 
 // @f4 0x142b923c0
 namespace ns_atexit_CombatGunButtImageSpaceModifier_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatGunButtImageSpaceModifier_DO'
 
 extern char CombatGunButtImageSpaceModifier_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5569,7 +5532,7 @@ void atexit_CombatGunButtImageSpaceModifier_DO() { BGSDefaultObject_dtor(&Combat
 
 // @f4 0x142b923d0
 namespace ns_atexit_DeathclawAOEAttackExplosion {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DeathclawAOEAttackExplosion'
 
 extern char DeathclawAOEAttackExplosion;
 void BGSDefaultObject_dtor(void *object);
@@ -5579,7 +5542,7 @@ void atexit_DeathclawAOEAttackExplosion() { BGSDefaultObject_dtor(&DeathclawAOEA
 
 // @f4 0x142b923e0
 namespace ns_atexit_FailSafeCameraPath_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FailSafeCameraPath_DO'
 
 extern char FailSafeCameraPath_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5589,7 +5552,7 @@ void atexit_FailSafeCameraPath_DO() { BGSDefaultObject_dtor(&FailSafeCameraPath_
 
 // @f4 0x142b923f0
 namespace ns_atexit_FatManExplosionsFormList_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FatManExplosionsFormList_DO'
 
 extern char FatManExplosionsFormList_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5599,7 +5562,7 @@ void atexit_FatManExplosionsFormList_DO() { BGSDefaultObject_dtor(&FatManExplosi
 
 // @f4 0x142b92400
 namespace ns_atexit_IgnoreExplosionKnockdownAV_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IgnoreExplosionKnockdownAV_DO'
 
 extern char IgnoreExplosionKnockdownAV_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5608,7 +5571,7 @@ void atexit_IgnoreExplosionKnockdownAV_DO() { BGSDefaultObject_dtor(&IgnoreExplo
 }   // namespace ns_atexit_IgnoreExplosionKnockdownAV_DO
 
 // @f4 0x142b92410
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IgnoreWeapAccBonusInUI'
 
 extern char IgnoreWeapAccBonusInUI;
 void BGSDefaultObject_dtor(void *object);
@@ -5617,7 +5580,7 @@ void atexit_IgnoreWeapAccBonusInUI() { BGSDefaultObject_dtor(&IgnoreWeapAccBonus
 
 // @f4 0x142b92420
 namespace ns_atexit_KeywordCanBeThrownDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordCanBeThrownDO_SC'
 
 extern char KeywordCanBeThrownDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5627,7 +5590,7 @@ void atexit_KeywordCanBeThrownDO_SC() { BGSDefaultObject_dtor(&KeywordCanBeThrow
 
 // @f4 0x142b92430
 namespace ns_atexit_KeywordCanUnarmedBlock_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordCanUnarmedBlock_DO'
 
 extern char KeywordCanUnarmedBlock_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5637,7 +5600,7 @@ void atexit_KeywordCanUnarmedBlock_DO() { BGSDefaultObject_dtor(&KeywordCanUnarm
 
 // @f4 0x142b92440
 namespace ns_atexit_KeywordCannotUsePowerArmor_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordCannotUsePowerArmor_DO'
 
 extern char KeywordCannotUsePowerArmor_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5647,7 +5610,7 @@ void atexit_KeywordCannotUsePowerArmor_DO() { BGSDefaultObject_dtor(&KeywordCann
 
 // @f4 0x142b92450
 namespace ns_atexit_KeywordDisableTunneling_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordDisableTunneling_DO'
 
 extern char KeywordDisableTunneling_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5657,7 +5620,7 @@ void atexit_KeywordDisableTunneling_DO() { BGSDefaultObject_dtor(&KeywordDisable
 
 // @f4 0x142b92460
 namespace ns_atexit_KeywordTeammateDontUseAmmo_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordTeammateDontUseAmmo_DO'
 
 extern char KeywordTeammateDontUseAmmo_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5667,7 +5630,7 @@ void atexit_KeywordTeammateDontUseAmmo_DO() { BGSDefaultObject_dtor(&KeywordTeam
 
 // @f4 0x142b92470
 namespace ns_atexit_MobilityInjuredLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MobilityInjuredLeft'
 
 extern char MobilityInjuredLeft;
 void BGSDefaultObject_dtor(void *object);
@@ -5677,7 +5640,7 @@ void atexit_MobilityInjuredLeft() { BGSDefaultObject_dtor(&MobilityInjuredLeft);
 
 // @f4 0x142b92480
 namespace ns_atexit_MobilityInjuredRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MobilityInjuredRight'
 
 extern char MobilityInjuredRight;
 void BGSDefaultObject_dtor(void *object);
@@ -5687,7 +5650,7 @@ void atexit_MobilityInjuredRight() { BGSDefaultObject_dtor(&MobilityInjuredRight
 
 // @f4 0x142b92490
 namespace ns_atexit_OneHandBlockEquipSlot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'OneHandBlockEquipSlot'
 
 extern char OneHandBlockEquipSlot;
 void BGSDefaultObject_dtor(void *object);
@@ -5697,7 +5660,7 @@ void atexit_OneHandBlockEquipSlot() { BGSDefaultObject_dtor(&OneHandBlockEquipSl
 
 // @f4 0x142b924a0
 namespace ns_atexit_PlayerCoverSoundWeaponAIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCoverSoundWeaponAIn'
 
 extern char PlayerCoverSoundWeaponAIn;
 void BGSDefaultObject_dtor(void *object);
@@ -5707,7 +5670,7 @@ void atexit_PlayerCoverSoundWeaponAIn() { BGSDefaultObject_dtor(&PlayerCoverSoun
 
 // @f4 0x142b924b0
 namespace ns_atexit_PlayerCoverSoundWeaponAKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCoverSoundWeaponAKeyword'
 
 extern char PlayerCoverSoundWeaponAKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -5717,7 +5680,7 @@ void atexit_PlayerCoverSoundWeaponAKeyword() { BGSDefaultObject_dtor(&PlayerCove
 
 // @f4 0x142b924c0
 namespace ns_atexit_PlayerCoverSoundWeaponAOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCoverSoundWeaponAOut'
 
 extern char PlayerCoverSoundWeaponAOut;
 void BGSDefaultObject_dtor(void *object);
@@ -5727,7 +5690,7 @@ void atexit_PlayerCoverSoundWeaponAOut() { BGSDefaultObject_dtor(&PlayerCoverSou
 
 // @f4 0x142b924d0
 namespace ns_atexit_PlayerCoverSoundWeaponDefaultIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCoverSoundWeaponDefaultIn'
 
 extern char PlayerCoverSoundWeaponDefaultIn;
 void BGSDefaultObject_dtor(void *object);
@@ -5737,7 +5700,7 @@ void atexit_PlayerCoverSoundWeaponDefaultIn() { BGSDefaultObject_dtor(&PlayerCov
 
 // @f4 0x142b924e0
 namespace ns_atexit_PlayerCoverSoundWeaponDefaultOut {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerCoverSoundWeaponDefaultOut'
 
 extern char PlayerCoverSoundWeaponDefaultOut;
 void BGSDefaultObject_dtor(void *object);
@@ -5747,7 +5710,7 @@ void atexit_PlayerCoverSoundWeaponDefaultOut() { BGSDefaultObject_dtor(&PlayerCo
 
 // @f4 0x142b924f0
 namespace ns_atexit_PlayerGrenadeMineArmedSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PlayerGrenadeMineArmedSound_DO'
 
 extern char PlayerGrenadeMineArmedSound_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5757,7 +5720,7 @@ void atexit_PlayerGrenadeMineArmedSound_DO() { BGSDefaultObject_dtor(&PlayerGren
 
 // @f4 0x142b92500
 namespace ns_atexit_StumbleStartAction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'StumbleStartAction'
 
 extern char StumbleStartAction;
 void BGSDefaultObject_dtor(void *object);
@@ -5766,7 +5729,7 @@ void atexit_StumbleStartAction() { BGSDefaultObject_dtor(&StumbleStartAction); }
 }   // namespace ns_atexit_StumbleStartAction
 
 // @f4 0x142b92510
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SubsegmentDefaultExplosion'
 
 extern char SubsegmentDefaultExplosion;
 void BGSDefaultObject_dtor(void *object);
@@ -5775,7 +5738,7 @@ void atexit_SubsegmentDefaultExplosion() { BGSDefaultObject_dtor(&SubsegmentDefa
 
 // @f4 0x142b92520
 namespace ns_atexit_VATSStrangerChance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'VATSStrangerChance'
 
 extern char VATSStrangerChance;
 void BGSDefaultObject_dtor(void *object);

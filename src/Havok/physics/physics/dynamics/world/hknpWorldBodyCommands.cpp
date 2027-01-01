@@ -5395,7 +5395,7 @@ void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_hknpBodyM
     if (count == (*(uint32_t*)((uint8_t*)changes + 12) & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, changes, 12);
 
-    int64_t count64 = (int64_t)(int32_t)*(int32_t*)((uint8_t*)changes + 8);
+    int64_t count64 = (int64_t)*(int32_t*)((uint8_t*)changes + 8);
     int64_t scaled = count64 + count64 * 2;
     ScheduledBodyChange* change = (ScheduledBodyChange*)((uint8_t*)*(ScheduledBodyChange**)changes + scaled * 4);
     *(int32_t*)((uint8_t*)changes + 8) = (int32_t)(count64 + 1);

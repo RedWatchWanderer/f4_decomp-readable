@@ -1183,11 +1183,10 @@ void hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo(int64_t t,u
       if (t != 0) {
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor((uint64_t)(t + 8), hkStringMapOperations());
       }
-      t = t + 0x20;
-      value1 = value1 - 1;
+      t += 0x20;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x1418b5930  Havok/common/base/container/array/hkArrayUtil.inl:66
@@ -1764,7 +1763,7 @@ void hkRefPtr_hkbAssetBundle_operator_assign(SharedObject** slot, SharedObject* 
 
 // @f4 0x1418b6340
 namespace ns_hkbBehaviorLinkingUtils_BundleBindingInfo_scalar_deleting_dtor {
-// Destroys the member embedded at self+8.  src: reasoned name
+// Destroys the member embedded at self+8.  Original: hkbBehaviorLinkingUtils::BundleBindingInfo::scalar deleting destructor. src: reasoned name
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void* member);
 
 // The TLS slot holding this thread's data block.  src: reasoned name
@@ -1788,13 +1787,15 @@ public:
 };
 
 // The object being deleted: the member at 0x08.  src: reasoned name
-struct DeletableObject {
+struct hkbBehaviorLinkingUtils {
+struct BundleBindingInfo {
     char pad00[8];
     char member[1];  // 0x08
 };
+};
 
 // Destroys the member and returns the object to this thread's heap when the delete flag is set.  src: reasoned name
-void* DeletableObject_Delete(DeletableObject* self, uint32_t flags)
+void* DeletableObject_Delete(hkbBehaviorLinkingUtils::BundleBindingInfo* self, uint32_t flags)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(self->member);
 

@@ -577,8 +577,8 @@ hkMeshVertexBuffer::LockResult hkMultipleVertexBuffer::_lockElements(const hkMes
 
         if (dstElement.m_dataType != srcElement.m_dataType || dstElement.m_numValues != srcElement.m_numValues)
         {
-            if ((srcElement.m_dataType == hkVertexFormat::TYPE_VECTOR4 && srcElement.m_numValues == 1 &&
-                 dstElement.m_dataType == hkVertexFormat::TYPE_FLOAT32 && dstElement.m_numValues <= 4))
+            if (srcElement.m_dataType == hkVertexFormat::TYPE_VECTOR4 && srcElement.m_numValues == 1 &&
+                 dstElement.m_dataType == hkVertexFormat::TYPE_FLOAT32 && dstElement.m_numValues <= 4)
             {
                 dstBuffer = srcBuffer;
 

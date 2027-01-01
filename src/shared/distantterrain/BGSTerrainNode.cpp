@@ -250,17 +250,16 @@ void BGSTerrainNode_StartFadeRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t aeFadeState)
 {
-    uint32_t i;
     BGSTerrainNode_StartFade(self, aeFadeState);
-    i = 0;
+    uint32_t i = 0;
     do {
-        if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
-            if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+        if (*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0) {
+            if (((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0) {
                 BGSTerrainNode_StartFadeRecurse((uint8_t*)((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeFadeState);
             }
         }
         i = (i + 1);
-    } while (((int32_t)i < 4));
+    } while ((int32_t)i < 4);
 }
 
 // @f4 0x1407c5c20  shared/distantterrain/BGSTerrainNode.cpp:694
@@ -400,27 +399,26 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t*, int32_t);
 
 void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 {
-    uint32_t i;
-    if (((uint8_t)(*(uint8_t*)(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if ((uint8_t)(*(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0) {
         BGSTerrainNode_UnloadData(self, aeDataToUnload);
     }
-    if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x2) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x2) != (uint8_t)0x0) {
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffffe3fu);
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x20);
     }
-    if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x4) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x4) != (uint8_t)0x0) {
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffff3ffu);
         ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x200);
     }
-    i = 0;
+    uint32_t i = 0;
     do {
-        if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
-            if ((((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+        if (*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0) {
+            if (((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0) {
                 BGSTerrainNode_UnloadDataRecurse((uint8_t*)((((int64_t)i + ((int64_t)i * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeDataToUnload);
             }
         }
         i = (i + 1);
-    } while (((int32_t)i < 4));
+    } while ((int32_t)i < 4);
 }
 
 // @f4 0x1407c5fa0  shared/distantterrain/BGSTerrainNode.cpp:997
@@ -1536,11 +1534,11 @@ void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
 
     self->pChildren = BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, self->sBaseCellY, inewLevel);
 
-    cell = cell + 1;
+    ++cell;
     if (cell)
         BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, highEnd, inewLevel);
 
-    cell = cell + 1;
+    ++cell;
     if (cell)
         BGSTerrainNode_ctor(cell, self->pManager, self, lowEnd, self->sBaseCellY, inewLevel);
 
@@ -1654,11 +1652,11 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
 // @f4 0x1407c73f0  shared/distantterrain/BGSTerrainNode.cpp:842
 namespace ns_BGSTerrainNode_ShouldLoadBlock {
 extern float BGSTerrainNode_Settings_fBlockMaximumDistanceSq;
-float BGSTerrainNode_GetRangeSq(void* a);
+float BGSTerrainNode_GetRangeSq(void* a, const NiPoint3&);
 
-bool BGSTerrainNode_ShouldLoadBlock(void* a)
+bool BGSTerrainNode_ShouldLoadBlock(void* a, const NiPoint3& aViewPosition)
 {
-    return BGSTerrainNode_Settings_fBlockMaximumDistanceSq > BGSTerrainNode_GetRangeSq(a);
+    return BGSTerrainNode_Settings_fBlockMaximumDistanceSq > BGSTerrainNode_GetRangeSq(a, aViewPosition);
 }
 }   // namespace ns_BGSTerrainNode_ShouldLoadBlock
 
@@ -2238,7 +2236,7 @@ void init_BGSTerrainNode_fCellWidth()
 
 // @f4 0x142bbee90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainNode()
 {
@@ -2247,7 +2245,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTerrainN
 
 // @f4 0x142bbeea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerrainNode()
 {
@@ -2256,7 +2254,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSTerra
 
 // @f4 0x142bbeeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode()
 {
@@ -2264,7 +2262,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrain
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSTerrainNode
 
 // @f4 0x142bbeec0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode()
 {
@@ -2272,7 +2270,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSTerrainNode
 
 // @f4 0x142bbeed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTerrainNode()
 {
@@ -2281,7 +2279,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSTe
 
 // @f4 0x142bbeee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSTerrainNode()
 {

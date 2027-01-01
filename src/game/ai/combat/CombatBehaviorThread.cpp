@@ -708,7 +708,7 @@ bool CombatBehaviorThread::Update() throw()
 void CombatBehaviorThread_Ascend(CombatBehaviorThread* self)
 {
     const CombatBehaviorTreeNode* oldCurrentNode = self->pCurrentNode;
-    if (!(oldCurrentNode == 0)) {
+    if (oldCurrentNode != 0) {
         self->pPreviousNode = oldCurrentNode;
         CombatBehaviorTreeNode* parent = oldCurrentNode->pParent;
         self->eState = 0;
@@ -1053,23 +1053,26 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorThread_Abort(layout::CombatBehaviorThread* self)
 {
     const uint32_t status = self->eStatus;
-    if (!(status == 2)) {
+    if (status != 2) {
         CombatBehaviorThread_SetAborted();
     }
     const uint8_t value231 = *reinterpret_cast<const uint8_t*>(&self->Flags);
-    if (!((value231 & 1) != 0)) {
-        if (!(CombatBehaviorController_pCurrentThread == reinterpret_cast<uint64_t>(self))) {
+    if ((value231 & 1) == 0) {
+        const uint64_t value561 = CombatBehaviorController_pCurrentThread;
+        if (value561 != reinterpret_cast<uint64_t>(self)) {
             self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
             const uint32_t value691 = self->Flags.Flags;
-            if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-                CombatBehaviorController_QueueThread(reinterpret_cast<uint64_t>(self->pController), self);
+            if ((static_cast<uint8_t>((value691 >> 1)) & 1) == 0) {
+                const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
+                CombatBehaviorController_QueueThread(value811, self);
             }
         }
     } else {
         self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
         const uint32_t value691 = self->Flags.Flags;
-        if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-            CombatBehaviorController_QueueThread(reinterpret_cast<uint64_t>(self->pController), self);
+        if ((static_cast<uint8_t>((value691 >> 1)) & 1) == 0) {
+            const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
+            CombatBehaviorController_QueueThread(value811, self);
         }
     }
 }
@@ -2759,7 +2762,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142beb570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorThread {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorThread()
 {
@@ -2768,7 +2771,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorThread {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorThread()
 {
@@ -2777,7 +2780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorThread {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorThread()
 {

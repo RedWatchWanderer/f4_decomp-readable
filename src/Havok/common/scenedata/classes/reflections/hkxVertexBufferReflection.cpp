@@ -16,7 +16,6 @@ void hkxVertexBuffer_VertexData_dtor();
 void cleanupLoadedObjecthkxVertexBufferVertexData(void)
 {
     hkxVertexBuffer_VertexData_dtor();
-    return;
 }
 
 // @f4 0x141a97950  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:133

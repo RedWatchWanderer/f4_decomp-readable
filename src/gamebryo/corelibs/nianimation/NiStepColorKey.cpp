@@ -72,13 +72,13 @@ void NiStepColorKey_Insert();
 
 void NiStepColorKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Equal_address;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiStepColorKey_Insert;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiStepColorKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiStepColorKey_Equal_address;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiStepColorKey_Insert;
 }
 
 // @f4 0x141c507b0  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:128
@@ -112,7 +112,7 @@ void NiStepColorKey::SaveToStream(NiStream* stream, NiAnimationKey* pkKeys, unsi
 
 // @f4 0x141c50810  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:37
 namespace ns_NiStepColorKey_Copy {
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiStepColorKey::Copy
 
 void NiStepColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -121,7 +121,6 @@ void NiStepColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 }   // namespace ns_NiStepColorKey_Copy
 
@@ -189,13 +188,12 @@ void* NiStepColorKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 
 // @f4 0x141c50c70  gamebryo/corelibs/nianimation/NiStepColorKey.inl:28
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepColorKey::Equal
 void NiColorKey_Equal();
 
 void NiStepColorKey_Equal(void)
 {
     NiColorKey_Equal();
-    return;
 }
 
 // @f4 0x142af2150  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:20

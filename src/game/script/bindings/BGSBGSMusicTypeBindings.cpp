@@ -438,7 +438,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBinding
 
 // @f4 0x142bf8c20
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSMusicTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -448,7 +448,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMusicTypeBindings() { BSFi
 
 // @f4 0x142bf8c30
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSMusicTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -458,7 +458,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMusicTypeBindings() { BSFi
 
 // @f4 0x142bf8c40
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSMusicTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSMusicTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -468,7 +468,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSMusicTypeBindings() { BSFixed
 
 // @f4 0x142bf8c50
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSMusicTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -478,7 +478,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSMusicTypeBindings() { BSFixe
 
 // @f4 0x142bf8c60
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSMusicTypeBindings;
 void BSFixedString_dtor(void *object);

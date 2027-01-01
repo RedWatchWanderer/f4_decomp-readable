@@ -690,7 +690,7 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(BSTArray_BS
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0xf0);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }

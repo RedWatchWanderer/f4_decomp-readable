@@ -264,7 +264,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_DialogueResponse_LoadGame
 
 // @f4 0x140ca2190  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -275,7 +275,7 @@ struct Owner6 {
 };
 
 // DialogueResponse_lambda_d57affb0_operator_call: notify the optional object, then report success.
-int DialogueResponse_lambda_d57affb0_operator_call(void* self, Owner6* apAlias)
+int DialogueResponse_lambda_d57affb0_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -579,7 +579,7 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueResponse()
 // @f4 0x142bd7210
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -594,7 +594,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd7270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueResponse()
 {
@@ -603,7 +603,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueRes
 
 // @f4 0x142bd7280
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResponse()
 {
@@ -612,7 +612,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueResp
 
 // @f4 0x142bd7290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueResponse()
 {

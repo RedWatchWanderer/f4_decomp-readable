@@ -70,7 +70,7 @@ public:
 void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
 {
     hkUtf8_WideFromUtf8 tmp;
-    Object* result = (Object*)(hkUtf8_WideFromUtf8_ctor(&tmp, fname));
+    Object* result = hkUtf8_WideFromUtf8_ctor(&tmp, fname);
     void* file = CreateFileW(result->m0, 0x40000000, 0 + 1, 0, dwCreationDisposition, 0x80, 0);
     tmp.m_wide_m_size = 0;
     if (tmp.m_wide_m_capacityAndFlags >= 0)
@@ -84,7 +84,8 @@ void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
         void* value7 = 0;
         if (memory != 0)
         {
-            value7 = hkWin32StreamWriter_ctor(memory, file);
+            void* result6 = hkWin32StreamWriter_ctor(memory, file);
+            value7 = result6;
         }
         return value7;
     }

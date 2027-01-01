@@ -78,23 +78,26 @@ public:
 void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiObject_CopyMembers();
-    *reinterpret_cast<uint32_t*>(pkDest + 0x10) = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value291 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    *reinterpret_cast<uint32_t*>(pkDest + 0x10) = value291;
     const uint8_t spawnOnCollide = *reinterpret_cast<const uint8_t*>(self + 0x14);
     *reinterpret_cast<uint8_t*>(pkDest + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(spawnOnCollide));
     const uint8_t dieOnCollide = *reinterpret_cast<const uint8_t*>(self + 0x15);
     *reinterpret_cast<uint8_t*>(pkDest + 0x15) = static_cast<uint8_t>(static_cast<uint32_t>(dieOnCollide));
     const uint64_t next = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(next == 0)) {
+    if (next != 0) {
+        const uint64_t value581 = *reinterpret_cast<const uint64_t*>(next);
         const uint64_t callResult641 = reinterpret_cast<NiObject*>(next)->CreateClone(kCloning);
         const uint64_t oldNext = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
-        if (!(oldNext == callResult641)) {
-            if (!(callResult641 == 0)) {
+        if (oldNext != callResult641) {
+            if (callResult641 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult641)->value);
             }
             *reinterpret_cast<uint64_t*>(pkDest + 0x38) = callResult641;
-            if (!(oldNext == 0)) {
+            if (oldNext != 0) {
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
-                if (!(atomicValue971 != 0)) {
+                if (atomicValue971 == 0) {
+                    const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(oldNext);
                     reinterpret_cast<NiRefObject*>(oldNext)->DeleteThis();
                 }
             }
@@ -176,7 +179,7 @@ void NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
     if (oldNext == callResult481) {
         return;
     } else {
-        if (!(callResult481 == 0)) {
+        if (callResult481 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x38) = callResult481;
@@ -285,11 +288,9 @@ inline void WriteByte(ColSink* sink, unsigned char value)
 
 void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
 {
-    ColSink* sink;
-
     NiObject_SaveBinary(self, ctx);
 
-    sink = ctx->m_pkOstr;
+    ColSink* sink = ctx->m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(sink)->Write(&self->m_fBounce, 4);
 
     WriteByte(ctx->m_pkOstr, self->m_bSpawnOnCollide);

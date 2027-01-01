@@ -31,7 +31,6 @@ extern void (*imp_localtime64_s)(void);
 void localtime_s(void)
 {
     imp_localtime64_s();
-    return;
 }
 
 // @f4 0x141cf37e0  VC/time.inl:132
@@ -40,7 +39,6 @@ extern void (*imp_time64)(void);
 void time_BSLog(void)
 {
     imp_time64();
-    return;
 }
 
 // @f4 0x141cf38f0  bsmain/BSLog.cpp:317
@@ -432,12 +430,10 @@ extern void BSThread_dtor(uint64_t);
 
 void LogWriteThread_dtor(uint64_t *self)
 {
-  char value1;
-
   *(uint8_t *)(self + 0xb) = 0;
   *self = reinterpret_cast<uint64_t>(LogWriteThread_vftable);
   SetEvent((void *)(self[10]));
-  value1 = *(char *)((int64_t)self + 0x59);
+  char value1 = *(char *)((int64_t)self + 0x59);
   while (value1 != '\0') {
     Sleep((uint32_t)(0x14));
     value1 = *(char *)((int64_t)self + 0x59);
@@ -454,7 +450,6 @@ void LogWriteThread_dtor(uint64_t *self)
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xd));
   CloseHandle((void *)(self[10]));
   BSThread_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_LogWriteThread_dtor
 
@@ -719,15 +714,11 @@ int BSSystemFile_DoWrite(BSSystemFile*, __int64, __int64, __int64);
 
 int WriteToFile_BSSystemFile_char(BSSystemFile* akFile, __int64 pBuffer, int auiBufferLength)
 {
-    __int64 scurBufferPos;
-    unsigned __int64 uiremainingSize;
-    unsigned __int64 uibytesWritten;
-    bool bsuccess;
     unsigned int doWrite;
-    scurBufferPos = pBuffer;
-    uiremainingSize = (unsigned int)auiBufferLength;
-    uibytesWritten = 0;
-    bsuccess = true;
+    __int64 scurBufferPos = pBuffer;
+    unsigned __int64 uiremainingSize = (unsigned int)auiBufferLength;
+    unsigned __int64 uibytesWritten = 0;
+    bool bsuccess = true;
     if (auiBufferLength != (unsigned int)0) {
         again:
         if (bsuccess) {
@@ -893,7 +884,7 @@ template void BSTArray<BSLog*, BSTArrayHeapAllocator>::Remove(unsigned int, unsi
 
 // @f4 0x142bfebc0
 namespace ns_atexit_BSTSingletonImplicit_instance_LogWriteThread {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<(anonymous namespace)::LogWriteThread>::QInstance::instance'
 
 extern char BSTSingletonImplicit_LogWriteThread_QInstance_instance;
 void LogWriteThread_dtor(void *object);

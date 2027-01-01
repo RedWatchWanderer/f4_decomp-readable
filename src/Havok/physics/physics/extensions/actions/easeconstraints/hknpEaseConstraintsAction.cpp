@@ -22,17 +22,17 @@ struct hknpEaseConstraintsAction {
     float m_duration;      // 28
     float m_timePassed;     // 2c
     char m_constraintIds_m_data[8];     // 30
-    void* loosenConstraints(void* source);
+    void loosenConstraints(void* source);
 };
 
 void* hknpEaseConstraintsAction_loosenConstraints_hkArray(void* source, void* data);
 
-// src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source. Name unknown.
-void*hknpEaseConstraintsAction::loosenConstraints(void* world)
+// src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source.
+void hknpEaseConstraintsAction::loosenConstraints(void* world)
 {
     m_duration = -1.0f;
     m_timePassed = 0.0f;
-    return hknpEaseConstraintsAction_loosenConstraints_hkArray(world, m_constraintIds_m_data);
+    hknpEaseConstraintsAction_loosenConstraints_hkArray(world, m_constraintIds_m_data);
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 

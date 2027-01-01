@@ -76,7 +76,7 @@ hkResult __cdecl hkXmlStreamParser::parseReal(const hkSubString& subString, hkRe
         const char* chars = subString.m_start + 1;
         for (int i = 0; i < subString.length() - 1; i++)
         {
-            v = v << 4;
+            v <<= 4;
 
             const char c = chars[i];
             if (c >= '0' && c <= '9')

@@ -43,9 +43,9 @@ uint64_t NiPath_Standardize(uint64_t);
 
 void NiSearchPath_SetFilePath(NiSearchPath* self, uint64_t pcFilePath)
 {
-    if (!(pcFilePath == 0)) {
+    if (pcFilePath != 0) {
         const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pcFilePath);
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
             static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(&self->m_acFilePath), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x103) + 0x1)), reinterpret_cast<const char*>(pcFilePath), static_cast<size_t>(0x103)));
             NiPath_Standardize(reinterpret_cast<uint64_t>(&self->m_acFilePath[0]));
             return;
@@ -54,7 +54,6 @@ void NiSearchPath_SetFilePath(NiSearchPath* self, uint64_t pcFilePath)
         return;
     }
     self->m_acFilePath[0] = 0;
-    return;
 }
 
 // @f4 0x141b3fe10  gamebryo/corelibs/nisystem/NiSearchPath.cpp:51
@@ -92,7 +91,7 @@ void NiSearchPath::SetReferencePath(const char* pcReferencePath)
 // @f4 0x141b3feb0  gamebryo/corelibs/nisystem/NiSearchPath.cpp:68
 namespace ns_NiSearchPath_Reset {
 // NiSearchPath_Reset: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiSearchPath {
     uint64_t unk00;  // 00
     uint32_t m_uiNextPath;  // 08

@@ -139,7 +139,6 @@ void TESForm_Copy();
 void DialoguePackage_Copy(void)
 {
     TESForm_Copy();
-    return;
 }
 
 // @f4 0x140f52b00  game/ai/custompackages/DialoguePackage.cpp:82
@@ -328,7 +327,6 @@ void TESForm_InitLoadGame();
 void DialoguePackage_InitLoadGame(void)
 {
     TESForm_InitLoadGame();
-    return;
 }
 
 // @f4 0x140f52d20  game/ai/custompackages/DialoguePackage.cpp:120
@@ -696,31 +694,29 @@ void* Actor_StopMoving(void*, float);
 
 void DialoguePackage::SetSceneGenerated(bool abFlag)
 {
-    Object2* tmp;
-    Object3* tmp2;
-    int tmp3;
     Object6* value16;
-    void* result;
-    void* value10;
-    Object4* value11;
     void* value8;
     void* value9;
     void* value4;
     void* value5;
+    void* result3;
+    void* result4;
     void* value15;
     Object5* sub;
     long result5;
-    int value21;
+    void* result6;
     Object7* sub2;
     long result7;
+    void* result8;
     bSceneGenerated = abFlag;
-    tmp = 0;
-    result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&md0, &tmp);
-    tmp3 = hTargetActor_iBits;
-    tmp2 = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
-    value10 = tmp;
-    value11 = (Object4*)tmp2;
+    Object2* tmp = 0;
+    void* result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&md0, &tmp);
+    int tmp3 = hTargetActor_iBits;
+    int value2 = hTargetActor_iBits;
+    Object3* tmp2 = 0;
+    void* result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
+    void* value10 = tmp;
+    Object4* value11 = (Object4*)tmp2;
     if (tmp != 0)
     {
         if (tmp2 == 0)
@@ -734,8 +730,8 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         {
             value4 = tmp;
             value5 = tmp2;
-            tmp2->PutCreatedPackage(this, 0, 1, 0);
-            Actor_StopMoving(value5, 1.0f);
+            result3 = tmp2->PutCreatedPackage(this, 0, 1, 0);
+            result4 = Actor_StopMoving(value5, 1.0f);
             value8 = value4;
             value9 = value5;
         }
@@ -749,20 +745,20 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         result5 = _InterlockedDecrement((long*)&sub->m8);
         if (((result5) & 0x3ff) == 0)
         {
-            sub->DeleteThis();
+            result6 = sub->DeleteThis();
         }
         value15 = tmp;
     }
     value16 = (Object6*)value15;
     L_ba: ;
-    value21 = -1;
+    int value21 = -1;
     if (value16 != 0)
     {
         sub2 = (Object7*)&value16->m20;
         result7 = _InterlockedDecrement((long*)&sub2->m8);
         if (((result7) & 0x3ff) == 0)
         {
-            sub2->DeleteThis();
+            result8 = sub2->DeleteThis();
         }
         value21 = result7;
     }
@@ -1139,7 +1135,7 @@ void init_bhkConvert_vHk2BSScaleSC_DialoguePackage()
 // @f4 0x142be6670
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1154,7 +1150,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be66d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePackage()
 {
@@ -1163,7 +1159,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialoguePac
 
 // @f4 0x142be66e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePackage()
 {
@@ -1172,7 +1168,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialoguePack
 
 // @f4 0x142be66f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialoguePackage()
 {

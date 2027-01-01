@@ -19,8 +19,8 @@ namespace std
     };
 }
 
-// Dynamic initializer of a std::locale::id object (a facet's static id), constructed with value 0.
-// Which facet's id it is cannot be read from the code. Name unknown.
+// Original: dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wch...'. Dynamic initializer of a std::locale::id object (a facet's static id), constructed with value 0.
+// Which facet's id it is cannot be read from the code.
 extern std::locale::id std_num_put_id_wchar_t;
 
 void init_std_num_put_id_wchar_t_BSShaderPCH()

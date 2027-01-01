@@ -96,8 +96,6 @@ uint8_t ThirdPersonState_ctor(uint8_t *, uint8_t *, uint32_t);
 
 uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiID)
 {
-    uint8_t DVar1;
-
     ThirdPersonState_ctor(self,arCamera,auiID);
     *(uint8_t ***)self = (uint8_t **)(&DialogueCameraState_vftable);
     *(uint64_t *)(self + 0x138) = 0;
@@ -129,7 +127,7 @@ uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiI
     ((fields::DialogueCameraState *)self)->PlayerStartingPos_y = NiPoint3_ZERO_y;
     ((fields::DialogueCameraState *)self)->PlayerStartingPos_z = NiPoint3_ZERO_z;
     self[0x218] = (uint8_t)0x0;
-    DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
+    uint8_t DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
     *(uint32_t *)(self + 0x21a) = 0x10000;
     self[0x219] = DVar1;
     return self;
@@ -518,7 +516,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -527,7 +525,7 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
         {
-            UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+            UserEvents_QBack_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
@@ -632,7 +630,7 @@ struct DialogueCameraState {
     void SetCameraRotation(float x, float y, float z);
 };
 
-// src: reasoned name. Stores the three floats at +0x1f4.
+// src: PDB 1.10.155 (name). Stores the three floats at +0x1f4.
 void DialogueCameraState::SetCameraRotation(float afXRot, float afYRot, float afZRot)
 {
     CamRotation_x = afXRot;
@@ -674,14 +672,14 @@ struct HandleTargetReference {
 };
 
 // src: reasoned name. An object holding a reference at +0x180.
-struct ReferenceHolder180 {
+struct DialogueCameraState {
     char unk000[0x180];
     HandleTargetReference* spDialogueTarget;  // 180
 };
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
-void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTargetReference* const* source)
+void DialogueCameraState_SetCameraTarget(DialogueCameraState* holder, HandleTargetReference* const* source)
 {
     HandleTargetReference* object = *source;
     HandleTargetReference* old = holder->spDialogueTarget;
@@ -701,7 +699,7 @@ void DialogueCameraState_SetCameraTarget(ReferenceHolder180* holder, HandleTarge
 
 // @f4 0x14083b110  game/ai/camera/DialogueCameraState.cpp:1129
 namespace ns_DialogueCameraState_SetPlayOpening {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct DialogueCameraState {
     char unk0[0x219];
     bool bPlayOpening;  // 219
@@ -710,7 +708,7 @@ struct DialogueCameraState {
 
 extern bool bDialgoueCameraPlayShootCameras_uValue_str;  // whether the flag may change
 
-// src: reasoned name. Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
+// src: PDB 1.10.155 (name). Stores the flag at +0x219 while bDialgoueCameraPlayShootCameras_uValue_str allows it.
 void DialogueCameraState::SetPlayOpening(bool abPlayOpening)
 {
     if (bDialgoueCameraPlayShootCameras_uValue_str) {
@@ -1821,7 +1819,7 @@ struct DialogueCameraState {
 
 void BGSCameraShot_FreeCamera(ReleasedTarget* target);  // lets the target go
 
-// src: reasoned name. Lets the target go and clears it with its data; a full reset also clears the extra fields.
+// src: PDB 1.10.155 (name). Lets the target go and clears it with its data; a full reset also clears the extra fields.
 void DialogueCameraState::ClearCurrentCamera(bool abAlsoClearPath)
 {
     if (pCamera) {
@@ -2454,7 +2452,7 @@ void* UserEvents_QBack()
 {
     if ((UserEvents_QBack_local_static_guard & 1) == 0)
     {
-        UserEvents_QBack_local_static_guard = UserEvents_QBack_local_static_guard | 1;
+        UserEvents_QBack_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QBack_BackStr, "Back");
         atexit_atonexit(atexit_UserEvents_QBack_BackStr);
     }
@@ -2474,7 +2472,7 @@ void* UserEvents_QForward()
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
-        UserEvents_QForward_local_static_guard = UserEvents_QForward_local_static_guard | 1;
+        UserEvents_QForward_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
@@ -2514,7 +2512,7 @@ void* UserEvents_QMove()
 {
     if ((UserEvents_QMove_local_static_guard & 1) == 0)
     {
-        UserEvents_QMove_local_static_guard = UserEvents_QMove_local_static_guard | 1;
+        UserEvents_QMove_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMove_MoveStr, "Move");
         atexit_atonexit(atexit_UserEvents_QMove_MoveStr);
     }
@@ -2534,7 +2532,7 @@ void* UserEvents_QStrafeLeft()
 {
     if ((UserEvents_QStrafeLeft_local_static_guard & 1) == 0)
     {
-        UserEvents_QStrafeLeft_local_static_guard = UserEvents_QStrafeLeft_local_static_guard | 1;
+        UserEvents_QStrafeLeft_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QStrafeLeft_StrafeLeftStr, "StrafeLeft");
         atexit_atonexit(atexit_UserEvents_QStrafeLeft_StrafeLeftStr);
     }
@@ -2554,7 +2552,7 @@ void* UserEvents_QStrafeRight()
 {
     if ((UserEvents_QStrafeRight_local_static_guard & 1) == 0)
     {
-        UserEvents_QStrafeRight_local_static_guard = UserEvents_QStrafeRight_local_static_guard | 1;
+        UserEvents_QStrafeRight_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QStrafeRight_StrafeRightStr, "StrafeRight");
         atexit_atonexit(atexit_UserEvents_QStrafeRight_StrafeRightStr);
     }
@@ -2574,7 +2572,7 @@ void* UserEvents_QTogglePOV()
 {
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
     {
-        UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+        UserEvents_QTogglePOV_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
@@ -2614,7 +2612,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 // @f4 0x142a6eb80  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2830,7 +2828,7 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueCameraState()
 // @f4 0x142bc39c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2845,7 +2843,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc3a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCameraState()
 {
@@ -2854,7 +2852,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueCam
 
 // @f4 0x142bc3a30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DialogueCameraState()
 {
@@ -2863,7 +2861,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Dialo
 
 // @f4 0x142bc3a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCameraState()
 {
@@ -2872,7 +2870,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueCame
 
 // @f4 0x142bc3a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraState()
 {
@@ -2881,7 +2879,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DialogueCameraSta
 
 // @f4 0x142bc3a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCameraState()
 {
@@ -2890,7 +2888,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DialogueCamera
 
 // @f4 0x142bc3a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState()
 {
@@ -2898,7 +2896,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DialogueCameraState
 
 // @f4 0x142bc3a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QBack::BackStr'
 
 extern char UserEvents_QBack_BackStr;
 void BSFixedString_dtor(void *object);
@@ -2907,7 +2905,7 @@ void atexit_UserEvents_QBack_BackStr() { BSFixedString_dtor(&UserEvents_QBack_Ba
 
 // @f4 0x142bc3a90
 namespace ns_atexit_UserEvents_QForward_ForwardStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QForward::ForwardStr'
 
 extern char UserEvents_QForward_ForwardStr;
 void BSFixedString_dtor(void *object);
@@ -2917,7 +2915,7 @@ void atexit_UserEvents_QForward_ForwardStr() { BSFixedString_dtor(&UserEvents_QF
 
 // @f4 0x142bc3aa0
 namespace ns_atexit_UserEvents_QLook_LookStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLook::LookStr'
 
 extern char UserEvents_QLook_LookStr;
 void BSFixedString_dtor(void *object);
@@ -2927,7 +2925,7 @@ void atexit_UserEvents_QLook_LookStr() { BSFixedString_dtor(&UserEvents_QLook_Lo
 
 // @f4 0x142bc3ab0
 namespace ns_atexit_UserEvents_QMove_MoveStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMove::MoveStr'
 
 extern char UserEvents_QMove_MoveStr;
 void BSFixedString_dtor(void *object);
@@ -2937,7 +2935,7 @@ void atexit_UserEvents_QMove_MoveStr() { BSFixedString_dtor(&UserEvents_QMove_Mo
 
 // @f4 0x142bc3ac0
 namespace ns_atexit_UserEvents_QStrafeLeft_StrafeLeftStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QStrafeLeft::StrafeLeftStr'
 
 extern char UserEvents_QStrafeLeft_StrafeLeftStr;
 void BSFixedString_dtor(void *object);
@@ -2947,7 +2945,7 @@ void atexit_UserEvents_QStrafeLeft_StrafeLeftStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bc3ad0
 namespace ns_atexit_UserEvents_QStrafeRight_StrafeRightStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QStrafeRight::StrafeRightStr'
 
 extern char UserEvents_QStrafeRight_StrafeRightStr;
 void BSFixedString_dtor(void *object);
@@ -2957,7 +2955,7 @@ void atexit_UserEvents_QStrafeRight_StrafeRightStr() { BSFixedString_dtor(&UserE
 
 // @f4 0x142bc3ae0
 namespace ns_atexit_UserEvents_QTogglePOV_TogglePOVStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QTogglePOV::TogglePOVStr'
 
 extern char UserEvents_QTogglePOV_TogglePOVStr;
 void BSFixedString_dtor(void *object);

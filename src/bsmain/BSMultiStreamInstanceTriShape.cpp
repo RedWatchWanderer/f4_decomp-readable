@@ -103,45 +103,24 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape() :
 
 // @f4 0x141cc3380  bsmain/BSMultiStreamInstanceTriShape.cpp:668
 int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
-
 {
-
   int64_t value1;
-
-  int result;
-
   int64_t *value3;
-
-  uint64_t value4;
-
-  value4 = (uint64_t)((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize;
-
-  result = 0;
+  uint64_t value4 = (uint64_t)((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize;
+  int result = 0;
 
   if (((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize != 0) {
-
     value3 = *(int64_t * *)&((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_pBuffer;
-
     do {
-
       value1 = *value3;
-
       if ((value1 != 0) && (*(char *)(value1 + 0x50) != '\0')) {
-
-        result = result + *(int *)(value1 + 0x48);
-
+        result += *(int *)(value1 + 0x48);
       }
-
-      value3 = value3 + 1;
-
-      value4 = value4 - 1;
-
+      ++value3;
+      --value4;
     } while (value4 != 0);
-
   }
-
   return result;
-
 }
 
 // @f4 0x141cc33c0  bsmain/BSMultiStreamInstanceTriShape.cpp:179
@@ -644,9 +623,9 @@ unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
@@ -722,7 +701,7 @@ void BSTriShape_ctor_uint64(BSInstanceTriShape*, unsigned __int64, unsigned __in
 
 BSInstanceTriShape* BSInstanceTriShape_ctor_uint64(BSInstanceTriShape* apThis, unsigned __int64 apRendererData, unsigned __int64 auiVertexDesc, unsigned __int64 auiVertexCount, unsigned int auiTriangleCount)
 {
-	BSTriShape_ctor_uint64(apThis, apRendererData, auiVertexDesc, auiVertexCount, (unsigned int)auiTriangleCount);
+	BSTriShape_ctor_uint64(apThis, apRendererData, auiVertexDesc, auiVertexCount, auiTriangleCount);
 	apThis->pVtable = BSInstanceTriShape_vftable;
 	return apThis;
 }
@@ -1159,7 +1138,7 @@ void init_BSMultiStreamInstanceTriShape_ms_RTTI()
 
 // @f4 0x142bfe560
 namespace ns_atexit_BSMultiStreamInstanceTriShape_AddGroupLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSMultiStreamInstanceTriShape::AddGroupLock'
 
 void atexit_BSMultiStreamInstanceTriShape_AddGroupLock()
 {

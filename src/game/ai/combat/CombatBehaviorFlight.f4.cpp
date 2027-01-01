@@ -691,7 +691,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2303,7 +2303,7 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 // src: reasoned name (the current game time the combat timers compare against)
 
 // src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the two times the timer keeps)
+// src: PDB 1.10.155 (name) (the two times the timer keeps)
 class AITimer
 {
 public:
@@ -3472,7 +3472,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+                if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }

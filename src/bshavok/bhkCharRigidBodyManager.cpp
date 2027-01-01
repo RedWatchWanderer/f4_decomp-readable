@@ -14,9 +14,6 @@
 #include "shared/ScatterEntry.h"
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "NiPointer.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/HashEntry.h"
@@ -25,9 +22,19 @@
 #include "types/hkTaskGraph.h"
 #include "types/bhkNPCollisionObject.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x141dd4190  bshavok/bhkCharRigidBodyManager.cpp:91
 namespace ns_bhkCharRigidBodyManager_RegisterCharRigidBodyController {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class bhkCharRigidBodyController;
 class bhkCharRigidBodyManager;
 
@@ -291,8 +298,7 @@ public:
 // src: PC_PDB_2019 0x141dd4290
 bool bhkCharProxyManager::UnregisterCharProxyController(bhkCharProxyController *apController) {
   unsigned int index;
-  bool success;
-  success = false;
+  bool success = false;
   if (mProxyControllerIndex.GetAndRemove(apController, index)) {
     bhkCharProxyController *plastController;
     ProxyControllersA.RemoveFast(index, plastController);
@@ -829,219 +835,24 @@ uint32_t BSCRC32_CRC_bhkCharRigidBodyController_BSIntToType(uint64_t* aData, uin
 }   // namespace ns_BSCRC32_CRC_bhkCharRigidBodyController_BSIntToType
 
 // @f4 0x141dd4a00  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController {
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterTableEntry* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint32_t** arFunctor)
-{
-    bool removed = false;
-    if (apTable) {
-        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->next) {
-            ScatterTableEntry* previous = 0;
-            do {
-                if (pentry->key == *arKey) {
-                    removed = true;
-                    **arFunctor = pentry->value;
-                    ScatterTableEntry* pfree = pentry->next;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->next = table->pTerminator;
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->next = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x141dd4b00  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor {
-
-struct HashTableHeader
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x141dd4b70  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pTerminator;
-};
-
-extern BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(BSTScatterTableKernel* table, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&, const unsigned int&, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141dd4e50  bscore/BSTScatterTable.h:1098
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;     // 00
-    uint32_t uiSize;  // 04
-    uint64_t unk08;     // 08
-    void* pTerminator;     // 10
-    uint64_t unk18;     // 18
-    void* pTable;      // 20
-
-    int BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController(void* a_entries, uint32_t a_hash, void** a_key, void* a_value, void* a_extra);
-    void BSTScatterTableBase_Rehash_bhkCharRigidBodyController();
-    static uint32_t CalculateHash(void* a_key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)a_key, 0);
-        return hash;
-    }
-
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel(void** a_key, void* a_value, void* a_extra);
-};
-
-bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel(void** aKey, void* aValue, void* arPreviousValue)
-{
-    uint32_t hash = CalculateHash(*aKey);
-    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController(pTable, hash, aKey, aValue, arPreviousValue);
-    while (iresult == 0) {
-        BSTScatterTableBase_Rehash_bhkCharRigidBodyController();
-        iresult = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController(pTable, hash, aKey, aValue, arPreviousValue);
-    }
-    return iresult == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::SetAtIfNotPresentImpl(bhkCharRigidBodyController* const&, const unsigned int&, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141dd4ef0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_bhkCharRigidBodyController(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableKernel
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::SetAtImpl(bhkCharRigidBodyController* const&, const unsigned int&, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141dd4f80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_AddConstraintImmediateCmd {
@@ -1155,25 +966,8 @@ class bhkCharRigidBodyController;
 template unsigned int BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141dd51f0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template BSTScatterTableEntry<bhkCharRigidBodyController*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkCharRigidBodyController*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141dd5270  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager {
@@ -1212,84 +1006,16 @@ extern "C" void BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager(bst_cdi::
 }   // namespace ns_BSTArray_ConstructDefaultItems_bhkCharRigidBodyManager
 
 // @f4 0x141dd5310  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator
+class bhkCharRigidBodyController;
+template const BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry* BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&) const;
 
 // @f4 0x141dd5380  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController {
-// BSTScatterTableEntry<bhkCharRigidBodyController*, uint>: one slot of the hash table.
-struct BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int {
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pNext;
-};
-
-// BSTScatterTableKernel for keys bhkCharRigidBodyController* and values uint: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* GetNewEntry(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* apTable)
-{
-    BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry* BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*);
 
 // @f4 0x141dd53e0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharRigidBodyController_Hash
+class bhkCharRigidBodyController;
+template unsigned int BSTScatterTableDefaultHashPolicy<bhkCharRigidBodyController*>::Hash(bhkCharRigidBodyController* const&) const;
 
 // @f4 0x141dd5470  bscore/BSTArray.inl:1478
 // src: REASONED moves the requested elements in the array’s allocated storage.
@@ -1297,372 +1023,47 @@ class bhkCharRigidBodyController;
 template void BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141dd54c0  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController {
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;         // 00
-    unsigned int uiSize;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* pTerminator;        // 10
-};
-
-bool BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::QContainsKey(const BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&) const;
 
 // @f4 0x141dd5530  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyController {
-// Folds an eight-byte value into a CRC-32 hash, writing the result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
-
-// One entry of the scatter table: the key, its value and the next entry of the chain (none marks a free slot).
-struct BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int
-{
-	unsigned __int64 Key;           // 00
-	unsigned __int64 m_value;         // 08
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pNext;   // 10
-};
-
-// A scatter (open hash) table keyed by an eight-byte value: the capacity at +4 (a power of two), the chain end marker
-// at +0x10 and the entries at +0x20.
-struct BSTScatterTableBase
-{
-	unsigned int m_unk00;                  // 00
-	unsigned int uiSize;               // 04
-	unsigned int uiFree;                   // 08
-	unsigned int uiLastFree;                   // 0C
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pTerminator;    // 10
-	void* m_unk18;                         // 18
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pTable;     // 20
-
-	bool BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyController(const unsigned __int64& a_key) const;
-};
-
-// Whether the table holds the key.
-bool BSTScatterTableBase::BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyController(const unsigned __int64& aKey) const
-{
-	unsigned int hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* found = 0;
-	if (pTable)
-	{
-		BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entry = &pTable[hash & (uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == aKey)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-				if (!entry)
-					break;
-			} while (entry != pTerminator);
-		}
-	}
-	return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::QContainsKeyImpl(bhkCharRigidBodyController* const&) const;
 
 // @f4 0x141dd55c0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_bhkCharRigidBodyController {
-
-struct BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int
-{
-	void* Key;
-	void* value;
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template void BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::Rehash();
 
 // @f4 0x141dd56d0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_bhkCharRigidBodyController {
-// BSTHashMapBase_RemoveAt_bhkCharRigidBodyController: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_bhkCharRigidBodyController(void* const& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_bhkCharRigidBodyController(void* const& aKey, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTHashMap<bhkCharRigidBodyController*, unsigned int>::MapBase::RemoveAt(bhkCharRigidBodyController* const&, unsigned int&);
 
 // @f4 0x141dd5730  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::RemoveAt(BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, bhkCharRigidBodyController* const&, unsigned int&);
 
 // @f4 0x141dd5760  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController {
-struct InternedName;
-struct NameEntry;
-
-struct RemovedValue
-{
-    uint32_t* pValueStore;
-};
-
-struct NameMap
-{
-    uint32_t freeCount;
-    uint32_t capacity;
-    uint32_t freeHint;
-    uint32_t entryCount;
-    NameEntry* chainEnd;
-    void* allocator;
-    NameEntry* entries;
-
-    bool BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(NameEntry* entries, uint32_t hash, const InternedName* const& key, RemovedValue& output);
-    bool BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController(const InternedName* const& key, uint32_t* value);
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const InternedName* key, uint32_t seed);
-
-bool NameMap::BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController(const InternedName* const& aKey, uint32_t* value)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-    RemovedValue output = { value };
-    return BSTScatterTableKernel_ConditionalRemoveAt_bhkCharRigidBodyController(entries, hash, aKey, output);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::RemoveAtImpl(bhkCharRigidBodyController* const&, unsigned int&);
 
 // @f4 0x141dd57c0  bscore/BSTArray.inl:1146
 class bhkCharRigidBodyController;
 template void BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141dd5830  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableEntry*);
 
 // @f4 0x141dd5990  bscore/BSTScatterTable.h:1120
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController {
-// Folds an eight-byte value into a CRC-32 hash, writing the result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
-
-
-// A scatter (open hash) table keyed by an eight-byte value, its entries at +0x20.
-struct BSTScatterTableBase
-{
-	unsigned int m_unk00;                  // 00
-	unsigned int uiSize;               // 04
-	unsigned int uiFree;                   // 08
-	unsigned int uiLastFree;                   // 0C
-	ScatterEntry* pTerminator;    // 10
-	void* m_unk18;                         // 18
-	ScatterEntry* pTable;     // 20
-
-	// Places the key in the entries: 0 when the table is full (the table is grown and the call repeated), 1 when
-	// inserted, otherwise already present. The value and the flag are not read by this table kind.
-	int BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController(ScatterEntry* a_entries, unsigned int a_hash, const unsigned __int64& a_key,
-		void* a_value, bool* a_inserted);
-	void BSTScatterTableBase_Rehash_bhkCharRigidBodyController();  // grows the table
-
-	bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController(const unsigned __int64& a_key, void* a_value);
-};
-
-// The key's CRC-32 hash.
-inline unsigned int HashKey(const unsigned __int64& a_key)
-{
-	unsigned int hash;
-	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
-	return hash;
-}
-
-// Inserts the key with its value, growing the table while it is full; true when the key was new.
-bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController(const unsigned __int64& aKey, void* aValue)
-{
-	unsigned int hash = HashKey(aKey);
-	bool functor;
-	int result;
-	while ((result = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController(pTable, hash, aKey, aValue, &functor)) == 0)
-		BSTScatterTableBase_Rehash_bhkCharRigidBodyController();
-	return result == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharRigidBodyController
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::SetAtIfNotPresentImpl(bhkCharRigidBodyController* const&, const unsigned int&);
 
 // @f4 0x141dd5a30  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_bhkCharRigidBodyController_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_bhkCharRigidBodyController(map);
-}
+class bhkCharRigidBodyController;
+template bool BSTDefaultScatterTable<bhkCharRigidBodyController*, unsigned int>::TableBase::SetAtImpl(bhkCharRigidBodyController* const&, const unsigned int&);
 
 // @f4 0x141dd5ac0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_bhkCharRigidBodyManager {

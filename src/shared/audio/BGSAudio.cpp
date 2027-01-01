@@ -2700,24 +2700,24 @@ uint64_t TESForm_InitItem();
 
 bool FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* apForm, uint64_t arpDescriptor)
 {
-    bool result;
     *reinterpret_cast<uint64_t*>(arpDescriptor) = static_cast<uint64_t>(0);
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint8_t formType = apForm->cFormType;
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(formType)) != 0x12)) {
-            if (!((static_cast<uint8_t>((apForm->iFormFlags >> 3)) & 1) != 0)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x12) {
+            const uint32_t value391 = apForm->iFormFlags;
+            if ((static_cast<uint8_t>((value391 >> 3)) & 1) == 0) {
                 TESForm_InitItem();
             }
             const uint64_t value541 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apForm) + 0x68);
             *reinterpret_cast<uint64_t*>(arpDescriptor) = value541;
         } else {
-            if (!(static_cast<uint8_t>(static_cast<uint32_t>(formType)) != 0x84)) {
+            if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x84) {
                 *reinterpret_cast<uint64_t*>(arpDescriptor) = reinterpret_cast<uint64_t>(apForm);
             }
         }
     }
     const uint64_t descriptor = *reinterpret_cast<const uint64_t*>(arpDescriptor);
-    result = descriptor != static_cast<uint64_t>(0);
+    bool result = descriptor != static_cast<uint64_t>(0);
     return result;
 }
 
@@ -2998,7 +2998,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (scalar deleting destructor of a pooled array)
+// Original: (anonymous namespace)::KeywordStringSearchNode::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
 {
     if (array->allocator.data) {
@@ -3130,7 +3130,7 @@ struct DestroyItemsTag {
 
 void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchNode* array, DestroyItemsTag* tag);  // destroys the items
 
-// src: reasoned name (BSTArray<T>::clear with the block freed, one instance of the template). Destroys the items and
+// src: PDB 1.10.155 (name) (BSTArray<T>::clear with the block freed, one instance of the template). Destroys the items and
 // frees the block, emptying the array.
 void KeywordStringSearchNode::ClearAllChildren()
 {
@@ -3161,7 +3161,7 @@ struct DestroyItemsTag {
 
 void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchTree* array, DestroyItemsTag* tag);  // destroys the items
 
-// src: reasoned name (one instance of a template). Destroys the items, frees the block (emptying the array) and clears
+// src: PDB 1.10.155 (name) (one instance of a template). Destroys the items, frees the block (emptying the array) and clears
 // the cursor.
 void KeywordStringSearchTree::ClearAllData()
 {
@@ -4047,7 +4047,7 @@ void InitGameSetting_uiRadioStaticAttackTimeMS()
 }   // namespace ns_init_uiRadioStaticAttackTimeMS
 
 // @f4 0x142bc2ec0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultCategorySnapshot'
 
 extern char DefaultCategorySnapshot;
 void BGSDefaultObject_dtor(void *object);
@@ -4056,7 +4056,7 @@ void atexit_DefaultCategorySnapshot() { BGSDefaultObject_dtor(&DefaultCategorySn
 
 // @f4 0x142bc2ed0
 namespace ns_atexit_HolotapeSoundCategory {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HolotapeSoundCategory'
 
 extern char HolotapeSoundCategory;
 void BGSDefaultObject_dtor(void *object);
@@ -4066,7 +4066,7 @@ void atexit_HolotapeSoundCategory() { BGSDefaultObject_dtor(&HolotapeSoundCatego
 
 // @f4 0x142bc2ee0
 namespace ns_atexit_MainMenuSoundCategory {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MainMenuSoundCategory'
 
 extern char MainMenuSoundCategory;
 void BGSDefaultObject_dtor(void *object);
@@ -4076,7 +4076,7 @@ void atexit_MainMenuSoundCategory() { BGSDefaultObject_dtor(&MainMenuSoundCatego
 
 // @f4 0x142bc2ef0
 namespace ns_atexit_PipboyHolotapeOutputModel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyHolotapeOutputModel'
 
 extern char PipboyHolotapeOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4085,7 +4085,7 @@ void atexit_PipboyHolotapeOutputModel() { BGSDefaultObject_dtor(&PipboyHolotapeO
 }   // namespace ns_atexit_PipboyHolotapeOutputModel
 
 // @f4 0x142bc2f00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyMusicOutputModel'
 
 extern char PipboyMusicOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4094,7 +4094,7 @@ void atexit_PipboyMusicOutputModel() { BGSDefaultObject_dtor(&PipboyMusicOutputM
 
 // @f4 0x142bc2f10
 namespace ns_atexit_PipboyRadioSoundCategory {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyRadioSoundCategory'
 
 extern char PipboyRadioSoundCategory;
 void BGSDefaultObject_dtor(void *object);
@@ -4104,7 +4104,7 @@ void atexit_PipboyRadioSoundCategory() { BGSDefaultObject_dtor(&PipboyRadioSound
 
 // @f4 0x142bc2f20
 namespace ns_atexit_PipboyVoiceOutputModel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyVoiceOutputModel'
 
 extern char PipboyVoiceOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4114,7 +4114,7 @@ void atexit_PipboyVoiceOutputModel() { BGSDefaultObject_dtor(&PipboyVoiceOutputM
 
 // @f4 0x142bc2f30
 namespace ns_atexit_Player1stOtherOutputModel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Player1stOtherOutputModel'
 
 extern char Player1stOtherOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4123,7 +4123,7 @@ void atexit_Player1stOtherOutputModel() { BGSDefaultObject_dtor(&Player1stOtherO
 }   // namespace ns_atexit_Player1stOtherOutputModel
 
 // @f4 0x142bc2f40
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Player1stVoiceOutputModel'
 
 extern char Player1stVoiceOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4132,7 +4132,7 @@ void atexit_Player1stVoiceOutputModel() { BGSDefaultObject_dtor(&Player1stVoiceO
 
 // @f4 0x142bc2f50
 namespace ns_atexit_Player3rdOtherOutputModel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Player3rdOtherOutputModel'
 
 extern char Player3rdOtherOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4142,7 +4142,7 @@ void atexit_Player3rdOtherOutputModel() { BGSDefaultObject_dtor(&Player3rdOtherO
 
 // @f4 0x142bc2f60
 namespace ns_atexit_Player3rdVoiceOutputModel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Player3rdVoiceOutputModel'
 
 extern char Player3rdVoiceOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4152,7 +4152,7 @@ void atexit_Player3rdVoiceOutputModel() { BGSDefaultObject_dtor(&Player3rdVoiceO
 
 // @f4 0x142bc2f70
 namespace ns_atexit_PlayerSoundKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerSoundKeyword'
 
 extern char PlayerSoundKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -4161,7 +4161,7 @@ void atexit_PlayerSoundKeyword() { BGSDefaultObject_dtor(&PlayerSoundKeyword); }
 }   // namespace ns_atexit_PlayerSoundKeyword
 
 // @f4 0x142bc2f80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerVoiceHelmetReverb'
 
 extern char PlayerVoiceHelmetReverb;
 void BGSDefaultObject_dtor(void *object);
@@ -4170,7 +4170,7 @@ void atexit_PlayerVoiceHelmetReverb() { BGSDefaultObject_dtor(&PlayerVoiceHelmet
 
 // @f4 0x142bc2f90
 namespace ns_atexit_PlayerVoiceSoundCategory {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerVoiceSoundCategory'
 
 extern char PlayerVoiceSoundCategory;
 void BGSDefaultObject_dtor(void *object);
@@ -4180,7 +4180,7 @@ void atexit_PlayerVoiceSoundCategory() { BGSDefaultObject_dtor(&PlayerVoiceSound
 
 // @f4 0x142bc2fa0
 namespace ns_atexit_PowerArmorHelmetEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PowerArmorHelmetEffect'
 
 extern char PowerArmorHelmetEffect;
 void BGSDefaultObject_dtor(void *object);
@@ -4190,7 +4190,7 @@ void atexit_PowerArmorHelmetEffect() { BGSDefaultObject_dtor(&PowerArmorHelmetEf
 
 // @f4 0x142bc2fb0
 namespace ns_atexit_PowerArmorHelmetEffectFP {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PowerArmorHelmetEffectFP'
 
 extern char PowerArmorHelmetEffectFP;
 void BGSDefaultObject_dtor(void *object);
@@ -4199,7 +4199,7 @@ void atexit_PowerArmorHelmetEffectFP() { BGSDefaultObject_dtor(&PowerArmorHelmet
 }   // namespace ns_atexit_PowerArmorHelmetEffectFP
 
 // @f4 0x142bc2fc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RadioMusicTypeOverride'
 
 extern char RadioMusicTypeOverride;
 void BGSDefaultObject_dtor(void *object);
@@ -4208,7 +4208,7 @@ void atexit_RadioMusicTypeOverride() { BGSDefaultObject_dtor(&RadioMusicTypeOver
 
 // @f4 0x142bc2fd0
 namespace ns_atexit_RadioOffSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RadioOffSound'
 
 extern char RadioOffSound;
 void BGSDefaultObject_dtor(void *object);
@@ -4218,7 +4218,7 @@ void atexit_RadioOffSound() { BGSDefaultObject_dtor(&RadioOffSound); }
 
 // @f4 0x142bc2fe0
 namespace ns_atexit_RadioOnSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RadioOnSound'
 
 extern char RadioOnSound;
 void BGSDefaultObject_dtor(void *object);
@@ -4228,7 +4228,7 @@ void atexit_RadioOnSound() { BGSDefaultObject_dtor(&RadioOnSound); }
 
 // @f4 0x142bc2ff0
 namespace ns_atexit_RadioStaticSound {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RadioStaticSound'
 
 extern char RadioStaticSound;
 void BGSDefaultObject_dtor(void *object);
@@ -4284,7 +4284,7 @@ void atexit_SKMSearchTree()
 }   // namespace ns_atexit_SKMSearchTree
 
 // @f4 0x142bc30b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SoundLookupMap'
 
 extern char SoundLookupMap_at_8;
 void BSTScatterTableBase_dtor_uint_TESForm(void *object);
@@ -4293,7 +4293,7 @@ void atexit_SoundLookupMap() { BSTScatterTableBase_dtor_uint_TESForm(&SoundLooku
 
 // @f4 0x142bc30c0
 namespace ns_atexit_TerminalLoop {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TerminalLoop'
 
 extern char TerminalLoop;
 void BGSDefaultObject_dtor(void *object);
@@ -4303,7 +4303,7 @@ void atexit_TerminalLoop() { BGSDefaultObject_dtor(&TerminalLoop); }
 
 // @f4 0x142bc30d0
 namespace ns_atexit_WeatherSoundCategory {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WeatherSoundCategory'
 
 extern char WeatherSoundCategory;
 void BGSDefaultObject_dtor(void *object);
@@ -4313,7 +4313,7 @@ void atexit_WeatherSoundCategory() { BGSDefaultObject_dtor(&WeatherSoundCategory
 
 // @f4 0x142bc30e0
 namespace ns_atexit_WorldRadioOutputModel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WorldRadioOutputModel'
 
 extern char WorldRadioOutputModel;
 void BGSDefaultObject_dtor(void *object);
@@ -4322,7 +4322,7 @@ void atexit_WorldRadioOutputModel() { BGSDefaultObject_dtor(&WorldRadioOutputMod
 }   // namespace ns_atexit_WorldRadioOutputModel
 
 // @f4 0x142bc30f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WorldRadioSoundCategory'
 
 extern char WorldRadioSoundCategory;
 void BGSDefaultObject_dtor(void *object);

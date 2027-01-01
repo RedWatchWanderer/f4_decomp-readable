@@ -49,7 +49,7 @@ void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned 
 
 void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned int auiNumTriangles, unsigned __int64 auiNumVertices, unsigned __int64 apPositions, unsigned __int64 apTexCoords, unsigned __int64 apColors, unsigned __int64 apIndices)
 {
-	BSGraphics_Utility_CreateTriShape((unsigned int)auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
+	BSGraphics_Utility_CreateTriShape(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2
 
@@ -930,7 +930,6 @@ void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, layout:
     }
     BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), ptex);
     apTexture->uiFlags = (apTexture->uiFlags & 0xffffffefu);
-    return;
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade
 
@@ -2038,7 +2037,7 @@ void init_Umbra_shrinkBoxMask_xz()
 
 // @f4 0x142c0bc30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 {
@@ -2047,7 +2046,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 
 // @f4 0x142c0bc40
 namespace ns_atexit_gShaderResourceManagerInstance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'gShaderResourceManagerInstance'
 
 extern char gShaderResourceManagerInstance;
 void IRendererResourceManager_dtor(void *object);

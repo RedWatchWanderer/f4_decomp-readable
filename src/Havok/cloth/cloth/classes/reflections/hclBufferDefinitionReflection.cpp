@@ -10,7 +10,7 @@
 
 // @f4 0x141df7f90  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:100
 namespace ns_finishLoadedObjecthclBufferDefinition {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -18,7 +18,7 @@ extern unsigned char hclBufferDefinition_vftable[];
 
 void finishLoadedObjecthclBufferDefinition(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclBufferDefinition_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -27,7 +27,7 @@ void finishLoadedObjecthclBufferDefinition(uint64_t p)
 
 // @f4 0x141df7fc0  Havok/cloth/cloth/classes/reflections/hclBufferDefinitionReflection.cpp:106
 namespace ns_cleanupLoadedObjecthclBufferDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclBufferDefinition;
 
@@ -58,7 +58,7 @@ struct TempDefinition {
     char storage[0x40]; // +0x10
 };
 
-// Produces the vtable pointer the class registration stores.  src: reasoned name
+// Produces the vtable pointer the class registration stores.  src: PDB 1.10.155 (name)
 void* getVtablehclBufferDefinition()
 {
     TempDefinition u;
@@ -146,7 +146,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -162,13 +161,13 @@ hclBufferDefinition* hclBufferDefinition_scalar_deleting_dtor(hclBufferDefinitio
 {
 	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned int v1;
-	v1 = 0x48;
-	if ((unsigned short)apThis->ua != 0xffff)
+	unsigned short v0 = apThis->ua;
+	unsigned int v1 = 0x48;
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)apThis->ua;
+	v1 = v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);

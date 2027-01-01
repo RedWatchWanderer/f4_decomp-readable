@@ -139,14 +139,12 @@ typedef uint64_t vfunc_t(...);
 
 uint8_t * hknpConstraintSolver_iterateSolveJacobians(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
 {
-    uint8_t v1;
-
-    v1 = jacRange_[0x20];
+    uint8_t v1 = jacRange_[0x20];
     do {
-        if (impl != (vfunc_t *)0x0) {
-            (*(vfunc_t *)(impl))(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA,motionEntryB);
+        if (impl != nullptr) {
+            (*impl)(tl,stepInfo,solverStep,jacRange_,solverVelA,solverVelB,motionEntryA,motionEntryB);
         }
         jacRange_ = *(uint8_t * *)&((fields::hknpCsJacRange *)jacRange_)->m_next;
-    } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == v1));
+    } while ((jacRange_ != nullptr) && (jacRange_[0x20] == v1));
     return jacRange_;
 }

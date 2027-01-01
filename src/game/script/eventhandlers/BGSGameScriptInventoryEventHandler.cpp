@@ -17,7 +17,6 @@
 #include "MemoryManager.h"
 #include <functional>
 #include "shared/BSStringT.h"
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/ChainNode.h"
 #include "shared/ChainTable.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
@@ -40,7 +39,6 @@
 #include "BSTEventSink.h"
 #include "TESObjectREFR.h"
 #include "shared/ScatterEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/HolotapeChatterEvent.h"
 #include "types/TESContainerChangedEvent.h"
 #include "types/TBO_InstanceData.h"
@@ -50,6 +48,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTSmartPointer_Object.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x141326980  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:300
 namespace ns_GameScript_InventoryEventHandler_ctor {
@@ -207,7 +208,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
-    const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue7 = reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue7 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
@@ -262,7 +263,6 @@ void GameScript_InventoryEventHandler_UnregisterForAllGameEvents(void* apArg1)
 
 // @f4 0x141327600  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:471
 namespace ns_GameScript_InventoryEventHandler_ValidInventoryFilter {
-
 extern "C" bool TESContainer_ContainerCanHoldType(uint32_t type);
 
 class GameScript
@@ -282,7 +282,7 @@ bool GameScript::InventoryEventHandler::ValidInventoryFilter(TESForm const* apFi
     if (!bvalid)
     {
         uint32_t etype = apFilter->cFormType;
-        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype) != false);
+        bvalid = (etype == 0x5e || etype == 4 || etype == 8 || TESContainer_ContainerCanHoldType(etype));
     }
     return bvalid;
 }
@@ -634,6 +634,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_e8f792d5_operator_call(CompareCon
 
 // @f4 0x141328dc0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:164
 namespace ns_GameScript_Internal_InventoryFilter_AddFilter {
+struct BSTSetKeyValuePolicy {};
 // GameScript::Internal::InventoryFilter::AddFilter (0x141328dc0): adds a form's id (0 for none) to the filter set.
 
 namespace BSCRC32
@@ -1122,6 +1123,8 @@ bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage& arStorage)
 
 // @f4 0x1413293f0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:246
 namespace ns_GameScript_Internal_InventoryFilter_Load {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 class BSStorage {
 public:
     virtual ~BSStorage();
@@ -1385,29 +1388,26 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(lambda_5eb4f15b* self,uint8_t *arMessage)
 {
-    TESForm* v1;
     char *v2;
-    uint32_t formID;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } buffer;
 
-    v1 = self->pfilterForm;
-    buffer.f1 = (char *)0x0;
-    formID = 0;
+    TESForm* v1 = self->pfilterForm;
+    buffer.f1 = nullptr;
+    uint32_t formID = 0;
     buffer.f2 = 0;
     if (v1 != 0) {
         formID = v1->iFormID;
-        v2 = (char *)((TESForm *)v1)->GetFormEditorID();
+        v2 = (char *)(v1)->GetFormEditorID();
     }
     else {
         v2 = "<null form>";
     }
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(buffer.f0,"%s%s (%08X)",reinterpret_cast<uint64_t>(self->apLinePrefix),v2,formID);
     v2 = "";
-    if (buffer.f1 != (char *)0x0) {
+    if (buffer.f1 != nullptr) {
         v2 = buffer.f1;
     }
     BSFixedString_operator_shl(arMessage,v2);
-    return;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call
 
@@ -3584,22 +3584,9 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler
 
 // @f4 0x14132c7e0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle {
-void BSTScatterTableBase_Rehash_InventoryFilter(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_InventoryFilter(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template bool BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14132c8c0  VC/functional:515
 namespace ns_std_Func_class_Do_alloc_lambda_0bc23d5b {
@@ -4248,10 +4235,12 @@ namespace ns_BSTScatterTableDefaultKVStorage_dtor_InventoryFilter {
 // Releases the two references held by a small holder: a shared block at +08, then an object at +00.
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4271,7 +4260,7 @@ struct InventoryFilter
 
 struct BSTScatterTableDefaultKVStorage
 {
-    Unknown_Object* Key;
+    BSScript::Object* Key;
     InventoryFilter* Value;
 };
 
@@ -4286,7 +4275,7 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(BSTScatterTableDefault
         MemoryManager_Instance_cbuffer.Deallocate(shared, false);
     }
 
-    Unknown_Object* object = holder->Key;
+    BSScript::Object* object = holder->Key;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5070,25 +5059,9 @@ void* GameScript_Internal_InventoryFilter_scalar_deleting_dtor(void* apArg1, int
 }   // namespace ns_GameScript_Internal_InventoryFilter_scalar_deleting_dtor
 
 // @f4 0x14132e3b0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryFilter {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_InventoryFilter(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14132e470  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryFilter {
@@ -5121,58 +5094,14 @@ void BSTScatterTableKernel_ConstructEntry_InventoryFilter(BSTScatterTableEntry* 
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryFilter
 
 // @f4 0x14132e4d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryFilter {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_InventoryFilter(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14132e560  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template const BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x14132e5c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_InventoryFilter {
@@ -5389,48 +5318,14 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(Cached
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg
 
 // @f4 0x14132e900  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry {
-    void* Key;
-    void* Value;
-    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> and values BSTSmartPointer<GameScript::Internal::InventoryFilter,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* apTable)
-{
-    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x14132e9f0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryFilter {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_InventoryFilter()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template void BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14132ea00  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:144
 namespace ns_GameScript_Internal_InventoryFilter_QHasFilters {
@@ -5466,152 +5361,44 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_Invento
 }   // namespace ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler
 
 // @f4 0x14132ea20  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_QKey_InventoryFilter(void* value)
-{
-    return value;
-}
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::QKey() const;
 
 // @f4 0x14132ea30  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_InventoryFilter(void* value)
-{
-    return value;
-}
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14132ea40  bscore/bsthashmap.h:309
-struct Obj {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_InventoryFilter(Obj* self) { return self->uiSize - self->uiFree; }
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template unsigned int BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x14132ea50  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter {
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_InventoryFilter(const BSTScatterTableBase* record)
-{
-    return record->uiSize - record->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template unsigned int BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x14132ea60  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_InventoryFilter {
-extern char BSTScatterTableKernel_deadbeef_InventoryFilter;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_InventoryFilter() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_InventoryFilter() const
-{
-    return &BSTScatterTableKernel_deadbeef_InventoryFilter;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14132ea70  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_InventoryFilter {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_InventoryFilter(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_InventoryFilter
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+namespace BSScript { class Object; }
+template const BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::QValue() const;
 
 // @f4 0x14132ea80  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_InventoryFilter {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_InventoryFilter(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_InventoryFilter
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+namespace BSScript { class Object; }
+template const BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14132ea90  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_InventoryFilter {
-
-struct BSTScatterTableEntry
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_InventoryFilter(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template void BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x14132eba0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter {
@@ -5639,197 +5426,34 @@ void BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter(char* apPtr)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter
 
 // @f4 0x14132ebf0  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_InventoryFilter {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_InventoryFilter(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(table, table->unk20, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template bool BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::MapBase::Remove(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14132ec40  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_InventoryFilter {
-// Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
-// value back; returns whether the key was there.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class ScatterTable
-{
-public:
-    struct Pair
-    {
-        uint32_t key;
-        uint64_t value;
-    };
-
-    struct Entry
-    {
-        Pair pair;
-        Entry* pNext;
-    };
-
-    // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_InventoryFilter(Entry* table, uint32_t hash, const uint32_t& key);
-};
-
-bool ScatterTable::BSTScatterTableKernel_Remove_InventoryFilter(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
-{
-    Pair functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template bool BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::Remove(BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14132ec60  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_InventoryFilter {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_InventoryFilter(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template bool BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14132ecc0  bscore/BSTScatterTable.h:1030
-namespace ns_BSTScatterTableBase_ReserveImpl_InventoryFilter {
-// Lock-ceremony globals (claim 115 family).
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-extern void MemoryManager_UpdateInitState(void*, void*);
-extern void* MemoryManager_Allocate(void*, int64_t, int, int);
-
-// 0x18-byte element with a zeroed qword at +0x10.
-struct Elem185 {
-    char pad1[0x10];        // Q4 debt
-    uint64_t f10;           // +0x10
-};
-
-// Holder: buffer at +0x20, counts at +0x04/+0x08/+0x0c.
-struct BSTScatterTableBase {
-    char pad1[4];           // Q4 debt (0x00-0x03)
-    uint32_t uiSize;           // +0x04
-    uint32_t uiFree;           // +0x08
-    uint32_t uiLastFree;            // +0x0c
-    char pad2[0x10];        // Q4 debt (0x10-0x1f)
-    void* pTable;              // +0x20
-};
-
-void BSTScatterTableBase_ReserveImpl_InventoryFilter(BSTScatterTableBase* h, uint32_t auiSize)
-{
-    if (auiSize == 0) {
-        return;
-    }
-    if (h->pTable != 0 || h->uiSize != 0) {
-        return;
-    }
-    uint32_t n = 1;
-    uint32_t k = n + 30;
-    while (n < auiSize && k--) {
-        n += n;
-    }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (int64_t)n * 24, 0, 0);
-    h->pTable = mem;
-    if (mem) {
-        h->uiSize = n;
-        h->uiFree = n;
-        h->uiLastFree = n;
-        if (n) {
-            Elem185* e = (Elem185*)mem;
-            do {
-                e->f10 = 0;
-                ++e;
-            } while (--n);
-        }
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ReserveImpl_InventoryFilter
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template void BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableBase::ReserveImpl(unsigned int);
 
 // @f4 0x14132edc0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_InventoryFilter(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_InventoryFilter(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template bool BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x14132ef10  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_InventoryFilter(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_InventoryFilter(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandle_2
+namespace BSScript { class Object; }
+namespace GameScript { namespace Internal { class InventoryFilter; } }
+template bool BSTDefaultScatterTable<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<GameScript::Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14132efd0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_0bc23d5b {
@@ -7419,7 +7043,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptInventoryEventHandler()
 
 // @f4 0x142bf7550
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptInventoryEventHandler()
 {
@@ -7428,7 +7052,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 
 // @f4 0x142bf7560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptInventoryEventHandler()
 {
@@ -7437,7 +7061,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bf7570
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptInventoryEventHandler;
 void BSFixedString_dtor(void *object);
@@ -7447,7 +7071,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptInventoryEventHandl
 
 // @f4 0x142bf7580
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptInventoryEventHandler;
 void BSFixedString_dtor(void *object);
@@ -7457,7 +7081,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptInventoryEventHandl
 
 // @f4 0x142bf7590
 namespace ns_atexit_sOnContainerChangedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnContainerChangedEventC'
 
 extern char sOnContainerChangedEventC;
 void BSFixedString_dtor(void *object);
@@ -7467,7 +7091,7 @@ void atexit_sOnContainerChangedEventC() { BSFixedString_dtor(&sOnContainerChange
 
 // @f4 0x142bf75a0
 namespace ns_atexit_sOnEquippedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnEquippedEventC'
 
 extern char sOnEquippedEventC;
 void BSFixedString_dtor(void *object);
@@ -7477,7 +7101,7 @@ void atexit_sOnEquippedEventC() { BSFixedString_dtor(&sOnEquippedEventC); }
 
 // @f4 0x142bf75b0
 namespace ns_atexit_sOnHolotapeChatterEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnHolotapeChatterEventC'
 
 extern char sOnHolotapeChatterEventC;
 void BSFixedString_dtor(void *object);
@@ -7487,7 +7111,7 @@ void atexit_sOnHolotapeChatterEventC() { BSFixedString_dtor(&sOnHolotapeChatterE
 
 // @f4 0x142bf75c0
 namespace ns_atexit_sOnHolotapePlayEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnHolotapePlayEventC'
 
 extern char sOnHolotapePlayEventC;
 void BSFixedString_dtor(void *object);
@@ -7497,7 +7121,7 @@ void atexit_sOnHolotapePlayEventC() { BSFixedString_dtor(&sOnHolotapePlayEventC)
 
 // @f4 0x142bf75d0
 namespace ns_atexit_sOnItemAddedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnItemAddedEventC'
 
 extern char sOnItemAddedEventC;
 void BSFixedString_dtor(void *object);
@@ -7507,7 +7131,7 @@ void atexit_sOnItemAddedEventC() { BSFixedString_dtor(&sOnItemAddedEventC); }
 
 // @f4 0x142bf75e0
 namespace ns_atexit_sOnItemEquippedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnItemEquippedEventC'
 
 extern char sOnItemEquippedEventC;
 void BSFixedString_dtor(void *object);
@@ -7517,7 +7141,7 @@ void atexit_sOnItemEquippedEventC() { BSFixedString_dtor(&sOnItemEquippedEventC)
 
 // @f4 0x142bf75f0
 namespace ns_atexit_sOnItemRemovedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnItemRemovedEventC'
 
 extern char sOnItemRemovedEventC;
 void BSFixedString_dtor(void *object);
@@ -7527,7 +7151,7 @@ void atexit_sOnItemRemovedEventC() { BSFixedString_dtor(&sOnItemRemovedEventC); 
 
 // @f4 0x142bf7600
 namespace ns_atexit_sOnItemUnequippedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnItemUnequippedEventC'
 
 extern char sOnItemUnequippedEventC;
 void BSFixedString_dtor(void *object);
@@ -7537,7 +7161,7 @@ void atexit_sOnItemUnequippedEventC() { BSFixedString_dtor(&sOnItemUnequippedEve
 
 // @f4 0x142bf7610
 namespace ns_atexit_sOnUnequippedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnUnequippedEventC'
 
 extern char sOnUnequippedEventC;
 void BSFixedString_dtor(void *object);
@@ -7547,7 +7171,7 @@ void atexit_sOnUnequippedEventC() { BSFixedString_dtor(&sOnUnequippedEventC); }
 
 // @f4 0x142bf7620
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptInventoryEventHandler;
 void BSFixedString_dtor(void *object);
@@ -7557,7 +7181,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptInventoryEventHandler(
 
 // @f4 0x142bf7630
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptInventoryEventHandler;
 void BSFixedString_dtor(void *object);
@@ -7567,7 +7191,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptInventoryEventHandler
 
 // @f4 0x142bf7640
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptInventoryEventHandler;
 void BSFixedString_dtor(void *object);
@@ -7577,7 +7201,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptInvento
 
 // @f4 0x142bf7650
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSGameScriptInventoryEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptInventoryEventHandler;
 void BSFixedString_dtor(void *object);

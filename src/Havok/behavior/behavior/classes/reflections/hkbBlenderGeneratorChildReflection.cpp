@@ -7,25 +7,24 @@
 
 // @f4 0x141a6b6b0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:115
 namespace ns_finishLoadedObjecthkbBlenderGeneratorChild {
-// Same code as 0x141de4830 (matched). Original name unknown.
+// Same code as 0x141de4830 (matched).
 
 extern uint8_t hkbBlenderGeneratorChild_vftable[];
 
 void finishLoadedObjecthkbBlenderGeneratorChild(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *(uint32_t *)((int64_t)p + 0x24) = 0x80000000;
     p[3] = 0;
     *(uint32_t *)(p + 4) = 0;
     *p = reinterpret_cast<uint64_t>(hkbBlenderGeneratorChild_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkbBlenderGeneratorChild
 
 // @f4 0x141a6b6e0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChild {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBlenderGeneratorChild;
 

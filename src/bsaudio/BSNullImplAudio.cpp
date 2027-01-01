@@ -88,16 +88,14 @@ public:
 void BSNullImplAudio::Shutdown()
 {
     uint8_t *self = (uint8_t *)this;
-    uint64_t *oldListener;
 
     MemoryContextScope ctx0(0x2e);
-    oldListener = *(uint64_t **)(self + 8);
+    uint64_t *oldListener = *(uint64_t **)(self + 8);
     self[0x14] = (uint8_t)0x0;
-    if (oldListener != (uint64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)*oldListener))(oldListener,1);
+    if (oldListener != nullptr) {
+        (**(vfunc_t **)*oldListener)(oldListener,1);
     }
     *(uint64_t *)(self + 8) = 0;
-    return;
 }
 }   // namespace ns_BSNullImplAudio_Shutdown
 

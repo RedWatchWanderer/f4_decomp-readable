@@ -62,7 +62,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysRadialFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c77200  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:262
@@ -71,7 +70,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysRadialFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c77210  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:267
@@ -239,13 +237,12 @@ NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : m_fRadialType(0)
 }   // namespace ns_NiPSysRadialFieldModifier_ctor
 
 // @f4 0x141c77b70  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:247
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysRadialFieldModifier::Create
 void NiPSysRadialFieldModifier_CreateObject();
 
 void CreateNS_NiPSysRadialFieldModifier_Create(void)
 {
     NiPSysRadialFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c77b90

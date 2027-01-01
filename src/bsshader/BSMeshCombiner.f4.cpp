@@ -621,7 +621,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     BSGraphics::StructuredBuffer* pshapeId = fullPrecision ? 0 : BSGraphics_gRenderer.CreateStructuredBuffer(4, uitotalVerts, true, false, 0, false, false);
     BSGraphics::IndexBuffer* indexBuffer = BSGraphics_gRenderer.CreateIndexBuffer(((indexTotal + 1) & ~1u) + 2, 0);
     BSGraphics_gRenderer.CreateBufferUAV(indexBuffer);
-    unsigned int dataSize = (uint32_t)stride * uitotalVerts;
+    unsigned int dataSize = stride * uitotalVerts;
     BSGraphics::VertexBuffer* vertexBuffer = BSGraphics_gRenderer.CreateVertexBuffer(dataSize, 0, (uint64_t)stride, newDesc);
     BSGraphics_gRenderer.CreateBufferUAV(vertexBuffer);
     BSGraphics::WaitBufferUntilReady((BSGraphics::Buffer*)vertexBuffer, false);
@@ -677,14 +677,14 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
                         BSMeshCombinerUtility::VBCopyConstantBuffer constantBuffer;
                         constantBuffer.DstDescOffset = destOffset;
                         constantBuffer.DstDescSize = (int32_t)stride;
-                        constantBuffer.SrcDescSize = (uint32_t)sourceStride;
+                        constantBuffer.SrcDescSize = sourceStride;
                         constantBuffer.VertCount = uiverts;
                         constantBuffer.VertexOffset = usindexOffset;
                         constantBuffer.ShapeId = item;
                         BSMeshCombinerUtility::CopyVertexBuffer(srcVB, vertexBuffer, constantBuffer, pshapeId);
                         uicurrentIndexOffset = usindexOffset;
                         usindexOffset += uiverts;
-                        destOffset += uiverts * (uint32_t)stride;
+                        destOffset += uiverts * stride;
                     }
                     uint32_t indexCount = list[i].triangleCount * 3;
                     BSGraphics_gRenderer.CreateBufferSR(data->pIB);
@@ -772,7 +772,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormatGPU(const DescEntry& Entry)
     u.FadeNodeDepth = 0;
     NiAVObject_Update(pshape, &u);
     BSTBTreePolicy_dtor_BSTriShape(&added);
-    return (BSTriShape*)(pshape);
+    return pshape;
 }
 }   // namespace ns_BSMeshCombiner_CombineSameFormatGPU
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

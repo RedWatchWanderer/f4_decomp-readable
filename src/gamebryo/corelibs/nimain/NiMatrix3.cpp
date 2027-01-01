@@ -407,7 +407,6 @@ inline XMMATRIX XMMatrixRotationZ(float Angle)
     M.r[3] = g_XMIdentityR3;
     return M;
 }
-
 }
 
 // src: PC_PDB_2019 (NiMatrix3: three 16-byte rows)
@@ -431,7 +430,7 @@ void NiMatrix3::FromEulerAnglesYZX(float fYAngle, float fZAngle, float fXAngle)
     DirectX::XMMATRIX Y = DirectX::XMMatrixRotationY(-fYAngle);
     DirectX::XMMATRIX Z = DirectX::XMMatrixRotationZ(-fZAngle);
     X *= Z;
-    X = X * Y;
+    X *= Y;
     *this = NiMatrix3(X);
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesYZX

@@ -126,9 +126,7 @@ uint64_t std_mersenne_twister_operator_call(uint64_t);
 
 float BSRandom_Float(float aMin,float aMax)
 {
-  uint32_t value1;
-
-  value1 = (uint32_t)(std_mersenne_twister_operator_call((uint64_t)(Generator)));
+  uint32_t value1 = (uint32_t)(std_mersenne_twister_operator_call((uint64_t)(Generator)));
   return ((Float01Dist_Par_Max - Float01Dist) * ((float)value1 * real_2f800000) + Float01Dist) *
          (aMax - aMin) + aMin;
 }
@@ -173,8 +171,8 @@ extern "C" float BSRandom_FloatNeg1To1()
     float b = FloatNeg1To1Dist;
     float x = static_cast<float>(n);
     x = x * 2.3283064e-10f;
-    x = x * (a - b);
-    x = x + b;
+    x *= (a - b);
+    x += b;
     return x;
 }
 }   // namespace ns_BSRandom_FloatNeg1To1
@@ -193,8 +191,8 @@ extern "C" float BSRandom_FloatTwoPi()
     float b = Float2PIDist;
     float x = static_cast<float>(n);
     x = x * 2.3283064e-10f;
-    x = x * (a - b);
-    x = x + b;
+    x *= (a - b);
+    x += b;
     return x;
 }
 }   // namespace ns_BSRandom_FloatTwoPi
@@ -213,9 +211,9 @@ extern "C" float BSRandom_FloatNegPiToPi()
     float b = Float2PIDist;
     float x = static_cast<float>(n);
     x = x * 2.3283064e-10f;
-    x = x * (a - b);
-    x = x + b;
-    x = x - 3.1415927f;
+    x *= (a - b);
+    x += b;
+    x -= 3.1415927f;
     return x;
 }
 }   // namespace ns_BSRandom_FloatNegPiToPi

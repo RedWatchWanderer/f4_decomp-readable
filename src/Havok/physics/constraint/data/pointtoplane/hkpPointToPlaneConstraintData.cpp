@@ -17,12 +17,11 @@
 extern unsigned char hkpPointToPlaneConstraintData_vftable[];
 extern __declspec(align(16)) float g_vectorfConstants_29_m128_f32_0[4], g_vectorfConstants_30_m128_f32_0[4], g_vectorfConstants_31_m128_f32_0[4];
 void* hkpPointToPlaneConstraintData_ctor(void* self) {
-
     ((fields::hkpPointToPlaneConstraintData *)self)->m_memSizeAndRefCount = 0xffff0001;
     *(unsigned long long*)((char*)self + 0x10) = 0;
     *(void**)self = (void*)&hkpPointToPlaneConstraintData_vftable;
-    *(unsigned short *)&((fields::hkpPointToPlaneConstraintData *)self)->m_atoms_m_transforms_m_type_m_storage = 2;
-    *(unsigned short *)&((fields::hkpPointToPlaneConstraintData *)self)->m_atoms_m_lin_m_type_m_storage = 7;
+    *&((fields::hkpPointToPlaneConstraintData *)self)->m_atoms_m_transforms_m_type_m_storage = 2;
+    *&((fields::hkpPointToPlaneConstraintData *)self)->m_atoms_m_lin_m_type_m_storage = 7;
     _mm_store_ps((float*)((char*)self + 0x30), _mm_load_ps(g_vectorfConstants_29_m128_f32_0));
     _mm_store_ps((float*)((char*)self + 0x40), _mm_load_ps(g_vectorfConstants_30_m128_f32_0));
     _mm_store_ps((float*)((char*)self + 0x50), _mm_load_ps(g_vectorfConstants_31_m128_f32_0));

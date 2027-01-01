@@ -2552,7 +2552,7 @@ void TESObjectDOOR::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
         float scale = apRequester ? apRequester->GetScale() : 1.0f;
         NiTimeController* controller = ((NiObjectNET*)arsp3d.getPtr())->GetController(&BSPlayerDistanceCheckController_ms_RTTI);
 
-        if ((*(uint8_t*)((uint8_t*)this + 0x130) & 2) != 0 &&
+        if ((*((uint8_t*)this + 0x130) & 2) != 0 &&
             (!apRequester || !apRequester->GetFlagBit23()))
         {
             if (!controller)

@@ -34,7 +34,7 @@ ImageSpaceEffectHDRCS* ImageSpaceEffectHDRCS_ctor(ImageSpaceEffectHDRCS* apThis)
 	ImageSpaceEffect_ctor();
 	apThis->pVtable = ImageSpaceEffectHDRCS_vftable;
 	NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apThis->k40, 3);
-	apThis->bIsActive = (unsigned char)bHDRinCS_uValue_str;
+	apThis->bIsActive = bHDRinCS_uValue_str;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_ctor
@@ -419,7 +419,7 @@ void init_ImageSpaceEffectHDRCS_spAdaptedLight()
 
 // @f4 0x142c0ba70
 namespace ns_atexit_ImageSpaceEffectHDRCS_spAdaptedLight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ImageSpaceEffectHDRCS::spAdaptedLight'
 
 extern char ImageSpaceEffectHDRCS_spAdaptedLight;
 void ImageSpaceTexture_dtor(void *object);

@@ -108,10 +108,14 @@ extern uint32_t BSSocketError_NONE;
 void BSCompanionDirectConnection_SendCore(uint64_t self, uint64_t apData, uint64_t aLength)
 {
     uint32_t errorCode;
-    if (!(apData == 0)) {
-        if (!(aLength == 0)) {
+    if (apData != 0) {
+        if (aLength != 0) {
+            const uint64_t value311 = *reinterpret_cast<const uint64_t*>((self + 0x98));
             reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Send(reinterpret_cast<uintptr_t>(&errorCode), apData, aLength);
-            if (!(BSSocketError_NONE == errorCode)) {
+            const uint32_t value411 = errorCode;
+            const uint32_t value451 = BSSocketError_NONE;
+            if (value451 != value411) {
+                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self);
                 reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
             }
         }

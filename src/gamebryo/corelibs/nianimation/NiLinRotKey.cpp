@@ -92,7 +92,7 @@ void NiLinRotKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumKey
 
 // @f4 0x141c4fa20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:43
 namespace ns_NiLinRotKey_Copy {
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiLinRotKey::Copy
 
 void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -101,7 +101,6 @@ void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
   pkNewKey[2] = pkOrigKey[2];
   pkNewKey[3] = pkOrigKey[3];
   pkNewKey[4] = pkOrigKey[4];
-  return;
 }
 }   // namespace ns_NiLinRotKey_Copy
 
@@ -136,13 +135,12 @@ void NiLinRotKey_Interpolate(float fTime, const RotationKey* pKey0, const Rotati
 
 // @f4 0x141c4fde0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:37
 namespace ns_NiLinRotKey_FillDerivedVals {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinRotKey::FillDerivedVals
 void NiRotKey_FillDerivedVals();
 
 void NiLinRotKey_FillDerivedVals(void)
 {
     NiRotKey_FillDerivedVals();
-    return;
 }
 }   // namespace ns_NiLinRotKey_FillDerivedVals
 
@@ -207,13 +205,12 @@ void* NiLinRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141c4fee0  gamebryo/corelibs/nianimation/NiLinRotKey.inl:35
 namespace ns_NiLinRotKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinRotKey::Equal
 void NiRotKey_Equal();
 
 void NiLinRotKey_Equal(void)
 {
     NiRotKey_Equal();
-    return;
 }
 }   // namespace ns_NiLinRotKey_Equal
 

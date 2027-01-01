@@ -11,7 +11,6 @@ void hkSystemClock_getTickCounter();
 void hkStopwatch_getTickCounter(void)
 {
     hkSystemClock_getTickCounter();
-    return;
 }
 
 // @f4 0x141a77300  Havok/common/base/system/stopwatch/hkStopwatch.cpp:23
@@ -21,7 +20,6 @@ void hkSystemClock_getTicksPerSecond();
 void hkStopwatch_getTicksPerSecond(void)
 {
     hkSystemClock_getTicksPerSecond();
-    return;
 }
 }   // namespace ns_hkStopwatch_getTicksPerSecond
 
@@ -31,11 +29,8 @@ extern uint64_t hkSystemClock_getTicksPerSecond(void);
 
 void hkStopwatch_secondsFromTicks(uint64_t ticks)
 {
-  uint64_t ticksPerSecond;
-
-  ticksPerSecond = hkSystemClock_getTicksPerSecond();
-  hkStopwatch_divide64((uint64_t)(ticks), (uint64_t)(ticksPerSecond));
-  return;
+  uint64_t ticksPerSecond = hkSystemClock_getTicksPerSecond();
+  hkStopwatch_divide64(ticks, ticksPerSecond);
 }
 
 // @f4 0x141a77340  Havok/common/base/system/stopwatch/hkStopwatch.cpp:13

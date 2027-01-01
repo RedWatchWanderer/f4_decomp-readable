@@ -3,7 +3,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df2c10  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:166
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSTweenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSTweenerModifier(void* apThis)
 
 // @f4 0x141df2c30  Havok/behavior/custom/classes/reflections/BSTweenerModifierReflection.cpp:172
 namespace ns_cleanupLoadedObjectBSTweenerModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSTweenerModifier;
 

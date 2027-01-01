@@ -105,7 +105,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Assign(0);
       }
     } else
@@ -362,756 +362,401 @@ bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(Actor* apAttacker)
 
 // @f4 0x141198f90  game/ai/combat/CombatBehaviorSearch.cpp:1145
 namespace ns_CombatBehaviorSearchInvestigateDoor_Exit {
-
 // DEG_360 and DEG_180.
-
 extern const float DEG_360_CombatBehaviorSearch;
-
 extern const float DEG_180_CombatBehaviorSearch;
-
 class NiRefObject {
-
 public:
-
     virtual ~NiRefObject();
-
     virtual void DeleteThis();
-
     long uiRefCount;
-
 };
 
 // The low 10 bits of the count are references.
-
 class BSHandleRefObject : public NiRefObject {
-
 public:
-
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-
     void DecRefCount()
-
     {
-
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
-
             DeleteThis();
-
         }
-
     }
-
 };
 
 class BaseFormComponent {
-
 public:
-
     virtual ~BaseFormComponent();
-
 };
 
 class TESFile;
-
 class TESForm : public BaseFormComponent {
-
 public:
-
     TESFile** SourceFiles;
-
     uint32_t iFormFlags;
-
     uint32_t iFormID;
-
     uint16_t sInGameFormFlags;
-
     uint8_t cFormType;
-
 };
 
 // The virtual functions before the heading getter are not named here.
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
-
 public:
-
     virtual void Unk000();
-
     virtual void Unk001();
-
     virtual void Unk002();
-
     virtual void Unk003();
-
     virtual void Unk004();
-
     virtual void Unk005();
-
     virtual void Unk006();
-
     virtual void Unk007();
-
     virtual void Unk008();
-
     virtual void Unk009();
-
     virtual void Unk00A();
-
     virtual void Unk00B();
-
     virtual void Unk00C();
-
     virtual void Unk00D();
-
     virtual void Unk00E();
-
     virtual void Unk00F();
-
     virtual void Unk010();
-
     virtual void Unk011();
-
     virtual void Unk012();
-
     virtual void Unk013();
-
     virtual void Unk014();
-
     virtual void Unk015();
-
     virtual void Unk016();
-
     virtual void Unk017();
-
     virtual void Unk018();
-
     virtual void Unk019();
-
     virtual void Unk01A();
-
     virtual void Unk01B();
-
     virtual void Unk01C();
-
     virtual void Unk01D();
-
     virtual void Unk01E();
-
     virtual void Unk01F();
-
     virtual void Unk020();
-
     virtual void Unk021();
-
     virtual void Unk022();
-
     virtual void Unk023();
-
     virtual void Unk024();
-
     virtual void Unk025();
-
     virtual void Unk026();
-
     virtual void Unk027();
-
     virtual void Unk028();
-
     virtual void Unk029();
-
     virtual void Unk02A();
-
     virtual void Unk02B();
-
     virtual void Unk02C();
-
     virtual void Unk02D();
-
     virtual void Unk02E();
-
     virtual void Unk02F();
-
     virtual void Unk030();
-
     virtual void Unk031();
-
     virtual void Unk032();
-
     virtual void Unk033();
-
     virtual void Unk034();
-
     virtual void Unk035();
-
     virtual void Unk036();
-
     virtual void Unk037();
-
     virtual void Unk038();
-
     virtual void Unk039();
-
     virtual void Unk03A();
-
     virtual void Unk03B();
-
     virtual void Unk03C();
-
     virtual void Unk03D();
-
     virtual void Unk03E();
-
     virtual void Unk03F();
-
     virtual void Unk040();
-
     virtual void Unk041();
-
     virtual void Unk042();
-
     virtual void Unk043();
-
     virtual void Unk044();
-
     virtual void Unk045();
-
     virtual void Unk046();
-
     virtual void Unk047();
-
     virtual void Unk048();
-
     virtual void Unk049();
-
     virtual void Unk04A();
-
     virtual void Unk04B();
-
     virtual void Unk04C();
-
     virtual void Unk04D();
-
     virtual void Unk04E();
-
     virtual void Unk04F();
-
     virtual void Unk050();
-
     virtual void Unk051();
-
     virtual void Unk052();
-
     virtual void Unk053();
-
     virtual void Unk054();
-
     virtual void Unk055();
-
     virtual void Unk056();
-
     virtual void Unk057();
-
     virtual void Unk058();
-
     virtual void Unk059();
-
     virtual void Unk05A();
-
     virtual void Unk05B();
-
     virtual void Unk05C();
-
     virtual void Unk05D();
-
     virtual void Unk05E();
-
     virtual void Unk05F();
-
     virtual void Unk060();
-
     virtual void Unk061();
-
     virtual void Unk062();
-
     virtual void Unk063();
-
     virtual void Unk064();
-
     virtual void Unk065();
-
     virtual void Unk066();
-
     virtual void Unk067();
-
     virtual void Unk068();
-
     virtual void Unk069();
-
     virtual void Unk06A();
-
     virtual void Unk06B();
-
     virtual void Unk06C();
-
     virtual void Unk06D();
-
     virtual void Unk06E();
-
     virtual void Unk06F();
-
     virtual void Unk070();
-
     virtual void Unk071();
-
     virtual void Unk072();
-
     virtual void Unk073();
-
     virtual void Unk074();
-
     virtual void Unk075();
-
     virtual void Unk076();
-
     virtual void Unk077();
-
     virtual void Unk078();
-
     virtual void Unk079();
-
     virtual void Unk07A();
-
     virtual void Unk07B();
-
     virtual void Unk07C();
-
     virtual void Unk07D();
-
     virtual void Unk07E();
-
     virtual void Unk07F();
-
     virtual void Unk080();
-
     virtual void Unk081();
-
     virtual void Unk082();
-
     virtual void Unk083();
-
     virtual void Unk084();
-
     virtual void Unk085();
-
     virtual void Unk086();
-
     virtual void Unk087();
-
     virtual void Unk088();
-
     virtual void Unk089();
-
     virtual void Unk08A();
-
     virtual void Unk08B();
-
     virtual void Unk08C();
-
     virtual void Unk08D();
-
     virtual void Unk08E();
-
     virtual void Unk08F();
-
     virtual void Unk090();
-
     virtual void Unk091();
-
     virtual void Unk092();
-
     virtual void Unk093();
-
     virtual void Unk094();
-
     virtual void Unk095();
-
     virtual void Unk096();
-
     virtual void Unk097();
-
     virtual void Unk098();
-
     virtual void Unk099();
-
     virtual void Unk09A();
-
     virtual void Unk09B();
-
     virtual void Unk09C();
-
     virtual void Unk09D();
-
     virtual void Unk09E();
-
     virtual void Unk09F();
-
     virtual void Unk0A0();
-
     virtual void Unk0A1();
-
     virtual void Unk0A2();
-
     virtual void Unk0A3();
-
     virtual void Unk0A4();
-
     virtual void Unk0A5();
-
     virtual void Unk0A6();
-
     virtual void Unk0A7();
-
     virtual void Unk0A8();
-
     virtual void Unk0A9();
-
     virtual void Unk0AA();
-
     virtual void Unk0AB();
-
     virtual void Unk0AC();
-
     virtual void Unk0AD();
-
     virtual void Unk0AE();
-
     virtual void Unk0AF();
-
     virtual void Unk0B0();
-
     virtual void Unk0B1();
-
     virtual void Unk0B2();
-
     virtual void Unk0B3();
-
     virtual void Unk0B4();
-
     virtual void Unk0B5();
-
     virtual void Unk0B6();
-
     virtual void Unk0B7();
-
     virtual void Unk0B8();
-
     virtual void Unk0B9();
-
     virtual void Unk0BA();
-
     virtual void Unk0BB();
-
     virtual void Unk0BC();
-
     virtual void Unk0BD();
-
     virtual void Unk0BE();
-
     virtual void Unk0BF();
-
     virtual void Unk0C0();
-
     virtual void Unk0C1();
-
     virtual void Unk0C2();
-
     virtual void Unk0C3();
-
     virtual void Unk0C4();
-
     virtual void Unk0C5();
-
     virtual float GetHeading() const;
-
 };
 
 class Actor : public TESObjectREFR {
-
 public:
-
     // src: PC_PDB_2019 0x140d720c0
-
     void SetHeading(float afAngle);
 
     // src: PC_PDB_2019 0x140d96fc0
-
     void FadeIn();
-
 };
 
 template <int I, int J>
-
 class BSUntypedPointerHandle {
-
 public:
-
     BSUntypedPointerHandle() : iBits(0) {}
-
     BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
     unsigned int iBits;
-
 };
 
 template <class T, class Handle>
-
 class BSPointerHandle : public Handle {
-
 public:
-
     BSPointerHandle() {}
-
     bool IsValid() const { return this->iBits != 0; }
-
 };
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 // The handle that names no object.
-
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-
 template <class Handle>
-
 class BSPointerHandleManager {
-
 public:
-
     struct Entry {
-
         unsigned int iHandleEntryBits;
-
         NiPointer<BSHandleRefObject> spPointer;
-
     };
-
 };
 
-
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.
-
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
 template <class T, class Manager>
-
 class BSPointerHandleManagerInterface {
-
 public:
-
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
-
 };
 
 // Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
-
 // src: PC_PDB_2019 0x140023870 (Actor)
-
 template <class T, class Manager>
-
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
-
 {
-
     const unsigned int iBits = aHandle.iBits;
 
     if (iBits) {
-
         const unsigned int iIndex = iBits & 0x1fffff;
-
         const unsigned int iAge = iBits & 0x3e00000;
-
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-
             || (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != iIndex) {
-
             spSmartPointerOut = nullptr;
-
         }
-
     } else {
-
         spSmartPointerOut = nullptr;
-
     }
-
     return spSmartPointerOut != nullptr;
-
 }
 
 // A cached object, or a handle to look up when nothing is cached.
-
 template <class T>
-
 struct CombatHandlePtrProxy {
-
     T* pObject;
-
     ActorHandle handle;
-
     CombatHandlePtrProxy(T* pCached, const ActorHandle& aFallback)
-
         : pObject(pCached)
-
         , handle(pCached ? BSUntypedPointerHandle_21_5_hNull : aFallback) {}
-
 };
 
 template <class T>
-
 class CombatHandlePtr {
-
 public:
-
     NiPointer<T> spObject;
-
     T* pObject;
-
     CombatHandlePtr(const CombatHandlePtrProxy<T>& aProxy) : spObject()
-
     {
-
         if (aProxy.handle.IsValid()) {
-
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aProxy.handle, spObject);
-
             pObject = spObject;
-
         } else {
-
             pObject = aProxy.pObject;
-
         }
-
     }
-
     operator T*() const { return pObject; }
-
     T* operator->() const { return pObject; }
-
 };
 
 class CombatController {
-
 public:
-
     ActorHandle GetAttackerHandle() const { return hAttacker; }
-
     CombatHandlePtrProxy<Actor> GetAttacker() const
-
     {
-
         return CombatHandlePtrProxy<Actor>(spCachedAttacker, GetAttackerHandle());
-
     }
-
     uint64_t unk00[13];
-
     ActorHandle hAttacker;   // +0x68
-
     uint32_t hTarget_iBits;
-
     uint64_t unk70[33];
-
     Actor* spCachedAttacker;       // +0x178
-
 };
 
 class CombatBehaviorController {
-
 public:
-
     uint64_t unk00[13];
-
     CombatController* pCombatController; // +0x68
-
 };
 
 class CombatBehaviorThread {
-
 public:
-
     uint64_t unk00[43];
-
     CombatBehaviorController* pController; // +0x158
-
 };
 
 // The behavior thread being run on this thread.
-
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
 struct AITimer {
-
     float fStartTime;
-
     float fTargetTime;
-
     bool IsActive() const { return -FLT_MAX < fTargetTime; }
-
 };
 
 class CombatPath;
-
 class TESObjectREFR;
-
 class CombatBehaviorSearchInvestigateDoor : public CombatBehaviorAction {
-
 public:
-
     void Exit() throw();
-
     NiPointer<CombatPath> spPath;
-
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSearchDoor;
-
     AITimer FadeTimer;
-
 };
 
 // An attacker still fading out is turned around and faded back in.
-
 // src: PC_PDB_2019 0x141198f90
-
 void CombatBehaviorSearchInvestigateDoor::Exit() throw()
-
 {
-
     if (FadeTimer.IsActive()) {
-
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-
         if (spattacker) {
-
             float fHeading = fmodf(spattacker->GetHeading() + DEG_180_CombatBehaviorSearch, DEG_360_CombatBehaviorSearch);
-
             if (!(fHeading >= 0.0f)) {
-
                 fHeading += DEG_360_CombatBehaviorSearch;
-
             }
-
             spattacker->SetHeading(fHeading);
-
             spattacker->FadeIn();
-
         }
-
     }
-
 }
 }   // namespace ns_CombatBehaviorSearchInvestigateDoor_Exit
 
@@ -2136,7 +1781,7 @@ public:
         return x == o.x && y == o.y && z == o.z;
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
+        return *this != o;
     }
 };
 
@@ -2286,7 +1931,7 @@ public:
         return x == o.x && y == o.y && z == o.z;
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
+        return *this != o;
     }
 };
 
@@ -6829,7 +6474,7 @@ struct CombatNavmeshSearch {
   char nodeData[0x48];
   void *pAlternateGoalNode;
 };
-struct NavigationQuery;
+struct BSPathingLOSMap;
 struct CombatPathingGoalPolicySearch {
   CombatNavmeshSearch *pSearch;
   char policyData[0x10];
@@ -6837,19 +6482,19 @@ struct CombatPathingGoalPolicySearch {
   unsigned IgnoreLocationArray_iAllocSize, allocation, IgnoreLocationArray_iSize;
   char resultData[0x10];
   NiPoint3 GoalLocation;
-  NavigationQuery *spLOSMap;
+  BSPathingLOSMap *spLOSMap;
 };
 struct ThreatManager;
 extern ThreatManager *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float fCombatSearchIgnoreLocationRadius_uValue_str;
-extern unsigned char BSPathingLOSMap_GetAt(NavigationQuery *, unsigned, unsigned short);
+extern unsigned char BSPathingLOSMap_GetAt(BSPathingLOSMap *, unsigned, unsigned short);
 extern float CombatPathingRequest_GetSpeed(CombatPathingRequest *);
 extern bool CombatThreatMap_CheckLocationForThreats(ThreatManager *, const unsigned &,
                           const NiPoint3 &, float, float);
 enum VisitResult { Reject, Continue, Finish };
 VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *search, const CombatNavmeshSearchNode &arNode) {
   VisitResult result = Reject;
-  NavigationQuery *query = search->spLOSMap;
+  BSPathingLOSMap *query = search->spLOSMap;
   if (BSPathingLOSMap_GetAt(query, arNode.pNavMesh->QNavmeshID(), arNode.usTriangle) & 128) {
     ThreatManager *manager = BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
     float cost = arNode.cost;
@@ -6883,7 +6528,7 @@ VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *
 
 // @f4 0x1411b3ee0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-// CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
+// CombatNavmeshSearchT::IsGoalNode: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
 // Real name (PC_PDB_2019): CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode
 // Declaration: virtual bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode(AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> const* apNode)
 // Decorated: ?IsGoalNode@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@@@@@MEAA_NPEBV?$AStarNode@VCombatNavmeshSearchNode@@UBSFastNavmeshEdgeHandle@@@@@Z

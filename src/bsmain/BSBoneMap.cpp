@@ -1,4 +1,6 @@
 // Functions of bsmain/BSBoneMap in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -17,6 +19,8 @@
 #include "NiAVObject.h"
 #include "NiExtraData.h"
 #include "shared/ScatterEntry.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x141cdd430  bsmain/BSBoneMap.cpp:158
 namespace ns_BSBoneMap_CreateClone {
@@ -30,7 +34,6 @@ void NiExtraData_LoadBinary();
 void BSBoneMap_LoadBinary(void)
 {
     NiExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cdd500  bsmain/BSBoneMap.cpp:192
@@ -39,7 +42,6 @@ void NiExtraData_LinkObject();
 void BSBoneMap_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cdd510  bsmain/BSBoneMap.cpp:205
@@ -48,7 +50,6 @@ void NiExtraData_RegisterStreamables();
 void BSBoneMap_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cdd520  bsmain/BSBoneMap.cpp:215
@@ -57,7 +58,6 @@ void NiExtraData_SaveBinary();
 void BSBoneMap_SaveBinary(void)
 {
     NiExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cdd530  bsmain/BSBoneMap.cpp:257
@@ -587,66 +587,7 @@ void BSBoneMap_CreateBoneMap(BSBoneMap* self, NiAVObject* ap3D)
 }   // namespace ns_BSBoneMap_CreateBoneMap
 
 // @f4 0x141cdda90  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor {
-// BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/dtor names)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-    const char* pData;
-};
-
-struct BSTScatterTableEntry_BSFixedString_NiAVObject_ptr
-{
-    BSFixedString Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
-{
-    bool bresult = false;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* previous = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    bresult = true;
-                    BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                        pentry->Key.~BSFixedString();
-                    } else {
-                        pentry->pNext = 0;
-                        pentry->Key.~BSFixedString();
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!bresult && pentry != table->sentinel);
-        }
-    }
-    return bresult;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor
+template bool BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&, BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x141cddba0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BoneMapCompareFunc {
@@ -712,37 +653,7 @@ void BSTScatterTableBase_ForEachImpl_BoneMapCompareFunc(BSTScatterTableBase* tab
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BoneMapCompareFunc
 
 // @f4 0x141cddc40  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor {
-
-struct HashTableHeader
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_NiAVObject_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&, BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x141cddcb0  bsmain/bsnodevisitation.h:394
 struct TraversalVisitor;
@@ -856,13 +767,17 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 {
     __int64 v1004;
     FillBoneMapFunctor* v1005;
+    __int64 v1007;
     __int64 v1012;
+    BSTHashMap_BSFixedString* v1021;
     __int64 v1022;
     __int64 v1023;
     unsigned char niAVObject;
     __int64 v1037;
     __int64 v1038;
+    BSTHashMap_BSFixedString* v1039;
     __int64 v1040;
+    unsigned int v1041;
     __int64 v1042;
     unsigned int v1056;
 #ifdef __clang__
@@ -872,51 +787,67 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 #endif
     __int64 v1057;
     __int64 v1058;
+    __int64 v1059;
     __int64 v1060;
+    unsigned int v1061;
+    __int64 v1062;
     unsigned char noOpPreviousValueFunctor;
+    __int64 v1076;
     __int64 v1090;
     __int64 v1091;
     __int64 v1092;
+    __int64 v1093;
+    unsigned int v1094;
     __int64 v1095;
     unsigned char noOpPreviousValueFunctor2;
     unsigned int v1110;
     __int64 v_lh2;
-    v1004 = (__int64)((__int64)(apObject));
+    v1004 = apObject;
     v1005 = a0;
-    if ((__int64)(apObject) != (__int64)0) {
-        v1012 = (__int64)(__int64)((NiAVObject *)apObject)->IsGeometry();
+    if (apObject != (__int64)0) {
+        v1007 = apObject;
+        v1012 = (__int64)((NiAVObject *)v1007)->IsGeometry();
         if (v1012 == (__int64)0) {
             if ((unsigned char)v1005->bTest != (unsigned char)(v1012)) {
-                v1022 = (__int64)(v1004 + (__int64)16);
-                v1023 = (__int64)(reinterpret_cast<__int64>(v1005->rBoneMap) + (__int64)8);
-                niAVObject = (unsigned char)BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject((__int64)(v1023), (__int64)(v1022));
+                v1021 = v1005->rBoneMap;
+                v1022 = v1004 + (__int64)16;
+                v1023 = reinterpret_cast<__int64>(v1021) + (__int64)8;
+                niAVObject = BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(v1023, v1022);
                 if (niAVObject != (unsigned char)0) goto LocalL;
             }
-            v1037 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-            v1038 = (__int64)(v1004 + (__int64)16);
-            v1040 = (__int64)((__int64)((char*)&v_lh3 + 0x18));
-            v1042 = (__int64)(reinterpret_cast<__int64>(v1005->rBoneMap) + (__int64)8);
-            BSCRC32_GenerateCRC_uint64((__int64)(v1040), (__int64)(v1037), (int)((int)(0)));
+            v1037 = *(__int64*)((char*)(v1004) + 16);
+            v1038 = v1004 + (__int64)16;
+            v1039 = v1005->rBoneMap;
+            v1040 = (__int64)((char*)&v_lh3 + 0x18);
+            v1041 = (unsigned int)0;
+            v1042 = reinterpret_cast<__int64>(v1039) + (__int64)8;
+            BSCRC32_GenerateCRC_uint64(v1040, v1037, (int)(v1041));
             v1056 = *(unsigned int*)((char*)&v_lh3 + 0x18);
-            v1057 = (__int64)(*(__int64*)((char*)(v1042) + 32));
-            v1058 = (__int64)((__int64)&v_lh2);
-            v1060 = (__int64)((__int64)&apObject);
-            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1042), (__int64)(v1057), (int)((int)(v1056)), (__int64)(v1038), (__int64)(v1060), (__int64)(v1058));
+            v1057 = *(__int64*)((char*)(v1042) + 32);
+            v1058 = (__int64)&v_lh2;
+            v1059 = v1038;
+            v1060 = (__int64)&apObject;
+            v1061 = v1056;
+            v1062 = v1042;
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1062, v1057, (int)(v1061), v1059, v1060, v1058);
             if (noOpPreviousValueFunctor == (unsigned char)0) {
                 do {
-                    BSTScatterTableBase_Rehash_BSFixedString_NiAVObject((__int64)(v1042));
-                    v1090 = (__int64)(*(__int64*)((char*)(v1042) + 32));
-                    v1091 = (__int64)((__int64)&v_lh2);
-                    v1092 = (__int64)((__int64)&apObject);
-                    v1095 = (__int64)(v1042);
-                    noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1095), (__int64)(v1090), (int)((int)(v1056)), (__int64)(v1038), (__int64)(v1092), (__int64)(v1091));
+                    v1076 = v1042;
+                    BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(v1076);
+                    v1090 = *(__int64*)((char*)(v1042) + 32);
+                    v1091 = (__int64)&v_lh2;
+                    v1092 = (__int64)&apObject;
+                    v1093 = v1038;
+                    v1094 = v1056;
+                    v1095 = v1042;
+                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor(v1095, v1090, (int)(v1094), v1093, v1092, v1091);
                 } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
         }
     }
     LocalL:;
-    v1110 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1110));
+    v1110 = (unsigned int)0;
+    return (int)(v1110);
 }
 }   // namespace ns_FillBoneMapFunctor_operator_call
 
@@ -955,158 +886,24 @@ const NiRTTI* BSBoneMap_GetRTTI(const BSBoneMap*)
 }   // namespace ns_BSBoneMap_GetRTTI
 
 // @f4 0x141cde0f0  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(void*);
-
-void BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_BSFixedString_NiAVObject
+template bool BSTHashMap<BSFixedString, NiAVObject*>::MapBase::QContainsKey(const BSFixedString&) const;
 
 // @f4 0x141cde100  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject {
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;         // 00
-    unsigned int uiSize;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* pTerminator;        // 10
-};
-
-bool BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const BSFixedString* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == reinterpret_cast<unsigned long long>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_NiAVObject
+template bool BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableKernel::QContainsKey(const BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x141cde170  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-
-struct BSTScatterTableBase {
-    uint32_t pad0;
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    ScatterEntry* pTerminator;
-    uint8_t pad18[8];
-    ScatterEntry* pTable;
-
-    __forceinline ScatterEntry* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (pTable) {
-            ScatterEntry* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterTableContains(BSTScatterTableBase* table, const uint64_t& aKey)
-{
-    return table->find(aKey) ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject
+template bool BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableBase::QContainsKeyImpl(const BSFixedString&) const;
 
 // @f4 0x141cde210  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BSFixedString_NiAVObject {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BSFixedString_NiAVObject(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(table, table->unk20, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BSFixedString_NiAVObject
+template bool BSTHashMap<BSFixedString, NiAVObject*>::MapBase::Remove(const BSFixedString&);
 
 // @f4 0x141cde260  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BSFixedString_NiAVObject {
-class BSFixedString;
-class StringScatterTable;
-class StringScatterBucket;
-
-struct StringScatterPosition {
-    StringScatterBucket* current;
-    StringScatterBucket* end;
-};
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(StringScatterTable* table, StringScatterBucket* buckets, uint32_t hash,
-                   const BSFixedString& key, StringScatterPosition* position);
-
-// src: reasoned name from removing the hashed fixed-string key and ignoring its iterator output.
-bool RemoveHashedStringKey(StringScatterTable* table, StringScatterBucket* apTable, uint32_t auiHashValue,
-                          const BSFixedString& aKey)
-{
-    StringScatterPosition functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BSFixedString_NiAVObject
+template bool BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableKernel::Remove(BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableEntry*, unsigned int, const BSFixedString&);
 
 // @f4 0x141cde280  bscore/BSTScatterTable.h:1159
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_BSFixedString_NiAVObject(HashMap* a_map, void** a_key)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_NiAVObject_AlwaysMatchFunctor(a_map, a_map->entries, hash, a_key, &result);
-}
+template bool BSTDefaultScatterTable<BSFixedString, NiAVObject*>::TableBase::RemoveImpl(const BSFixedString&);
 
 // @f4 0x142af4f00  bsmain/BSBoneMap.cpp:19
 namespace ns_init_BSBoneMap_TagS {
@@ -1140,7 +937,7 @@ void init_BSBoneMap_ms_RTTI()
 
 // @f4 0x142bfe7d0
 namespace ns_atexit_BSBoneMap_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneMap::TagS'
 
 extern char BSBoneMap_TagS;
 void BSFixedString_dtor(void *object);

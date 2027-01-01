@@ -307,7 +307,7 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t apBatchRenderer, u
         return callResult861;
     } else {
         const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(jobDataTLS);
-        if (!(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) == 0)) {
+        if (((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) != 0) {
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021)) = apBatchRenderer;
             *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) + 0x8) = apRenderPass;
         }
@@ -663,14 +663,14 @@ unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 aP
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x38);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned int)aP1;
-	v1->u18 = (unsigned char)((unsigned char)aP3);
+	v1->u8 = aP1;
+	v1->u18 = aP3;
 	v1->u10 = aP2;
 	v1->u20 = 0;
 	v1->u28 = 0;
@@ -986,7 +986,6 @@ void BSMTAManager_JobData_dtor(int64_t *self)
   }
   BSTArrayBase_dtor((uint64_t)(self + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSMTAManager_JobData_dtor
 
@@ -1137,7 +1136,7 @@ void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int6
 void RegisterGeometryGroupPassTask::Execute()
 {
 	unsigned char u1c2 = AddToFront;
-	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, (unsigned char)u1c2);
+	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, u1c2);
 }
 
 // @f4 0x142861af0  bsshader/BSMTAManager.cpp:80
@@ -1420,7 +1419,7 @@ void atexit_BSMTAManager_Data()
 
 // @f4 0x142c09fd0
 namespace ns_atexit_BSMTAManager_JobListNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSMTAManager::JobListNameC'
 
 extern char JobListNameC_BSMTAManager;
 void BSFixedString_dtor(void *object);

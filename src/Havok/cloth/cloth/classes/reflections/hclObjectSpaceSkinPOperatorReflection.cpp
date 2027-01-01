@@ -8,7 +8,7 @@
 
 // @f4 0x141dff120  Havok/cloth/cloth/classes/reflections/hclObjectSpaceSkinPOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceSkinPOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclObjectSpaceSkinPOperator;
 
@@ -93,7 +93,7 @@ namespace ns_hclObjectSpaceSkinPOperator_scalar_deleting_dtor {
 extern void hclObjectSpaceSkinPOperator_dtor(void* object);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-// src: reasoned name; deletes a sized object through the thread-local memory router.
+// Original: hclObjectSpaceSkinPOperator::scalar deleting destructor. src: reasoned name; deletes a sized object through the thread-local memory router.
 void* DeleteThreadAllocatedSizedObject(void* object, unsigned int flags)
 {
     hclObjectSpaceSkinPOperator_dtor(object);

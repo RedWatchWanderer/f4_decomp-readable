@@ -7,18 +7,15 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
 #include "shared/ManagedObject.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "shared/TwoPointers.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/ScriptParameter.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
@@ -27,6 +24,7 @@
 #include "TESForm.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1413edcc0  bsmain/BSModelDB.h:365
 TwoPointers* BGSTESFormBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -789,21 +787,7 @@ bool BGSTESFormBindings_lambda_4a03e9ba_helper_func_cdecl(void* entry)
 }
 
 // @f4 0x1413eeb30  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword {
-struct BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32 { char pad00[0x38]; unsigned int Size; };   // the members used here
-
-char* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve();
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32* self, char* aP0)
-{
-    char* result1 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve();
-    if (result1 != 0) {
-        *reinterpret_cast<char**>(result1) = aP0;
-    }
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword
+template unsigned int BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Add<BGSKeyword*>(BGSKeyword*);
 
 // @f4 0x1413eeb60  shared/tesforms/gameplay/BGSListForm.h:130
 namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a {
@@ -867,31 +851,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
 }   // namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a
 
 // @f4 0x1413eecb0  bscore/BSTObjectArena.h:145
-struct Node {
-    char pad00[8];
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-    int Size;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Node*);
-
-Node* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ctor(Node* self)
-{
-    BSTObjectArenaScrapAllocBase_ctor(self);
-    self->pCurr = nullptr;
-    self->pAvail = nullptr;
-    self->pHead = nullptr;
-    self->ppTail = &self->pHead;
-    self->pCurrAddPos = nullptr;
-    self->pCurrHeadPos = nullptr;
-    self->Size = 0;
-    return self;
-}
+template BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1413eecf0  bsscript/bsscriptnativefunctionimpl.inl:56
 namespace ns_BSScript_NativeFunction0_TESForm_int_ctor {
@@ -1109,52 +1069,7 @@ Function* BSScript_NativeFunction0_TESForm_bool_ctor(Function* object, void* asN
 }   // namespace ns_BSScript_NativeFunction0_TESForm_bool_ctor
 
 // @f4 0x1413ef140  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1413ef320
 namespace ns_BSScript_NativeFunction0_TESForm_int_scalar_deleting_dtor {
@@ -1294,49 +1209,10 @@ void* BSScript_NativeFunction1_TESForm_bool_BGSListForm_scalar_deleting_dtor(voi
 }
 
 // @f4 0x1413ef560  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* amValue)
-{
-    void** slot = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *amValue;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Add(const BGSKeyword*&&);
 
 // @f4 0x1413ef590  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1413ef780  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings_2 {
@@ -1530,7 +1406,11 @@ struct Self_1413ef920;
 struct Param_1413ef920;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413ef920;
-struct VirtualMachine_1413ef920;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1600,7 +1480,7 @@ Actor* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Va
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSKeyword(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413ef920*, unsigned int, Self_1413ef920*, const Param_1413ef920&), const Param_1413ef920& p1,
-	VirtualMachine_1413ef920* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413ef920* self = reinterpret_cast<Self_1413ef920*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1621,7 +1501,11 @@ struct Self_1413ef9f0;
 struct Param_1413ef9f0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413ef9f0;
-struct VirtualMachine_1413ef9f0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1691,7 +1575,7 @@ Actor* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Va
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413ef9f0*, unsigned int, Self_1413ef9f0*, const Param_1413ef9f0&), const Param_1413ef9f0& p1,
-	VirtualMachine_1413ef9f0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413ef9f0* self = reinterpret_cast<Self_1413ef9f0*>(BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1705,74 +1589,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm(BSScript_
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESForm_BGSListForm
 
 // @f4 0x1413efac0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_BGSKeyword_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1413efc10  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2368,101 +2185,13 @@ template bool NativeFunction1<TESForm, bool, BGSListForm*>::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_MarshallAndDispatch
 
 // @f4 0x1413f0050  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1413f00d0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1413f0170  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSKeyword const*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142ada830  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_BGSTESFormBindings[];
@@ -2549,7 +2278,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings()
 
 // @f4 0x142bfa040
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2559,7 +2288,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa050
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2569,7 +2298,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa060
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2579,7 +2308,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings() { BSFixedStrin
 
 // @f4 0x142bfa070
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2588,7 +2317,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings
 
 // @f4 0x142bfa080
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);

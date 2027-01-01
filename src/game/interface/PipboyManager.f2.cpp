@@ -266,7 +266,7 @@ struct MsgC20420 {
     uint32_t pad1c;
 };
 
-struct Target0C20420 {
+struct PipboyManager {
     uint64_t pad00[5];
     uint32_t pad28;
     float NewInput_x;           // +0x2c
@@ -289,8 +289,8 @@ struct Target0C20420 {
 };
 
 extern "C" {
-    void PipboyManager_SmoothInput(Target0C20420* self);
-    void PipboyManager_SetInputGraphVariables(Target0C20420* self);
+    void PipboyManager_SmoothInput(PipboyManager* self);
+    void PipboyManager_SetInputGraphVariables(PipboyManager* self);
     void* InterfaceStrings_QPauseMenu();
     bool UI_GetMenuOpen_BSFixedString(Global8D0898* g, void* p);
     void NiAVObject_Update(void* p, MsgC20420* msg);
@@ -310,7 +310,7 @@ extern "C" {
     extern uint64_t uiAutoSaveTime;
 }
 
-void PipboyManager_Update(Target0C20420* self) {
+void PipboyManager_Update(PipboyManager* self) {
     uint8_t flag;
     {
         LockGuard guard(&self->bPipboyActive_DataLock);

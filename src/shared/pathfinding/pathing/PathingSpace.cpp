@@ -21,7 +21,7 @@ PathingSpace::PathingSpace() : m10(0), eType(0xffffffff) {}
 
 // @f4 0x14077bab0  shared/pathfinding/pathing/PathingSpace.cpp:32
 namespace ns_PathingSpace_ctor_TESWorldSpace {
-struct WorldSpace;
+struct TESWorldSpace;
 
 struct TESObjectCELL
 {
@@ -29,7 +29,7 @@ struct TESObjectCELL
     uint8_t formState[0x38];
     uint16_t sCellFlags;
     uint8_t cellState[0x86];
-    WorldSpace* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
 };
 
 struct PathingReference
@@ -50,13 +50,13 @@ struct PathingSpace : PathingReference
     };
 
     virtual ~PathingSpace();
-    PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell);
+    PathingSpace(TESWorldSpace* worldSpace, TESObjectCELL* cell);
 
     void* space;
     Kind eType;
 };
 
-inline PathingSpace::PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell)
+inline PathingSpace::PathingSpace(TESWorldSpace* worldSpace, TESObjectCELL* cell)
     : eType(Invalid)
 {
     if (worldSpace)
@@ -68,7 +68,7 @@ inline PathingSpace::PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell)
 
     if (!(cell->sCellFlags & 1))
     {
-        WorldSpace* cellWorld = cell->pWorldSpace;
+        TESWorldSpace* cellWorld = cell->pWorldSpace;
         if (cellWorld)
         {
             space = cellWorld;
@@ -81,7 +81,7 @@ inline PathingSpace::PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell)
     eType = PathingSpace::InteriorCell;
 }
 
-PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* apWorldSpace, TESObjectCELL* apCell)
+PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, TESWorldSpace* apWorldSpace, TESObjectCELL* apCell)
 {
     pathingSpace->PathingSpace::PathingSpace(apWorldSpace, apCell);
     return pathingSpace;
@@ -116,8 +116,7 @@ uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, ui
 
 uint32_t PathingSpace_GetClassType()
 {
-    uint32_t icrc;
-    icrc = 0;
+    uint32_t icrc = 0;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>("PathingSpace"), BSCRC32::FORCE_CASE_NONE, 0);
     return icrc;
 }

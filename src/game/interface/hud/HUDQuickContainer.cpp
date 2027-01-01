@@ -2556,7 +2556,7 @@ void ButtonHintData_dtor(ButtonHintData* bindings)
 
 // @f4 0x140a8cf10
 namespace ns_QuickContainerStateData_dtor {
-// src: reasoned name. The object being torn down, seen as the members its destructor visits.
+// src: PDB 1.10.155 (name). The object being torn down, seen as the members its destructor visits.
 struct QuickContainerStateData {
     char unk0[0x90];  // 0
     char AButtonText[8];    // 90
@@ -2591,9 +2591,11 @@ uint64_t QuickContainerStateData_operator_assign();
 
 BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operator_assign(BSTOptional_QuickContainerStateData* self, BSTOptional_QuickContainerStateData* arRHS)
 {
-    if (!(arRHS == self)) {
-        if (!(arRHS->hasValue == 0)) {
-            if (!(self->hasValue == 0)) {
+    if (arRHS != self) {
+        const uint8_t value1 = arRHS->hasValue;
+        if (value1 != 0) {
+            const uint8_t value2 = self->hasValue;
+            if (value2 != 0) {
                 const uint64_t callResult1 = QuickContainerStateData_operator_assign();
                 return self;
             }
@@ -2601,7 +2603,8 @@ BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operato
             self->hasValue = true;
             return self;
         }
-        if (!(self->hasValue == 0)) {
+        const uint8_t value2 = self->hasValue;
+        if (value2 != 0) {
             const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(self) + 0xa0));
             BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x98);
             BSFixedStringCS_dtor(reinterpret_cast<uint64_t>(self) + 0x90);
@@ -3324,14 +3327,14 @@ struct OptionalPlacedFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalPlacedFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalPlacedFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
-void BSTOptional_QuickContainerStateData_Create(OptionalPlacedFb8* optional)
+void BSTOptional_QuickContainerStateData_Create(OptionalPlacedFb8* optional, const QuickContainerStateData& arValue)
 {
     if (optional) {
-        QuickContainerStateData_ctor(optional);
+        QuickContainerStateData_ctor(optional, arValue);
     }
     optional->present = true;
 }
@@ -3363,7 +3366,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_280_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_280_Deallocate
 
@@ -3374,7 +3376,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_120_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate
 
@@ -4370,7 +4371,7 @@ void* UserEvents_QActivate()
 {
     if ((UserEvents_QActivate_local_static_guard & 1) == 0)
     {
-        UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
+        UserEvents_QActivate_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QActivate_ActivateStr, "Activate");
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
@@ -4389,7 +4390,7 @@ void* UserEvents_QJump()
 {
     if ((UserEvents_QJump_local_static_guard & 1) == 0)
     {
-        UserEvents_QJump_local_static_guard = UserEvents_QJump_local_static_guard | 1;
+        UserEvents_QJump_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QJump_JumpStr, "Jump");
         atexit_atonexit(atexit_UserEvents_QJump_JumpStr);
     }
@@ -4409,7 +4410,7 @@ void* UserEvents_QReadyWeapon()
 {
     if ((UserEvents_QReadyWeapon_local_static_guard & 1) == 0)
     {
-        UserEvents_QReadyWeapon_local_static_guard = UserEvents_QReadyWeapon_local_static_guard | 1;
+        UserEvents_QReadyWeapon_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QReadyWeapon_ReadyWeaponStr, "ReadyWeapon");
         atexit_atonexit(atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     }
@@ -4697,7 +4698,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDQuickContainer()
 // @f4 0x142bca990
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4712,7 +4713,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bca9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer()
 {
@@ -4721,7 +4722,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickCon
 
 // @f4 0x142bcaa00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer()
 {
@@ -4730,7 +4731,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickCont
 
 // @f4 0x142bcaa10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 {
@@ -4739,7 +4740,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 
 // @f4 0x142bcaa20
 namespace ns_atexit_UserEvents_QActivate_ActivateStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QActivate::ActivateStr'
 
 extern char UserEvents_QActivate_ActivateStr;
 void BSFixedString_dtor(void *object);
@@ -4749,7 +4750,7 @@ void atexit_UserEvents_QActivate_ActivateStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bcaa30
 namespace ns_atexit_UserEvents_QJump_JumpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QJump::JumpStr'
 
 extern char UserEvents_QJump_JumpStr;
 void BSFixedString_dtor(void *object);
@@ -4759,7 +4760,7 @@ void atexit_UserEvents_QJump_JumpStr() { BSFixedString_dtor(&UserEvents_QJump_Ju
 
 // @f4 0x142bcaa40
 namespace ns_atexit_UserEvents_QReadyWeapon_ReadyWeaponStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QReadyWeapon::ReadyWeaponStr'
 
 extern char UserEvents_QReadyWeapon_ReadyWeaponStr;
 void BSFixedString_dtor(void *object);

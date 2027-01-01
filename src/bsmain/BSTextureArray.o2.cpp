@@ -272,7 +272,11 @@ template unsigned int BSTArray<ns_BSTArray_BSTextureArray_MasterTexture_BSTArray
 
 // @f4 0x141ce8ee0  bscore/BSTArray.inl:602
 struct Object;
-struct Arg1;
+namespace BSTextureArray {
+struct MasterTexture {
+struct VirtualToPhysicalEntry;
+};
+}
 struct Elem2_0;
 
 struct Object
@@ -281,7 +285,7 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct BSTextureArray::MasterTexture::VirtualToPhysicalEntry
 {
 	unsigned int ID_uiFile;
 	unsigned int ID_uiExt;
@@ -303,12 +307,13 @@ struct Elem2_0
 	unsigned int u1c;
 };
 
-unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterTexture::VirtualToPhysicalEntry* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->u0 = apArg1->ID_uiFile;
@@ -319,7 +324,7 @@ unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
 	ploc->u18 = apArg1->uiPriority;
 	ploc->u1c = apArg1->uiLastPrefetchFrame;
 	}
-	return (unsigned int)r0;
+	return v2;
 }
 
 // @f4 0x141ce8f70  bscore/BSTArray.inl:602

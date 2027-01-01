@@ -1045,8 +1045,7 @@ hkSignal2<hknpWorld*, hknpBodyId>::Slot* hkSignal2<hknpWorld*, hknpBodyId>::subs
 {
     hkThreadAllocator* threadAllocator = (hkThreadAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkSignalAllocator* allocator = threadAllocator->allocator;
-    hkSlot* slot;
-    slot = (hkSlot*)allocator->vtable->blockAlloc(allocator, 0x20);
+    hkSlot* slot = (hkSlot*)allocator->vtable->blockAlloc(allocator, 0x20);
     if (0 != slot)
     {
         slot->vtable = &hkSlot_vftable;
@@ -1474,7 +1473,7 @@ void init_bhkConvert_vHk2BSScaleSC_FOIslandActivationListener()
 // @f4 0x142b70190
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1489,7 +1488,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b701f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener()
 {
@@ -1497,7 +1496,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener
 
 // @f4 0x142b70200
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener()
 {
@@ -1505,7 +1504,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIsl
 
 // @f4 0x142b70210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener()
 {
@@ -1513,7 +1512,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener
 
 // @f4 0x142b70220
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener()
 {
@@ -1521,7 +1520,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivatio
 
 // @f4 0x142b70230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener()
 {
@@ -1529,7 +1528,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActiva
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener
 
 // @f4 0x142b70240
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener()
 {

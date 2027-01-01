@@ -42,8 +42,8 @@ hkClass* hkClass_ctor(hkClass* apThis, unsigned __int64 className, unsigned __in
 	apThis->m_numDeclaredMembers = (unsigned int)numMembers;
 	apThis->m_defaults = defaults;
 	apThis->m_attributes = attrs;
-	apThis->m_flags = (unsigned int)flags;
-	apThis->m_describedVersion = (unsigned int)version;
+	apThis->m_flags = flags;
+	apThis->m_describedVersion = version;
 	return apThis;
 }
 }   // namespace ns_hkClass_ctor
@@ -149,7 +149,7 @@ struct hkClass {
     int getNumInterfaces() const;
 };
 
-// src: reasoned; sums the +0x14 counts of the node and every node after it. Name unknown.
+// src: reasoned; sums the +0x14 counts of the node and every node after it.
 int hkClass::getNumInterfaces() const
 {
     const hkClass* n = m_parent;
@@ -241,7 +241,7 @@ struct hkClass {
     int getNumEnums() const;
 };
 
-// src: reasoned; sums the +0x20 counts of the node and every node after it. Name unknown.
+// src: reasoned; sums the +0x20 counts of the node and every node after it.
 int hkClass::getNumEnums() const
 {
     const hkClass* n = m_parent;
@@ -265,7 +265,7 @@ struct hkClass {
     hkClassEnum* getDeclaredEnum(int i) const;
 };
 
-// src: reasoned; address of element i. Name unknown.
+// src: reasoned; address of element i.
 hkClassEnum*hkClass::getDeclaredEnum(int enumIndex) const
 {
     return &m_declaredEnums[enumIndex];
@@ -338,7 +338,6 @@ void hkClass_getMember();
 void hkClass_getMember_2(void)
 {
     hkClass_getMember();
-    return;
 }
 
 // @f4 0x1414ff7a0  Havok/common/base/reflection/hkClass.cpp:264
@@ -368,17 +367,17 @@ extern "C" void* hkClass_getMemberByName(void* self, void* name)
 namespace ns_hkClass_getMemberIndexByName {
 // Stand-in for the owning list and one of its 40-byte string entries. The entry's
 // name pointer is the only field this lookup reads.
-struct NameList;
+struct hkClass;
 struct hkClassMember {
     const char* m_name;
 };
 
-extern "C" int hkClass_getNumMembers(NameList* list);
-extern "C" hkClassMember* hkClass_getMember(NameList* list, int index);
+extern "C" int hkClass_getNumMembers(hkClass* list);
+extern "C" hkClassMember* hkClass_getMember(hkClass* list, int index);
 extern "C" int hkString_strCmp(const char* a, const char* b);
 
 // Returns the first index whose entry name equals `name`, or -1 when none matches.
-int hkClass_getMemberIndexByName(NameList* list, const char* name)
+int hkClass_getMemberIndexByName(hkClass* list, const char* name)
 {
     int index = 0;
     int count = hkClass_getNumMembers(list);
@@ -432,7 +431,7 @@ struct hkClass {
     int getNumMembers() const;
 };
 
-// src: reasoned; sums the +0x30 counts of the node and every node after it. Name unknown.
+// src: reasoned; sums the +0x30 counts of the node and every node after it.
 int hkClass::getNumMembers() const
 {
     const hkClass* n = m_parent;
@@ -463,7 +462,7 @@ struct hkClass {
     hkClassMember* getDeclaredMember(int i) const;
 };
 
-// src: reasoned; address of element i. Name unknown.
+// src: reasoned; address of element i.
 hkClassMember*hkClass::getDeclaredMember(int i) const
 {
     return &m_declaredMembers[i];
@@ -628,7 +627,7 @@ int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberI
 // @f4 0x1414ffbd0  Havok/common/base/reflection/hkClass.cpp:407
 namespace ns_hkClass_getDefault {
 struct MemberDescriptor;
-struct MemberTable;
+struct hkClass;
 
 enum LookupStatus
 {
@@ -636,10 +635,10 @@ enum LookupStatus
     MemberMissing
 };
 
-LookupStatus* hkClass_retrieveMember(MemberTable* table, LookupStatus* status, int32_t index,
+LookupStatus* hkClass_retrieveMember(hkClass* table, LookupStatus* status, int32_t index,
                           const char** name, const MemberDescriptor** descriptor);
 
-const char* hkClass_getDefault(MemberTable* table, int32_t memberIndex)
+const char* hkClass_getDefault(hkClass* table, int32_t memberIndex)
 {
     LookupStatus res;
     const char* defaultPtr = 0;
@@ -992,7 +991,7 @@ const void* hkCustomAttributes_getAttribute(Part*, const char*)
 int hkCustomAttributes_getAttribute(Part* part);
 #endif
 
-// An object with an optional part at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hkClass {
     char unknown000[0x40];
     Part* m_attributes;
@@ -1239,7 +1238,7 @@ struct hkTypedUnion {
     void setEnum(int value, void* extra);
 };
 
-// src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer. Name unknown.
+// src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer.
 void hkTypedUnion::setEnum(int val, void* eklass)
 {
     m_type = hkClassMember::TYPE_ENUM;
@@ -1261,7 +1260,7 @@ struct hkTypedUnion {
     void setObject(void* value, void* extra);
 };
 
-// src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer. Name unknown.
+// src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer.
 void hkTypedUnion::setObject(void* orig, void* klass)
 {
     m_type = hkClassMember::TYPE_POINTER;

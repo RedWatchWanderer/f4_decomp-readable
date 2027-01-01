@@ -21,32 +21,29 @@ uint64_t NiMalloc_uint64(uint64_t);
 void NiBSplineData_LoadBinary(int64_t self,int64_t kStream)
 
 {
-  int64_t *istr;
-  int64_t value2;
   uint64_t uint;
 
   NiObject_LoadBinary();
-  istr = *(int64_t **)(kStream + 0x398);
-  value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
-  istr[1] = istr[1] + value2;
+  int64_t *istr = *(int64_t **)(kStream + 0x398);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
+  istr[1] += value2;
   if (((fields::NiBSplineData *)self)->m_uiControlPointCount != 0) {
-    uint = NiMalloc_uint64((uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2));
+    uint = NiMalloc_uint64((uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2);
     *(uint64_t *)&((fields::NiBSplineData *)self)->m_pafControlPoints = uint;
     istr = *(int64_t **)(kStream + 0x398);
-    value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(uint), (uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2));
-    istr[1] = istr[1] + value2;
+    value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(uint), (uint64_t)((fields::NiBSplineData *)self)->m_uiControlPointCount << 2);
+    istr[1] += value2;
   }
   istr = *(int64_t **)(kStream + 0x398);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x24), (uint64_t)(4));
-  istr[1] = istr[1] + value2;
+  istr[1] += value2;
   if (((fields::NiBSplineData *)self)->m_uiCompactControlPointCount != 0) {
-    uint = NiMalloc_uint64((uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2));
+    uint = NiMalloc_uint64((uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2);
     *(uint64_t *)&((fields::NiBSplineData *)self)->m_pasCompactControlPoints = uint;
     istr = *(int64_t **)(kStream + 0x398);
-    value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(uint), (uint64_t)((uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2));
-    istr[1] = istr[1] + value2;
+    value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(uint), (uint64_t)((fields::NiBSplineData *)self)->m_uiCompactControlPointCount * 2);
+    istr[1] += value2;
   }
-  return;
 }
 }   // namespace ns_NiBSplineData_LoadBinary
 
@@ -56,7 +53,6 @@ void NiObject_LinkObject();
 void NiBSplineData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c35330  gamebryo/corelibs/nianimation/NiBSplineData.cpp:236
@@ -65,7 +61,6 @@ void NiObject_RegisterStreamables();
 void NiBSplineData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c35340  gamebryo/corelibs/nianimation/NiBSplineData.cpp:241
@@ -609,13 +604,12 @@ void NiBSplineData::GetCompactedValueDegree3(float fTime, float* afPos,
 }   // namespace ns_NiBSplineData_GetCompactedValueDegree3
 
 // @f4 0x141c35c50  gamebryo/corelibs/nianimation/NiBSplineData.cpp:206
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBSplineData::Create
 void NiBSplineData_CreateObject();
 
 void CreateNS_NiBSplineData_Create(void)
 {
     NiBSplineData_CreateObject();
-    return;
 }
 
 // @f4 0x141c35c60  gamebryo/corelibs/nimain/NiStream.inl:28

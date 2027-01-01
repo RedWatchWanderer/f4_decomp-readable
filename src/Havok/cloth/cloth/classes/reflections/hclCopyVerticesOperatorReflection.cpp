@@ -25,7 +25,7 @@ const void* BGSProcedureRangeExecState::hclCopyVerticesOperator_staticClass() co
 
 // @f4 0x141dfb6a0  Havok/cloth/cloth/classes/reflections/hclCopyVerticesOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclCopyVerticesOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclCopyVerticesOperator;
 
@@ -179,7 +179,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -197,13 +196,13 @@ hclCopyVerticesOperator* hclCopyVerticesOperator_scalar_deleting_dtor(hclCopyVer
 	apThis->pVtable = hclOperator_vftable;
 	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned int v1;
-	v1 = 0x38;
-	if ((unsigned short)apThis->ua != 0xffff)
+	unsigned short v0 = apThis->ua;
+	unsigned int v1 = 0x38;
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)apThis->ua;
+	v1 = v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);

@@ -251,7 +251,6 @@ void hkPackfileWriter_sectionTagToIndex();
 void hkPackfileWriter_addSection(void)
 {
     hkPackfileWriter_sectionTagToIndex();
-    return;
 }
 
 // @f4 0x1417c6a00  Havok/common/serialize/packfile/hkPackfileWriter.cpp:290
@@ -462,12 +461,12 @@ class hkPackfileWriter : public hkReferencedObject {
 public:
     // src: PC_PDB_2019 (class name)
     struct PendingWrite {
-        const void* m_pointer;      // src: reasoned name
-        const hkClass* m_klass;     // src: reasoned name
-        const void* m_origPointer;    // src: reasoned name
-        const hkClass* m_origClass;   // src: reasoned name
-        uint32_t m_sectionIndex;    // src: reasoned name
-        int m_dataSize;             // src: reasoned name
+        const void* m_pointer;      // src: PDB 1.10.155 (name)
+        const hkClass* m_klass;     // src: PDB 1.10.155 (name)
+        const void* m_origPointer;    // src: PDB 1.10.155 (name)
+        const hkClass* m_origClass;   // src: PDB 1.10.155 (name)
+        uint32_t m_sectionIndex;    // src: PDB 1.10.155 (name)
+        int m_dataSize;             // src: PDB 1.10.155 (name)
     };
 
 protected:
@@ -477,7 +476,7 @@ protected:
     void addPendingWrite(const void* pointer, const hkClass& klass, const void* pointerIn, const hkClass& klassIn,
                          const char* sectionHint);
 
-    hkArray<PendingWrite> m_pendingWrites;  // src: reasoned name
+    hkArray<PendingWrite> m_pendingWrites;  // src: PDB 1.10.155 (name)
     uint64_t m_knownObjects_m_map_m_elem;
     uint64_t unk28;
     uint64_t m_imports_m_map_m_elem;
@@ -497,8 +496,8 @@ protected:
     uint64_t m_objectsWithUnregisteredClass_m_data;
     uint64_t unkA8;
     uint64_t unkB0;
-    int m_numDataInstances;   // src: reasoned name
-    int m_numClassInstances;  // src: reasoned name
+    int m_numDataInstances;   // src: PDB 1.10.155 (name)
+    int m_numClassInstances;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1417c6fb0

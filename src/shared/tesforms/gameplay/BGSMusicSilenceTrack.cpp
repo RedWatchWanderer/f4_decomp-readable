@@ -474,14 +474,14 @@ void BSTDerivedCreator_BGSMusicSilenceTrack_BSIMusicTrack_Destroy(void*, BSIMusi
 #pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
 
 // @f4 0x1404b8da0  shared/tesforms/gameplay/BGSMusicSilenceTrack.h:69
-struct C {
+struct BGSMusicSilenceTrack {
     long long unk00;
     long long unk08;
     long long pConditions;
     float fDuration;
 };
 
-float BGSMusicSilenceTrack_GetDurationImpl(C* self)
+float BGSMusicSilenceTrack_GetDurationImpl(BGSMusicSilenceTrack* self)
 {
     return self->fDuration;
 }
@@ -520,7 +520,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSMusicSilenceTrack() {
+void init_registerBGSMusicSilenceTrack() {
     if (uiSilenceClassKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSilenceClassKey, "BGSMusicSilenceTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -538,12 +538,12 @@ int init_registerBGSMusicSilenceTrack() {
         }
     }
     registerBGSMusicSilenceTrack = &AutoRegisterCreator_vftable_BGSMusicSilenceTrack;
-    return atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
+    atexit_atonexit(&atexit_registerBGSMusicSilenceTrack);
 }
 }   // namespace ns_init_registerBGSMusicSilenceTrack
 
 // @f4 0x142b6bc70
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerBGSMusicSilenceTrack'
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
 extern void* registerBGSMusicSilenceTrack;

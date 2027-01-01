@@ -174,7 +174,6 @@ void ActorKnowledge_UpdateQueuedDetectionListeners();
 void JobListManager_QueuedDetection(void*)
 {
     ActorKnowledge_UpdateQueuedDetectionListeners();
-    return;
 }
 
 // @f4 0x140cbe510  game/misc/JobListManager.cpp:1485
@@ -216,7 +215,6 @@ void JobListManager_ResetDynamicJobLists()
     const uint32_t value13 = JobListManager_DynamicJobListIndex;
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value13) * 8));
     BSJobs_JobList_Wait(value15);
-    return;
 }
 }   // namespace ns_JobListManager_ResetDynamicJobLists
 
@@ -383,7 +381,7 @@ void* JobListManager_lambda_edb63c29_operator_call(void* apJobA, const JobEntry*
     JobList* list = (JobList*)memory;
     if (memory != nullptr)
     {
-        void** wakeEvent = (void**)&list->wakeEvent;
+        void** wakeEvent = &list->wakeEvent;
         BSJobs_JobList_ctor(list, &name, aNumThreads, aNumThreadsa, maxJobs, maxSyncs, true,
                       (BSEventFlag*)wakeEvent, false);
         *wakeEvent = CreateEventA(nullptr, false, false, nullptr);

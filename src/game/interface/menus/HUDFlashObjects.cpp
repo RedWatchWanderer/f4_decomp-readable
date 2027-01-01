@@ -82,13 +82,12 @@ void FlashHitIndicator::ShowHitIndicator()
 
 // @f4 0x140b34760  game/interface/menus/HUDFlashObjects.cpp:60
 namespace ns_FlashHitIndicator_onAnimationComplete {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: FlashHitIndicator::onAnimationComplete
 void HUDComponentBase_DisableWidgetDisplay();
 
 void FlashHitIndicator_onAnimationComplete(void)
 {
     HUDComponentBase_DisableWidgetDisplay();
-    return;
 }
 }   // namespace ns_FlashHitIndicator_onAnimationComplete
 
@@ -533,7 +532,7 @@ void SingleDirectionalHitIndicator::OnDirectionalHitIndicatorActive(float afThet
 	BSGFxDisplayObjectScopedUpdate_ctor(&DisplayInfoUpdater, this);
 	BSGFxDisplayObjectScopedUpdate_SetVisible(&DisplayInfoUpdater, 1);
 	BSGFxDisplayObjectScopedUpdate_SetRotation(&DisplayInfoUpdater, afTheta);
-	if ((unsigned char)((unsigned char)aIsNew))
+	if ((unsigned char)aIsNew)
 	{
 	BSGFxDisplayObject_GotoAndPlayI(&Arc_mc, 0);
 	}
@@ -930,13 +929,11 @@ BSTFunction_FlashHitIndicator_ctor(uint64_t *self,int64_t arParentObject,uint64_
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_FlashHitIndicator_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -2298,7 +2295,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a841e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2408,7 +2405,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bcc4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects()
 {
@@ -2417,7 +2414,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObj
 
 // @f4 0x142bcc500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects()
 {

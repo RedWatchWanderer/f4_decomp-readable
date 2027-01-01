@@ -22,10 +22,9 @@ __declspec(noreturn) void png_error(png_const_structrp png_ptr, png_const_charp 
 
 __declspec(noreturn) void png_fixed_error(png_const_structrp png_ptr, png_const_charp name)
 {
-    int iin;
     char msg[fixed_message_ln + PNG_MAX_ERROR_TEXT];
     memcpy(msg, fixed_message, fixed_message_ln);
-    iin = 0;
+    int iin = 0;
     if (name != NULL)
     {
         while (iin < (PNG_MAX_ERROR_TEXT - 1) && name[iin] != 0)

@@ -1357,7 +1357,6 @@ void hkcdStaticMeshTree_dtor();
 void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshShapeTreeDataRun(void)
 {
     hkcdStaticMeshTree_dtor();
-    return;
 }
 
 // @f4 0x141e12320  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
@@ -1536,10 +1535,9 @@ void hkcdStaticMeshTree_operator_delete(int64_t p)
   int64_t memoryRouter;
 
   if (p != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0xa0);
   }
-  return;
 }
 }   // namespace ns_hkcdStaticMeshTree_operator_delete
 

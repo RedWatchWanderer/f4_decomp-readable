@@ -75,14 +75,14 @@ public:
     // src: PC_PDB_2019 0x1400048a0
     static MemoryManager& Instance();
 
-    bool bInitialized;               // src: reasoned name
-    uint16_t iNumHeaps;             // src: reasoned name
-    uint16_t iNumPhysicalHeaps;        // src: reasoned name
-    Store** ppHeaps;          // src: reasoned name
+    bool bInitialized;               // src: PDB 1.10.155 (name)
+    uint16_t iNumHeaps;             // src: PDB 1.10.155 (name)
+    uint16_t iNumPhysicalHeaps;        // src: PDB 1.10.155 (name)
+    Store** ppHeaps;          // src: PDB 1.10.155 (name)
     void* pAllowOtherContextAllocs;
-    void* pHeapsByContextA[127];             // src: reasoned name
+    void* pHeapsByContextA[127];             // src: PDB 1.10.155 (name)
     uint64_t pThreadScrapHeap;
-    Store** ppPhysicalHeaps;     // src: reasoned name
+    Store** ppPhysicalHeaps;     // src: PDB 1.10.155 (name)
     uint64_t pBigAllocHeap;
     uint64_t pEmergencyHeap;
     Store* pSmallBlockAllocator;
@@ -325,7 +325,7 @@ struct MemoryManager {
 
 void CompactingStore_Store_BeginBatchDeallocate(void* handler, void* a, void* b, void* value);
 
-// src: reasoned; CompactingStore_Store_BeginBatchDeallocate on the handler (two null arguments, then the value) when there is one. Name unknown.
+// src: reasoned; CompactingStore_Store_BeginBatchDeallocate on the handler (two null arguments, then the value) when there is one.
 void MemoryManager::BeginBatchDeallocateCompactable(void* arBatch) const
 {
     void* handler = this->pCompactingStore;
@@ -404,7 +404,7 @@ struct MemoryManager {
     void GetExternalHavokAllocatorStats(MemoryStats* result) const;
 };
 
-// src: reasoned; asks the provider (slot 2) for *result, or stores null without one. Name unknown.
+// src: reasoned; asks the provider (slot 2) for *result, or stores null without one.
 void MemoryManager::GetExternalHavokAllocatorStats(MemoryStats* apStats) const
 {
     IMemoryHeap* provider = this->pExternalHavokAllocator;
@@ -433,7 +433,7 @@ namespace ns_MemoryManager_CleanPools {
 struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
 
-// An object with an optional part at +0x430.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct MemoryManager {
     char unknown000[0x430];
     Part* pSmallBlockAllocator;
@@ -489,7 +489,7 @@ struct MemoryManager {
     void CompactCompactingStore() const;
 };
 
-// src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestFullCompact on the session when there is one. Name unknown.
+// src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestFullCompact on the session when there is one.
 void MemoryManager::CompactCompactingStore() const
 {
     if (pCompactingStore) {
@@ -510,7 +510,7 @@ struct MemoryManager {
     void StepCompactingStoreMerge() const;
 };
 
-// src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestStepMerge on the session when there is one. Name unknown.
+// src: reasoned; CompactingStore_Store_FlushBatchDeallocates then CompactingStore_Store_RequestStepMerge on the session when there is one.
 void MemoryManager::StepCompactingStoreMerge() const
 {
     if (pCompactingStore) {
@@ -544,18 +544,20 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
     const uint16_t numHeaps = *reinterpret_cast<const uint16_t*>(self + 0x2);
     if (!(static_cast<uint32_t>(auiIndex) >= static_cast<uint32_t>(numHeaps))) {
         const uint64_t heaps = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-        if (!(value3 == 0)) {
-            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
+        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
+        if (physicalHeaps != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(physicalHeaps)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t numPhysicalHeaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
-    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(numPhysicalHeaps))) {
+    const uint16_t heaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(heaps))) {
         const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps))) * 8));
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
         }
@@ -643,18 +645,20 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
     const uint16_t numHeaps = *reinterpret_cast<const uint16_t*>(self + 0x2);
     if (!(static_cast<uint32_t>(auiDefaultHeapIndex) >= static_cast<uint32_t>(numHeaps))) {
         const uint64_t heaps = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
-        if (!(value3 == 0)) {
-            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
+        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
+        if (physicalHeaps != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(physicalHeaps)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t numPhysicalHeaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
-    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(numPhysicalHeaps))) {
+    const uint16_t heaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(heaps))) {
         const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(self + 0x418);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps))) * 8));
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
         }
@@ -675,7 +679,7 @@ struct MemoryManager {
     bool GetCompactingStoreHeapStats(bool flag, HeapStats* value) const;
 };
 
-// src: reasoned; CompactingStore_Store_GetHeapStats on the session with the value and flag; true when there is a session. Name unknown.
+// src: reasoned; CompactingStore_Store_GetHeapStats on the session with the value and flag; true when there is a session.
 bool MemoryManager::GetCompactingStoreHeapStats(bool abFullBlockInfo, HeapStats* apStats) const
 {
     void* session = pCompactingStore;
@@ -702,7 +706,7 @@ struct MemoryManager {
     bool GetCompactingStoreMemoryStats(MemoryStats* result) const;
 };
 
-// src: reasoned; asks the session (slot 2) for *result, or stores null; true when there is a session. Name unknown.
+// src: reasoned; asks the session (slot 2) for *result, or stores null; true when there is a session.
 bool MemoryManager::GetCompactingStoreMemoryStats(MemoryStats* apStats) const
 {
     Store* session = this->pCompactingStore;
@@ -878,7 +882,7 @@ struct MemoryManager {
     void* GetHeapByIndex(unsigned int i) const;
 };
 
-// src: reasoned; item i from the first list, then from the second, or null past both. Name unknown.
+// src: reasoned; item i from the first list, then from the second, or null past both.
 void* MemoryManager::GetHeapByIndex(unsigned int aiIndex) const
 {
     if (aiIndex < iNumHeaps) {
@@ -1081,7 +1085,7 @@ struct MemoryManager {
     void CreateCompactingStore(unsigned int a, unsigned int b);
 };
 
-// src: reasoned; creates the session through the global manager (CompactingStore_Store_ctor with the two widened values). Name unknown.
+// src: reasoned; creates the session through the global manager (CompactingStore_Store_ctor with the two widened values).
 void MemoryManager::CreateCompactingStore(unsigned int auiSize, unsigned int auiInitialCommit)
 {
     pCompactingStore = CompactingStore_Store_ctor(&ccompactingStoreBuffer, auiSize, auiInitialCommit);
@@ -1313,7 +1317,7 @@ namespace ns_SetupZeroReturns {
 extern char zeroReturns;
 extern void* pZeroAddress;
 
-// src: reasoned; points the global at its default block. Name unknown.
+// src: reasoned; points the global at its default block.
 void SetupZeroReturns()
 {
     pZeroAddress = &zeroReturns;
@@ -1337,7 +1341,7 @@ uint64_t AllocZero()
 namespace ns_IsZeroAlloc {
 extern void* pZeroAddress;
 
-// src: reasoned; 1 when the pointer is the global block or its bit-4 twin. Name unknown.
+// src: reasoned; 1 when the pointer is the global block or its bit-4 twin.
 int IsZeroAlloc(void* apMem)
 {
     return (apMem == (void*)((unsigned long long)pZeroAddress ^ 0x10)) | (apMem == pZeroAddress);
@@ -1826,14 +1830,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MemoryManagement {
+class PMPEvent;
+}
 class BSTEventSource_MemoryManagement_PMPEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
+    virtual int ProcessEvent(const MemoryManagement::PMPEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1846,12 +1852,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1995,7 +2001,7 @@ template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEven
 
 // @f4 0x142bfd390
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryManagement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance_instance;
 void BSTEventSource_MemoryManagement_PMPEvent_dtor(void *object);

@@ -316,7 +316,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x408.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct bhkCharacterPointCollector {
     char unknown000[0x408];
     Member CollisionA;
@@ -400,7 +400,7 @@ void bhkCharacterPointCollector::ClearCollisionData()
                     }
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x80);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -946,7 +946,7 @@ void BSTArray_dtor_bhkCharacterPointCollector(BSTArray* apArg1)
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x80);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -1466,7 +1466,7 @@ void* hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne(hkArray_hkn
         sub->m50 = 0;
     }
     void* value4 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 96);
-    apArg1->m_size = apArg1->m_size + 1;
+    ++apArg1->m_size;
     return value4;
 }
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne

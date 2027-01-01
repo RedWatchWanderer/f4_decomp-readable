@@ -1280,16 +1280,15 @@ extern void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void);
 
 void finishLoadedObjecthknpStaticCompoundShapeInternals(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag();
     *p = reinterpret_cast<uint64_t>(hknpStaticCompoundShapeInternals_vftable);
   }
-  return;
 }
 
 // @f4 0x141e102e0  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:73
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeInternals {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpStaticCompoundShapeInternals;
 
@@ -1331,7 +1330,7 @@ void* getVtablehknpStaticCompoundShapeInternals()
 
 // @f4 0x141e10320  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:132
 namespace ns_finishLoadedObjecthknpStaticCompoundShapeKeyMask {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpStaticCompoundShapeKeyMask_vftable;
 
@@ -1346,7 +1345,7 @@ void finishLoadedObjecthknpStaticCompoundShapeKeyMask(void* p)
 
 // @f4 0x141e10340  Havok/physics/internal/classes/reflections/InternalhknpStaticCompoundShapeInternalsReflection.cpp:138
 namespace ns_cleanupLoadedObjecthknpStaticCompoundShapeKeyMask {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpStaticCompoundShapeKeyMask;
 

@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141dea0d0  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:68
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkcdDynamicAabbTree_ctor(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjecthkcdDynamicAabbTree(void* apThis)
 
 // @f4 0x141dea0f0  Havok/geometry/internal/classes/reflections/hkcdDynamicAabbTreeReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkcdDynamicAabbTree {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkcdDynamicAabbTree;
 

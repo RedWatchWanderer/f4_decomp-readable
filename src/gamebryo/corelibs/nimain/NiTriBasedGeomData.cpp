@@ -9,13 +9,13 @@
 
 // @f4 0x141bdafe0  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:62
 namespace ns_NiTriBasedGeomData_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 2-byte field at +0x70.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiTriBasedGeomData {
     char unknown000[0x70];
     uint16_t m_usTriangles;
@@ -40,7 +40,6 @@ void NiGeometryData_LinkObject();
 void NiTriBasedGeomData_LinkObject(void)
 {
     NiGeometryData_LinkObject();
-    return;
 }
 
 // @f4 0x141bdb040  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:74
@@ -49,18 +48,17 @@ void NiGeometryData_RegisterStreamables();
 void NiTriBasedGeomData_RegisterStreamables(void)
 {
     NiGeometryData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bdb050  gamebryo/corelibs/nimain/NiTriBasedGeomData.cpp:79
 namespace ns_NiTriBasedGeomData_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 2-byte field at +0x70.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiTriBasedGeomData {
     char unknown000[0x70];
     uint16_t m_usTriangles;
@@ -84,9 +82,7 @@ extern uint64_t NiGeometryData_IsEqual(void);
 
 uint8_t NiTriBasedGeomData_IsEqual(int64_t self,int64_t pkObject)
 {
-  uint64_t equal;
-
-  equal = NiGeometryData_IsEqual();
+  uint64_t equal = NiGeometryData_IsEqual();
   if ((char)equal == '\0') {
     return (uint8_t)(equal);
   }
@@ -133,9 +129,9 @@ void NiGeometryData_ctor_ushort(NiTriBasedGeomData*, unsigned __int64, unsigned 
 
 NiTriBasedGeomData* NiTriBasedGeomData_ctor_ushort(NiTriBasedGeomData* apThis, unsigned __int64 usVertices, unsigned __int64 pkVertex, unsigned __int64 pkNormal, unsigned __int64 pkColor, unsigned __int64 pkTexture, unsigned short usNumTextureSets, unsigned int eNBTMethod, unsigned short usTriangles)
 {
-	NiGeometryData_ctor_ushort(apThis, usVertices, pkVertex, pkNormal, pkColor, pkTexture, (unsigned short)((unsigned short)usNumTextureSets), (unsigned int)eNBTMethod);
+	NiGeometryData_ctor_ushort(apThis, usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod);
 	apThis->pVtable = NiTriBasedGeomData_vftable;
-	apThis->m_usTriangles = (unsigned short)((unsigned short)usTriangles);
+	apThis->m_usTriangles = usTriangles;
 	return apThis;
 }
 }   // namespace ns_NiTriBasedGeomData_ctor_ushort

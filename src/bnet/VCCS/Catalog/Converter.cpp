@@ -284,7 +284,10 @@ void Vec::push_back(const Item& arItem)
 }
 
 // FixedVector<FieldData, 5>: the heap vector, the count and five fields in place.
-struct LocalLocalizationData : Vec {
+namespace bnet {
+namespace VCCS {
+namespace Catalog {
+struct LocalizationData : Vec {
     enum { Capacity = 5 };
 
     bool IsUsingStaticBuffer() const { return empty(); }
@@ -311,9 +314,12 @@ struct LocalLocalizationData : Vec {
     unsigned __int64 uiCount;
     StringPair acStatic[Capacity];
 };
+}
+}
+}
 
 // src: reasoned name 0x1426d1f80: Converter::ConvertLocalizationData, the localized text of every field for the session's language.
-void bnet_VCCS_Catalog_Converter_ConvertLocalizationData(const ElementNode& arNode, LocalLocalizationData& arData, __int64& arError)
+void bnet_VCCS_Catalog_Converter_ConvertLocalizationData(const ElementNode& arNode, bnet::VCCS::Catalog::LocalizationData& arData, __int64& arError)
 {
     arError = 0;
 

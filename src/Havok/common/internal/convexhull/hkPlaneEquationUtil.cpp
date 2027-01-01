@@ -249,12 +249,9 @@ static inline __m128 DistanceSum(__m128 a, __m128 b)
 void hkPlaneEquationUtil::weldXsortedVertices(float weldTolerance,
     hkArray<hkVector4f, hkContainerHeapAllocator>& verts, int& numVertices)
 {
-    hkVector4f* cur;
-    hkVector4f* dest;
     hkVector4f* prev;
     hkVector4f* scan;
     hkVector4f* target;
-    int remaining;
     int inner;
     __m128 tol;
     __m128 xTolPacked;
@@ -265,17 +262,15 @@ void hkPlaneEquationUtil::weldXsortedVertices(float weldTolerance,
     __m128 scanX;
     __m128 dist;
     __m128 copiedValue;
-    int newCount;
-    int capacity;
     int doubled;
     int needed;
     float scratchForTolerance;
 
-    remaining = verts.getSize() - 1;
-    cur = verts.begin();
+    int remaining = verts.getSize() - 1;
+    hkVector4f* cur = verts.begin();
     tol = _mm_load_ss(&weldTolerance);
     tol = _mm_shuffle_ps(tol, tol, 0);
-    dest = cur;
+    hkVector4f* dest = cur;
     if (remaining < 0)
         goto finish;
 
@@ -300,17 +295,17 @@ loopTop:
         dist = DistanceSum(scanVec, currVec);
         if (_mm_ucomilt_ss(dist, tol))
             goto secondLoop;
-        scan = scan - 1;
+        --scan;
     } while (scan >= verts.begin());
 
 copyVertex:
     copiedValue = cur->m_quad;
     target = dest;
-    dest = dest + 1;
+    ++dest;
     target->m_quad = copiedValue;
-    prev = prev + 1;
-    cur = cur + 1;
-    remaining = remaining - 1;
+    ++prev;
+    ++cur;
+    --remaining;
     if (remaining >= 0)
         goto loopTop;
     goto finish;
@@ -326,21 +321,21 @@ secondLoop:
         dist = DistanceSum(refVec, (cur + 1)->m_quad);
         if (!_mm_ucomilt_ss(dist, tol))
             break;
-        cur = cur + 1;
-        remaining = remaining - 1;
-        inner = inner - 1;
+        ++cur;
+        --remaining;
+        --inner;
     } while (inner >= 0);
 
 skipVertex:
-    cur = cur + 1;
-    remaining = remaining - 1;
+    ++cur;
+    --remaining;
     if (remaining >= 0)
         goto loopTop;
 
 finish:
-    newCount = static_cast<int>(dest - verts.begin());
+    int newCount = static_cast<int>(dest - verts.begin());
     numVertices = newCount;
-    capacity = verts.getCapacity();
+    int capacity = verts.getCapacity();
     if (capacity < newCount)
     {
         doubled = capacity + capacity;

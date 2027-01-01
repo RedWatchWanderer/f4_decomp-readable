@@ -66,7 +66,6 @@ struct NiPSysEmitterCtlr
 
 class NiInterpolator
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -105,9 +104,9 @@ unsigned char NiPSysModifierCtlr_RegisterStreamables();
 unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiPSysModifierCtlr_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	NiInterpolator* p602 = apThis->m_spEmitterActiveInterpolator;
 	if (p602)
@@ -428,13 +427,13 @@ const char* NiPSysEmitterCtlr::GetInterpolatorID(uint16_t usIndex)
 }   // namespace ns_NiPSysEmitterCtlr_GetInterpolatorID
 
 // @f4 0x141c5dfc0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:781
-struct NameResolver;
+struct NiPSysEmitterCtlr;
 
 extern const char* NiPSysEmitterCtlr_ms_pcBirthRate;
 extern const char* NiPSysEmitterCtlr_ms_pcEmitterActive;
 extern const uint16_t NiInterpController_INVALID_INDEX;
 
-uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const char* pcID)
+uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NiPSysEmitterCtlr* resolver, const char* pcID)
 {
     const int comparison = _stricmp(pcID, NiPSysEmitterCtlr_ms_pcBirthRate);
     if (comparison == 0)
@@ -447,11 +446,13 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const ch
 // @f4 0x141c5e020  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:796
 uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
 {
-    if (!(static_cast<uint16_t>(usIndex) != 0)) {
-        return *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (static_cast<uint16_t>(usIndex) == 0) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        return value1;
     }
-    if (!(static_cast<uint16_t>(usIndex) != 1)) {
-        return *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (static_cast<uint16_t>(usIndex) == 1) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+        return value1;
     }
     return static_cast<uint64_t>(0);
 }
@@ -505,7 +506,7 @@ unsigned int NiBoolInterpolator_ctor_bool(unsigned __int64, unsigned int);
 
 unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiArg1)
 {
-	if (!(unsigned short)auiArg1)
+	if (!auiArg1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -517,9 +518,8 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	return 0;
 	}
 	return NiFloatInterpolator_ctor_float(r1, 0.0f);
-
 	}
-	if ((unsigned short)auiArg1 == 1)
+	if (auiArg1 == 1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -529,7 +529,6 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	if (r4)
 	{
 	return NiBoolInterpolator_ctor_bool(r4, 0);
-
 	}
 	}
 	return 0;
@@ -551,7 +550,7 @@ unsigned int NiBlendBoolInterpolator_ctor_bool(unsigned __int64, unsigned int, f
 
 unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short auiArg1, unsigned char auiArg2, void*, float afArg4, unsigned char auiArg5)
 {
-	if (!(unsigned short)auiArg1)
+	if (!auiArg1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -562,10 +561,9 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	{
 	return 0;
 	}
-	return NiBlendFloatInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
-
+	return NiBlendFloatInterpolator_ctor_bool(r1, auiArg2, afArg4, auiArg5);
 	}
-	if ((unsigned short)auiArg1 == 1)
+	if (auiArg1 == 1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -574,8 +572,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
 	if (r4)
 	{
-	return NiBlendBoolInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)auiArg2), afArg4, (unsigned char)auiArg5);
-
+	return NiBlendBoolInterpolator_ctor_bool(r4, auiArg2, afArg4, auiArg5);
 	}
 	}
 	return 0;
@@ -945,7 +942,6 @@ void NiPSysEmitterCtlr_CreateObject();
 void CreateNS_NiPSysEmitterCtlr_Create(void)
 {
     NiPSysEmitterCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c5e7c0  gamebryo/corelibs/nimain/nismartpointer.h:106
@@ -1267,7 +1263,7 @@ static NiBlendBoolInterpolator* AsTable(NiInterpolator* object)
     return isTable ? (NiBlendBoolInterpolator*)object : nullptr;
 }
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void* NiPSysEmitterCtlr::GetEmitterActiveInterpolator()
 {
     void* pkBoolInterp = m_spEmitterActiveInterpolator->IsNiBoolInterpolator();
@@ -1313,9 +1309,12 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 // @f4 0x141c5eb30  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:163
 float NiBlendInterpolator_GetTime(layout::NiBlendInterpolator* self, uint64_t ucIndex)
 {
-    if (!(self->m_ucInterpCount != 1)) {
-        if (!(static_cast<uint8_t>(ucIndex) != self->m_ucSingleIdx)) {
-            return self->m_fSingleTime;
+    const uint8_t value1 = self->m_ucInterpCount;
+    if (value1 == 1) {
+        const uint8_t value2 = self->m_ucSingleIdx;
+        if (static_cast<uint8_t>(ucIndex) == value2) {
+            const float value3 = self->m_fSingleTime;
+            return value3;
         }
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
         const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);
@@ -1610,7 +1609,7 @@ void NiBoolInterpolator::ReplaceKeys(NiBoolKey* pkKeys, int eType, unsigned int 
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, eType, uiNumKeys);
             }
-            Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (memory != 0)
             {
@@ -1708,7 +1707,7 @@ void NiFloatInterpolator::ReplaceKeys(NiFloatKey* pkKeys, unsigned int apArg3, i
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (memory != 0)
             {

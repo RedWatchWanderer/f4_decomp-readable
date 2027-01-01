@@ -133,7 +133,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
     {
         if (m_nextSampleEvents.m_capacityAndFlags >= 0)
         {
-            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[4];
+            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*&hkContainerHeapAllocator_s_alloc)[4];
             freeFn((void*)&hkContainerHeapAllocator_s_alloc, m_nextSampleEvents.m_data,
                    (m_nextSampleEvents.m_capacityAndFlags & hkArrayBase<int>::CAPACITY_MASK) * 4);
         }
@@ -155,7 +155,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
     {
         if (m_nextSampleReals.m_capacityAndFlags >= 0)
         {
-            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[4];
+            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*&hkContainerHeapAllocator_s_alloc)[4];
             freeFn((void*)&hkContainerHeapAllocator_s_alloc, m_nextSampleReals.m_data,
                    (m_nextSampleReals.m_capacityAndFlags & hkArrayBase<int>::CAPACITY_MASK) * 4);
         }
@@ -177,7 +177,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
     {
         if (m_nextSampleBools.m_capacityAndFlags >= 0)
         {
-            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[4];
+            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*&hkContainerHeapAllocator_s_alloc)[4];
             freeFn((void*)&hkContainerHeapAllocator_s_alloc, m_nextSampleBools.m_data,
                    (m_nextSampleBools.m_capacityAndFlags & hkArrayBase<int>::CAPACITY_MASK) * 4);
         }
@@ -199,7 +199,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
     {
         if (m_nextSampleInts.m_capacityAndFlags >= 0)
         {
-            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*(unsigned __int64*)&hkContainerHeapAllocator_s_alloc)[4];
+            BufFreeFn freeFn = (BufFreeFn)((unsigned __int64*)*&hkContainerHeapAllocator_s_alloc)[4];
             freeFn((void*)&hkContainerHeapAllocator_s_alloc, m_nextSampleInts.m_data,
                    (m_nextSampleInts.m_capacityAndFlags & hkArrayBase<int>::CAPACITY_MASK) * 4);
         }

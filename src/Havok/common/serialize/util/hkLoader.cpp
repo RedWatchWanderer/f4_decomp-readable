@@ -226,11 +226,12 @@ void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* file
     hkIstream fileIn;
     unsigned char tmp2[8];
     hkIstream_ctor_char(&fileIn, filename, expectedClass, finish);
-    hkBool* result2 = (hkBool*)(hkIstream_isOk(&fileIn, tmp2));
+    hkBool* result2 = hkIstream_isOk(&fileIn, tmp2);
     void* result;
     if (result2->m_bool != 0)
     {
-        result = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
+        void* result3 = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
+        result = result3;
     }
     else
     {

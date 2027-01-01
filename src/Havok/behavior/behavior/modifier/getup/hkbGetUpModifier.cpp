@@ -125,15 +125,12 @@ extern void hkbGetUpModifier_ctor(uint64_t, uint64_t);
 
 void hkbGetUpModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x90);
   if (value1 == 0) {
     return;
   }
-  hkbGetUpModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbGetUpModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbGetUpModifier_cloneNode
 
@@ -174,7 +171,7 @@ hkbGetUpModifier::hkbGetUpModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag
 
 // @f4 0x141eded90  Havok/behavior/behavior/modifier/getup/hkbGetUpModifier.h:28
 namespace ns_hkbGetUpModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

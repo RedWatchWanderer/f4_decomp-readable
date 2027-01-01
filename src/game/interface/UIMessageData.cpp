@@ -557,7 +557,7 @@ void* std_unique_ptr_FaderData::UIMessageDataFactory_CreateT_FaderData()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    FaderData* __restrict result2 = (FaderData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0));
+    FaderData* __restrict result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0);
     if (result2)
     {
         UIMessage_ctor(result2);
@@ -608,8 +608,7 @@ void* UIMessageDataFactory_CreateT_InventoryUpdateData(std_unique_ptr_InventoryU
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    InventoryUpdateData* result2;
-    result2 = (InventoryUpdateData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    InventoryUpdateData* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
     if (0 != result2)
     {
         UIMessage_ctor(result2);
@@ -1068,7 +1067,7 @@ public:
     BSFixedString strAction;
 };
 
-// Scalar deleting destructor of a UI message data object that carries one string.  src: reasoned name
+// Scalar deleting destructor of a UI message data object that carries one string.  Original: LoadingMenuData::scalar deleting destructor. src: reasoned name
 StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* data, uint32_t flags)
 {
     data->StringUIMessageData::~StringUIMessageData();
@@ -1295,7 +1294,7 @@ void init_bhkConvert_vHk2BSScaleSC_UIMessageData()
 // @f4 0x142bf67c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

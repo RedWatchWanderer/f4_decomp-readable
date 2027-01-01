@@ -71,8 +71,8 @@ extern "C" void* ScriptEffect_ctor(ScriptEffect* self, Actor* apCaster, MagicIte
     ActiveEffect_ctor(self);
     *(void**)self = &ScriptEffect_vftable;
     void* result = EffectItem_GetScript(apEffect);
-    *(void* *)&((fields::ScriptEffect *)self)->pScript = result;
-    *(void* *)&((fields::ScriptEffect *)self)->pEffectLocals = nullptr;
+    *&((fields::ScriptEffect *)self)->pScript = result;
+    *&((fields::ScriptEffect *)self)->pEffectLocals = nullptr;
     return self;
 }
 }   // namespace ns_ScriptEffect_ctor
@@ -161,17 +161,21 @@ void ScriptLocals_dtor(ScriptLocals*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ScriptEffect_Finish(ScriptEffect* self)
 {
-    if (self->pScript != 0) {
-        if (self->pTarget != 0) {
+    Script* value1 = self->pScript;
+    if (value1 != 0) {
+        MagicTarget* value2 = self->pTarget;
+        if (value2 != 0) {
             ScriptLocals* effectLocals = self->pEffectLocals;
-            char* targetStatsObject = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(self->pTarget)->GetTargetStatsObject());
-            Script_RunScriptEffectFinish(self->pScript, targetStatsObject, effectLocals);
+            char* targetStatsObject = reinterpret_cast<char*>(value2->GetTargetStatsObject());
+            Script* value6 = self->pScript;
+            Script_RunScriptEffectFinish(value6, targetStatsObject, effectLocals);
         }
     }
     ScriptLocals* oldEffectLocals = self->pEffectLocals;
     if (oldEffectLocals != 0) {
         ScriptLocals_dtor(oldEffectLocals);
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        int value10 = MemoryManager_Instance_uiinitFence;
+        if (value10 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldEffectLocals), false);
@@ -1142,7 +1146,7 @@ void init_bhkConvert_vHk2BSScaleSC_ScriptEffect()
 // @f4 0x142bd5e80
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1157,7 +1161,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffect()
 {
@@ -1166,7 +1170,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScriptEffec
 
 // @f4 0x142bd5ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect()
 {
@@ -1175,7 +1179,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScriptEffect
 
 // @f4 0x142bd5f00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScriptEffect()
 {

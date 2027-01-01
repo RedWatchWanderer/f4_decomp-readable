@@ -124,12 +124,13 @@ void* hknpHybridBroadPhase_buildTaskGraph(hknpHybridBroadPhase* apArg1, void* ap
 {
     if (apArg1->m_taskContext == 0)
     {
-        Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, world, simulationContext));
+        Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, world, simulationContext);
         void* memory = result->m58->blockAlloc(0x100);
         void* value4 = memory;
         if (memory != 0)
         {
-            value4 = hknpHybridBroadPhaseTaskContext_ctor(memory);
+            void* result3 = hknpHybridBroadPhaseTaskContext_ctor(memory);
+            value4 = result3;
         }
         apArg1->m_taskContext = value4;
     }

@@ -288,7 +288,7 @@ private:
     BSNavmeshGrid grid;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& arLocation, FindTriangleForLocationFilter& arFilter, float& arfOutZDiff) const
 {
     const unsigned short invalidTriangle = 0xffff;
@@ -379,7 +379,7 @@ private:
     BSNavmeshGrid MeshGrid;
 };
 
-// src: reasoned name, confirmed by the registered symbol
+// src: PDB 1.10.155 (name), confirmed by the registered symbol
 bool BSNavmesh::FindClosestTriangleForLocation(const NiPoint3& arLocation, FindTriangleForLocationFilter& arFilter,
                                                unsigned short& arRetTriIndex, bool& arbRetOnTriangle, float* apfClosestZ) const
 {
@@ -646,7 +646,7 @@ bool BSNavmesh::FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, floa
         float fOffsetX = BSRandom_Float(-aRadius, aRadius);
         float fOffsetY = sqrtf(aRadius * aRadius - fOffsetX * fOffsetX);
         if (BSRandom_UnsignedInt() < 0x7FFFFFFF)
-            fOffsetY = fOffsetY * -1.0f;
+            fOffsetY *= -1.0f;
         testpoint.x = fOffsetX;
         testpoint.y = fOffsetY;
         arLocation.x = testpoint.x + aStartLocation.x;
@@ -659,9 +659,9 @@ bool BSNavmesh::FindRandomPointAroundRadius(const NiPoint3 &aStartLocation, floa
             return bFound;
         break;
     }
-    testpoint.x = testpoint.x + aStartLocation.x;
-    testpoint.y = testpoint.y + aStartLocation.y;
-    testpoint.z = testpoint.z + aStartLocation.z;
+    testpoint.x += aStartLocation.x;
+    testpoint.y += aStartLocation.y;
+    testpoint.z += aStartLocation.z;
     *apRet1 = *BSNavmesh_MoveAwayFromEdge(this, arLocation, testpoint, 64.0f);
     return true;
 }
@@ -1432,12 +1432,12 @@ void Grid::BSNavmeshGrid_GetGridRowAndColumn(const NiPoint3* aLoc, int* apRetRow
 {
     float nx = (aLoc->x - GridBoundsMin_x) / cellW;
     float ny = (aLoc->y - GridBoundsMin_y) / cellH;
-    int x = (int)(float)floor(nx);
+    int x = (int)floor(nx);
     int cx = count - 1;
     if (x <= count - 1)
         cx = x < 0 ? 0 : x;
     *apRetCol = cx;
-    int y = (int)(float)floor(ny);
+    int y = (int)floor(ny);
     int last = count - 1;
     if (y > last)
         *apRetRow = last;

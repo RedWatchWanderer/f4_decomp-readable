@@ -169,8 +169,8 @@ struct Layout {
     char pad24[0x34];
     uint8_t m_shadowPositions; uint8_t m_shadowNormals; uint8_t m_shadowTangents; uint8_t m_shadowBiTangents;
 };
-struct Owner { char pad00[0x110]; Layout* m_definition; };
-int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
+struct hclShadowBuffer { char pad00[0x110]; Layout* m_definition; };
+int32_t hclShadowBuffer_getRuntimeBufferSize(hclShadowBuffer* self)
 {
     Layout* layout = self->m_definition;
     uint8_t selected = (layout->m_shadowBiTangents != 0) + (layout->m_shadowTangents != 0) + (layout->m_shadowNormals != 0) + (layout->m_shadowPositions != 0);
@@ -189,51 +189,27 @@ struct hclShadowBufferDefinition
 };
 
 int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
-
 {
-
-  int64_t definition;
-
-  uint32_t value2;
-
-  definition = *(int64_t *)&((fields::hclShadowBuffer *)self)->m_definition;
-
-  value2 = *(int *)(definition + 0x20) * 0x10 + 0x7fU & 0xffffff80;
+  int64_t definition = *(int64_t *)&((fields::hclShadowBuffer *)self)->m_definition;
+  uint32_t value2 = *(int *)(definition + 0x20) * 0x10 + 0x7fU & 0xffffff80;
 
   if (((hclShadowBufferDefinition*)definition)->m_shadowPositions != '\0') {
-
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_positions_m_bufferStart = buffer;
-
-    buffer = buffer + (int)value2;
-
+    buffer += (int)value2;
   }
-
   if (((hclShadowBufferDefinition*)definition)->m_shadowNormals != '\0') {
-
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_normals_m_bufferStart = buffer;
-
-    buffer = buffer + (int)value2;
-
+    buffer += (int)value2;
   }
-
   if (((hclShadowBufferDefinition*)definition)->m_shadowTangents != '\0') {
-
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_tangents_m_bufferStart = buffer;
-
-    buffer = buffer + (int)value2;
-
+    buffer += (int)value2;
   }
-
   if (((hclShadowBufferDefinition*)definition)->m_shadowBiTangents != '\0') {
-
     *(int64_t *)&((fields::hclShadowBuffer *)self)->m_biTangents_m_bufferStart = buffer;
-
     return (int)value2 + buffer;
-
   }
-
   return buffer;
-
 }
 
 // @f4 0x141fae1d0  Havok/cloth/cloth/buffer/shadow/hclShadowBuffer.h:22

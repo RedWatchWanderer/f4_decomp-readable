@@ -972,7 +972,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -4495,15 +4495,14 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
     int64_t v3;
     uint8_t *this_00;
     uint8_t *oldTable;
-    int64_t *v6;
     unsigned int uisize;
 
-    v6 = *(int64_t **)(self + 0x20);
-    if (v6 != (int64_t *)0x0) {
+    int64_t *v6 = *(int64_t **)(self + 0x20);
+    if (v6 != nullptr) {
         uisize = *(int *)(self + 4);
         {
             while (uisize != 0) {
-                uisize = uisize + -1;
+                --uisize;
                 if (v6[3] != 0) {
                     v3 = *v6;
                     if (v3 != *(int64_t *)(aFunctor + 8)) {
@@ -4514,28 +4513,28 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                     v6[3] = 0;
                     if (*(int *)pv == 1) {
                         this_00 = *(uint8_t **)(pv + 1);
-                        if (this_00 != (uint8_t *)0x0) {
+                        if (this_00 != nullptr) {
                         interlockedDecrement = _InterlockedDecrement((long *)&*this_00);
                         if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
-                            BSFixedString_dtor((uint8_t *)(this_00 + 8));
+                            BSFixedString_dtor(this_00 + 8);
                             if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                             }
-                            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+                            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
                         }
                         }
                     }
                 }
-                v6 = v6 + 4;
+                v6 += 4;
             }
         }
         if (abFreeMemory) {
             oldTable = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldTable), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -4545,7 +4544,6 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor
 

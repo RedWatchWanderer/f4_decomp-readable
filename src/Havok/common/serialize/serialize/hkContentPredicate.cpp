@@ -37,11 +37,9 @@ extern hkContentPredicate* hkContentPredicate_m_head;
 
 short * hkContentPredicate_findPredicate(short id)
 {
-  short *value1;
-
-  value1 = (short *)hkContentPredicate_m_head;
+  short *value1 = (short *)hkContentPredicate_m_head;
   while( true ) {
-    if (value1 == (short *)0x0) {
+    if (value1 == nullptr) {
       return (short *)0x0;
     }
     if (*value1 == id) break;

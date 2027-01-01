@@ -234,8 +234,7 @@ BSPathing* BSPathing_ctor(BSPathing* apArg1)
     }
     apArg1->m0 = BSPathing_vftable;
     {
-      Object2* sub;
-      sub = (Object2*)hoist0;
+      Object2* sub = (Object2*)hoist0;
       sub->m8 = 0x43340000;
       sub->m0 = FindTriangleForLocationFilterCheckDeltaZ_vftable;
       sub->mc = 0x42800000;
@@ -522,7 +521,6 @@ unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* 
 
 // @f4 0x14248f360  bspathfinding/BSPathfind.cpp:1471
 namespace ns_BSPathing_GetNavmeshNormalForLocation {
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };
@@ -537,7 +535,7 @@ public:
         T* p = pPtr;
         if (p && _InterlockedDecrement((long*)((uint8_t*)p + 8)) == 0)
         {
-            delete (BSNavmesh *)p;
+            delete p;
         }
     }
 
@@ -958,7 +956,7 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
                         }
                     }
                     cur = (Object3*)((uint8_t*)cur + 0x8);
-                    cur2 = cur2 - 1;
+                    --cur2;
                 } while ((cur2) != 0);
                 value7 = cur;
             }
@@ -1096,7 +1094,6 @@ void ExpiredNavmeshesReadLock_Lock(ExpiredNavmeshesReadLock* self)
     }
     BSReadWriteLock_LockForRead((BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 0x30));
     self->bLocked = 1;
-    return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Lock
 
@@ -1113,7 +1110,6 @@ void ExpiredNavmeshesReadLock_Unlock(ExpiredNavmeshesReadLock* self)
     }
     BSPathing_UnlockExpiredNavMeshesForRead(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS);
     self->bLocked = 0;
-    return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Unlock
 
@@ -2999,11 +2995,11 @@ BSFastNavmeshEdgeLocationScrapArray* BSFastNavmeshEdgeLocationScrapArray::BSScra
 
 // @f4 0x142498b90  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_CrossedTriangle_ctor {
-void BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_CrossedTriangle_ctor(void* apThis)
+void* BSScrapArray_CrossedTriangle_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_CrossedTriangle_ctor
@@ -3494,8 +3490,7 @@ void BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 SortIntersectingEdgesFunctor* SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor_ctor(void* arCenter, float afRadius, float afHeightBelow, float afHeightAbove, BSScrapArray_BSFastNavmeshEdgeLocation* arOutEdges)
 {
     StackObj30 tmp;
-    void* allocatorVtable;
-    allocatorVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    void* allocatorVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     auto t1 = (uint8_t*)this;
     Object2* sub = (Object2*)(t1 + 8);
     this->m0 = (SortIntersectingEdgesFunctor_vftable);
@@ -4907,14 +4902,13 @@ inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
 uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
-    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     m_s18.f1 = self;
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
-    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x18,(uint8_t *)&m_s18.f0, acc_0x10_0(self),0x30);
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != nullptr)) {
         *v2 = *(uint64_t *)aValue;
         *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
         *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);

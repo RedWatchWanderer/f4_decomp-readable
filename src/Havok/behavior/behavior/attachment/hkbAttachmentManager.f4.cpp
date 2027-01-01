@@ -510,18 +510,18 @@ class hkbCharacter;
 // src: PC_PDB_2019 (class name)
 class hkbHandle : public hkReferencedObject {
 public:
-    hkLocalFrame* m_frame;                       // src: reasoned name
-    hkRefPtr<hkReferencedObject> m_rigidBody;    // src: reasoned name
-    hkbCharacter* m_character;                   // src: reasoned name
-    int16_t m_animationBoneIndex;                // src: reasoned name
+    hkLocalFrame* m_frame;                       // src: PDB 1.10.155 (name)
+    hkRefPtr<hkReferencedObject> m_rigidBody;    // src: PDB 1.10.155 (name)
+    hkbCharacter* m_character;                   // src: PDB 1.10.155 (name)
+    int16_t m_animationBoneIndex;                // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
 struct hkbAttachmentTargets {
     ~hkbAttachmentTargets();
 
-    hkbHandle m_attacherHandle;  // src: reasoned name
-    hkbHandle m_attacheeHandle;  // src: reasoned name
+    hkbHandle m_attacherHandle;  // src: PDB 1.10.155 (name)
+    hkbHandle m_attacheeHandle;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1418c88e0

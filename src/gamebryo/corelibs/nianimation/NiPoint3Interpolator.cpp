@@ -78,7 +78,7 @@ void NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
     if (oldPoint3Data == callResult361) {
         return;
     } else {
-        if (!(callResult361 == 0)) {
+        if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
@@ -103,7 +103,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiPoint3Interpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c42af0  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:262
@@ -119,7 +118,6 @@ struct NiPoint3Interpolator
 
 class NiPosData
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -158,9 +156,9 @@ unsigned char NiKeyBasedInterpolator_RegisterStreamables();
 unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiKeyBasedInterpolator_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	NiPosData* p282 = apThis->m_spPoint3Data;
 	if (p282)
@@ -421,16 +419,20 @@ public:
 void NiPoint3Interpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t oldPoint3Data = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(oldPoint3Data == 0)) {
+    if (oldPoint3Data != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPoint3Data)->value));
-        if (!(atomicValue331 != 0)) {
+        if (atomicValue331 == 0) {
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldPoint3Data);
             reinterpret_cast<NiRefObject*>(oldPoint3Data)->DeleteThis();
         }
     }
-    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
+    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
+    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
 }
 }   // namespace ns_NiPoint3Interpolator_SetPoseValue
 
@@ -546,13 +548,12 @@ void NiPoint3Interpolator_GuaranteeTimeRange(Record* record, float fStartTime, f
 }
 
 // @f4 0x141c43230  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:246
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPoint3Interpolator::Create
 void NiPoint3Interpolator_CreateObject();
 
 void CreateNS_NiPoint3Interpolator_Create(void)
 {
     NiPoint3Interpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c43240
@@ -680,7 +681,6 @@ void NiInterpolator_Update();
 void NiPoint3Interpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c43360  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:77
@@ -689,7 +689,6 @@ void NiInterpolator_Update_NiColorA();
 void NiPoint3Interpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c43370  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:75
@@ -698,7 +697,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiPoint3Interpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c43380  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:78
@@ -707,7 +705,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiPoint3Interpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c43390  gamebryo/corelibs/nianimation/NiPoint3Interpolator.h:74
@@ -716,7 +713,6 @@ void NiInterpolator_Update_bool();
 void NiPoint3Interpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1b40  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:20

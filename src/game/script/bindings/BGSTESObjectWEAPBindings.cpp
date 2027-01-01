@@ -641,7 +641,7 @@ namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP {
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -703,9 +703,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra, void* secondExtra);
 
-Item* BSScript_TypeTraits_TESObjectWEAP_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESObjectWEAP_ExtractFromVariable(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP(ItemSource* arSelf, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP(BSScript_Variable* arSelf, ItemCallback apStub, void* p1, void* p2, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
@@ -1309,7 +1309,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings()
 // @f4 0x142bfad50
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1324,7 +1324,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bfade0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1334,7 +1334,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectWEAPBindings() { BSF
 
 // @f4 0x142bfadf0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1344,7 +1344,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectWEAPBindings() { BSF
 
 // @f4 0x142bfae00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1353,7 +1353,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings() { BSFixe
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfae10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);
@@ -1362,7 +1362,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectWEAPBindings() { BSFix
 
 // @f4 0x142bfae20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectWEAPBindings;
 void BSFixedString_dtor(void *object);

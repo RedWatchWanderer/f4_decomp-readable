@@ -188,14 +188,11 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 int64_t CombatBehavior_CreateChildThread(uint64_t self,uint32_t auiChildIndex,bool abAddThread)
 {
-  int64_t l1;
-  int64_t l2;
-
-  l2 = *(int64_t *)(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
+  int64_t l2 = *(int64_t *)(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer),(uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  l1 = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer),0x198,0,0);
+  int64_t l1 = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer),0x198,0,0);
   if (l1 != 0) {
     l2 = (int64_t)(CombatBehaviorThread_ctor((uint64_t *)(l1),*(uint64_t *)(l2 + 0x158),l2));
   } else {
@@ -205,7 +202,7 @@ int64_t CombatBehavior_CreateChildThread(uint64_t self,uint32_t auiChildIndex,bo
   *(uint32_t *)(l2 + 0x148) = 0;
   CombatBehaviorThread_Descend_CombatBehaviorTreeNode(l2,*(uint64_t *)(*(int64_t *)(l1 + 0x18) + (uint64_t)auiChildIndex * 8));
   *(int64_t *)(l2 + 0x140) = l1;
-  if (abAddThread != '\0') {
+  if (abAddThread) {
     CombatBehaviorController_AddThread(*(uint64_t *)(l2 + 0x158),l2);
   }
   return l2;
@@ -221,17 +218,15 @@ void CombatBehaviorController_AddThread(uint64_t, uint64_t);
 void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t auiChildIndex,bool abAddThread)
 
 {
-  int64_t value1;
-  value1 = *(int64_t *)
+  int64_t value1 = *(int64_t *)
            (CombatBehaviorController_pCurrentThread + 0x138);
   *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 0;
-  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(apThread),(uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)auiChildIndex * 8)))
+  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(apThread),*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)auiChildIndex * 8))
   ;
   *(int64_t *)&((fields::CombatBehaviorThread *)apThread)->pPreviousNode = value1;
-  if (abAddThread != '\0') {
-    CombatBehaviorController_AddThread((uint64_t)(*(uint64_t *)&((fields::CombatBehaviorThread *)apThread)->pController),(uint64_t)(apThread));
+  if (abAddThread) {
+    CombatBehaviorController_AddThread(*(uint64_t *)&((fields::CombatBehaviorThread *)apThread)->pController,(uint64_t)(apThread));
   }
-  return;
 }
 }   // namespace ns_CombatBehavior_StartChildThread
 
@@ -545,7 +540,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142beb310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehavior()
 {
@@ -554,7 +549,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavior()
 {
@@ -563,7 +558,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehavior()
 {

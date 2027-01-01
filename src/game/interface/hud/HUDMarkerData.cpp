@@ -452,15 +452,12 @@ extern float fQuestMarkerMinSizeDistance_uValue_str;
 
 float HUDMarkerData_CalculateQuestMarkerDisplayScale(HUDMarkerData* self)
 {
-  float value1;
-  float lerpscale;
-
-  lerpscale = ((self->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
+  float lerpscale = ((self->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
           (fQuestMarkerMinPercentSize_uValue_str - fQuestMarkerMaxPercentSize_uValue_str) + fQuestMarkerMaxPercentSize_uValue_str;
   if (fQuestMarkerMaxPercentSize_uValue_str < lerpscale) {
     return fQuestMarkerMaxPercentSize_uValue_str;
   }
-  value1 = fQuestMarkerMinPercentSize_uValue_str;
+  float value1 = fQuestMarkerMinPercentSize_uValue_str;
   if (fQuestMarkerMinPercentSize_uValue_str <= lerpscale) {
     value1 = lerpscale;
   }
@@ -496,7 +493,7 @@ void* nsHUDMarkerData_QCSQuest()
 {
     if ((S3_HUDMarkerData & 1) == 0)
     {
-        S3_HUDMarkerData = S3_HUDMarkerData | 1;
+        S3_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(QuestStr, "Quest");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSQuest_QuestStr);
     }
@@ -516,7 +513,7 @@ void* nsHUDMarkerData_QCSQuestDoor()
 {
     if ((S4_HUDMarkerData & 1) == 0)
     {
-        S4_HUDMarkerData = S4_HUDMarkerData | 1;
+        S4_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(QuestDoorStr, "QuestDoor");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSQuestDoor_QuestDoorStr);
     }
@@ -556,7 +553,7 @@ void* nsHUDMarkerData_QCSEnemy()
 {
     if ((S6_HUDMarkerData & 1) == 0)
     {
-        S6_HUDMarkerData = S6_HUDMarkerData | 1;
+        S6_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(EnemyStr, "Enemy");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSEnemy_EnemyStr);
     }
@@ -576,7 +573,7 @@ void* nsHUDMarkerData_QCSLocation()
 {
     if ((S7_HUDMarkerData & 1) == 0)
     {
-        S7_HUDMarkerData = S7_HUDMarkerData | 1;
+        S7_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LocationStr, "Location");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLocation_LocationStr);
     }
@@ -596,7 +593,7 @@ void* nsHUDMarkerData_QCSEnemyTargeted()
 {
     if ((S8_HUDMarkerData & 1) == 0)
     {
-        S8_HUDMarkerData = S8_HUDMarkerData | 1;
+        S8_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(EnemyTargetedStr, "EnemyTargeted");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSEnemyTargeted_EnemyTargetedStr);
     }
@@ -616,7 +613,7 @@ void* nsHUDMarkerData_QCSFollower()
 {
     if ((S9_HUDMarkerData & 1) == 0)
     {
-        S9_HUDMarkerData = S9_HUDMarkerData | 1;
+        S9_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FollowerStr, "Follower");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFollower_FollowerStr);
     }
@@ -636,7 +633,7 @@ void* nsHUDMarkerData_QCSRecon()
 {
     if ((S10_HUDMarkerData & 1) == 0)
     {
-        S10_HUDMarkerData = S10_HUDMarkerData | 1;
+        S10_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ReconStr, "Recon");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRecon_ReconStr);
     }
@@ -656,7 +653,7 @@ void* nsHUDMarkerData_QCSDirection()
 {
     if ((S11_HUDMarkerData & 1) == 0)
     {
-        S11_HUDMarkerData = S11_HUDMarkerData | 1;
+        S11_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DirectionStr, "Direction");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDirection_DirectionStr);
     }
@@ -676,7 +673,7 @@ void* nsHUDMarkerData_QCSBelowPlayer()
 {
     if ((S12_HUDMarkerData & 1) == 0)
     {
-        S12_HUDMarkerData = S12_HUDMarkerData | 1;
+        S12_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BelowPlayerStr, "BelowPlayer");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBelowPlayer_BelowPlayerStr);
     }
@@ -696,7 +693,7 @@ void* nsHUDMarkerData_QCSLevelWithPlayer()
 {
     if ((S13_HUDMarkerData & 1) == 0)
     {
-        S13_HUDMarkerData = S13_HUDMarkerData | 1;
+        S13_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LevelWithPlayerStr, "LevelWithPlayer");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLevelWithPlayer_LevelWithPlayerStr);
     }
@@ -716,7 +713,7 @@ void* nsHUDMarkerData_QCSAbovePlayer()
 {
     if ((S14_HUDMarkerData & 1) == 0)
     {
-        S14_HUDMarkerData = S14_HUDMarkerData | 1;
+        S14_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(AbovePlayerStr, "AbovePlayer");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr);
     }
@@ -736,7 +733,7 @@ void* nsHUDMarkerData_QCSDiscovered()
 {
     if ((S15_HUDMarkerData & 1) == 0)
     {
-        S15_HUDMarkerData = S15_HUDMarkerData | 1;
+        S15_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DiscoveredStr, "Discovered");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDiscovered_DiscoveredStr);
     }
@@ -756,7 +753,7 @@ void* nsHUDMarkerData_QCSUndiscovered()
 {
     if ((S16_HUDMarkerData & 1) == 0)
     {
-        S16_HUDMarkerData = S16_HUDMarkerData | 1;
+        S16_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(UndiscoveredStr, "Undiscovered");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSUndiscovered_UndiscoveredStr);
     }
@@ -776,7 +773,7 @@ void* nsHUDMarkerData_QCSTargeted()
 {
     if ((S17_HUDMarkerData & 1) == 0)
     {
-        S17_HUDMarkerData = S17_HUDMarkerData | 1;
+        S17_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(TargetedStr, "Targeted");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSTargeted_TargetedStr);
     }
@@ -796,7 +793,7 @@ void* nsHUDMarkerData_QCSCaveMarker()
 {
     if ((S18_HUDMarkerData & 1) == 0)
     {
-        S18_HUDMarkerData = S18_HUDMarkerData | 1;
+        S18_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CaveMarkerStr, "CaveMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCaveMarker_CaveMarkerStr);
     }
@@ -816,7 +813,7 @@ void* nsHUDMarkerData_QCSCityMarker()
 {
     if ((S19_HUDMarkerData & 1) == 0)
     {
-        S19_HUDMarkerData = S19_HUDMarkerData | 1;
+        S19_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CityMarkerStr, "CityMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCityMarker_CityMarkerStr);
     }
@@ -836,7 +833,7 @@ void* nsHUDMarkerData_QCSDiamondCityMarker()
 {
     if ((S20_HUDMarkerData & 1) == 0)
     {
-        S20_HUDMarkerData = S20_HUDMarkerData | 1;
+        S20_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DiamondCityMarkerStr, "DiamondCityMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDiamondCityMarker_DiamondCityMarkerStr);
     }
@@ -856,7 +853,7 @@ void* nsHUDMarkerData_QCSEncampmentMarker()
 {
     if ((S21_HUDMarkerData & 1) == 0)
     {
-        S21_HUDMarkerData = S21_HUDMarkerData | 1;
+        S21_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(EncampmentMarkerStr, "EncampmentMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSEncampmentMarker_EncampmentMarkerStr);
     }
@@ -876,7 +873,7 @@ void* nsHUDMarkerData_QCSFactoryMarker()
 {
     if ((S22_HUDMarkerData & 1) == 0)
     {
-        S22_HUDMarkerData = S22_HUDMarkerData | 1;
+        S22_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FactoryMarkerStr, "FactoryMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFactoryMarker_FactoryMarkerStr);
     }
@@ -896,7 +893,7 @@ void* nsHUDMarkerData_QCSMonumentMarker()
 {
     if ((S23_HUDMarkerData & 1) == 0)
     {
-        S23_HUDMarkerData = S23_HUDMarkerData | 1;
+        S23_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(MonumentMarkerStr, "MonumentMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMonumentMarker_MonumentMarkerStr);
     }
@@ -916,7 +913,7 @@ void* nsHUDMarkerData_QCSMetroMarker()
 {
     if ((S24_HUDMarkerData & 1) == 0)
     {
-        S24_HUDMarkerData = S24_HUDMarkerData | 1;
+        S24_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(MetroMarkerStr, "MetroMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMetroMarker_MetroMarkerStr);
     }
@@ -956,7 +953,7 @@ void* nsHUDMarkerData_QCSLandmarkMarker()
 {
     if ((S26_HUDMarkerData & 1) == 0)
     {
-        S26_HUDMarkerData = S26_HUDMarkerData | 1;
+        S26_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LandmarkMarkerStr, "LandmarkMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLandmarkMarker_LandmarkMarkerStr);
     }
@@ -976,7 +973,7 @@ void* nsHUDMarkerData_QCSOfficeMarker()
 {
     if ((S27_HUDMarkerData & 1) == 0)
     {
-        S27_HUDMarkerData = S27_HUDMarkerData | 1;
+        S27_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(OfficeMarkerStr, "OfficeMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSOfficeMarker_OfficeMarkerStr);
     }
@@ -996,7 +993,7 @@ void* nsHUDMarkerData_QCSTownRuinsMarker()
 {
     if ((S28_HUDMarkerData & 1) == 0)
     {
-        S28_HUDMarkerData = S28_HUDMarkerData | 1;
+        S28_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(TownRuinsMarkerStr, "TownRuinsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSTownRuinsMarker_TownRuinsMarkerStr);
     }
@@ -1039,7 +1036,7 @@ void* nsHUDMarkerData_QCSSancHillsMarker()
 {
     if ((S30_HUDMarkerData & 1) == 0)
     {
-        S30_HUDMarkerData = S30_HUDMarkerData | 1;
+        S30_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SancHillsMarkerStr, "SancHillsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSancHillsMarker_SancHillsMarkerStr);
     }
@@ -1059,7 +1056,7 @@ void* nsHUDMarkerData_QCSSettlementMarker()
 {
     if ((S31_HUDMarkerData & 1) == 0)
     {
-        S31_HUDMarkerData = S31_HUDMarkerData | 1;
+        S31_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SettlementMarkerStr, "SettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSettlementMarker_SettlementMarkerStr);
     }
@@ -1079,7 +1076,7 @@ void* nsHUDMarkerData_QCSSewerMarker()
 {
     if ((S32_HUDMarkerData & 1) == 0)
     {
-        S32_HUDMarkerData = S32_HUDMarkerData | 1;
+        S32_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SewerMarkerStr, "SewerMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSewerMarker_SewerMarkerStr);
     }
@@ -1099,7 +1096,7 @@ void* nsHUDMarkerData_QCSVaultMarker()
 {
     if ((S33_HUDMarkerData & 1) == 0)
     {
-        S33_HUDMarkerData = S33_HUDMarkerData | 1;
+        S33_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(VaultMarkerStr, "VaultMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSVaultMarker_VaultMarkerStr);
     }
@@ -1119,7 +1116,7 @@ void* nsHUDMarkerData_QCSAirfieldMarker()
 {
     if ((S34_HUDMarkerData & 1) == 0)
     {
-        S34_HUDMarkerData = S34_HUDMarkerData | 1;
+        S34_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(AirfieldMarkerStr, "AirfieldMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSAirfieldMarker_AirfieldMarkerStr);
     }
@@ -1159,7 +1156,7 @@ void* nsHUDMarkerData_QCSCamperMarker()
 {
     if ((S36_HUDMarkerData & 1) == 0)
     {
-        S36_HUDMarkerData = S36_HUDMarkerData | 1;
+        S36_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CamperMarkerStr, "CamperMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCamperMarker_CamperMarkerStr);
     }
@@ -1179,7 +1176,7 @@ void* nsHUDMarkerData_QCSCarMarker()
 {
     if ((S37_HUDMarkerData & 1) == 0)
     {
-        S37_HUDMarkerData = S37_HUDMarkerData | 1;
+        S37_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CarMarkerStr, "CarMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCarMarker_CarMarkerStr);
     }
@@ -1199,7 +1196,7 @@ void* nsHUDMarkerData_QCSChurchMarker()
 {
     if ((S38_HUDMarkerData & 1) == 0)
     {
-        S38_HUDMarkerData = S38_HUDMarkerData | 1;
+        S38_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ChurchMarkerStr, "ChurchMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSChurchMarker_ChurchMarkerStr);
     }
@@ -1219,7 +1216,7 @@ void* nsHUDMarkerData_QCSCountryClubMarker()
 {
     if ((S39_HUDMarkerData & 1) == 0)
     {
-        S39_HUDMarkerData = S39_HUDMarkerData | 1;
+        S39_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CountryClubMarkerStr, "CountryClubMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCountryClubMarker_CountryClubMarkerStr);
     }
@@ -1239,7 +1236,7 @@ void* nsHUDMarkerData_QCSCustomHouseMarker()
 {
     if ((S40_HUDMarkerData & 1) == 0)
     {
-        S40_HUDMarkerData = S40_HUDMarkerData | 1;
+        S40_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CustomHouseMarkerStr, "CustomHouseMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCustomHouseMarker_CustomHouseMarkerStr);
     }
@@ -1259,7 +1256,7 @@ void* nsHUDMarkerData_QCSDriveInMarker()
 {
     if ((S41_HUDMarkerData & 1) == 0)
     {
-        S41_HUDMarkerData = S41_HUDMarkerData | 1;
+        S41_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DriveInMarkerStr, "DriveInMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDriveInMarker_DriveInMarkerStr);
     }
@@ -1279,7 +1276,7 @@ void* nsHUDMarkerData_QCSElevatedHighwayMarker()
 {
     if ((S42_HUDMarkerData & 1) == 0)
     {
-        S42_HUDMarkerData = S42_HUDMarkerData | 1;
+        S42_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ElevatedHighwayMarkerStr, "ElevatedHighwayMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSElevatedHighwayMarker_ElevatedHighwayMarkerStr);
     }
@@ -1299,7 +1296,7 @@ void* nsHUDMarkerData_QCSFaneuilHallMarker()
 {
     if ((S43_HUDMarkerData & 1) == 0)
     {
-        S43_HUDMarkerData = S43_HUDMarkerData | 1;
+        S43_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FaneuilHallMarkerStr, "FaneuilHallMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFaneuilHallMarker_FaneuilHallMarkerStr);
     }
@@ -1319,7 +1316,7 @@ void* nsHUDMarkerData_QCSFarmMarker()
 {
     if ((S44_HUDMarkerData & 1) == 0)
     {
-        S44_HUDMarkerData = S44_HUDMarkerData | 1;
+        S44_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FarmMarkerStr, "FarmMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFarmMarker_FarmMarkerStr);
     }
@@ -1339,7 +1336,7 @@ void* nsHUDMarkerData_QCSFillingStationMarker()
 {
     if ((S45_HUDMarkerData & 1) == 0)
     {
-        S45_HUDMarkerData = S45_HUDMarkerData | 1;
+        S45_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(FillingStationMarkerStr, "FillingStationMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSFillingStationMarker_FillingStationMarkerStr);
     }
@@ -1359,7 +1356,7 @@ void* nsHUDMarkerData_QCSForestedMarker()
 {
     if ((S46_HUDMarkerData & 1) == 0)
     {
-        S46_HUDMarkerData = S46_HUDMarkerData | 1;
+        S46_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ForestedMarkerStr, "ForestedMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSForestedMarker_ForestedMarkerStr);
     }
@@ -1379,7 +1376,7 @@ void* nsHUDMarkerData_QCSGoodneighborMarker()
 {
     if ((S47_HUDMarkerData & 1) == 0)
     {
-        S47_HUDMarkerData = S47_HUDMarkerData | 1;
+        S47_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(GoodneighborMarkerStr, "GoodneighborMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSGoodneighborMarker_GoodneighborMarkerStr);
     }
@@ -1422,7 +1419,7 @@ void* nsHUDMarkerData_QCSHospitalMarker()
 {
     if ((S49_HUDMarkerData & 1) == 0)
     {
-        S49_HUDMarkerData = S49_HUDMarkerData | 1;
+        S49_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(HospitalMarkerStr, "HospitalMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSHospitalMarker_HospitalMarkerStr);
     }
@@ -1442,7 +1439,7 @@ void* nsHUDMarkerData_QCSIndustrialDomeMarker()
 {
     if ((S50_HUDMarkerData & 1) == 0)
     {
-        S50_HUDMarkerData = S50_HUDMarkerData | 1;
+        S50_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(IndustrialDomeMarkerStr, "IndustrialDomeMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSIndustrialDomeMarker_IndustrialDomeMarkerStr);
     }
@@ -1462,7 +1459,7 @@ void* nsHUDMarkerData_QCSIndustrialStacksMarker()
 {
     if ((S51_HUDMarkerData & 1) == 0)
     {
-        S51_HUDMarkerData = S51_HUDMarkerData | 1;
+        S51_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(IndustrialStacksMarkerStr, "IndustrialStacksMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSIndustrialStacksMarker_IndustrialStacksMarkerStr);
     }
@@ -1482,7 +1479,7 @@ void* nsHUDMarkerData_QCSInstituteMarker()
 {
     if ((S52_HUDMarkerData & 1) == 0)
     {
-        S52_HUDMarkerData = S52_HUDMarkerData | 1;
+        S52_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(InstituteMarkerStr, "InstituteMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSInstituteMarker_InstituteMarkerStr);
     }
@@ -1502,7 +1499,7 @@ void* nsHUDMarkerData_QCSIrishPrideMarker()
 {
     if ((S53_HUDMarkerData & 1) == 0)
     {
-        S53_HUDMarkerData = S53_HUDMarkerData | 1;
+        S53_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(IrishPrideMarkerStr, "IrishPrideMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSIrishPrideMarker_IrishPrideMarkerStr);
     }
@@ -1522,7 +1519,7 @@ void* nsHUDMarkerData_QCSJunkyardMarker()
 {
     if ((S54_HUDMarkerData & 1) == 0)
     {
-        S54_HUDMarkerData = S54_HUDMarkerData | 1;
+        S54_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(JunkyardMarkerStr, "JunkyardMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr);
     }
@@ -1542,7 +1539,7 @@ void* nsHUDMarkerData_QCSObservatoryMarker()
 {
     if ((S55_HUDMarkerData & 1) == 0)
     {
-        S55_HUDMarkerData = S55_HUDMarkerData | 1;
+        S55_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ObservatoryMarkerStr, "ObservatoryMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSObservatoryMarker_ObservatoryMarkerStr);
     }
@@ -1562,7 +1559,7 @@ void* nsHUDMarkerData_QCSMechanistMarker()
 {
     if ((S56_HUDMarkerData & 1) == 0)
     {
-        S56_HUDMarkerData = S56_HUDMarkerData | 1;
+        S56_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(MechanistMarkerStr, "MechanistMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSMechanistMarker_MechanistMarkerStr);
     }
@@ -1582,7 +1579,7 @@ void* nsHUDMarkerData_QCSRaiderSettlementMarker()
 {
     if ((S57_HUDMarkerData & 1) == 0)
     {
-        S57_HUDMarkerData = S57_HUDMarkerData | 1;
+        S57_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RaiderSettlementMarkerStr, "RaiderSettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRaiderSettlementMarker_RaiderSettlementMarkerStr);
     }
@@ -1602,7 +1599,7 @@ void* nsHUDMarkerData_QCSVassalSettlementMarker()
 {
     if ((S58_HUDMarkerData & 1) == 0)
     {
-        S58_HUDMarkerData = S58_HUDMarkerData | 1;
+        S58_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(VassalSettlementMarkerStr, "VassalSettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSVassalSettlementMarker_VassalSettlementMarkerStr);
     }
@@ -1622,7 +1619,7 @@ void* nsHUDMarkerData_QCSPotentialVassalSettlementMarker()
 {
     if ((S59_HUDMarkerData & 1) == 0)
     {
-        S59_HUDMarkerData = S59_HUDMarkerData | 1;
+        S59_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PotentialVassalSettlementMarkerStr, "PotentialVassalSettlementMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPotentialVassalSettlementMarker_PotentialVassalSettlementMarkerStr);
     }
@@ -1642,7 +1639,7 @@ void* nsHUDMarkerData_QCSPierMarker()
 {
     if ((S60_HUDMarkerData & 1) == 0)
     {
-        S60_HUDMarkerData = S60_HUDMarkerData | 1;
+        S60_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PierMarkerStr, "PierMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPierMarker_PierMarkerStr);
     }
@@ -1662,7 +1659,7 @@ void* nsHUDMarkerData_QCSPondLakeMarker()
 {
     if ((S61_HUDMarkerData & 1) == 0)
     {
-        S61_HUDMarkerData = S61_HUDMarkerData | 1;
+        S61_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PondLakeMarkerStr, "PondLakeMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPondLakeMarker_PondLakeMarkerStr);
     }
@@ -1706,7 +1703,7 @@ void* nsHUDMarkerData_QCSRadioactiveAreaMarker()
 {
     if ((S63_HUDMarkerData & 1) == 0)
     {
-        S63_HUDMarkerData = S63_HUDMarkerData | 1;
+        S63_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RadioactiveAreaMarkerStr, "RadioactiveAreaMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRadioactiveAreaMarker_RadioactiveAreaMarkerStr);
     }
@@ -1726,7 +1723,7 @@ void* nsHUDMarkerData_QCSRadioTowerMarker()
 {
     if ((S64_HUDMarkerData & 1) == 0)
     {
-        S64_HUDMarkerData = S64_HUDMarkerData | 1;
+        S64_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RadioTowerMarkerStr, "RadioTowerMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRadioTowerMarker_RadioTowerMarkerStr);
     }
@@ -1746,7 +1743,7 @@ void* nsHUDMarkerData_QCSSalemMarker()
 {
     if ((S65_HUDMarkerData & 1) == 0)
     {
-        S65_HUDMarkerData = S65_HUDMarkerData | 1;
+        S65_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SalemMarkerStr, "SalemMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSalemMarker_SalemMarkerStr);
     }
@@ -1766,7 +1763,7 @@ void* nsHUDMarkerData_QCSSchoolMarker()
 {
     if ((S66_HUDMarkerData & 1) == 0)
     {
-        S66_HUDMarkerData = S66_HUDMarkerData | 1;
+        S66_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SchoolMarkerStr, "SchoolMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSchoolMarker_SchoolMarkerStr);
     }
@@ -1786,7 +1783,7 @@ void* nsHUDMarkerData_QCSShipwreckMarker()
 {
     if ((S67_HUDMarkerData & 1) == 0)
     {
-        S67_HUDMarkerData = S67_HUDMarkerData | 1;
+        S67_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(ShipwreckMarkerStr, "ShipwreckMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSShipwreckMarker_ShipwreckMarkerStr);
     }
@@ -1806,7 +1803,7 @@ void* nsHUDMarkerData_QCSSubmarineMarker()
 {
     if ((S68_HUDMarkerData & 1) == 0)
     {
-        S68_HUDMarkerData = S68_HUDMarkerData | 1;
+        S68_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SubmarineMarkerStr, "SubmarineMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSubmarineMarker_SubmarineMarkerStr);
     }
@@ -1851,7 +1848,7 @@ void* nsHUDMarkerData_QCSSynthHeadMarker()
 {
     if ((S70_HUDMarkerData & 1) == 0)
     {
-        S70_HUDMarkerData = S70_HUDMarkerData | 1;
+        S70_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SynthHeadMarkerStr, "SynthHeadMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSynthHeadMarker_SynthHeadMarkerStr);
     }
@@ -1871,7 +1868,7 @@ void* nsHUDMarkerData_QCSTownMarker()
 {
     if ((S71_HUDMarkerData & 1) == 0)
     {
-        S71_HUDMarkerData = S71_HUDMarkerData | 1;
+        S71_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(TownMarkerStr, "TownMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSTownMarker_TownMarkerStr);
     }
@@ -1891,7 +1888,7 @@ void* nsHUDMarkerData_QCSBoSMarker()
 {
     if ((S72_HUDMarkerData & 1) == 0)
     {
-        S72_HUDMarkerData = S72_HUDMarkerData | 1;
+        S72_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BoSMarkerStr, "BoSMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr);
     }
@@ -1911,7 +1908,7 @@ void* nsHUDMarkerData_QCSBrownstoneMarker()
 {
     if ((S73_HUDMarkerData & 1) == 0)
     {
-        S73_HUDMarkerData = S73_HUDMarkerData | 1;
+        S73_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BrownstoneMarkerStr, "BrownstoneMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr);
     }
@@ -1930,7 +1927,7 @@ void* nsHUDMarkerData_QCSBunkerMarker()
 {
     if ((S74_HUDMarkerData & 1) == 0)
     {
-        S74_HUDMarkerData = S74_HUDMarkerData | 1;
+        S74_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(BunkerMarkerStr, "BunkerMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBunkerMarker_BunkerMarkerStr);
     }
@@ -1949,7 +1946,7 @@ void* nsHUDMarkerData_QCSCastleMarker()
 {
     if ((S75_HUDMarkerData & 1) == 0)
     {
-        S75_HUDMarkerData = S75_HUDMarkerData | 1;
+        S75_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(CastleMarkerStr, "CastleMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSCastleMarker_CastleMarkerStr);
     }
@@ -1969,7 +1966,7 @@ void* nsHUDMarkerData_QCSSkyscraperMarker()
 {
     if ((S76_HUDMarkerData & 1) == 0)
     {
-        S76_HUDMarkerData = S76_HUDMarkerData | 1;
+        S76_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SkyscraperMarkerStr, "SkyscraperMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSkyscraperMarker_SkyscraperMarkerStr);
     }
@@ -1989,7 +1986,7 @@ void* nsHUDMarkerData_QCSLibertaliaMarker()
 {
     if ((S77_HUDMarkerData & 1) == 0)
     {
-        S77_HUDMarkerData = S77_HUDMarkerData | 1;
+        S77_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(LibertaliaMarkerStr, "LibertaliaMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSLibertaliaMarker_LibertaliaMarkerStr);
     }
@@ -2031,7 +2028,7 @@ void* nsHUDMarkerData_QCSPoliceStationMarker()
 {
     if ((S80_HUDMarkerData & 1) == 0)
     {
-        S80_HUDMarkerData = S80_HUDMarkerData | 1;
+        S80_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PoliceStationMarkerStr, "PoliceStationMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPoliceStationMarker_PoliceStationMarkerStr);
     }
@@ -2051,7 +2048,7 @@ void* nsHUDMarkerData_QCSPrydwenMarker()
 {
     if ((S81_HUDMarkerData & 1) == 0)
     {
-        S81_HUDMarkerData = S81_HUDMarkerData | 1;
+        S81_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PrydwenMarkerStr, "PrydwenMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr);
     }
@@ -2071,7 +2068,7 @@ void* nsHUDMarkerData_QCSRailroadFactionMarker()
 {
     if ((S82_HUDMarkerData & 1) == 0)
     {
-        S82_HUDMarkerData = S82_HUDMarkerData | 1;
+        S82_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RailroadFactionMarkerStr, "RailroadFactionMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRailroadFactionMarker_RailroadFactionMarkerStr);
     }
@@ -2091,7 +2088,7 @@ void* nsHUDMarkerData_QCSRailroadMarker()
 {
     if ((S83_HUDMarkerData & 1) == 0)
     {
-        S83_HUDMarkerData = S83_HUDMarkerData | 1;
+        S83_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(RailroadMarkerStr, "RailroadMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRailroadMarker_RailroadMarkerStr);
     }
@@ -2111,7 +2108,7 @@ void* nsHUDMarkerData_QCSSatelliteMarker()
 {
     if ((S84_HUDMarkerData & 1) == 0)
     {
-        S84_HUDMarkerData = S84_HUDMarkerData | 1;
+        S84_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SatelliteMarkerStr, "SatelliteMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSatelliteMarker_SatelliteMarkerStr);
     }
@@ -2131,7 +2128,7 @@ void* nsHUDMarkerData_QCSSentinelMarker()
 {
     if ((S85_HUDMarkerData & 1) == 0)
     {
-        S85_HUDMarkerData = S85_HUDMarkerData | 1;
+        S85_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SentinelMarkerStr, "SentinelMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSentinelMarker_SentinelMarkerStr);
     }
@@ -2151,7 +2148,7 @@ void* nsHUDMarkerData_QCSUSSConstitutionMarker()
 {
     if ((S86_HUDMarkerData & 1) == 0)
     {
-        S86_HUDMarkerData = S86_HUDMarkerData | 1;
+        S86_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(USSConstitutionMarkerStr, "USSConstitutionMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSUSSConstitutionMarker_USSConstitutionMarkerStr);
     }
@@ -2171,7 +2168,7 @@ void* nsHUDMarkerData_QCSDoorMarker()
 {
     if ((S87_HUDMarkerData & 1) == 0)
     {
-        S87_HUDMarkerData = S87_HUDMarkerData | 1;
+        S87_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DoorMarkerStr, "DoorMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDoorMarker_DoorMarkerStr);
     }
@@ -2191,7 +2188,7 @@ void* nsHUDMarkerData_QCSQuestMarker()
 {
     if ((S88_HUDMarkerData & 1) == 0)
     {
-        S88_HUDMarkerData = S88_HUDMarkerData | 1;
+        S88_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(QuestMarkerStr, "QuestMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSQuestMarker_QuestMarkerStr);
     }
@@ -2211,7 +2208,7 @@ void* nsHUDMarkerData_QCSPlayerSetMarker()
 {
     if ((S89_HUDMarkerData & 1) == 0)
     {
-        S89_HUDMarkerData = S89_HUDMarkerData | 1;
+        S89_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PlayerSetMarkerStr, "PlayerSetMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPlayerSetMarker_PlayerSetMarkerStr);
     }
@@ -2231,7 +2228,7 @@ void* nsHUDMarkerData_QCSPlayerLocMarker()
 {
     if ((S90_HUDMarkerData & 1) == 0)
     {
-        S90_HUDMarkerData = S90_HUDMarkerData | 1;
+        S90_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PlayerLocMarkerStr, "PlayerLocMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPlayerLocMarker_PlayerLocMarkerStr);
     }
@@ -2251,7 +2248,7 @@ void* nsHUDMarkerData_QCSPowerArmorLocMarker()
 {
     if ((S91_HUDMarkerData & 1) == 0)
     {
-        S91_HUDMarkerData = S91_HUDMarkerData | 1;
+        S91_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(PowerArmorLocMarkerStr, "PowerArmorLocMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr);
     }
@@ -2271,7 +2268,7 @@ void* nsHUDMarkerData_QCSDogmeatMarker()
 {
     if ((S92_HUDMarkerData & 1) == 0)
     {
-        S92_HUDMarkerData = S92_HUDMarkerData | 1;
+        S92_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(DogmeatMarkerStr, "DogmeatMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSDogmeatMarker_DogmeatMarkerStr);
     }
@@ -2313,7 +2310,7 @@ void* nsHUDMarkerData_QCSBottlingPlantMarker()
 {
     if ((S94 & 1) == 0)
     {
-        S94 = S94 | 1;
+        S94 |= 1;
         BSFixedStringCS_ctor_char(BottlingPlantMarkerStr, "BottlingPlantMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr);
     }
@@ -2333,7 +2330,7 @@ void* nsHUDMarkerData_QCSGalacticMarker()
 {
     if ((S95 & 1) == 0)
     {
-        S95 = S95 | 1;
+        S95 |= 1;
         BSFixedStringCS_ctor_char(GalacticMarkerStr, "GalacticMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr);
     }
@@ -2353,7 +2350,7 @@ void* nsHUDMarkerData_QCSHubMarker()
 {
     if ((S96 & 1) == 0)
     {
-        S96 = S96 | 1;
+        S96 |= 1;
         BSFixedStringCS_ctor_char(HubMarkerStr, "HubMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr);
     }
@@ -2422,7 +2419,7 @@ void* nsHUDMarkerData_QCSRidesMarker()
 {
     if ((S99 & 1) == 0)
     {
-        S99 = S99 | 1;
+        S99 |= 1;
         BSFixedStringCS_ctor_char(RidesMarkerStr, "RidesMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr);
     }
@@ -2442,7 +2439,7 @@ void* nsHUDMarkerData_QCSSafariMarker()
 {
     if ((S100_HUDMarkerData & 1) == 0)
     {
-        S100_HUDMarkerData = S100_HUDMarkerData | 1;
+        S100_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(SafariMarkerStr, "SafariMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSSafariMarker_SafariMarkerStr);
     }
@@ -2462,7 +2459,7 @@ void* nsHUDMarkerData_QCSWildWestMarker()
 {
     if ((S101_HUDMarkerData & 1) == 0)
     {
-        S101_HUDMarkerData = S101_HUDMarkerData | 1;
+        S101_HUDMarkerData |= 1;
         BSFixedStringCS_ctor_char(WildWestMarkerStr, "WildWestMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSWildWestMarker_WildWestMarkerStr);
     }
@@ -2482,7 +2479,7 @@ void* nsHUDMarkerData_QCSPOIMarker()
 {
     if ((S102 & 1) == 0)
     {
-        S102 = S102 | 1;
+        S102 |= 1;
         BSFixedStringCS_ctor_char(POIMarkerStr, "POIMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr);
     }
@@ -2524,7 +2521,7 @@ void* nsHUDMarkerData_QCSPackMarker()
 {
     if ((S104 & 1) == 0)
     {
-        S104 = S104 | 1;
+        S104 |= 1;
         BSFixedStringCS_ctor_char(PackMarkerStr, "PackMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr);
     }
@@ -2544,7 +2541,7 @@ void* nsHUDMarkerData_QCSOperatorsMarker()
 {
     if ((S105 & 1) == 0)
     {
-        S105 = S105 | 1;
+        S105 |= 1;
         BSFixedStringCS_ctor_char(OperatorsMarkerStr, "OperatorsMarker");
         atexit_atonexit(atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr);
     }
@@ -2677,7 +2674,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a7a670  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2902,7 +2899,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bc8e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData()
 {
@@ -2911,7 +2908,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerDa
 
 // @f4 0x142bc8e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData()
 {
@@ -2920,7 +2917,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMa
 
 // @f4 0x142bc8e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData()
 {
@@ -2929,7 +2926,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerDat
 
 // @f4 0x142bc8e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData()
 {
@@ -2938,7 +2935,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData(
 
 // @f4 0x142bc8e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 {
@@ -2947,7 +2944,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 
 // @f4 0x142bc8e50
 namespace ns_atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSAbovePlayer::AbovePlayerStr'
 
 extern char AbovePlayerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2957,7 +2954,7 @@ void atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc8e60
 namespace ns_atexit_nsHUDMarkerData_QCSAirfieldMarker_AirfieldMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSAirfieldMarker::AirfieldMarkerStr'
 
 extern char AirfieldMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2967,7 +2964,7 @@ void atexit_nsHUDMarkerData_QCSAirfieldMarker_AirfieldMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc8e70
 namespace ns_atexit_nsHUDMarkerData_QCSBelowPlayer_BelowPlayerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBelowPlayer::BelowPlayerStr'
 
 extern char BelowPlayerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2977,7 +2974,7 @@ void atexit_nsHUDMarkerData_QCSBelowPlayer_BelowPlayerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc8e80
 namespace ns_atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBoSMarker::BoSMarkerStr'
 
 extern char BoSMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2986,7 +2983,7 @@ void atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr() { BSFixedStringCS_dtor(&
 }   // namespace ns_atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr
 
 // @f4 0x142bc8e90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBottlingPlantMarker::BottlingPlantMarkerStr'
 
 extern char BottlingPlantMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2995,7 +2992,7 @@ void atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr() { BS
 
 // @f4 0x142bc8ea0
 namespace ns_atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBrownstoneMarker::BrownstoneMarkerStr'
 
 extern char BrownstoneMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3005,7 +3002,7 @@ void atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr() { BSFixedS
 
 // @f4 0x142bc8eb0
 namespace ns_atexit_nsHUDMarkerData_QCSBunkerHillMarker_BunkerHillMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBunkerHillMarker::BunkerHillMarkerStr'
 
 extern char BunkerHillMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3015,7 +3012,7 @@ void atexit_nsHUDMarkerData_QCSBunkerHillMarker_BunkerHillMarkerStr() { BSFixedS
 
 // @f4 0x142bc8ec0
 namespace ns_atexit_nsHUDMarkerData_QCSBunkerMarker_BunkerMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBunkerMarker::BunkerMarkerStr'
 
 extern char BunkerMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3025,7 +3022,7 @@ void atexit_nsHUDMarkerData_QCSBunkerMarker_BunkerMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8ed0
 namespace ns_atexit_nsHUDMarkerData_QCSCamperMarker_CamperMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCamperMarker::CamperMarkerStr'
 
 extern char CamperMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3035,7 +3032,7 @@ void atexit_nsHUDMarkerData_QCSCamperMarker_CamperMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8ee0
 namespace ns_atexit_nsHUDMarkerData_QCSCarMarker_CarMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCarMarker::CarMarkerStr'
 
 extern char CarMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3045,7 +3042,7 @@ void atexit_nsHUDMarkerData_QCSCarMarker_CarMarkerStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc8ef0
 namespace ns_atexit_nsHUDMarkerData_QCSCastleMarker_CastleMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCastleMarker::CastleMarkerStr'
 
 extern char CastleMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3055,7 +3052,7 @@ void atexit_nsHUDMarkerData_QCSCastleMarker_CastleMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8f00
 namespace ns_atexit_nsHUDMarkerData_QCSCaveMarker_CaveMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCaveMarker::CaveMarkerStr'
 
 extern char CaveMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3065,7 +3062,7 @@ void atexit_nsHUDMarkerData_QCSCaveMarker_CaveMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8f10
 namespace ns_atexit_nsHUDMarkerData_QCSChurchMarker_ChurchMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSChurchMarker::ChurchMarkerStr'
 
 extern char ChurchMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3075,7 +3072,7 @@ void atexit_nsHUDMarkerData_QCSChurchMarker_ChurchMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8f20
 namespace ns_atexit_nsHUDMarkerData_QCSCityMarker_CityMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCityMarker::CityMarkerStr'
 
 extern char CityMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3085,7 +3082,7 @@ void atexit_nsHUDMarkerData_QCSCityMarker_CityMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8f30
 namespace ns_atexit_nsHUDMarkerData_QCSCountryClubMarker_CountryClubMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCountryClubMarker::CountryClubMarkerStr'
 
 extern char CountryClubMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3095,7 +3092,7 @@ void atexit_nsHUDMarkerData_QCSCountryClubMarker_CountryClubMarkerStr() { BSFixe
 
 // @f4 0x142bc8f40
 namespace ns_atexit_nsHUDMarkerData_QCSCustomHouseMarker_CustomHouseMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCustomHouseMarker::CustomHouseMarkerStr'
 
 extern char CustomHouseMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3105,7 +3102,7 @@ void atexit_nsHUDMarkerData_QCSCustomHouseMarker_CustomHouseMarkerStr() { BSFixe
 
 // @f4 0x142bc8f50
 namespace ns_atexit_nsHUDMarkerData_QCSDiamondCityMarker_DiamondCityMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDiamondCityMarker::DiamondCityMarkerStr'
 
 extern char DiamondCityMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3115,7 +3112,7 @@ void atexit_nsHUDMarkerData_QCSDiamondCityMarker_DiamondCityMarkerStr() { BSFixe
 
 // @f4 0x142bc8f60
 namespace ns_atexit_nsHUDMarkerData_QCSDirection_DirectionStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDirection::DirectionStr'
 
 extern char DirectionStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3125,7 +3122,7 @@ void atexit_nsHUDMarkerData_QCSDirection_DirectionStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc8f70
 namespace ns_atexit_nsHUDMarkerData_QCSDisciplesMarker_DisciplesMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDisciplesMarker::DisciplesMarkerStr'
 
 extern char DisciplesMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3135,7 +3132,7 @@ void atexit_nsHUDMarkerData_QCSDisciplesMarker_DisciplesMarkerStr() { BSFixedStr
 
 // @f4 0x142bc8f80
 namespace ns_atexit_nsHUDMarkerData_QCSDiscovered_DiscoveredStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDiscovered::DiscoveredStr'
 
 extern char DiscoveredStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3145,7 +3142,7 @@ void atexit_nsHUDMarkerData_QCSDiscovered_DiscoveredStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8f90
 namespace ns_atexit_nsHUDMarkerData_QCSDogmeatMarker_DogmeatMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDogmeatMarker::DogmeatMarkerStr'
 
 extern char DogmeatMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3155,7 +3152,7 @@ void atexit_nsHUDMarkerData_QCSDogmeatMarker_DogmeatMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc8fa0
 namespace ns_atexit_nsHUDMarkerData_QCSDoorMarker_DoorMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDoorMarker::DoorMarkerStr'
 
 extern char DoorMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3165,7 +3162,7 @@ void atexit_nsHUDMarkerData_QCSDoorMarker_DoorMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8fb0
 namespace ns_atexit_nsHUDMarkerData_QCSDriveInMarker_DriveInMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDriveInMarker::DriveInMarkerStr'
 
 extern char DriveInMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3175,7 +3172,7 @@ void atexit_nsHUDMarkerData_QCSDriveInMarker_DriveInMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc8fc0
 namespace ns_atexit_nsHUDMarkerData_QCSElevatedHighwayMarker_ElevatedHighwayMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSElevatedHighwayMarker::ElevatedHighwayMarkerStr'
 
 extern char ElevatedHighwayMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3185,7 +3182,7 @@ void atexit_nsHUDMarkerData_QCSElevatedHighwayMarker_ElevatedHighwayMarkerStr() 
 
 // @f4 0x142bc8fd0
 namespace ns_atexit_nsHUDMarkerData_QCSEncampmentMarker_EncampmentMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSEncampmentMarker::EncampmentMarkerStr'
 
 extern char EncampmentMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3195,7 +3192,7 @@ void atexit_nsHUDMarkerData_QCSEncampmentMarker_EncampmentMarkerStr() { BSFixedS
 
 // @f4 0x142bc8fe0
 namespace ns_atexit_nsHUDMarkerData_QCSEnemy_EnemyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSEnemy::EnemyStr'
 
 extern char EnemyStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3205,7 +3202,7 @@ void atexit_nsHUDMarkerData_QCSEnemy_EnemyStr() { BSFixedStringCS_dtor(&EnemyStr
 
 // @f4 0x142bc8ff0
 namespace ns_atexit_nsHUDMarkerData_QCSEnemyTargeted_EnemyTargetedStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSEnemyTargeted::EnemyTargetedStr'
 
 extern char EnemyTargetedStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3215,7 +3212,7 @@ void atexit_nsHUDMarkerData_QCSEnemyTargeted_EnemyTargetedStr() { BSFixedStringC
 
 // @f4 0x142bc9000
 namespace ns_atexit_nsHUDMarkerData_QCSFactoryMarker_FactoryMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFactoryMarker::FactoryMarkerStr'
 
 extern char FactoryMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3225,7 +3222,7 @@ void atexit_nsHUDMarkerData_QCSFactoryMarker_FactoryMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc9010
 namespace ns_atexit_nsHUDMarkerData_QCSFaneuilHallMarker_FaneuilHallMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFaneuilHallMarker::FaneuilHallMarkerStr'
 
 extern char FaneuilHallMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3235,7 +3232,7 @@ void atexit_nsHUDMarkerData_QCSFaneuilHallMarker_FaneuilHallMarkerStr() { BSFixe
 
 // @f4 0x142bc9020
 namespace ns_atexit_nsHUDMarkerData_QCSFarmMarker_FarmMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFarmMarker::FarmMarkerStr'
 
 extern char FarmMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3245,7 +3242,7 @@ void atexit_nsHUDMarkerData_QCSFarmMarker_FarmMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9030
 namespace ns_atexit_nsHUDMarkerData_QCSFillingStationMarker_FillingStationMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFillingStationMarker::FillingStationMarkerStr'
 
 extern char FillingStationMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3255,7 +3252,7 @@ void atexit_nsHUDMarkerData_QCSFillingStationMarker_FillingStationMarkerStr() { 
 
 // @f4 0x142bc9040
 namespace ns_atexit_nsHUDMarkerData_QCSFollower_FollowerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFollower::FollowerStr'
 
 extern char FollowerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3265,7 +3262,7 @@ void atexit_nsHUDMarkerData_QCSFollower_FollowerStr() { BSFixedStringCS_dtor(&Fo
 
 // @f4 0x142bc9050
 namespace ns_atexit_nsHUDMarkerData_QCSForestedMarker_ForestedMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSForestedMarker::ForestedMarkerStr'
 
 extern char ForestedMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3275,7 +3272,7 @@ void atexit_nsHUDMarkerData_QCSForestedMarker_ForestedMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9060
 namespace ns_atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSGalacticMarker::GalacticMarkerStr'
 
 extern char GalacticMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3285,7 +3282,7 @@ void atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9070
 namespace ns_atexit_nsHUDMarkerData_QCSGoodneighborMarker_GoodneighborMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSGoodneighborMarker::GoodneighborMarkerStr'
 
 extern char GoodneighborMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3295,7 +3292,7 @@ void atexit_nsHUDMarkerData_QCSGoodneighborMarker_GoodneighborMarkerStr() { BSFi
 
 // @f4 0x142bc9080
 namespace ns_atexit_nsHUDMarkerData_QCSGraveyardMarker_GraveyardMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSGraveyardMarker::GraveyardMarkerStr'
 
 extern char GraveyardMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3305,7 +3302,7 @@ void atexit_nsHUDMarkerData_QCSGraveyardMarker_GraveyardMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9090
 namespace ns_atexit_nsHUDMarkerData_QCSHospitalMarker_HospitalMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSHospitalMarker::HospitalMarkerStr'
 
 extern char HospitalMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3315,7 +3312,7 @@ void atexit_nsHUDMarkerData_QCSHospitalMarker_HospitalMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc90a0
 namespace ns_atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSHubMarker::HubMarkerStr'
 
 extern char HubMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3325,7 +3322,7 @@ void atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc90b0
 namespace ns_atexit_nsHUDMarkerData_QCSIndustrialDomeMarker_IndustrialDomeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSIndustrialDomeMarker::IndustrialDomeMarkerStr'
 
 extern char IndustrialDomeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3335,7 +3332,7 @@ void atexit_nsHUDMarkerData_QCSIndustrialDomeMarker_IndustrialDomeMarkerStr() { 
 
 // @f4 0x142bc90c0
 namespace ns_atexit_nsHUDMarkerData_QCSIndustrialStacksMarker_IndustrialStacksMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSIndustrialStacksMarker::IndustrialStacksMarkerStr'
 
 extern char IndustrialStacksMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3345,7 +3342,7 @@ void atexit_nsHUDMarkerData_QCSIndustrialStacksMarker_IndustrialStacksMarkerStr(
 
 // @f4 0x142bc90d0
 namespace ns_atexit_nsHUDMarkerData_QCSInstituteMarker_InstituteMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSInstituteMarker::InstituteMarkerStr'
 
 extern char InstituteMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3355,7 +3352,7 @@ void atexit_nsHUDMarkerData_QCSInstituteMarker_InstituteMarkerStr() { BSFixedStr
 
 // @f4 0x142bc90e0
 namespace ns_atexit_nsHUDMarkerData_QCSIrishPrideMarker_IrishPrideMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSIrishPrideMarker::IrishPrideMarkerStr'
 
 extern char IrishPrideMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3365,7 +3362,7 @@ void atexit_nsHUDMarkerData_QCSIrishPrideMarker_IrishPrideMarkerStr() { BSFixedS
 
 // @f4 0x142bc90f0
 namespace ns_atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSJunkyardMarker::JunkyardMarkerStr'
 
 extern char JunkyardMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3375,7 +3372,7 @@ void atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9100
 namespace ns_atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSKiddieKingdomeMarker::KiddieKingdomeMarkerStr'
 
 extern char KiddieKingdomeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3385,7 +3382,7 @@ void atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr() { 
 
 // @f4 0x142bc9110
 namespace ns_atexit_nsHUDMarkerData_QCSLandmarkMarker_LandmarkMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLandmarkMarker::LandmarkMarkerStr'
 
 extern char LandmarkMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3395,7 +3392,7 @@ void atexit_nsHUDMarkerData_QCSLandmarkMarker_LandmarkMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9120
 namespace ns_atexit_nsHUDMarkerData_QCSLevelWithPlayer_LevelWithPlayerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLevelWithPlayer::LevelWithPlayerStr'
 
 extern char LevelWithPlayerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3405,7 +3402,7 @@ void atexit_nsHUDMarkerData_QCSLevelWithPlayer_LevelWithPlayerStr() { BSFixedStr
 
 // @f4 0x142bc9130
 namespace ns_atexit_nsHUDMarkerData_QCSLibertaliaMarker_LibertaliaMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLibertaliaMarker::LibertaliaMarkerStr'
 
 extern char LibertaliaMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3415,7 +3412,7 @@ void atexit_nsHUDMarkerData_QCSLibertaliaMarker_LibertaliaMarkerStr() { BSFixedS
 
 // @f4 0x142bc9140
 namespace ns_atexit_nsHUDMarkerData_QCSLocation_LocationStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLocation::LocationStr'
 
 extern char LocationStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3425,7 +3422,7 @@ void atexit_nsHUDMarkerData_QCSLocation_LocationStr() { BSFixedStringCS_dtor(&Lo
 
 // @f4 0x142bc9150
 namespace ns_atexit_nsHUDMarkerData_QCSLowRiseMarker_LowRiseMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLowRiseMarker::LowRiseMarkerStr'
 
 extern char LowRiseMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3435,7 +3432,7 @@ void atexit_nsHUDMarkerData_QCSLowRiseMarker_LowRiseMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc9160
 namespace ns_atexit_nsHUDMarkerData_QCSMechanistMarker_MechanistMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMechanistMarker::MechanistMarkerStr'
 
 extern char MechanistMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3445,7 +3442,7 @@ void atexit_nsHUDMarkerData_QCSMechanistMarker_MechanistMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9170
 namespace ns_atexit_nsHUDMarkerData_QCSMetroMarker_MetroMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMetroMarker::MetroMarkerStr'
 
 extern char MetroMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3455,7 +3452,7 @@ void atexit_nsHUDMarkerData_QCSMetroMarker_MetroMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc9180
 namespace ns_atexit_nsHUDMarkerData_QCSMilitaryBaseMarker_MilitaryBaseMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMilitaryBaseMarker::MilitaryBaseMarkerStr'
 
 extern char MilitaryBaseMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3465,7 +3462,7 @@ void atexit_nsHUDMarkerData_QCSMilitaryBaseMarker_MilitaryBaseMarkerStr() { BSFi
 
 // @f4 0x142bc9190
 namespace ns_atexit_nsHUDMarkerData_QCSMinutemenMarker_MinutemenMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMinutemenMarker::MinutemenMarkerStr'
 
 extern char MinutemenMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3475,7 +3472,7 @@ void atexit_nsHUDMarkerData_QCSMinutemenMarker_MinutemenMarkerStr() { BSFixedStr
 
 // @f4 0x142bc91a0
 namespace ns_atexit_nsHUDMarkerData_QCSMonorailMarker_MonorailMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMonorailMarker::MonorailMarkerStr'
 
 extern char MonorailMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3485,7 +3482,7 @@ void atexit_nsHUDMarkerData_QCSMonorailMarker_MonorailMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc91b0
 namespace ns_atexit_nsHUDMarkerData_QCSMonumentMarker_MonumentMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMonumentMarker::MonumentMarkerStr'
 
 extern char MonumentMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3495,7 +3492,7 @@ void atexit_nsHUDMarkerData_QCSMonumentMarker_MonumentMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc91c0
 namespace ns_atexit_nsHUDMarkerData_QCSObservatoryMarker_ObservatoryMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSObservatoryMarker::ObservatoryMarkerStr'
 
 extern char ObservatoryMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3505,7 +3502,7 @@ void atexit_nsHUDMarkerData_QCSObservatoryMarker_ObservatoryMarkerStr() { BSFixe
 
 // @f4 0x142bc91d0
 namespace ns_atexit_nsHUDMarkerData_QCSOfficeMarker_OfficeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSOfficeMarker::OfficeMarkerStr'
 
 extern char OfficeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3515,7 +3512,7 @@ void atexit_nsHUDMarkerData_QCSOfficeMarker_OfficeMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc91e0
 namespace ns_atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSOperatorsMarker::OperatorsMarkerStr'
 
 extern char OperatorsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3525,7 +3522,7 @@ void atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr() { BSFixedStr
 
 // @f4 0x142bc91f0
 namespace ns_atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPOIMarker::POIMarkerStr'
 
 extern char POIMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3535,7 +3532,7 @@ void atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc9200
 namespace ns_atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPackMarker::PackMarkerStr'
 
 extern char PackMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3545,7 +3542,7 @@ void atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9210
 namespace ns_atexit_nsHUDMarkerData_QCSPierMarker_PierMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPierMarker::PierMarkerStr'
 
 extern char PierMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3555,7 +3552,7 @@ void atexit_nsHUDMarkerData_QCSPierMarker_PierMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9220
 namespace ns_atexit_nsHUDMarkerData_QCSPlayerLocMarker_PlayerLocMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPlayerLocMarker::PlayerLocMarkerStr'
 
 extern char PlayerLocMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3565,7 +3562,7 @@ void atexit_nsHUDMarkerData_QCSPlayerLocMarker_PlayerLocMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9230
 namespace ns_atexit_nsHUDMarkerData_QCSPlayerSetMarker_PlayerSetMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPlayerSetMarker::PlayerSetMarkerStr'
 
 extern char PlayerSetMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3575,7 +3572,7 @@ void atexit_nsHUDMarkerData_QCSPlayerSetMarker_PlayerSetMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9240
 namespace ns_atexit_nsHUDMarkerData_QCSPlayerSet_PlayerSetStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPlayerSet::PlayerSetStr'
 
 extern char PlayerSetStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3585,7 +3582,7 @@ void atexit_nsHUDMarkerData_QCSPlayerSet_PlayerSetStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc9250
 namespace ns_atexit_nsHUDMarkerData_QCSPoliceStationMarker_PoliceStationMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPoliceStationMarker::PoliceStationMarkerStr'
 
 extern char PoliceStationMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3595,7 +3592,7 @@ void atexit_nsHUDMarkerData_QCSPoliceStationMarker_PoliceStationMarkerStr() { BS
 
 // @f4 0x142bc9260
 namespace ns_atexit_nsHUDMarkerData_QCSPondLakeMarker_PondLakeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPondLakeMarker::PondLakeMarkerStr'
 
 extern char PondLakeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3605,7 +3602,7 @@ void atexit_nsHUDMarkerData_QCSPondLakeMarker_PondLakeMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9270
 namespace ns_atexit_nsHUDMarkerData_QCSPotentialVassalSettlementMarker_PotentialVassalSettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPotentialVassalSettlementMarker::PotentialVassalSettlementMarkerStr'
 
 extern char PotentialVassalSettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3615,7 +3612,7 @@ void atexit_nsHUDMarkerData_QCSPotentialVassalSettlementMarker_PotentialVassalSe
 
 // @f4 0x142bc9280
 namespace ns_atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPowerArmorLocMarker::PowerArmorLocMarkerStr'
 
 extern char PowerArmorLocMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3624,7 +3621,7 @@ void atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr() { BS
 }   // namespace ns_atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr
 
 // @f4 0x142bc9290
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPrydwenMarker::PrydwenMarkerStr'
 
 extern char PrydwenMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3633,7 +3630,7 @@ void atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc92a0
 namespace ns_atexit_nsHUDMarkerData_QCSQuarryMarker_QuarryMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuarryMarker::QuarryMarkerStr'
 
 extern char QuarryMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3643,7 +3640,7 @@ void atexit_nsHUDMarkerData_QCSQuarryMarker_QuarryMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc92b0
 namespace ns_atexit_nsHUDMarkerData_QCSQuestDoor_QuestDoorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuestDoor::QuestDoorStr'
 
 extern char QuestDoorStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3653,7 +3650,7 @@ void atexit_nsHUDMarkerData_QCSQuestDoor_QuestDoorStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc92c0
 namespace ns_atexit_nsHUDMarkerData_QCSQuestMarker_QuestMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuestMarker::QuestMarkerStr'
 
 extern char QuestMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3663,7 +3660,7 @@ void atexit_nsHUDMarkerData_QCSQuestMarker_QuestMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc92d0
 namespace ns_atexit_nsHUDMarkerData_QCSQuest_QuestStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuest::QuestStr'
 
 extern char QuestStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3673,7 +3670,7 @@ void atexit_nsHUDMarkerData_QCSQuest_QuestStr() { BSFixedStringCS_dtor(&QuestStr
 
 // @f4 0x142bc92e0
 namespace ns_atexit_nsHUDMarkerData_QCSRadioTowerMarker_RadioTowerMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRadioTowerMarker::RadioTowerMarkerStr'
 
 extern char RadioTowerMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3683,7 +3680,7 @@ void atexit_nsHUDMarkerData_QCSRadioTowerMarker_RadioTowerMarkerStr() { BSFixedS
 
 // @f4 0x142bc92f0
 namespace ns_atexit_nsHUDMarkerData_QCSRadioactiveAreaMarker_RadioactiveAreaMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRadioactiveAreaMarker::RadioactiveAreaMarkerStr'
 
 extern char RadioactiveAreaMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3693,7 +3690,7 @@ void atexit_nsHUDMarkerData_QCSRadioactiveAreaMarker_RadioactiveAreaMarkerStr() 
 
 // @f4 0x142bc9300
 namespace ns_atexit_nsHUDMarkerData_QCSRaiderSettlementMarker_RaiderSettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRaiderSettlementMarker::RaiderSettlementMarkerStr'
 
 extern char RaiderSettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3703,7 +3700,7 @@ void atexit_nsHUDMarkerData_QCSRaiderSettlementMarker_RaiderSettlementMarkerStr(
 
 // @f4 0x142bc9310
 namespace ns_atexit_nsHUDMarkerData_QCSRailroadFactionMarker_RailroadFactionMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRailroadFactionMarker::RailroadFactionMarkerStr'
 
 extern char RailroadFactionMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3713,7 +3710,7 @@ void atexit_nsHUDMarkerData_QCSRailroadFactionMarker_RailroadFactionMarkerStr() 
 
 // @f4 0x142bc9320
 namespace ns_atexit_nsHUDMarkerData_QCSRailroadMarker_RailroadMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRailroadMarker::RailroadMarkerStr'
 
 extern char RailroadMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3723,7 +3720,7 @@ void atexit_nsHUDMarkerData_QCSRailroadMarker_RailroadMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9330
 namespace ns_atexit_nsHUDMarkerData_QCSRecon_ReconStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRecon::ReconStr'
 
 extern char ReconStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3733,7 +3730,7 @@ void atexit_nsHUDMarkerData_QCSRecon_ReconStr() { BSFixedStringCS_dtor(&ReconStr
 
 // @f4 0x142bc9340
 namespace ns_atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRidesMarker::RidesMarkerStr'
 
 extern char RidesMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3743,7 +3740,7 @@ void atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc9350
 namespace ns_atexit_nsHUDMarkerData_QCSSafariMarker_SafariMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSafariMarker::SafariMarkerStr'
 
 extern char SafariMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3753,7 +3750,7 @@ void atexit_nsHUDMarkerData_QCSSafariMarker_SafariMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc9360
 namespace ns_atexit_nsHUDMarkerData_QCSSalemMarker_SalemMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSalemMarker::SalemMarkerStr'
 
 extern char SalemMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3763,7 +3760,7 @@ void atexit_nsHUDMarkerData_QCSSalemMarker_SalemMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc9370
 namespace ns_atexit_nsHUDMarkerData_QCSSancHillsMarker_SancHillsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSancHillsMarker::SancHillsMarkerStr'
 
 extern char SancHillsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3773,7 +3770,7 @@ void atexit_nsHUDMarkerData_QCSSancHillsMarker_SancHillsMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9380
 namespace ns_atexit_nsHUDMarkerData_QCSSatelliteMarker_SatelliteMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSatelliteMarker::SatelliteMarkerStr'
 
 extern char SatelliteMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3783,7 +3780,7 @@ void atexit_nsHUDMarkerData_QCSSatelliteMarker_SatelliteMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9390
 namespace ns_atexit_nsHUDMarkerData_QCSSchoolMarker_SchoolMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSchoolMarker::SchoolMarkerStr'
 
 extern char SchoolMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3793,7 +3790,7 @@ void atexit_nsHUDMarkerData_QCSSchoolMarker_SchoolMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc93a0
 namespace ns_atexit_nsHUDMarkerData_QCSSentinelMarker_SentinelMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSentinelMarker::SentinelMarkerStr'
 
 extern char SentinelMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3803,7 +3800,7 @@ void atexit_nsHUDMarkerData_QCSSentinelMarker_SentinelMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc93b0
 namespace ns_atexit_nsHUDMarkerData_QCSSettlementMarker_SettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSettlementMarker::SettlementMarkerStr'
 
 extern char SettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3813,7 +3810,7 @@ void atexit_nsHUDMarkerData_QCSSettlementMarker_SettlementMarkerStr() { BSFixedS
 
 // @f4 0x142bc93c0
 namespace ns_atexit_nsHUDMarkerData_QCSSewerMarker_SewerMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSewerMarker::SewerMarkerStr'
 
 extern char SewerMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3823,7 +3820,7 @@ void atexit_nsHUDMarkerData_QCSSewerMarker_SewerMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc93d0
 namespace ns_atexit_nsHUDMarkerData_QCSShipwreckMarker_ShipwreckMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSShipwreckMarker::ShipwreckMarkerStr'
 
 extern char ShipwreckMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3833,7 +3830,7 @@ void atexit_nsHUDMarkerData_QCSShipwreckMarker_ShipwreckMarkerStr() { BSFixedStr
 
 // @f4 0x142bc93e0
 namespace ns_atexit_nsHUDMarkerData_QCSSkyscraperMarker_SkyscraperMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSkyscraperMarker::SkyscraperMarkerStr'
 
 extern char SkyscraperMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3843,7 +3840,7 @@ void atexit_nsHUDMarkerData_QCSSkyscraperMarker_SkyscraperMarkerStr() { BSFixedS
 
 // @f4 0x142bc93f0
 namespace ns_atexit_nsHUDMarkerData_QCSSubmarineMarker_SubmarineMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSubmarineMarker::SubmarineMarkerStr'
 
 extern char SubmarineMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3853,7 +3850,7 @@ void atexit_nsHUDMarkerData_QCSSubmarineMarker_SubmarineMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9400
 namespace ns_atexit_nsHUDMarkerData_QCSSwanPondMarker_SwanPondMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSwanPondMarker::SwanPondMarkerStr'
 
 extern char SwanPondMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3863,7 +3860,7 @@ void atexit_nsHUDMarkerData_QCSSwanPondMarker_SwanPondMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9410
 namespace ns_atexit_nsHUDMarkerData_QCSSynthHeadMarker_SynthHeadMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSynthHeadMarker::SynthHeadMarkerStr'
 
 extern char SynthHeadMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3873,7 +3870,7 @@ void atexit_nsHUDMarkerData_QCSSynthHeadMarker_SynthHeadMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9420
 namespace ns_atexit_nsHUDMarkerData_QCSTargeted_TargetedStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTargeted::TargetedStr'
 
 extern char TargetedStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3883,7 +3880,7 @@ void atexit_nsHUDMarkerData_QCSTargeted_TargetedStr() { BSFixedStringCS_dtor(&Ta
 
 // @f4 0x142bc9430
 namespace ns_atexit_nsHUDMarkerData_QCSTeammateMarker_TeammateMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTeammateMarker::TeammateMarkerStr'
 
 extern char TeammateMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3893,7 +3890,7 @@ void atexit_nsHUDMarkerData_QCSTeammateMarker_TeammateMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9440
 namespace ns_atexit_nsHUDMarkerData_QCSTownMarker_TownMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTownMarker::TownMarkerStr'
 
 extern char TownMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3903,7 +3900,7 @@ void atexit_nsHUDMarkerData_QCSTownMarker_TownMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9450
 namespace ns_atexit_nsHUDMarkerData_QCSTownRuinsMarker_TownRuinsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTownRuinsMarker::TownRuinsMarkerStr'
 
 extern char TownRuinsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3913,7 +3910,7 @@ void atexit_nsHUDMarkerData_QCSTownRuinsMarker_TownRuinsMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9460
 namespace ns_atexit_nsHUDMarkerData_QCSUSSConstitutionMarker_USSConstitutionMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSUSSConstitutionMarker::USSConstitutionMarkerStr'
 
 extern char USSConstitutionMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3923,7 +3920,7 @@ void atexit_nsHUDMarkerData_QCSUSSConstitutionMarker_USSConstitutionMarkerStr() 
 
 // @f4 0x142bc9470
 namespace ns_atexit_nsHUDMarkerData_QCSUndiscovered_UndiscoveredStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSUndiscovered::UndiscoveredStr'
 
 extern char UndiscoveredStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3933,7 +3930,7 @@ void atexit_nsHUDMarkerData_QCSUndiscovered_UndiscoveredStr() { BSFixedStringCS_
 
 // @f4 0x142bc9480
 namespace ns_atexit_nsHUDMarkerData_QCSUrbanRuinsMarker_UrbanRuinsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSUrbanRuinsMarker::UrbanRuinsMarkerStr'
 
 extern char UrbanRuinsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3943,7 +3940,7 @@ void atexit_nsHUDMarkerData_QCSUrbanRuinsMarker_UrbanRuinsMarkerStr() { BSFixedS
 
 // @f4 0x142bc9490
 namespace ns_atexit_nsHUDMarkerData_QCSVassalSettlementMarker_VassalSettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSVassalSettlementMarker::VassalSettlementMarkerStr'
 
 extern char VassalSettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3953,7 +3950,7 @@ void atexit_nsHUDMarkerData_QCSVassalSettlementMarker_VassalSettlementMarkerStr(
 
 // @f4 0x142bc94a0
 namespace ns_atexit_nsHUDMarkerData_QCSVaultMarker_VaultMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSVaultMarker::VaultMarkerStr'
 
 extern char VaultMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3963,7 +3960,7 @@ void atexit_nsHUDMarkerData_QCSVaultMarker_VaultMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc94b0
 namespace ns_atexit_nsHUDMarkerData_QCSWildWestMarker_WildWestMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSWildWestMarker::WildWestMarkerStr'
 
 extern char WildWestMarkerStr;
 void BSFixedStringCS_dtor(void *object);

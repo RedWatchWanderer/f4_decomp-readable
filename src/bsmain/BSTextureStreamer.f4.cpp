@@ -45,23 +45,23 @@ inline uint32_t decref_15(int64_t * v1, int64_t * v3)
 
 void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *self,int64_t *arTexture)
 {
-    int64_t *v3;
+    int64_t *v1;
 
     MemoryContextScope ctx0(0x2a);
-    v3 = IRendererResourceManager_pInstance;
+    int64_t *v3 = IRendererResourceManager_pInstance;
     ((IRendererResourceManager *)v3)->FinishStreamingTexture((NiTexture *)*self);
     self = (int64_t *)*self;
     v3 = (int64_t *)*arTexture;
     if (v3 != self) {
-        if (self != (int64_t *)0x0) {
+        if (self != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(self + 1));
         }
         *arTexture = (int64_t)self;
-        if (v3 != (int64_t *)0x0) {
-            decref_15(v3 + 1, v3);
+        if (v3 != nullptr) {
+            v1 = v3 + 1;
+            decref_15(v1, v3);
         }
     }
-    return;
 }
 }   // namespace ns_BSTextureStreamer_lambda_b91db845_operator_call
 
@@ -88,24 +88,23 @@ inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
 
 void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *self,int64_t *arTexture)
 {
-    int64_t *v3;
-    int64_t *v4;
+    int64_t *v1;
 
     MemoryContextScope ctx0(0x2a);
-    v3 = IRendererResourceManager_pInstance;
+    int64_t *v3 = IRendererResourceManager_pInstance;
     ((IRendererResourceManager *)v3)->FinishStreamingTexture((NiTexture *)(*(uint64_t *)(*self + 200)));
     v3 = (int64_t *)*arTexture;
-    v4 = *(int64_t **)(*self + 200);
+    int64_t *v4 = *(int64_t **)(*self + 200);
     if (v3 != v4) {
-        if (v4 != (int64_t *)0x0) {
+        if (v4 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v4 + 1));
         }
         *arTexture = (int64_t)v4;
-        if (v3 != (int64_t *)0x0) {
-            decref_16(v3 + 1, v3, v4);
+        if (v3 != nullptr) {
+            v1 = v3 + 1;
+            decref_16(v1, v3, v4);
         }
     }
-    return;
 }
 }   // namespace ns_BSTextureStreamer_lambda_629cb2bb_operator_call
 
@@ -132,24 +131,23 @@ inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
 
 void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *self,int64_t *arTexture)
 {
-    int64_t *v3;
-    int64_t *v4;
+    int64_t *v1;
 
     MemoryContextScope ctx0(0x2a);
-    v3 = IRendererResourceManager_pInstance;
+    int64_t *v3 = IRendererResourceManager_pInstance;
     ((IRendererResourceManager *)v3)->FinishStreamingTexture((NiTexture *)(*(uint64_t *)(*self + 200)));
     v3 = (int64_t *)*arTexture;
-    v4 = *(int64_t **)(*self + 200);
+    int64_t *v4 = *(int64_t **)(*self + 200);
     if (v3 != v4) {
-        if (v4 != (int64_t *)0x0) {
+        if (v4 != nullptr) {
             _InterlockedIncrement((long *)&*(int *)(v4 + 1));
         }
         *arTexture = (int64_t)v4;
-        if (v3 != (int64_t *)0x0) {
-            decref_16(v3 + 1, v3, v4);
+        if (v3 != nullptr) {
+            v1 = v3 + 1;
+            decref_16(v1, v3, v4);
         }
     }
-    return;
 }
 }   // namespace ns_BSTextureStreamer_lambda_b977ca9a_operator_call
 
@@ -2981,7 +2979,7 @@ public:
     void HandleUpgradeLoadRequest(TextureModifyBatch& arWaitQueue, LocalHeap& arHeap, TextureRequest* apReq)
     {
         NiTexture* pTexture = apReq->spTexture;
-        if ((pTexture->spStream))
+        if (pTexture->spStream)
         {
             BSResourceNiBinaryStream stream(apReq->spTexture->spStream, true, false);
             BSGraphics::gRenderer.LoadUpgradeTextureDataFromStream(pTexture->pRendererTexture, &stream);

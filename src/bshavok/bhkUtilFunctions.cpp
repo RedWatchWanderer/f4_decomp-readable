@@ -49,6 +49,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -372,7 +373,6 @@ void TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo();
 void bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(void)
 {
     TGenerateCombinedShape_hkLocalArray_hknpBodyCinfo();
-    return;
 }
 
 // @f4 0x141d8c7b0  bshavok/bhkUtilFunctions.cpp:1623
@@ -381,7 +381,6 @@ void TGenerateCombinedShape();
 void bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(void)
 {
     TGenerateCombinedShape();
-    return;
 }
 
 // @f4 0x141d8ce00  bshavok/bhkUtilFunctions.cpp:724
@@ -3348,9 +3347,8 @@ uint64_t BSTBTreePolicy_IterateNode_lambda_352b0f28(uint64_t, uint64_t);
 
 void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t arFunctor)
 {
-    uint64_t outputValue1;
     const uint64_t root = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    outputValue1 = arFunctor;
+    uint64_t outputValue1 = arFunctor;
     if (root == 0) {
         return;
     } else {
@@ -3365,7 +3363,8 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                 const uint64_t value481 = *reinterpret_cast<const uint64_t*>(loopValue2);
                 if (value481 == 0) {
                     const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
+                    const uint64_t value731 = outputValue1;
+                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
                     if (static_cast<uint32_t>(callResult781) != 1) {
                         return;
                     } else {
@@ -3376,7 +3375,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                             continue;
                         } else {
                             const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                            if (!(value1001 == 0)) {
+                            if (value1001 != 0) {
                                 const uint64_t callResult1131 = BSTBTreePolicy_IterateNode_lambda_352b0f28(value1001, reinterpret_cast<uintptr_t>(&outputValue1));
                             }
                             return;
@@ -3388,7 +3387,8 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                         return;
                     } else {
                         const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
+                        const uint64_t value731 = outputValue1;
+                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
                         if (static_cast<uint32_t>(callResult781) != 1) {
                             return;
                         } else {
@@ -3399,7 +3399,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                                 continue;
                             } else {
                                 const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(loopValue2);
-                                if (!(value1001 == 0)) {
+                                if (value1001 != 0) {
                                     const uint64_t callResult1131 = BSTBTreePolicy_IterateNode_lambda_352b0f28(value1001, reinterpret_cast<uintptr_t>(&outputValue1));
                                 }
                                 return;
@@ -4909,11 +4909,11 @@ BhkPhysicsSystemPtrScrapArray* BhkPhysicsSystemPtrScrapArray::BSScrapArray(uint3
 }   // namespace ns_BSScrapArray_bhkPhysicsSystem_ctor
 
 // @f4 0x141d93060  bscore/BSScrapArray.inl:48
-void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_AVLevel_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_AVLevel_ctor(void* apThis)
+void* BSScrapArray_AVLevel_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_AVLevel_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -5870,7 +5870,7 @@ extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* apObject
     float value = bhkNPCollisionObject_GetMass(pco);
     bool flag = bhkNPCollisionObject_IsBodyStaticOrKeyframed(pco);
     if (!flag && value > 0.0f) {
-        value = value * *self;
+        value *= *self;
         bhkNPCollisionObject_SetMass(pco, value);
     }
     return BSVisit::Continue;
@@ -5944,7 +5944,7 @@ uint64_t * hknpCompressedMeshShapeCinfo_scalar_deleting_dtor(uint64_t *argument1
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCompressedMeshShapeCinfo_vftable);
   if ((argument2 & 1) != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x38);
   }
   return argument1;
@@ -5963,7 +5963,7 @@ uint64_t * hknpDefaultCompressedMeshShapeCinfo_scalar_deleting_dtor(uint64_t *ar
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCompressedMeshShapeCinfo_vftable);
   if ((argument2 & 1) != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x50);
   }
   return argument1;
@@ -5975,17 +5975,7 @@ template unsigned int BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::Add(bh
 
 // @f4 0x141d93ea0  bscore/BSTObjectArena.h:185
 extern uint64_t BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(void);
-
-int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
-{
-  uint64_t *value1;
-
-  value1 = (uint64_t *)BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != (uint64_t *)0x0) {
-    *value1 = *amValue;
-  }
-  return *(int *)(self + 0x38) + -1;
-}
+template unsigned int BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Add(const hknpBody*&&);
 
 // @f4 0x141d949a0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::AddUninitialized();
@@ -6557,20 +6547,7 @@ unsigned int BSTHashMapBase_QSize_MaterialData(const Record* record)
 }   // namespace ns_BSTHashMapBase_QSize_MaterialData
 
 // @f4 0x141d950a0  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize {
-// src: PC_PDB_2019 0x141d950a0
-struct BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t pad0[0x38];   // 0x00
-    int Size;                // 0x38
-    int get() const;
-};
-
-int BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32::get() const
-{
-    return Size;
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize
+template unsigned int BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x141d950b0  bscore/bstscrapset.h:78
 namespace ns_BSTScrapSet_unsigned_int_QSize {
@@ -6941,7 +6918,7 @@ hknpBSMaterial& hkArrayBase<hknpBSMaterial>::_expandOne(hkMemoryAllocator& alloc
         material->m_uiMaterialCRC = 0;
     }
     hknpBSMaterial* added = &m_data[m_size];
-    m_size = m_size + 1;
+    ++m_size;
     return *added;
 }
 }   // namespace ns_hkArrayBase_hknpBSMaterial_expandOne
@@ -7145,7 +7122,7 @@ void init_bhkConvert_vBS2HkScaleSC_bhkUtilFunctions()
 
 // @f4 0x142bfff10
 namespace ns_atexit_bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'bhkUtilFunctions::RagdollSkeletonData::sBonePrefixSC'
 
 extern char bhkUtilFunctions_RagdollSkeletonData_sBonePrefixSC;
 void BSFixedString_dtor(void *object);

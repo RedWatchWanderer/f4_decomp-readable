@@ -90,10 +90,9 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&apValue;
-    uint32_t RVar2;
     uint8_t *this_00;
 
-    RVar2 = ((uint32_t)(((BSScript::TypeInfo *)(self))->GetRawType()));
+    uint32_t RVar2 = ((uint32_t)(((BSScript::TypeInfo *)(self))->GetRawType()));
     if ((RVar2 == 6) && (RVar2 = ((uint32_t)(((BSScript::TypeInfo *)(a1))->GetRawType())), RVar2 != 6)) {
         MemoryContextScope ctx0(0x12);
         ((BSScript::Variable *)(self))->Cleanup();
@@ -103,10 +102,10 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
         }
         else {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            uint8_t *mem = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
-            if (mem != (uint8_t *)0x0) {
+            uint8_t *mem = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
+            if (mem != nullptr) {
                 *(uint64_t *)mem = 0;
                 *(uint32_t *)mem = 0;
                 *(uint64_t *)(mem + 8) = 0;
@@ -119,7 +118,6 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
             *(uint8_t **)(self + 8) = this_00;
         }
     }
-    return;
 }
 }   // namespace ns_BSScript_Variable_FromVar
 
@@ -872,12 +870,11 @@ bool Variable::ReadVariable(const BSStorage& aStorage, const IVMSaveLoadInterfac
     MemoryContextScope scope(0x12);
     Cleanup();
 
-    bool btypeIsValid;
     unsigned char uctype = 0;
     bool bsuccess = ReadValue(aStorage, uctype)
         && (uctype <= TypeInfo::kStruct || (uctype >= TypeInfo::kArrayStart && uctype < TypeInfo::kArrayEnd));
     bool bthisVariableIsValid = true;
-    btypeIsValid = true;
+    bool btypeIsValid = true;
     if (bsuccess)
         VarType = TypeInfo(static_cast<TypeInfo::RawType>(uctype));
     else

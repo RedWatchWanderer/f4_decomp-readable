@@ -98,7 +98,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysGrowFadeModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c73af0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:138
@@ -107,7 +106,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysGrowFadeModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c73b00  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:143
@@ -231,13 +229,12 @@ Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 }
 
 // @f4 0x141c73eb0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:117
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysGrowFadeModifier::Create
 void NiPSysGrowFadeModifier_CreateObject();
 
 void CreateNS_NiPSysGrowFadeModifier_Create(void)
 {
     NiPSysGrowFadeModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c73ed0

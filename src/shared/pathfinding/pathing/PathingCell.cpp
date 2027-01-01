@@ -281,9 +281,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCell_GetWorldSpace(PathingCell* self)
 {
-    TESForm* pform = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->Info.WorldSpaceID);
-    if (!(pform == 0)) {
-        return (pform->cFormType == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
+    const uint32_t value1 = self->Info.WorldSpaceID;
+    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
+    TESForm* pform = Pathing_GetFormByNumericID(value2, value1);
+    if (pform != 0) {
+        const uint8_t value4 = pform->cFormType;
+        return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
     }
     return reinterpret_cast<uint64_t>(pform);
 }
@@ -498,7 +501,7 @@ namespace ns_PathingCell_QLoaded {
 // Returns the current object.  src: reasoned name
 extern "C" void* PathingCell_GetCell();
 
-// The object being tested.  src: reasoned name
+// The object being tested.  src: PDB 1.10.155 (name)
 struct TESObjectCELL
 {
     char pad000[0x44];
@@ -1568,7 +1571,7 @@ static inline void InsertEntry(BSTScatterTable* table, const uint32_t& key, void
     }
 }
 
-int init_registerPathingCell() {
+void init_registerPathingCell() {
     {
         if (icrc_PathingCell == 0) {
             BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
@@ -1580,12 +1583,12 @@ int init_registerPathingCell() {
         InsertEntry(&mgr.table, key, creator);
         registerPathingCell = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_PathingCell));
     }
-    return atexit_atonexit(&atexit_registerPathingCell);
+    atexit_atonexit(&atexit_registerPathingCell);
 }
 
 // @f4 0x142bbe020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell()
 {
@@ -1594,7 +1597,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingCell
 
 // @f4 0x142bbe030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathingCell()
 {
@@ -1603,7 +1606,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathi
 
 // @f4 0x142bbe040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 {
@@ -1612,7 +1615,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathingCell()
 
 // @f4 0x142bbe050
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingCell {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingCell>,64,BSTSingletonImplicit> >::QInstance:...'
 
 extern char instance_at_8_PathingCell;
 void BSTScatterTableBase_dtor_BSPathingCell(void *object);
@@ -1622,7 +1625,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingCell() { BSTScatterTableBase_
 
 // @f4 0x142bbe060
 namespace ns_atexit_registerPathingCell {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPathingCell'
 
 extern char IBSTCreator_BSPathingCell_vftable;
 extern void* registerPathingCell;

@@ -171,11 +171,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -258,7 +262,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -358,7 +362,7 @@ bool BGSAssociationType::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -421,14 +425,11 @@ uint64_t BSFixedStringCS_QString(uint64_t);
 void BGSAssociationType_GetAssociationLabel(int64_t self,int aeMember,int aeSex)
 
 {
-  char *ptext;
-
-  ptext = (char *)BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeSex + ((int64_t)aeMember + 2) * 2) *
+  char *ptext = (char *)BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeSex + ((int64_t)aeMember + 2) * 2) *
                                                  8));
-  if (((ptext == (char *)0x0) || (*ptext == '\0')) && (aeSex == 1)) {
+  if (((ptext == nullptr) || (*ptext == '\0')) && (aeSex == 1)) {
     BSFixedStringCS_QString((uint64_t)(self + ((int64_t)aeMember + 2) * 0x10));
   }
-  return;
 }
 
 // @f4 0x14055b4e0  shared/formcomponents/TESForm.h:206

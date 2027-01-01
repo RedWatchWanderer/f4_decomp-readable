@@ -322,13 +322,13 @@ void BSShaderRenderTargets_Create() {
     }
     for (int itarget = 70; width > 1 || height > 1; ++itarget) {
         if (width % 4 == 0)
-            width = width / 4;
+            width /= 4;
         else
             width = width / 4 + 1;
         if (width < 1)
             width = 1;
         if (height % 4 == 0)
-            height = height / 4;
+            height /= 4;
         else
             height = height / 4 + 1;
         if (height < 1)

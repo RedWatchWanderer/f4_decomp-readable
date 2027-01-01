@@ -230,7 +230,7 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
     NiPoint3 step = (arGoalLocation.Location - arStartLocation.Location)
                         .Cross(NiPoint3_UNIT_Z);
     step.Unitize();
-    step = step * afRadius;
+    step *= afRadius;
     NiPoint3 offset = NiPoint3_ZERO;
 
     clear = true;

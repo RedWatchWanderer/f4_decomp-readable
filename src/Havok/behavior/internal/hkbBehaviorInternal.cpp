@@ -23,10 +23,9 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
   int64_t *listeners;
   int64_t value3;
   int64_t value4;
-  int index;
   int64_t value6;
 
-  index = 0;
+  int index = 0;
   if (((fields::hkbBehaviorGraph *)self)->m_updateActiveNodesForEnable_m_bool != '\0') {
     value4 = 0;
     value6 = (int64_t)*(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
@@ -38,7 +37,7 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
           hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(self), (uint64_t)(context), (uint64_t)(value1), (uint8_t)(1));
           *(uint8_t *)(value1 + 0x29) = 0;
         }
-        value4 = value4 + 1;
+        ++value4;
       } while (value4 < value6);
     }
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodesForEnable_m_bool = 0;
@@ -46,7 +45,7 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
   }
   if ((HK_flyingcolors_behavior != '\0') || (hkbProcessFlyingColors_hkbBehaviorInternal((uint64_t)(&HK_flyingcolors_behavior)), HK_flyingcolors_behavior != '\0')) {
     *(uint32_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8) = 0;
-    hkbUtils_collectActiveNodes((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes));
+    hkbUtils_collectActiveNodes((uint64_t)(context), *(uint64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes);
     hkbBehaviorGraph_cleanupOrphanedNodes((uint64_t)(self));
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 0;
     hkbBehaviorGraph_discardUnusedStateListenerClones((uint64_t)(self));
@@ -56,14 +55,13 @@ void hkbBehaviorGraph_updateActiveNodes(int64_t self,int64_t *context)
       do {
         listeners = (int64_t *)hkbWorld_getListeners((uint64_t)(value4));
         ((Callback2V)(*(uint64_t *)(**(int64_t **)(value6 + *listeners) + 0x20)))((uint64_t)(*(int64_t **)(value6 + *listeners)), (uint64_t)(*context));
-        index = index + 1;
-        value6 = value6 + 8;
+        ++index;
+        value6 += 8;
         value3 = hkbWorld_getListeners((uint64_t)(value4));
       } while (index < *(int *)(value3 + 8));
     }
     hkbBehaviorGraph_clearAllJobs((uint64_t)(self));
   }
-  return;
 }
 
 // @f4 0x1418814d0  Havok/common/internal/keycodecheck.cxx:176
@@ -142,7 +140,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
         return 1;
     }
 
-    bool isEval = (static_cast<uint32_t>(rawVal) >> 31) & 1;
+    bool isEval = (rawVal >> 31) & 1;
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
@@ -157,7 +155,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
     }
 
     const char* clientID = dot + 1;
-    int expiryVal = static_cast<int>((static_cast<uint32_t>(rawVal) ^ 0xeeb647bdu) & 0x7fffffffu);
+    int expiryVal = static_cast<int>((rawVal ^ 0xeeb647bdu) & 0x7fffffffu);
 
     if (isEval) {
         int64_t currentTime = hkGetSystemTime() >> 8;
@@ -214,7 +212,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
         }
         total ^= 0xeeb647bdu;
         total &= 0x7fffffffu;
-        if (static_cast<uint32_t>(clientHash) != total) {
+        if (clientHash != total) {
             hkErrorMessage("Product:hkb Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
             return 1;
         }

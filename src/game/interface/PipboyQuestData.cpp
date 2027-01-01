@@ -17,16 +17,13 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <intrin.h>
-#include "shared/ArenaPage.h"
 #include "shared/ArrayCount.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BlockPool.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
@@ -47,6 +44,8 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSScrapArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -375,12 +374,11 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
 {
   bool value1;
   char validForJournal;
-  TESForm* formByNumericID;
   int64_t *value4;
   int64_t *value5;
   int64_t objInst[2];
 
-  formByNumericID = nullptr;
+  TESForm* formByNumericID = nullptr;
   if ((aiQuestId == 0) && (aiInstanceId == 0)) {
     value1 = true;
   }
@@ -395,14 +393,14 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     }
   }
   if (*(int *)(pPlayer + 0x7e8) == 0) {
-    value5 = (int64_t *)0x0;
+    value5 = nullptr;
   }
   else {
     value5 = *(int64_t **)(pPlayer + 0x7d8);
   }
   while( true ) {
     if (*(uint32_t *)(pPlayer + 0x7e8) == 0) {
-      value4 = (int64_t *)0x0;
+      value4 = nullptr;
     }
     else {
       value4 = (int64_t *)
@@ -414,13 +412,12 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     objInst[1] = value5[1];
     validForJournal = (char)QuestMenuUtils_IsValidForJournal((uint64_t)(objInst));
     if ((validForJournal != '\0') &&
-       (((*(int64_t *)(objInst[0] + 8) == reinterpret_cast<int64_t>(formByNumericID) && ((int)objInst[1] == aiInstanceId)) ||
-        ((value1 && (*(char *)(*(int64_t *)(objInst[0] + 8) + 0xf7) == '\x06')))))) {
-      PipboyQuestData_AddObjectiveToQuest((uint64_t)(self), (uint64_t)(objInst), (uint64_t)(apObjectiveArray));
+       ((*(int64_t *)(objInst[0] + 8) == reinterpret_cast<int64_t>(formByNumericID) && ((int)objInst[1] == aiInstanceId)) ||
+        (value1 && (*(char *)(*(int64_t *)(objInst[0] + 8) + 0xf7) == '\x06')))) {
+      PipboyQuestData_AddObjectiveToQuest(self, (uint64_t)(objInst), apObjectiveArray);
     }
-    value5 = value5 + 2;
+    value5 += 2;
   }
-  return;
 }
 }   // namespace ns_PipboyQuestData_PopulateObjectivesData
 
@@ -726,7 +723,7 @@ struct nsQuestMenuUtils_GetQuestTargetInfoFunctor {
     uint32_t iFormId;  // 0x0c
 };
 
-// The owner holding a state word at 0x0c.  src: reasoned name
+// The owner holding a state word at 0x0c.  src: PDB 1.10.155 (name)
 struct BGSInstancedQuestObjective {
     void* pObjective;       // 0x00
     uint8_t pad08[0x04];
@@ -1093,7 +1090,7 @@ BSTTuple PipboyQuestData::PipboyQuestData_GetQuestKey(const BGSInstancedQuestObj
 }   // namespace ns_PipboyQuestData_GetQuestKey
 
 // @f4 0x140c381f0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1104,7 +1101,7 @@ struct Owner6 {
 };
 
 // PipboyQuestData_lambda_66d059c1_operator_call: notify the optional object, then report success.
-int PipboyQuestData_lambda_66d059c1_operator_call(void* self, Owner6* apAlias)
+int PipboyQuestData_lambda_66d059c1_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -1481,7 +1478,7 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg1);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
     Object* result;
     if (result2 != 0)
     {
@@ -1778,35 +1775,7 @@ template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::BSTA
 template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c39580  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140c39700  game/interface/PipboyPrimitiveValue.h:72
 namespace ns_PipboyPrimitiveValue_BSFixedString_ctor {
@@ -1836,52 +1805,7 @@ template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::~BST
 template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c39850  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140c39970  game/interface/PipboyPrimitiveValue.h:78
 namespace ns_PipboyPrimitiveValue_BSFixedString_dtor {
@@ -2101,39 +2025,13 @@ template unsigned int BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAll
 
 // @f4 0x140c39e50  bscore/BSTObjectArena.h:176
 void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
+template unsigned int BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Add(PipboyObject* const&);
 
 // @f4 0x140c39e80  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140c39ec0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective
+template BSTScatterTableEntry<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140c39f50  bscore/BSTArray.inl:1188
 template void BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
@@ -2142,74 +2040,7 @@ template void BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>:
 template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c39fd0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140c3a120  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2273,6 +2104,7 @@ void BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena
 
 // @f4 0x140c3a290  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSInstancedQuestObjective {
+struct BSTScatterTableDefaultKVStorage {};
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }  // namespace BSCRC32
@@ -2442,26 +2274,19 @@ unsigned char PipboyPrimitiveValue_BSFixedString_GetType()
 }
 
 // @f4 0x140c3a3c0  game/interface/PipboyQuestData.cpp:100
-struct UnkObject {
+namespace nsQuestMenuUtils {
+struct GetQuestTargetInfoFunctor {
     uint64_t rActiveTargets;
     uint8_t bFound;
 };
+}
 
-unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(UnkObject* self) {
+unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(nsQuestMenuUtils::GetQuestTargetInfoFunctor* self) {
     return self->bFound;
 }
 
 // @f4 0x140c3a3d0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash {
-uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
-
-uint32_t BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash(uint64_t self, uint64_t aKey)
-{
-    uint32_t outputValue1;
-    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
-    return outputValue1;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BSTTuple<TESQuest*, unsigned __int64>>::Hash(const BSTTuple<TESQuest*, unsigned __int64>&) const;
 
 // @f4 0x140c3a460  bscore/BSTArray.inl:745
 template bool BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Insert(unsigned int, const BGSInstancedQuestObjective&);
@@ -2478,37 +2303,16 @@ void PipboyValue_SetDirty();
 void PipboyPrimitiveValue_BSFixedString_OnValueChanged(void)
 {
     PipboyValue_SetDirty();
-    return;
 }
 
 // @f4 0x140c3a560  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const char* BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140c3a570  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template PipboyObject* const* BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140c3a580  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty
+template bool BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x140c3a590  shared/tesforms/character/BGSInstancedQuestObjective.h:60
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -2531,23 +2335,7 @@ void *BGSInstancedQuestObjective_QObjective(PointerObject *self)
 }
 
 // @f4 0x140c3a5b0  bscore/BSTObjectArena.h:154
-// Stand-in for the object this accessor reads a counter from.
-struct SizedObject
-{
-    void *pScrapHeap;
-    void *pHead;
-    void *ppTail;
-    void *pCurr;
-    void *pAvail;
-    void *unk28;
-    void *pCurrHeadPos;
-    int Size;
-};
-
-int BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize(SizedObject *self)
-{
-    return self->Size;
-}
+template unsigned int BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x140c3a5c0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective {
@@ -2702,81 +2490,20 @@ uint64_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(ui
 uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    uint64_t outputValue2;
     BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
     layout::BSTScatterTableEntry_BSTTuple_TESQuest* table = self->pTable;
-    outputValue2 = aValue;
+    uint64_t outputValue2 = aValue;
     const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), table, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective
 
 // @f4 0x140c3a840  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140c3a8c0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140c3a950  game/interface/PipboyPrimitiveValue.h:216
 namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_BSBinarySerializer {
@@ -3326,7 +3053,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyQuestData()
 
 // @f4 0x142bd3c30
 namespace ns_atexit_PipboyQuestData_ActiveKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::ActiveKeySC'
 
 extern char PipboyQuestData_ActiveKeySC;
 void BSFixedString_dtor(void *object);
@@ -3336,7 +3063,7 @@ void atexit_PipboyQuestData_ActiveKeySC() { BSFixedString_dtor(&PipboyQuestData_
 
 // @f4 0x142bd3c40
 namespace ns_atexit_PipboyQuestData_CompleteKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::CompleteKeySC'
 
 extern char PipboyQuestData_CompleteKeySC;
 void BSFixedString_dtor(void *object);
@@ -3346,7 +3073,7 @@ void atexit_PipboyQuestData_CompleteKeySC() { BSFixedString_dtor(&PipboyQuestDat
 
 // @f4 0x142bd3c50
 namespace ns_atexit_PipboyQuestData_DescriptionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::DescriptionKeySC'
 
 extern char PipboyQuestData_DescriptionKeySC;
 void BSFixedString_dtor(void *object);
@@ -3356,7 +3083,7 @@ void atexit_PipboyQuestData_DescriptionKeySC() { BSFixedString_dtor(&PipboyQuest
 
 // @f4 0x142bd3c60
 namespace ns_atexit_PipboyQuestData_EnableKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::EnableKeySC'
 
 extern char PipboyQuestData_EnableKeySC;
 void BSFixedString_dtor(void *object);
@@ -3366,7 +3093,7 @@ void atexit_PipboyQuestData_EnableKeySC() { BSFixedString_dtor(&PipboyQuestData_
 
 // @f4 0x142bd3c70
 namespace ns_atexit_PipboyQuestData_FailedKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::FailedKeySC'
 
 extern char PipboyQuestData_FailedKeySC;
 void BSFixedString_dtor(void *object);
@@ -3376,7 +3103,7 @@ void atexit_PipboyQuestData_FailedKeySC() { BSFixedString_dtor(&PipboyQuestData_
 
 // @f4 0x142bd3c80
 namespace ns_atexit_PipboyQuestData_FormIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::FormIDKeySC'
 
 extern char PipboyQuestData_FormIDKeySC;
 void BSFixedString_dtor(void *object);
@@ -3406,7 +3133,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd3cf0
 namespace ns_atexit_PipboyQuestData_InstanceKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::InstanceKeySC'
 
 extern char PipboyQuestData_InstanceKeySC;
 void BSFixedString_dtor(void *object);
@@ -3416,7 +3143,7 @@ void atexit_PipboyQuestData_InstanceKeySC() { BSFixedString_dtor(&PipboyQuestDat
 
 // @f4 0x142bd3d30
 namespace ns_atexit_PipboyQuestData_ObjectiveArrayKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::ObjectiveArrayKeySC'
 
 extern char PipboyQuestData_ObjectiveArrayKeySC;
 void BSFixedString_dtor(void *object);
@@ -3426,7 +3153,7 @@ void atexit_PipboyQuestData_ObjectiveArrayKeySC() { BSFixedString_dtor(&PipboyQu
 
 // @f4 0x142bd3d40
 namespace ns_atexit_PipboyQuestData_ObjectiveOrKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::ObjectiveOrKeySC'
 
 extern char PipboyQuestData_ObjectiveOrKeySC;
 void BSFixedString_dtor(void *object);
@@ -3436,7 +3163,7 @@ void atexit_PipboyQuestData_ObjectiveOrKeySC() { BSFixedString_dtor(&PipboyQuest
 
 // @f4 0x142bd3d50
 namespace ns_atexit_PipboyQuestData_SWFFileKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::SWFFileKeySC'
 
 extern char PipboyQuestData_SWFFileKeySC;
 void BSFixedString_dtor(void *object);
@@ -3446,7 +3173,7 @@ void atexit_PipboyQuestData_SWFFileKeySC() { BSFixedString_dtor(&PipboyQuestData
 
 // @f4 0x142bd3d60
 namespace ns_atexit_PipboyQuestData_SortValKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::SortValKeySC'
 
 extern char PipboyQuestData_SortValKeySC;
 void BSFixedString_dtor(void *object);
@@ -3456,7 +3183,7 @@ void atexit_PipboyQuestData_SortValKeySC() { BSFixedString_dtor(&PipboyQuestData
 
 // @f4 0x142bd3d70
 namespace ns_atexit_PipboyQuestData_TargetIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::TargetIDKeySC'
 
 extern char PipboyQuestData_TargetIDKeySC;
 void BSFixedString_dtor(void *object);
@@ -3466,7 +3193,7 @@ void atexit_PipboyQuestData_TargetIDKeySC() { BSFixedString_dtor(&PipboyQuestDat
 
 // @f4 0x142bd3d80
 namespace ns_atexit_PipboyQuestData_TextKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::TextKeySC'
 
 extern char PipboyQuestData_TextKeySC;
 void BSFixedString_dtor(void *object);
@@ -3475,7 +3202,7 @@ void atexit_PipboyQuestData_TextKeySC() { BSFixedString_dtor(&PipboyQuestData_Te
 }   // namespace ns_atexit_PipboyQuestData_TextKeySC
 
 // @f4 0x142bd3d90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyQuestData::TypeKeySC'
 
 extern char PipboyQuestData_TypeKeySC;
 void BSFixedString_dtor(void *object);

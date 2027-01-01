@@ -65,6 +65,7 @@
 #include "types/BSFaceGenNiNode.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "layout/BSTArray_BSPointerHandle_TESObjectREFR.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1403e1000  shared/tesforms/world/TESObjectCELL_Reference.cpp:1868
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -540,7 +541,7 @@ public:
       BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
         aHandle.uiHandle = 0;
       }
@@ -592,7 +593,6 @@ template<class V> struct RefMap {
         while (!SetAt(table, crc, handle, value, previous))
             Rehash();
     }
-
 };
 extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(void*, void*, unsigned, const ObjectRefHandle&, NiNode* const&, NoOpPreviousValueFunctor&);
 extern void BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(void*);
@@ -1229,11 +1229,10 @@ void TESObjectCELL_RemoveWaterRef(TESObjectCELL* self, uint8_t *ahRef)
         w_this_00.v = (uint8_t *)(&self->pLoadedData->kWaterLock);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
         BSSimpleList_Remove((uint8_t *)(&self->pLoadedData->WaterRefs),ahRef, (vfunc_t *)0x0,(uint8_t *)0x0);
-        if (w_this_00.v != (uint8_t *)0x0) {
+        if (w_this_00.v != nullptr) {
             ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_RemoveWaterRef
 
@@ -1527,21 +1526,23 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 {
     int64_t v6;
+    bool v7;
     char refPersists;
     uint32_t href;
     int64_t spref;
 
     MemoryContextScope ctx0(0x67);
-    if (!((apRef == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apRef)->m_uiRefCount & 0x3ff) != 0))) {
+    if (!((apRef == nullptr) || ((((fields::TESObjectREFR *)apRef)->m_uiRefCount & 0x3ff) != 0))) {
         href = BSUntypedPointerHandle_21_5_hNull;
     }
     else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
-    if ((apRef != (uint8_t *)0x0) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
-        if (((TESObjectCELL *)(self))->GetPersistentCell()) {
+    if ((apRef != nullptr) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
+        v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
+        if (v7) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
             spref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&href, (uint8_t *)&spref);
@@ -1553,11 +1554,11 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             DecRefCount((uint8_t *)(v6 + 0x20));
         }
         else {
-            if (*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell != (uint8_t *)0x0) {
+            if (*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell != nullptr) {
                 ((TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell))->RemoveReference((TESObjectREFR *)(apRef));
             }
             ((TESObjectCELL *)(self))->CellRefLockEnter();
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectREFR *)apRef)->SetParentCell((::TESObjectCELL *)self);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
             if (!bit_14(((fields::TESObjectREFR *)apRef)->iFormFlags)) {
@@ -1569,7 +1570,6 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             ((TESObjectREFR *)(apRef))->AddLight();
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_AddReferenceSimple
 
@@ -2169,12 +2169,10 @@ public:
 };
 void TESObjectCELL_AddMovingRef(TESObjectCELL* self, uint8_t *ahRef)
 {
-
     MemoryContextScope ctx0(0x67);
     if (self->pLoadedData != 0) {
         AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(&self->pLoadedData->MovingRefs),ahRef);
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_AddMovingRef
 
@@ -2199,14 +2197,11 @@ public:
 // src: PC_PDB_2019 0x1403e3ba0
 void TESObjectCELL::InitQueuedAttachSystem()
 {
-    bool v3;
-
-    v3 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager == 0;
+    bool v3 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager == 0;
     MemoryContextScope ctx0(0x67);
     if (v3) {
         BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Create();
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_InitQueuedAttachSystem
 
@@ -3049,59 +3044,6 @@ public:
 
 extern BSFixedString NodeChildLockTag;
 
-// src: PC_PDB_2019 (arena member names from its other instantiations)
-template <class T, class Allocator, unsigned int Count>
-class BSTObjectArena : private Allocator
-{
-public:
-    struct Page
-    {
-        char cUnknown00[sizeof(T) * Count]; // meaning unknown, used here as arena entry storage
-        Page* pUnknown400; // meaning unknown
-    };
-    struct Iterator
-    {
-        T* pUnknown00; // meaning unknown
-        Page* pUnknown08; // meaning unknown
-        Iterator(T* apCurrPos, Page* apCurrPage) : pUnknown00(apCurrPos), pUnknown08(apCurrPage) {}
-        T* operator->() const { return pUnknown00; }
-        Iterator& operator++()
-        {
-            ++pUnknown00;
-            if (pUnknown00 >= reinterpret_cast<T*>(&pUnknown08->pUnknown400))
-            {
-                pUnknown08 = pUnknown08->pUnknown400;
-                if (pUnknown08)
-                    pUnknown00 = reinterpret_cast<T*>(pUnknown08->cUnknown00);
-            }
-            return *this;
-        }
-        bool operator!=(const Iterator& arOther) const { return pUnknown00 != arOther.pUnknown00; }
-    };
-
-    // src: PC_PDB_2019 0x1403eaed0
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? Iterator(end().pUnknown00, 0) // Q14: Preserve the two iterator temporaries.
-                                           : Iterator(pHead ? reinterpret_cast<T*>(pCurrHeadPos) : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        T* pPos = reinterpret_cast<T*>(pCurrAddPos);
-        if (pCurr && pPos >= reinterpret_cast<T*>(&pCurr->pUnknown400) && pCurr->pUnknown400)
-            pPos = reinterpret_cast<T*>(pCurr->pUnknown400->cUnknown00);
-        return Iterator(pPos, pCurr);
-    }
-
-    Page* pHead;        // 0x00
-    Page** ppTail;      // 0x08
-    Page* pCurr;        // 0x10
-    Page* pAvail;       // 0x18
-    char* pCurrAddPos;  // 0x20
-    char* pCurrHeadPos; // 0x28
-    unsigned int Size;  // 0x30
-};
 
 namespace
 {
@@ -3168,11 +3110,11 @@ public:
 void QueuedNodeAttaches::PerformAttaches() const
 {
     if (spUnknown00 &&
-        static_cast<unsigned int>(spUnknown00->m_kChildren.m_usMaxSize) - spUnknown00->m_kChildren.m_usESize < kUnknown10.Size)
+        static_cast<unsigned int>(spUnknown00->m_kChildren.m_usMaxSize) - spUnknown00->m_kChildren.m_usESize < kUnknown10.QSize())
     {
         BSChildLockExtra::AutoLock lock(*spUnknown00);
         spUnknown00->m_kChildren.SetSize(static_cast<unsigned int>(spUnknown00->m_kChildren.m_usGrowBy) +
-                                        spUnknown00->m_kChildren.m_usESize + kUnknown10.Size);
+                                        spUnknown00->m_kChildren.m_usESize + kUnknown10.QSize());
     }
 
     BSTObjectArena<QueuedAttachData, BSTObjectArenaHeapAlloc, 128>::Iterator iter = kUnknown10.begin();

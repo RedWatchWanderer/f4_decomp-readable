@@ -776,7 +776,7 @@ namespace ns_TESObjectLAND_AssignTexture {
 // Reads the record into the local buffer.  src: reasoned name
 extern "C" bool TESObjectLAND_GetCoordData(void* aSelf, void* aOut, void* a2, int aSize);
 
-// The object being updated.  src: reasoned name
+// The object being updated.  src: PDB 1.10.155 (name)
 struct TESObjectLAND
 {
     char pad000[0x28];
@@ -791,7 +791,7 @@ struct Record
 };
 
 // Reads the record and marks the object as updated.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TESObjectLAND::AssignTexture(void* aCoord, TESLandTexture* apTexture)
 {
     Record coordData;
@@ -829,7 +829,7 @@ int TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* aCoord)
 {
     Local cdata;
     if (TESObjectLAND_GetCoordData(self, &cdata, aCoord, 6))
-        return TESObjectLAND_GetMainTexture_uchar(self, (unsigned char)cdata.d, (unsigned short)cdata.n);
+        return TESObjectLAND_GetMainTexture_uchar(self, (unsigned char)cdata.d, cdata.n);
     return 0;
 }
 }   // namespace ns_TESObjectLAND_GetMainTexture_NiPoint3
@@ -909,37 +909,22 @@ void* TESObjectLAND::TESObjectLAND_GetMainTexture_uchar(uint8_t acBlock, uint16_
 
 // @f4 0x14039d910  shared/tesforms/world/TESLand.cpp:3594
 uint32_t TESObjectLAND_GetTextureIndex(int64_t self,uint8_t acBlock,int64_t apTexture)
-
 {
-
   uint32_t i;
-
   int64_t *destination2;
 
   if (((apTexture != 0) && (acBlock < 4)) && (*(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData != 0)) {
-
     i = 0;
-
     destination2 = (int64_t *)(*(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData + 0x63e0 + (uint64_t)acBlock * 0x60);
-
     do {
-
       if (*destination2 == apTexture) {
-
         return i;
-
       }
-
-      i = i + 1;
-
-      destination2 = destination2 + 1;
-
+      ++i;
+      ++destination2;
     } while (i < 0xc);
-
   }
-
   return 0xffffffff;
-
 }
 
 // @f4 0x14039d960  shared/tesforms/world/TESLand.cpp:3618
@@ -1269,7 +1254,6 @@ void TESObjectLAND::TESObjectLAND_SetTexturePercent(uint8_t acBlock, uint16_t as
 
 // @f4 0x14039e3c0  shared/tesforms/world/TESLand.cpp:3898
 namespace ns_TESObjectLAND_AddTexturePercent {
-
 class TESObjectLAND
 {
 public:
@@ -1343,10 +1327,10 @@ void TESObjectLAND::AddTexturePercent(uint8_t acBlock, uint16_t asVertIndex, TES
         for (uint16_t itex = 0; itex < 0xc; ++itex) {
             float value = GetTexturePercent(acBlock, asVertIndex, itex);
             if (itex == itexindex) {
-                value = value + afPercent;
+                value += afPercent;
             }
             else {
-                value = value * scale;
+                value *= scale;
             }
             SetTexturePercent(acBlock, asVertIndex, itex, ClampPercent(value));
         }
@@ -1717,17 +1701,16 @@ void TESObjectLAND_SetCell(int64_t self,int64_t apCell)
   }
   if ((((*(uint8_t *)(apCell + 0x40) & 1) == 0) && (*(int64_t *)(apCell + 200) != 0)) &&
      (value1 = TESWorldSpace_GetParentWorld((uint64_t)(*(int64_t *)(apCell + 200)), (uint64_t)(0)), value1 != 0)) {
-    ((fields::TESObjectLAND *)self)->Data_iFlags = ((fields::TESObjectLAND *)self)->Data_iFlags | 0x400;
+    ((fields::TESObjectLAND *)self)->Data_iFlags |= 0x400;
   }
   else {
-    ((fields::TESObjectLAND *)self)->Data_iFlags = ((fields::TESObjectLAND *)self)->Data_iFlags & 0xfffffbff;
+    ((fields::TESObjectLAND *)self)->Data_iFlags &= 0xfffffbff;
   }
   value1 = *(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData;
   if (value1 == 0) {
     return;
   }
-  TESObjectCELL_GetDataXandY((uint64_t)(*(uint64_t *)&((fields::TESObjectLAND *)self)->pParentCell), (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
-  return;
+  TESObjectCELL_GetDataXandY(*(uint64_t *)&((fields::TESObjectLAND *)self)->pParentCell, (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
 }
 }   // namespace ns_TESObjectLAND_SetCell
 
@@ -1752,7 +1735,7 @@ unsigned char TESObjectLAND::UnLoadVertices()
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x69;
-	Data = Data & 0xfffffff7;
+	Data &= 0xfffffff7;
 	TESObjectLAND_Detach3D(this);
 	TESObjectLAND_LoadedLandData_Release(pLoadedData);
 	pLoadedData = 0;
@@ -2441,7 +2424,7 @@ bool TESObjectLAND_GetCoordData(TESObjectLAND* self, COORD_DATA* state, void* ar
 bool TESObjectLAND_GetLandHeight_COORD_DATA(TESObjectLAND* self, COORD_DATA* state, float* out);
 float TESWorldSpace_GetDefaultLandHeight(void* detail);
 
-// TESObjectLAND_GetLandHeight_NiPoint3: evaluates the query and, when it fails, writes the default value for the target.
+// TESObjectLAND::GetLandHeight: evaluates the query and, when it fails, writes the default value for the target.
 bool TESObjectLAND::GetLandHeight(void* coord, float* height)
 {
     COORD_DATA cdata;
@@ -2541,13 +2524,13 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 
 // @f4 0x1403a3ce0  shared/tesforms/world/TESLand.cpp:5351
 struct Target;
-struct Arg;
+struct NiColorA;
 
 
-void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
+void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, NiColorA* arg);
 
 // Passes the source's two values on; always succeeds.
-bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, Arg* color)
+bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, NiColorA* color)
 {
     TESObjectLAND_GetColorA(target, cdata.iBlock, cdata.iVertidx, color);
     return true;
@@ -2743,12 +2726,13 @@ extern "C" void* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, void* a
 uint64_t TESObjectLAND_GetGeometry_uint(layout::TESObjectLAND* self, uint64_t auiBlock)
 {
     layout::TESObjectLAND_LoadedLandData* loadedData = self->pLoadedData;
-    if (!(loadedData == 0)) {
+    if (loadedData != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(loadedData) + (static_cast<uint64_t>(static_cast<uint32_t>(auiBlock)) * 8));
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value2 + 0x132);
             if (!(value3 <= 0)) {
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value2 + 0x128));
+                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x128);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
                 return value5;
             }
             return static_cast<uint64_t>(0);
@@ -2909,7 +2893,7 @@ void TESObjectLAND_RunGeometryEnum_NiBound(float, void*, unsigned __int64, unsig
 void TESObjectLAND::RunGeometryEnum(const NiPoint3& epicenter, float affectradius, unsigned __int64 EnumFunc, unsigned __int64 param)
 {
 	NiBound affectbound;
-	if ((u28 & 8))
+	if (u28 & 8)
 	{
 	float v0 = epicenter.y;
 	affectbound.m_kCenter_x = epicenter.x;
@@ -2924,7 +2908,7 @@ void TESObjectLAND::RunGeometryEnum(const NiPoint3& epicenter, float affectradiu
 
 // @f4 0x1403a5fd0  shared/tesforms/world/TESLand.cpp:5561
 namespace ns_TESObjectLAND_RunGeometryEnum_NiBound {
-extern float NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 struct NiBound
 {
@@ -2983,7 +2967,7 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
             blockbound.radius = geometryBound->radius;
             blockbound.radiusBits = geometryBound->radiusBits;
 
-            const NiPoint3& offset = *(const NiPoint3*)&NiPoint3_ZERO;
+            const NiPoint3& offset = NiPoint3_ZERO;
             if (NiBound_TestIntersect(0.0f, affectbound, offset, blockbound, offset))
             {
                 TESObjectLAND_RunGeometryEnumBlock(this, i, affectbound, EnumFunc, param);
@@ -3321,7 +3305,7 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
     vert.y = (float)(row * 128) + lambda_1472f570_operator_call_helper[aiblock + 0x59d6b48 / 4];
     float z = pLoadedData->heights[aiblock * 0x121 + index];
     vert.z = z;
-    vert.z = vert.z + *(float*)((char*)pLoadedData + 0x6568);
+    vert.z += *(float*)((char*)pLoadedData + 0x6568);
 }
 }   // namespace ns_TESObjectLAND_GetVertex
 
@@ -3376,15 +3360,15 @@ extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* 
 void TESObjectLAND_SetNormal_CHAR_NORM(layout::TESObjectLAND* self, uint64_t aiBlock, uint64_t index, CHAR_NORM* arNorm)
 {
     layout::TESObjectLAND_LoadedLandData* value1 = self->pLoadedData;
-    if (!(value1 == 0)) {
-        const uint8_t cX = arNorm->cX;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(value1) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(cX));
+    if (value1 != 0) {
+        const uint8_t value2 = arNorm->cX;
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(value1) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
         layout::TESObjectLAND_LoadedLandData* value4 = self->pLoadedData;
-        const uint8_t cY = arNorm->cY;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value4) + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(cY));
+        const uint8_t value5 = arNorm->cY;
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value4) + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
         layout::TESObjectLAND_LoadedLandData* value7 = self->pLoadedData;
-        const uint8_t cZ = arNorm->cZ;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value7) + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(cZ));
+        const uint8_t value8 = arNorm->cZ;
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value7) + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
     }
 }
 
@@ -3822,7 +3806,7 @@ void TESObjectLAND::RemoveTextureFromArrays(unsigned char acBlock, unsigned shor
 
 // @f4 0x1403a9200  shared/tesforms/world/TESLand.cpp:144
 namespace ns_UpdateGrassVisibility {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void TESObjectCELL_ShowGrass(void* apThis);
 
@@ -4657,7 +4641,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpShape const >::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -5062,13 +5046,13 @@ void* BSMultiBoundAABB::QHalfExtents() {
 }   // namespace ns_BSMultiBoundAABB_QHalfExtents
 
 // @f4 0x1403aa8c0  gamebryo/corelibs/nimain/nismartpointer.h:82
-class SharedReferencedObject {
+class BGSQueuedGrassModelHandles {
 public:
-  virtual ~SharedReferencedObject();
+  virtual ~BGSQueuedGrassModelHandles();
 };
 // src: reasoned — releases an intrusive reference and deletes the last owner.
 void ReleaseSharedObjectReference(void *context,
-                                  SharedReferencedObject *object) {
+                                  BGSQueuedGrassModelHandles *object) {
   (void)context;
   if (object && _InterlockedDecrement(reinterpret_cast<long *>(
                     reinterpret_cast<uint8_t *>(object) + 0x30)) == 0) {
@@ -5133,7 +5117,7 @@ void NiBound::SetCenterAndRadius(const NiPoint3& kCenter, float fRadius)
 
 // @f4 0x1403aa920  gamebryo/corelibs/nimain/BSGeometry.h:135
 namespace ns_BSGeometry_SetProperty {
-// A reference-counted object that frees itself.  src: reasoned name
+// A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
 struct NiShadeProperty {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
@@ -5233,7 +5217,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_TESObjectLAND_sDefaultLandDiffuseTexture();                    // atexit destructor for the setting
 
 
-__int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
+void init_TESObjectLAND_sDefaultLandDiffuseTexture()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -5245,7 +5229,7 @@ __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
+    atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
 }
 }   // namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture
 
@@ -5319,10 +5303,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand {
 extern float fHk2BSScaleSC_TESLand;
 extern float fBS2HkScaleSC_TESLand;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLand()
+void init_bhkConvert_fBS2HkScaleSC_TESLand()
 {
     fBS2HkScaleSC_TESLand = 1.0f / fHk2BSScaleSC_TESLand;
-    return 1.0f / fHk2BSScaleSC_TESLand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand
 
@@ -5347,7 +5330,7 @@ extern "C" float vBS2HkScaleSC_TESLand;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLand;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLand;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLand()
 {
     float v = fBS2HkScaleSC_TESLand;
@@ -5364,7 +5347,7 @@ extern "C" float vHk2BSScaleSC_TESLand;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLand;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLand;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLand()
 {
     float v = fHk2BSScaleSC_TESLand;

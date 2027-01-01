@@ -483,7 +483,7 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
         }
         StreamBuffer* buf = arStorage.upStreamBuffer;
         *buf->pHead = tmp.b;
-        buf->pHead = buf->pHead + 1;
+        ++buf->pHead;
     }
     else
     {
@@ -501,7 +501,7 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
         }
         StreamBuffer* buf = arStorage.upStreamBuffer;
         *(unsigned __int64*)buf->pHead = tmp.q;
-        buf->pHead = buf->pHead + 8;
+        buf->pHead += 8;
     }
     else
     {
@@ -510,11 +510,11 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
             goto fail;
         }
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle) == false)
+    if (!((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle))
     {
         goto fail;
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle) == false)
+    if (!((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle))
     {
         goto fail;
     }
@@ -527,7 +527,7 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
         }
         StreamBuffer* buf = arStorage.upStreamBuffer;
         *buf->pHead = tmp.b;
-        buf->pHead = buf->pHead + 1;
+        ++buf->pHead;
         ok = true;
     }
     else
@@ -1150,9 +1150,8 @@ void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(lambda_4713f507*
 {
   uint8_t sbuffer [1024];
 
-  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*(uint8_t *)self->uctype));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(sbuffer));
-  return;
+  BSsprintf_char_uint64((uint64_t)(sbuffer),(uint64_t)(0x400),(uint64_t)("Unknown LOS event type %u"),(uint64_t)(*self->uctype));
+  BSFixedString_operator_shl(arsError,(uint64_t)(sbuffer));
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call
 
@@ -1540,25 +1539,32 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t self, uint64_t apCurEvent, uint64_t arbRemove)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCurEvent);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
-    if (!(value4 != value3)) {
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
+    if (value4 == value3) {
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
-        if (!(value7 != value6)) {
-            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10));
+        if (value7 == value6) {
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
             const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
-            if (!(value10 != value9)) {
+            if (value10 == value9) {
+                const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value1);
                 const uint64_t callResult1 = reinterpret_cast<LOSEventData*>(value1)->LOSType(value9, arbRemove, value6);
-                if (!(static_cast<uint32_t>(callResult1) != 1)) {
-                    const uint8_t value14 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x18));
+                if (static_cast<uint32_t>(callResult1) == 1) {
+                    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+                    const uint8_t value14 = *reinterpret_cast<const uint8_t*>(value13);
                     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(apCurEvent);
                     *reinterpret_cast<uint32_t*>(value15 + 0x28) = static_cast<uint32_t>(value14);
                     const uint64_t value17 = *reinterpret_cast<const uint64_t*>(apCurEvent);
+                    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                     const uint64_t value19 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-                    BSFixedString_operator_assign(value17 + 0x30, *reinterpret_cast<const uint64_t*>(self + 0x20));
+                    BSFixedString_operator_assign(value17 + 0x30, value18);
                     BSFixedString_operator_assign(value17 + 0x38, value19);
-                    *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x30)) = 1;
+                    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+                    *reinterpret_cast<uint8_t*>(value22) = 1;
                     return BSContainer::Stop;
                 }
                 *reinterpret_cast<uint8_t*>(arbRemove) = 1;
@@ -3135,10 +3141,9 @@ extern uint32_t BSScript_Object_DecRef(uint64_t);
 
 void GameScript_Internal_LOSEventData_dtor(LOSEventData* self)
 {
-  layout::BSScript_Object* value1;
   int decRef;
 
-  value1 = self->pObject.pPtr;
+  layout::BSScript_Object* value1 = self->pObject.pPtr;
   *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(GameScript_Internal_LOSEventData_vftable);
   if (value1 != 0) {
     decRef = BSScript_Object_DecRef((uint64_t)(value1));
@@ -3151,7 +3156,6 @@ void GameScript_Internal_LOSEventData_dtor(LOSEventData* self)
       return;
     }
   }
-  return;
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_dtor
 
@@ -3278,8 +3282,8 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((ObjectPool*)&MemoryManager_Instance_cbuffer, holder, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, false);
     }
 
     return holder;
@@ -3791,7 +3795,7 @@ struct LOSDirectEventData {
     void ChangeNodes(void* pFirst, void* pSecond);
 };
 
-// Copies the two fixed strings into the object.  src: reasoned name
+// Copies the two fixed strings into the object.  src: PDB 1.10.155 (name)
 //
 // The second source is saved in rdi across the first assignment, and the
 // second assignment becomes the tail `lea rcx,[rbx+0x38]; mov rdx,rdi; jmp`.
@@ -4054,7 +4058,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -5339,7 +5343,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf76c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptLOSEventHandler()
 {
@@ -5348,7 +5352,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 
 // @f4 0x142bf76d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler()
 {
@@ -5356,7 +5360,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptLOSEventHandler
 
 // @f4 0x142bf76e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEventHandler()
 {
@@ -5364,7 +5368,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptLOSEven
 
 // @f4 0x142bf76f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptLOSEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptLOSEventHandler;
 void BSFixedString_dtor(void *object);

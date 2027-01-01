@@ -516,7 +516,6 @@ void hknpProjectileGun_fireGun(int64_t *self)
                      ((Callback0V)(*(uint64_t *)(*self + 0x50)))();
     return;
   }
-  return;
 }
 
 // @f4 0x141f8cc90  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:283
@@ -525,7 +524,6 @@ void hknpProjectileGun_clearProjectiles();
 void hknpProjectileGun_reset(void)
 {
     hknpProjectileGun_clearProjectiles();
-    return;
 }
 
 // @f4 0x141f8cca0  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:262
@@ -905,18 +903,18 @@ __forceinline void hkArray<T>::pushBack(const T& value) {
     ++m_size;
 }
 
-struct hkpWorld;
-void hknpGunProjectile_addToWorld(hkReferencedObject* object, hkpWorld* world);
+struct hknpWorld;
+void hknpGunProjectile_addToWorld(hkReferencedObject* object, hknpWorld* world);
 
 struct hknpProjectileGun {
-    void hknpProjectileGun_addProjectile(hkpWorld* world, hkReferencedObject* object);
+    void hknpProjectileGun_addProjectile(hknpWorld* world, hkReferencedObject* object);
 
     uint8_t unk00[0x50];
     hkArray<hkReferencedObject*> m_projectiles;
 };
 
 // Adds a reference to object, stores it and registers it with the world.
-void hknpProjectileGun::hknpProjectileGun_addProjectile(hkpWorld* npWorld, hkReferencedObject* proj) {
+void hknpProjectileGun::hknpProjectileGun_addProjectile(hknpWorld* npWorld, hkReferencedObject* proj) {
     proj->addReference();
     m_projectiles.pushBack(proj);
     hknpGunProjectile_addToWorld(proj, npWorld);

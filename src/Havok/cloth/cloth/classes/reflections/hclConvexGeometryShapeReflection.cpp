@@ -35,7 +35,7 @@ void finishLoadedObjecthclConvexGeometryShape(Object* p)
 
 // @f4 0x141dfacc0  Havok/cloth/cloth/classes/reflections/hclConvexGeometryShapeReflection.cpp:85
 namespace ns_cleanupLoadedObjecthclConvexGeometryShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclConvexGeometryShape;
 
@@ -142,7 +142,6 @@ void hclConvexGeometryShape_createTransformedShape();
 void hclConvexGeometryShape_createTransformedShapeVirtual(void)
 {
     hclConvexGeometryShape_createTransformedShape();
-    return;
 }
 
 // @f4 0x141dfadd0  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.inl:12
@@ -203,7 +202,6 @@ void hclConvexGeometryShape_getClosestPoint();
 void hclConvexGeometryShape_getClosestPointVirtual(void)
 {
     hclConvexGeometryShape_getClosestPoint();
-    return;
 }
 
 // @f4 0x142b0c2f0  Havok/cloth/cloth/classes/reflections/hclConvexGeometryShapeReflection.cpp:69

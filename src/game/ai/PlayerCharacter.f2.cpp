@@ -428,7 +428,7 @@ extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8
     float v = aAngle + self->GrabUserRotation_x[ucAxis];
     float r = fmodf_2(v, period);
     if (r < 0.0f) {
-        r = r + DEG_360_PlayerCharacter;
+        r += DEG_360_PlayerCharacter;
     }
     self->GrabUserRotation_x[ucAxis] = r;
 }
@@ -1086,32 +1086,19 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     float v10;
     float v11;
     float v12;
-    float t0;
     float t1;
-    uint64_t t2;
-    float detectionModifierTimer;
-    uint64_t t4;
     float t5;
-    float t6;
-    float t7;
-    float t8;
-    uint64_t t9;
-    float t10;
     float t11;
     float healthPercentage;
     float t13;
     float t14;
     uint8_t* concussion;
     float t16;
-    uint64_t t17;
-    float greetingTimer;
     uint64_t t19;
     float t20;
     float greetingTimer2;
-    float t22;
-    float t23;
     float t24;
-    t0 = ((fields::PlayerCharacter *)self)->fTimeronAction;
+    float t0 = ((fields::PlayerCharacter *)self)->fTimeronAction;
     if (!(t0 <= 0.0f)) {
         t1 = appTimer_fDelta;
         ((fields::PlayerCharacter *)self)->fTimeronAction = (t0 - t1);
@@ -1120,16 +1107,16 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
         *(uint32_t *)&((fields::PlayerCharacter *)self)->iActionValue = 0;
         v0 = t0;
     }
-    t2 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
-    detectionModifierTimer = AIProcess_GetDetectionModifierTimer((uint8_t*)t2);
-    t4 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    uint64_t t2 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    float detectionModifierTimer = AIProcess_GetDetectionModifierTimer((uint8_t*)t2);
+    uint64_t t4 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
     if (!(detectionModifierTimer <= 0.0f)) {
         AIProcess_ModDetectionModifierTimer((uint8_t*)t4);
     } else {
         AIProcess_SetDetectionModifier((uint8_t*)t4, 0.0f);
     }
-    if (((uint8_t)(*(uint8_t*)(self + 0xdfe) & (uint8_t)0x8) != (uint8_t)0x0)) {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x4c) == (uint8_t)0x0)) {
+    if ((uint8_t)(*(self + 0xdfe) & (uint8_t)0x8) != (uint8_t)0x0) {
+        if (*((uint8_t*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x4c) == (uint8_t)0x0) {
             t5 = ((fields::PlayerCharacter *)self)->fChaseTimer;
             if (!(t5 > 0.0f)) {
                 PlayerCharacter_CheckGetAwayFromGuards(self);
@@ -1140,7 +1127,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
             ((fields::PlayerCharacter *)self)->fChaseTimer = v1;
         }
     }
-    t6 = ((fields::PlayerCharacter *)self)->fStealWarningTimer;
+    float t6 = ((fields::PlayerCharacter *)self)->fStealWarningTimer;
     if (!(t6 <= 0.0f)) {
         ((fields::PlayerCharacter *)self)->fStealWarningTimer = (t6 - afDelta);
         v2 = (t6 - afDelta);
@@ -1148,7 +1135,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
         *(uint32_t *)&((fields::PlayerCharacter *)self)->fStealWarningTimer = 0xbf800000u;
         v2 = t6;
     }
-    t7 = ((fields::PlayerCharacter *)self)->fPickPocketWarningTimer;
+    float t7 = ((fields::PlayerCharacter *)self)->fPickPocketWarningTimer;
     if (!(t7 <= 0.0f)) {
         ((fields::PlayerCharacter *)self)->fPickPocketWarningTimer = (t7 - afDelta);
         v3 = (t7 - afDelta);
@@ -1156,27 +1143,27 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
         *(uint32_t *)&((fields::PlayerCharacter *)self)->fPickPocketWarningTimer = 0xbf800000u;
         v3 = t7;
     }
-    t8 = ((fields::PlayerCharacter *)self)->fSortActorDistanceTimer;
+    float t8 = ((fields::PlayerCharacter *)self)->fSortActorDistanceTimer;
     if (!(t8 > 0.0f)) {
         ProcessLists_RebuildActorsCloseToPlayer((uint8_t*)BSTSingletonSDMBase_pinstanceS_ProcessLists);
         v4 = fSortActorDistanceListTimer_uValue_str;
     } else {
         v4 = (t8 - afDelta);
     }
-    t9 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    uint64_t t9 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
     ((fields::PlayerCharacter *)self)->fSortActorDistanceTimer = v4;
     AIProcess_HandleExtraArrow3DUpdate((uint8_t*)t9, self, true);
     PlayerCharacter_UpdateTopicInfoSayOnce(self);
     PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo(self);
-    if (((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if (((uint8_t)(*(uint8_t*)(self + 0xdfd) & (uint8_t)0x80) == (uint8_t)0x0)) {
-            if (((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x2) == (uint8_t)0x0)) {
+    if ((uint8_t)(*(self + 0xdfe) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if ((uint8_t)(*(self + 0xdfd) & (uint8_t)0x80) == (uint8_t)0x0) {
+            if ((uint8_t)(*(self + 0xdfe) & (uint8_t)0x2) == (uint8_t)0x0) {
                 AIProcess_UpdateTimers((uint8_t*)*(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess, self, afDelta);
             }
         }
     }
     TESObjectREFR_GetWeightInContainer(self);
-    t10 = ((fields::PlayerCharacter *)self)->fPowerAttackTimer;
+    float t10 = ((fields::PlayerCharacter *)self)->fPowerAttackTimer;
     if (!(t10 <= 0.0f)) {
         if (!((t10 - afDelta) >= 0.0f)) {
             v5 = 0.0f;
@@ -1188,7 +1175,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     } else {
         v6 = t10;
     }
-    if ((bshouldPlayLowHealthIMod != (uint8_t)0x0)) {
+    if (bshouldPlayLowHealthIMod != (uint8_t)0x0) {
         t11 = fLowHealthIModTimer;
         fLowHealthIModTimer = (t11 - afDelta);
         if (!((t11 - afDelta) > 0.0f)) {
@@ -1204,7 +1191,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     } else {
         v8 = v6;
     }
-    if ((bShouldPlayConcussionIMod != (uint8_t)0x0)) {
+    if (bShouldPlayConcussionIMod != (uint8_t)0x0) {
         t14 = fConcussionIModTimer;
         fConcussionIModTimer = (t14 - afDelta);
         if (!((t14 - afDelta) >= 0.0f)) {
@@ -1220,8 +1207,8 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     } else {
         v10 = v8;
     }
-    t17 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
-    greetingTimer = AIProcess_GetGreetingTimer((uint8_t*)t17);
+    uint64_t t17 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    float greetingTimer = AIProcess_GetGreetingTimer((uint8_t*)t17);
     if (!(greetingTimer <= 0.0f)) {
         t19 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
         t20 = appTimer_fDelta;
@@ -1230,7 +1217,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     } else {
         ((fields::PlayerCharacter *)self)->hHelloActor_iBits = BSUntypedPointerHandle_21_5_hNull;
     }
-    t22 = ((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer;
+    float t22 = ((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer;
     if (!(t22 <= 0.0f)) {
         ((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer = (t22 - afDelta);
         v11 = (t22 - afDelta);
@@ -1238,7 +1225,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
         *(uint32_t *)&((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer = 0xbf800000u;
         v11 = t22;
     }
-    t23 = ((fields::PlayerCharacter *)self)->fFireWeaponEventTimer;
+    float t23 = ((fields::PlayerCharacter *)self)->fFireWeaponEventTimer;
     if (!(t23 <= 0.0f)) {
         t24 = appTimer_fDelta;
         ((fields::PlayerCharacter *)self)->fFireWeaponEventTimer = (t23 - t24);
@@ -1313,7 +1300,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >>
+        (spSmartPointerOut->m_uiRefCount >>
          11) != iIndex) {
       aHandle.uiHandle = 0;
       spSmartPointerOut = 0;
@@ -1612,7 +1599,7 @@ void PlayerCharacter::UpdateControllerSprint()
         const bool boriginalWantSprint = spactor->GetWantSprinting();
         PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_PlayerControls;
         const bool canSprint =
-            CanRun() && static_cast<float>(sqrt(controls->Data_MoveInputVec_x * controls->Data_MoveInputVec_x + controls->Data_MoveInputVec_y * controls->Data_MoveInputVec_y)) >
+            CanRun() && sqrt(controls->Data_MoveInputVec_x * controls->Data_MoveInputVec_x + controls->Data_MoveInputVec_y * controls->Data_MoveInputVec_y) >
                             fSprintStopSpeedPercentageThreshold_G.uValue.f;
 
         const float pi = 3.1415927f;
@@ -1631,7 +1618,7 @@ void PlayerCharacter::UpdateControllerSprint()
         const ActorValueInfo& rinfo = GetActionCostActorValue();
         const bool hasActionPoints = actorValueOwner.GetActorValue(rinfo) > 0.0f;
         bSprintToggled = bSprintToggled && canSprint && !spactor->IsOverEncumbered() &&
-                         !(static_cast<float>(fabs(direction)) >=
+                         !(fabs(direction) >=
                            fSprintStopDirectionThresholdDegrees_G.uValue.f * DEG_TO_RAD_PlayerCharacter) &&
                          nStance != 1 && !spactor->IsAttacking(BGSEquipIndex_INVALID) && hasActionPoints;
 
@@ -1756,7 +1743,6 @@ extern TESWorldRoot *Main_spWorldRoot;
 void BSWrap(float& arValue, float afMin, float afMax);
 extern "C" {
 bool Actor_IsOnMount(const Actor *apActor);
-
 }
 
 // src: PC_PDB_2019 0x140ec1700
@@ -1795,7 +1781,6 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
     }
     else if (Actor_IsOnMount(this))
     {
-
         bool bTurning = arPreviousFrameData.fMovementSpeed >= 5.0f
             && real_40490fdb - fabsf(arPreviousFrameData.MovementRotation.z) < DEG_TO_RAD_PlayerCharacter * fHorseClampAngle_uValue_str;
 
@@ -1837,9 +1822,9 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
 
         float fAngleSpeed = fAngleZ / fTimeScale;
         if (fAngleSpeed > 12.566371f)
-            arInOutData.RotationSpeed.z = arInOutData.RotationSpeed.z + 12.566371f;
+            arInOutData.RotationSpeed.z += 12.566371f;
         else if (fAngleSpeed < -12.566371f)
-            arInOutData.RotationSpeed.z = arInOutData.RotationSpeed.z - 12.566371f;
+            arInOutData.RotationSpeed.z -= 12.566371f;
         else
             arInOutData.RotationSpeed.z = fAngleSpeed + arInOutData.RotationSpeed.z;
 
@@ -2506,21 +2491,21 @@ bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRad
         float base = fPerkComponentRadarCheckDistance_uValue_str;
         float dist2 = CombatUtilities_CalculateDistanceSquared_NiPoint3(ref, (__int64)pPlayer + 0xd0);
         threshold = base + radius;
-        threshold = threshold * threshold;
+        threshold *= threshold;
         if (dist2 < threshold)
         {
             void* handleOut = TESObjectREFR_GetHandle(ref, &handle);
             if (BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget((__int64)PerkUtilities_HighlightedObjectMap_at_8, (__int64)handleOut) != 0)
             {
                 threshold = fPerkComponentRadarDeactivateDistance_uValue_str;
-                threshold = threshold + radius;
+                threshold += radius;
             }
             else
             {
                 threshold = radius;
             }
             boundDistance = CombatUtilities_CalculateBoundDistanceSquared((__int64)pPlayer, ref);
-            threshold = threshold * threshold;
+            threshold *= threshold;
             if (threshold > boundDistance)
                 bresult = true;
         }

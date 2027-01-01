@@ -156,7 +156,7 @@ struct PathFollowerStateFollowPathToParameter {
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
-// src: reasoned name (config constructor with refcounted source assign)
+// src: PDB 1.10.155 (name) (config constructor with refcounted source assign)
 void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, void* arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     PathIdleData* n = *aspAnimationAtEndParameterC;
@@ -215,7 +215,7 @@ public:
     virtual int GetCheckEndReachedFunctorIndex(void* value);
 };
 
-struct Settings {
+struct PathFollowerStateFollowPathToParameter {
     uint8_t unk00[0x10];
     float GoalPosition_x;
     float GoalPosition_y;
@@ -230,7 +230,7 @@ struct Settings {
     uint8_t bNextNodeSpeedNormalized;
 };
 
-void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arStream, Reader* arFunctorMapper)
+void PathFollowerStateFollowPathToParameter_SaveGame(PathFollowerStateFollowPathToParameter* self, Writer* arStream, Reader* arFunctorMapper)
 {
     arStream->unk08(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);

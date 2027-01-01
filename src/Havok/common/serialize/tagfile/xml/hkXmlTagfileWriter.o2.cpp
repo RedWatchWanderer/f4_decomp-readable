@@ -369,7 +369,7 @@ struct Node
 
 struct Container;
 
-struct Wrapper
+struct hkDataArray
 {
     Container* m_impl;
 };
@@ -409,7 +409,7 @@ void hkOstream_printf(void* buffer, const char* format, ...);
 void Context_writeValue_hkDataArray_Value(Context* context, ItemRef* item, void* buffer);
 
 
-void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
+void Context_writeArray(Context* context, hkDataArray* wrapper, void* buffer)
 {
     Node* node = wrapper->m_impl->getType();
     int interval = calcWrapMod(node);

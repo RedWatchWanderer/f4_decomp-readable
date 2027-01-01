@@ -278,15 +278,13 @@ extern uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(ui
 void BSGraphics_State_CacheCameraData(State* self,uint64_t apCamera,bool aAddJitter)
 {
   uint32_t add;
-  int64_t value2;
 
-  value2 = BSGraphics_State_FindCameraStateData();
+  int64_t value2 = BSGraphics_State_FindCameraStateData();
   if (value2 == 0) {
     add = (uint32_t)(BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add((uint64_t)(&self->kCameraDataCacheA)));
     value2 = (uint64_t)add * 0x250 + reinterpret_cast<int64_t>(self->kCameraDataCacheA.pBuffer);
   }
-  BSGraphics_State_BuildCameraStateData((uint64_t)(self), (uint64_t)(value2), (uint64_t)(apCamera), (uint64_t)(aAddJitter));
-  return;
+  BSGraphics_State_BuildCameraStateData((uint64_t)(self), (uint64_t)(value2), apCamera, (uint64_t)(aAddJitter));
 }
 }   // namespace ns_BSGraphics_State_CacheCameraData
 
@@ -295,8 +293,7 @@ uint64_t BSTArray_ForEach_CameraStateData(uint64_t, uint64_t);
 
 void BSGraphics_State_UpdateAllPreviousFrameCameraData(uint64_t self)
 {
-    uint64_t outputValue1;
-    outputValue1 = self;
+    uint64_t outputValue1 = self;
     BSTArray_ForEach_CameraStateData((self + 0x140), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
@@ -1266,44 +1263,56 @@ extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable_global[];
 inline __int64 ehdtor(__int64 a0)
 {
     __int64 v1001;
-    v1001 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable_global);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
-    return (__int64)(v1001);
+    v1001 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable_global;
+    *(__int64*)((char*)(a0)) = v1001;
+    return v1001;
 }
 struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor((__int64)this); } };
 
 int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(layout::BSTArray_CameraStateData* self)
 {
+    layout::BSTArray_CameraStateData* v1002;
     __int64 v1003;
     __int64 v1004;
+    unsigned int v1005;
     unsigned int allocSize;
+    __int64 v1007;
     unsigned int iindex;
+    unsigned int v1021;
     __int64 v1022;
+    __int64 v1023;
     __int64 v1024;
     __int64 v1025;
     __int64 v1026;
-    v1003 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
+    unsigned int v1027;
+    v1002 = self;
+    v1003 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     {
         LFrame lframe(v1003, (__int64)(self));
-        v1004 = (__int64)((__int64)(self) + (__int64)16);
-        allocSize = (unsigned int)(static_cast<int>(self->iAllocSize));
-        iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(&lframe), (int)((int)(allocSize)), (int)((int)(592)));
+        v1004 = (__int64)(self) + (__int64)16;
+        v1005 = (unsigned int)(592);
+        allocSize = (unsigned int)(static_cast<int>(v1002->iAllocSize));
+        v1007 = (__int64)&lframe;
+        iindex = BSTArrayBase_AddUninitialized(v1004, v1007, (int)(allocSize), (int)(v1005));
+        v1021 = iindex;
     }
     if (iindex != (unsigned int)(-1)) {
-        v1022 = (unsigned int)(iindex);
-        v1024 = (__int64)((__int64)(v1022 * (__int64)592) + (__int64)self->pBuffer);
+        v1022 = v1021;
+        v1023 = v1022 * (__int64)592;
+        v1024 = v1023 + (__int64)v1002->pBuffer;
         if (v1024 != (__int64)0) {
-            v1025 = (unsigned int)((unsigned int)0);
+            v1025 = (unsigned int)0;
             *(int*)((char*)(v1024)) = (int)((unsigned int)(v1025));
-            *(int*)((char*)(v1024) + 4) = (int)((int)1065353216);
-            *(__int64*)((char*)(v1024) + 8) = (__int64)((__int64)1065353216);
-            v1026 = (__int64)((__int64)(*(__int64*)NiPoint2_ZERO));
-            *(__int64*)((char*)(v1024) + 16) = (__int64)(v1026);
-            *(__int64*)((char*)(v1024) + 568) = (__int64)(v1025);
-            *(unsigned char*)((char*)(v1024) + 576) = (unsigned char)((unsigned char)1);
+            *(int*)((char*)(v1024) + 4) = 1065353216;
+            *(__int64*)((char*)(v1024) + 8) = (__int64)1065353216;
+            v1026 = *(__int64*)NiPoint2_ZERO;
+            *(__int64*)((char*)(v1024) + 16) = v1026;
+            *(__int64*)((char*)(v1024) + 568) = v1025;
+            *(unsigned char*)((char*)(v1024) + 576) = (unsigned char)1;
         }
     }
-    return (int)((int)(iindex));
+    v1027 = v1021;
+    return (int)(v1027);
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add
 
@@ -1407,7 +1416,7 @@ void* BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_begin(Source* se
 uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(layout::BSTArray_CameraStateData* arg1, uint64_t arg2)
 {
     const uint32_t size = arg1->iSize;
-    if (!(size != 0)) {
+    if (size == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
@@ -1908,7 +1917,7 @@ void atexit_BSGraphics_bTopMostWindow()
 }   // namespace ns_atexit_BSGraphics_bTopMostWindow
 
 // @f4 0x142bff510
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::gState'
 
 extern char BSGraphics_gState;
 void BSGraphics_State_dtor(void *object);

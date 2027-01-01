@@ -538,7 +538,6 @@ void hkbFootIkDriver_reset();
 void hkbFootIkDriver_disableFootIk(void)
 {
     hkbFootIkDriver_reset();
-    return;
 }
 
 // @f4 0x141728c20  Havok/behavior/behavior/driver/footik/hkbFootIkDriver.cpp:1320
@@ -768,24 +767,24 @@ struct hkMatrixfNm
     unsigned int m_elements_m_capacityAndFlags; // +0xc
 };
 
-void hkMatrixfNm_setSize_2(hkMatrixfNm*);
+void hkMatrixfNm_setSize_2(hkMatrixfNm*, int, int);
 
-void* hkMatrixfNm_ctor(hkMatrixfNm* apArg1)
+void* hkMatrixfNm_ctor(hkMatrixfNm* apArg1, int numRows, int numCols)
 {
     apArg1->m_elements_m_capacityAndFlags = 0x80000000;
     apArg1->m_elements_m_data = 0;
     apArg1->m_elements_m_size = 0;
-    hkMatrixfNm_setSize_2(apArg1);
+    hkMatrixfNm_setSize_2(apArg1, numRows, numCols);
     return apArg1;
 }
 }   // namespace ns_hkMatrixfNm_ctor_int
 
 // @f4 0x1417293d0  Havok/common/base/math/quaternion/hkQuaternionf.inl:59
-void hkQuaternionf_setAxisAngle_float(void*);
+void hkQuaternionf_setAxisAngle_float(void*, const hkVector4f&, float);
 
-void* hkQuaternionf_ctor_hkVector4f(void* apArg1)
+void* hkQuaternionf_ctor_hkVector4f(void* apArg1, const hkVector4f& axis, float angle)
 {
-    hkQuaternionf_setAxisAngle_float(apArg1);
+    hkQuaternionf_setAxisAngle_float(apArg1, axis, angle);
     return apArg1;
 }
 
@@ -930,7 +929,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141729780  Havok/animation/animation/ik/footplacement/hkaFootPlacementIkSolver.h:54
 namespace ns_hkaFootPlacementIkSolver_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1163,7 +1162,7 @@ struct hkbCharacter {
     unsigned int getCapabilities();
 };
 
-// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy. Name unknown.
+// src: reasoned; the flags after hkbCharacter_clearUnsupportedBits updates a copy.
 unsigned int hkbCharacter::getCapabilities()
 {
     unsigned int currentCapabilities = m_effectiveCapabilities;
@@ -1181,7 +1180,7 @@ struct hkbCharacter {
     bool isCapableOf(int mask);
 };
 
-// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes. Name unknown.
+// src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes.
 bool hkbCharacter::isCapableOf(int mask)
 {
     unsigned int flags = m_effectiveCapabilities;

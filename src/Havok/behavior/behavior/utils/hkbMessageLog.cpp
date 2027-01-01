@@ -55,7 +55,6 @@ void hkbMessageLog_dtor(int64_t *self)
     return;
   }
   hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor((uint64_t)(*self), (uint64_t)(1));
-  return;
 }
 
 // @f4 0x141f2b0c0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:26
@@ -82,7 +81,7 @@ uint64_t hkbMessageLog_getMessage(uint64_t *self,int i)
 
 // @f4 0x141f2b180  Havok/behavior/behavior/utils/hkbMessageLog.cpp:44
 namespace ns_hkbMessageLog_clearMessages {
-// hkbMessageLog_clearMessages: 74 bytes.
+// hkbMessageLog::clearMessages: 74 bytes.
 // src: PC_PDB_2019 0x141f2b180
 
 extern void hkStringPtr_dtor(void*);

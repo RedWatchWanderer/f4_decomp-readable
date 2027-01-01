@@ -833,8 +833,9 @@ bhkCharacterController* Actor_GetCharController(uint64_t);
 uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbSupported)
 {
     bhkCharacterController* pcon = Actor_GetCharController(arActorC);
-    if (!(pcon == 0)) {
-        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((pcon->iFlags >> 8)) & 1);
+    if (pcon != 0) {
+        const uint32_t value2 = pcon->iFlags;
+        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
         return arbSupported;
     }
     *reinterpret_cast<uint8_t*>(arbSupported) = 0;
@@ -849,7 +850,7 @@ uint64_t Actor_GetCharController(uint64_t);
 uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbOnStairs)
 {
     const uint64_t pcon = Actor_GetCharController(arActorC);
-    if (!(pcon == 0)) {
+    if (pcon != 0) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(pcon + 0x303);
         *reinterpret_cast<uint8_t*>(arbOnStairs) = (static_cast<uint8_t>(static_cast<uint32_t>(value2)) & 1);
         return arbOnStairs;
@@ -2340,7 +2341,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142be6ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels()
 {
@@ -2349,7 +2350,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimat
 
 // @f4 0x142be6eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels()
 {
@@ -2358,7 +2359,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimati
 
 // @f4 0x142be6ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels()
 {
@@ -2367,7 +2368,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationCha
 
 // @f4 0x142be6ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels()
 {

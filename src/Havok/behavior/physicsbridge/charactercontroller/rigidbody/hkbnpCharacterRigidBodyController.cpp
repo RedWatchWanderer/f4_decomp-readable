@@ -315,15 +315,13 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 void hkbnpCharacterRigidBodyController_getLinearVelocity(const hkbnpCharacterRigidBodyController* apArg1, hkVector4f& linearVelocityOut)
 {
-    hknpWorld* characterRigidBodyWorld;
-    characterRigidBodyWorld = apArg1->m_characterRigidBody->m_world;
-    hknpCharacterRigidBody* value;
-    value = (&apArg1->m_characterRigidBody)[0];
+    hknpWorld* characterRigidBodyWorld = apArg1->m_characterRigidBody->m_world;
+    hknpCharacterRigidBody* value = (&apArg1->m_characterRigidBody)[0];
     auto t2 = apArg1->m_characterRigidBody->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_characterRigidBody->m_world->m_threadSafetyCheck);
-    Object4* value4;
+    __int64 value3 = (__int64)t2;
     auto t3 = (uint8_t*)characterRigidBodyWorld->m_bodyManager_m_bodies_m_data;
-    value4 = (Object4*)(t3 + (144 * (__int64)t2));
+    Object4* value4 = (Object4*)(t3 + (144 * value3));
     hknpThreadSafetyCheck_releaseReadAccess(characterRigidBodyWorld->m_threadSafetyCheck);
     hknpWorld* value5 = (&value->m_world)[0];
     auto t1 = value4->m68;
@@ -547,7 +545,7 @@ void hkbnpCharacterRigidBodyController_dtor(hkbnpCharacterRigidBodyController* a
 
 // @f4 0x1419c07e0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.h:90
 namespace ns_hknpCharacterRigidBody_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -120,7 +120,6 @@ void hkVertexFormat_set();
 void hkVertexFormat_operator_assign(void)
 {
     hkVertexFormat_set();
-    return;
 }
 
 // @f4 0x141ac7af0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:190
@@ -226,14 +225,14 @@ struct Entry
 };
 
 // src: reasoned name — a fixed table of entries.
-struct Table
+struct hkVertexFormat
 {
     Entry m_elements[32];  // 0x000
     int32_t m_numElements;      // 0x100
 };
 
 // src: reasoned name — returns the largest value stored for the key, plus one.
-int hkVertexFormat_findNextSubUsage(Table* self, int key)
+int hkVertexFormat_findNextSubUsage(hkVertexFormat* self, int key)
 {
     int result = 0;
     int64_t count = self->m_numElements;
@@ -367,7 +366,7 @@ struct Element {
     unsigned char m_subUsage;  // 03
 };
 
-// src: reasoned; true when a orders before b (major byte, then minor byte). Name unknown.
+// src: reasoned; true when a orders before b (major byte, then minor byte).
 bool hkVertexFormat_orderComponents(const Element* a, const Element* b)
 {
     return a->m_usage < b->m_usage || (a->m_usage == b->m_usage && a->m_subUsage < b->m_subUsage);

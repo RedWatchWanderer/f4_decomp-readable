@@ -66,7 +66,7 @@ public:
     {
         return r == c.r && g == c.g && b == c.b && a == c.a;
     }
-    bool operator!=(const NiColorA& c) const { return !(*this == c); }
+    bool operator!=(const NiColorA& c) const { return *this != c; }
 };
 
 class NiAnimationKey

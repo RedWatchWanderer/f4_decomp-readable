@@ -7,7 +7,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141dede50  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:91
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbComputeWorldFromModelModifier_ctor(void* apThis);
 
@@ -19,7 +19,7 @@ void finishLoadedObjecthkbComputeWorldFromModelModifier(void* apThis)
 
 // @f4 0x141dede70  Havok/behavior/utilities/classes/reflections/hkbComputeWorldFromModelModifierReflection.cpp:97
 namespace ns_cleanupLoadedObjecthkbComputeWorldFromModelModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbComputeWorldFromModelModifier;
 

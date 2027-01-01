@@ -794,7 +794,7 @@ extern "C" uint8_t* pSaveLoadManager;
 extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" Main* appMain;
 
-// The object being shut down: a completion byte at 0x261.  src: reasoned name
+// The object being shut down: a completion byte at 0x261.  src: PDB 1.10.155 (name)
 struct PauseMenu {
     char pad00[0x261];
     uint8_t HideScreen3D;  // 0x261
@@ -2073,7 +2073,7 @@ struct TBO_InstanceData {
     virtual void Release(int arg);
 };
 
-// The 16-byte smart pointer built on the stack.  src: reasoned name
+// The 16-byte smart pointer built on the stack.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;         // +0x00
     TBO_InstanceData* spInstanceData;   // +0x08
@@ -2158,7 +2158,7 @@ extern uint8_t bQuitConfirmed;
 
 void NoExitSaveQuitConfirmCallBack_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
-    if (!(static_cast<uint8_t>(acButtonPressed) != 0)) {
+    if (static_cast<uint8_t>(acButtonPressed) == 0) {
         bQuitConfirmed = 1;
         const uint64_t callResult201 = InterfaceStrings_QMainMenu();
         const uint64_t callResult281 = InterfaceStrings_QPauseMenu();
@@ -2187,7 +2187,7 @@ void NoExitSaveQuitToDesktopConfirmCallBack_operator_call(void* apArg1, unsigned
         bQuitConfirmed = 1;
         if ((QQuitToDesktop_local_static_guard & 1) == 0)
         {
-            QQuitToDesktop_local_static_guard = QQuitToDesktop_local_static_guard | 1;
+            QQuitToDesktop_local_static_guard |= 1;
             BSFixedString_ctor_char(QQuitToDesktop_QuitToDesktopStr, "QuitToDesktop");
             atexit_atonexit(atexit_QQuitToDesktop_QuitToDesktopStr);
         }
@@ -2297,16 +2297,21 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 {
 	BSSystemUtility* instance = BSSystemUtility_QInstance();
 	instance->UserEngaged = 0;
+	BSSystemUtility* v0 = instance;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
-	if (!(unsigned char)bSFixedString)
+	unsigned __int64 v2 = pauseMenu;
+	unsigned __int64 v3 = v2;
+	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
+	if (!bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
+	unsigned __int64 v4 = mainMenu;
+	unsigned __int64 v5 = v4;
 	unsigned __int64 pauseMenu2 = InterfaceStrings_QPauseMenu();
-	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, mainMenu);
+	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, v4);
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call
 
@@ -2449,7 +2454,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PauseMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PauseMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PauseMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -2526,20 +2531,20 @@ void* QQuitToDesktop()
 void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
-    if (!((value101 & 0x20) != 0)) {
+    if ((value101 & 0x20) == 0) {
         const uint64_t callResult251 = GetTickCount64();
         const uint64_t lastPlayingTimeUpdate = *reinterpret_cast<const uint64_t*>(self + 0xc08);
         *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - lastPlayingTimeUpdate));
     }
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
-    if (!((value451 & 0x20) != 0)) {
+    if ((value451 & 0x20) == 0) {
         const uint64_t callResult541 = GetTickCount64();
         *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult541;
     }
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) & 0xdf);
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) | static_cast<uint8_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1))) << 5))));
     const uint8_t value891 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
-    if (!((value891 & 0x20) != 0)) {
+    if ((value891 & 0x20) == 0) {
         const uint64_t callResult981 = GetTickCount64();
         *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult981;
     }
@@ -2577,7 +2582,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a86900  bsresource/BSResourceEntryDB.h:534
 // A row-major 3x4 transform matrix: three rows of four floats, with the
 // rotation in the first three columns and the translation in the fourth.
-// src: reasoned name (48 bytes read and copied as twelve floats by its users)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (48 bytes read and copied as twelve floats by its users)
 struct Matrix34 {
     union {
         float m[3][4];
@@ -2824,7 +2829,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pau
 
 // @f4 0x142bce440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu()
 {
@@ -2833,7 +2838,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PauseMenu()
 
 // @f4 0x142bce450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu()
 {
@@ -2842,7 +2847,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PauseMenu()
 
 // @f4 0x142bce460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu()
 {
@@ -2851,7 +2856,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PauseMenu()
 
 // @f4 0x142bce470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu()
 {
@@ -2860,7 +2865,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PauseMenu()
 
 // @f4 0x142bce480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu()
 {
@@ -2869,7 +2874,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PauseMenu(
 
 // @f4 0x142bce490
 namespace ns_atexit_QQuitToDesktop_QuitToDesktopStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'QQuitToDesktop::QuitToDesktopStr'
 
 extern char QQuitToDesktop_QuitToDesktopStr;
 void BSFixedString_dtor(void *object);
@@ -2879,7 +2884,7 @@ void atexit_QQuitToDesktop_QuitToDesktopStr() { BSFixedString_dtor(&QQuitToDeskt
 
 // @f4 0x142bce4a0
 namespace ns_atexit_nsPauseMenu_TogglePauseFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsPauseMenu::TogglePauseFS'
 
 extern char TogglePauseFS;
 void BSFixedString_dtor(void *object);

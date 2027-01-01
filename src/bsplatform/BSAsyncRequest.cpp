@@ -41,7 +41,7 @@ uint64_t std_vector_char_bnet_impl_StdAllocator_char_reserve(uint64_t arg1, uint
 
 // @f4 0x1425e5f50  bsplatform/BSAsyncRequest.cpp:55
 struct BSUploadRequest;
-struct Arg1;
+struct BSPlatform_BSUploadRequest;
 
 struct BSUploadRequest
 {
@@ -56,7 +56,7 @@ struct BSUploadRequest
 	unsigned __int64 uiTotalChunksUploaded;
 };
 
-struct Arg1
+struct BSPlatform_BSUploadRequest
 {
 	char pad00[0x60];
 	unsigned __int64 upSource;
@@ -71,7 +71,7 @@ struct Arg1
 extern void* BSPlatform_BSUploadRequest_vftable[];
 void BSPlatform_BSAsyncRequest_ctor();
 
-BSUploadRequest* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(BSUploadRequest* apThis, Arg1* rhs)
+BSUploadRequest* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(BSUploadRequest* apThis, BSPlatform_BSUploadRequest* rhs)
 {
 	BSPlatform_BSAsyncRequest_ctor();
 	apThis->pVtable = BSPlatform_BSUploadRequest_vftable;
@@ -103,7 +103,6 @@ void std_Adjust_heap_ConfigurationEntry(void** heap, int64_t hole, int64_t count
 {
     int64_t top = hole;
     int64_t child = hole * 2 + 2;
-    int64_t parent;
 
     while (child < count) {
         if (compare(heap[child], heap[child - 1]))
@@ -118,7 +117,7 @@ void std_Adjust_heap_ConfigurationEntry(void** heap, int64_t hole, int64_t count
         hole = count - 1;
     }
 
-    parent = (hole - 1) / 2;
+    int64_t parent = (hole - 1) / 2;
     while (top < hole && compare(heap[parent], *value)) {
         heap[hole] = heap[parent];
         hole = parent;
@@ -304,7 +303,7 @@ typedef bool (*SiftCompare)(void* lhs, void* rhs);
 void std_Pop_heap_0_ConfigurationEntry(void** first, void** last, SiftCompare compare)
 {
     void* pivot = last[-1];
-    int64_t count = (int64_t)((char*)last - (char*)first - 8) >> 3;
+    int64_t count = ((char*)last - (char*)first - 8) >> 3;
     int64_t child = 2;
     int64_t hole = 0;
 
@@ -3397,7 +3396,7 @@ void atexit_std_Error_objects_int_System_object_13()
 
 // @f4 0x142c04d50
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSAsyncRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;

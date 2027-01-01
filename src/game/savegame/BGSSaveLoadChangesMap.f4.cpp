@@ -244,7 +244,7 @@ uint32_t* BGSSaveLoadChangesMap_GetChangeFlags(BGSSaveLoadChangesMap* table, uin
     ReadGuard guard(&table->RWLock);
     BGSFormChanges changes;
     if (Find(table, aiFormID, &changes))
-        *out = (uint32_t)changes.iChangeFlags;
+        *out = changes.iChangeFlags;
     else
         *out = 0;
     return out;

@@ -913,19 +913,22 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
 {
     NiUpdateData UpdateData;
     void* value18;
-    void* result;
     NiControllerManager* pman;
     void* value6;
     NiAVObjectPalette* ppal;
     void* result3;
-    void* fadeNode;
-    Object7* value17;
+    void* result4;
+    void* result7;
     void* memory;
     Object7* result9;
     NiNode* value15;
     void* oldNode;
+    void* result10;
     void* value22;
-    result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
+    void* result11;
+    void* result12;
+    void* result13;
+    void* result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
         pman = NiControllerManager_GetNiControllerManager(arNode->m_pObject);
@@ -936,18 +939,18 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
             result3 = BSFixedString_QString(&arNode->m_pObject->m_kName);
             if (result3 != 0)
             {
-                ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
+                result4 = ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
             }
             value6 = ppal;
         }
     }
-    BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
+    void* result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
     if ((arArgs->m8 & 1) != 0)
     {
         aruiFlags->m0 = 2;
     }
-    fadeNode = arNode->m_pObject->IsFadeNode();
-    value17 = (Object7*)fadeNode;
+    void* fadeNode = arNode->m_pObject->IsFadeNode();
+    Object7* value17 = (Object7*)fadeNode;
     if ((arArgs->m8 & 0x10) != 0)
     {
         if (fadeNode != 0)
@@ -957,13 +960,13 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
         Object7* newNode;
         if (memory != 0)
         {
-            result9 = (Object7*)(BSFadeNode_ctor_NiNode(memory, arNode->m_pObject));
+            result9 = BSFadeNode_ctor_NiNode(memory, arNode->m_pObject);
             newNode = result9;
         }
         else
@@ -985,7 +988,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
                 long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    value15->DeleteThis();
+                    result10 = value15->DeleteThis();
                 }
             }
         }
@@ -1000,9 +1003,9 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         UpdateData.m10 = 8;
         UpdateData.FadeNodeDepth = 0;
         UpdateData.fTime = 0.0f;
-        NiAVObject_Update(value18, &UpdateData);
-        ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
-        BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
+        result11 = NiAVObject_Update(value18, &UpdateData);
+        result12 = ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
+        result13 = BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
         value22 = value18;
     }
 }

@@ -1284,38 +1284,32 @@ float getVariableValue(Tok** variableInfos, Holder const* variableValues, int co
 // @f4 0x141a659f0  Havok/common/base/container/array/hkArrayUtil.inl:15
 void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *t,int n)
 {
-  int64_t value1;
-
-  value1 = (int64_t)n;
+  int64_t value1 = (int64_t)n;
   if (0 < n) {
     do {
-      if (t != (uint32_t *)0x0) {
+      if (t != nullptr) {
         *t = 0;
         *(uint16_t *)(t + 1) = 0;
       }
-      t = t + 2;
-      value1 = value1 + -1;
+      t += 2;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x141a65a20  Havok/common/base/container/array/hkArrayUtil.inl:33
 void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *t,int n,uint64_t *tcopy)
 {
-  int64_t value1;
-
-  value1 = (int64_t)n;
+  int64_t value1 = (int64_t)n;
   if (0 < n) {
     do {
-      if (t != (uint64_t *)0x0) {
+      if (t != nullptr) {
         *t = *tcopy;
       }
-      t = t + 1;
-      value1 = value1 + -1;
+      ++t;
+      --value1;
     } while (value1 != 0);
   }
-  return;
 }
 
 // @f4 0x141a65a40  Havok/common/base/container/array/hkArrayUtil.inl:66

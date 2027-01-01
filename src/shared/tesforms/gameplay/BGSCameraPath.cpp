@@ -24,6 +24,7 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSCameraPath.h"
 #include "types/PATH_DATA.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14049f320  shared/tesforms/gameplay/BGSCameraPath.cpp:49
 namespace ns_BGSCameraPath_ctor {
@@ -327,11 +328,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -413,7 +418,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -638,7 +643,7 @@ bool BGSCameraPath::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1158,7 +1163,7 @@ void BGSCameraPath_SetZoomShotList(Record* record)
 // @f4 0x1404a06e0  shared/tesforms/gameplay/BGSCameraPath.cpp:878
 namespace ns_BGSCameraPath_GetChildByIndex {
 
-TESForm* NiFormArray_GetFormAt(void* p);
+TESForm* NiFormArray_GetFormAt(void* p, unsigned int);
 
 class NiFormArray;
 struct BGSCameraPath
@@ -1166,13 +1171,13 @@ struct BGSCameraPath
     char pad[0x40];
     NiFormArray* pChildPaths;
 
-    BGSCameraPath* BGSCameraPath_GetChildByIndex();
+    BGSCameraPath* BGSCameraPath_GetChildByIndex(unsigned int aiIndex);
 };
 
-BGSCameraPath* BGSCameraPath::BGSCameraPath_GetChildByIndex()
+BGSCameraPath* BGSCameraPath::BGSCameraPath_GetChildByIndex(unsigned int aiIndex)
 {
     if (pChildPaths)
-        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(pChildPaths));
+        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(pChildPaths, aiIndex));
     return 0;
 }
 }   // namespace ns_BGSCameraPath_GetChildByIndex
@@ -1397,9 +1402,9 @@ uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 
 void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
 {
-    if (!(apChild == 0)) {
+    if (apChild != 0) {
         const uint64_t childPaths = *reinterpret_cast<const uint64_t*>(self + 0x40);
-        if (!(childPaths == 0)) {
+        if (childPaths != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(childPaths);
             BGSCameraPath_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
         }
@@ -1694,31 +1699,7 @@ bool BGSCameraPath_lambda_7a185656_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_BGSCameraPath_lambda_7a185656_helper_func_cdecl
 
 // @f4 0x1404a1020  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BGSCameraPath(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*, unsigned int, TESForm* const&, TESForm*&) const;
 
 // @f4 0x1404a10c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_ctor {
@@ -2203,92 +2184,10 @@ BGSCameraPath* ConcreteFormFactory_BGSCameraPath_100_Create()
 }   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_Create
 
 // @f4 0x1404a1790  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BGSCameraPath_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSCameraPath_2
+template const BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry* BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*, unsigned int, TESForm* const&) const;
 
 // @f4 0x1404a17f0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_TESForm_ptr_TESForm_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr *found = 0;
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_TESForm_ptr_TESForm_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<TESForm*, TESForm*>::TableBase::GetAtImpl(TESForm* const&, TESForm*&) const;
 
 // @f4 0x1404a18c0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormID {
@@ -2393,16 +2292,7 @@ void* BGSCameraPath::GetShotList() {
 }   // namespace ns_BGSCameraPath_GetShotList
 
 // @f4 0x1404a1930  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCameraPath(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template const BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry* BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*, unsigned int) const;
 
 // @f4 0x1404a1950  bscore/BSSimpleList.inl:46
 

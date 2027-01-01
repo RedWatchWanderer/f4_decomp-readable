@@ -108,9 +108,8 @@ struct vc0 {
 
 void BGSInstanceNamingRules_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearData();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearData();
 }
 
 // @f4 0x1402d26d0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:56
@@ -1155,18 +1154,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,RuleSet* arRuleSet)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(arRuleSet->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(arRuleSet->pBuffer);
   if (value1 != 0) {
     if (arRuleSet->iSize != 0) {
       value2 = (uint64_t)arRuleSet->iSize;
       do {
         BGSKeywordForm_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x38;
-        value2 = value2 - 1;
+        value1 += 0x38;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(arRuleSet));
@@ -1712,7 +1710,6 @@ static inline char* FormatValue(float number)
 
 int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, BGSInstanceNamingRules_RuleData* record)
 {
-    uint64_t uibytesWritten;
     ScrapBuffer buff;
     char priorityAsString[8];
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buff, 0x200, 8);
@@ -1758,7 +1755,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(LineContext* context, B
     bool extra;
     BGSKeywordForm_ForEachKeyword_lambda_58078e5e(&record->KeywordList, &extra);
 
-    uibytesWritten = 0;
+    uint64_t uibytesWritten = 0;
     Stream* stream = context->spStream->pPtr;
     if (stream->uiFlags & 1)
         stream->Write(buff.pPtr, BGSInstanceNamingRulesUtils_pCurrentTarget - buff.pPtr, &uibytesWritten);
@@ -2678,18 +2675,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(BSTArray_BGSInstanceNamingRules_RuleData* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BGSKeywordForm_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x38;
-        value2 = value2 - 1;
+        value1 += 0x38;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2697,7 +2693,6 @@ void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(BSTArra
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor
 

@@ -513,11 +513,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -600,7 +604,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -733,7 +737,7 @@ bool BGSConstructibleObject::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1261,7 +1265,7 @@ struct BGSConstructibleObject
     bool PlayerPassesConditions();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 bool BGSConstructibleObject::PlayerPassesConditions()
 {
     if (Conditions)
@@ -1835,17 +1839,16 @@ uint32_t BGSTypedFormValuePair_GetFormValue(uint8_t *, uint8_t *);
 
 int BGSConstructibleObject_lambda_aa5ef523_operator_call(lambda_aa5ef523* self,layout::BSTTuple_TESBoundObject* arPair)
 {
-    TESBoundObject* v1;
     int *v2;
 
-    v1 = arPair->First;
+    TESBoundObject* v1 = arPair->First;
     if ((v1 != 0) && (static_cast<char>(v1->cFormType) == '#')) {
         v2 = (int *)self->uihas;
-        *v2 = *v2 + (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
-        if (*(uint32_t *)self->uihas >= *(uint32_t *)self->uiscaledcount) {
+        *v2 += (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
+        if (*self->uihas >= *self->uiscaledcount) {
             *(uint8_t *)self->bhasit = 1;
-            if (*(uint32_t **)self->apiOutNeedsMore != (uint32_t *)0x0) {
-                **(uint32_t **)self->apiOutNeedsMore = 0;
+            if (*self->apiOutNeedsMore != nullptr) {
+                **self->apiOutNeedsMore = 0;
             }
         }
     }
@@ -3667,8 +3670,8 @@ namespace ns_init_RecipeMenuArtMap {
 extern uint8_t atexit_RecipeMenuArtMap;
 void* atexit_atonexit(void*);
 
-void* init_RecipeMenuArtMap(void) {
-    return atexit_atonexit(&atexit_RecipeMenuArtMap);
+void init_RecipeMenuArtMap(void) {
+    atexit_atonexit(&atexit_RecipeMenuArtMap);
 }
 }   // namespace ns_init_RecipeMenuArtMap
 
@@ -3677,10 +3680,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject {
 extern float fHk2BSScaleSC_BGSConstructibleObject;
 extern float fBS2HkScaleSC_BGSConstructibleObject;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject()
+void init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject()
 {
     fBS2HkScaleSC_BGSConstructibleObject = 1.0f / fHk2BSScaleSC_BGSConstructibleObject;
-    return 1.0f / fHk2BSScaleSC_BGSConstructibleObject;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSConstructibleObject
 
@@ -3731,13 +3733,13 @@ void atexit_iCraftingAptitudeComponentPrimary();
 int atexit_atonexit(void (*callback)());
 
 // src: string iCraftingAptitudeComponentPrimary; registers the game setting and its exit handler.
-int RegisterICraftingAptitudeComponentPrimary() {
+void RegisterICraftingAptitudeComponentPrimary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentPrimary);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iCraftingAptitudeComponentPrimary);
+    atexit_atonexit(atexit_iCraftingAptitudeComponentPrimary);
 }
 }   // namespace ns_init_iCraftingAptitudeComponentPrimary
 
@@ -3757,13 +3759,13 @@ void atexit_iCraftingAptitudeComponentSecondary();
 int atexit_atonexit(void (*callback)());
 
 // src: string iCraftingAptitudeComponentSecondary; registers the game setting and its exit handler.
-int RegisterICraftingAptitudeComponentSecondary() {
+void RegisterICraftingAptitudeComponentSecondary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentSecondary);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iCraftingAptitudeComponentSecondary);
+    atexit_atonexit(atexit_iCraftingAptitudeComponentSecondary);
 }
 }   // namespace ns_init_iCraftingAptitudeComponentSecondary
 
@@ -3783,13 +3785,13 @@ void atexit_iCraftingAptitudeComponentTertiary();
 int atexit_atonexit(void (*callback)());
 
 // src: string iCraftingAptitudeComponentTertiary; registers the game setting and its exit handler.
-int RegisterICraftingAptitudeComponentTertiary() {
+void RegisterICraftingAptitudeComponentTertiary() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iCraftingAptitudeComponentTertiary);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iCraftingAptitudeComponentTertiary);
+    atexit_atonexit(atexit_iCraftingAptitudeComponentTertiary);
 }
 }   // namespace ns_init_iCraftingAptitudeComponentTertiary
 
@@ -3816,7 +3818,7 @@ extern "C" float vBS2HkScaleSC_BGSConstructibleObject;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSConstructibleObject;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSConstructibleObject;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSConstructibleObject()
 {
     float v = fBS2HkScaleSC_BGSConstructibleObject;
@@ -3833,7 +3835,7 @@ extern "C" float vHk2BSScaleSC_BGSConstructibleObject;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSConstructibleObject;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSConstructibleObject;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSConstructibleObject()
 {
     float v = fHk2BSScaleSC_BGSConstructibleObject;
@@ -3865,7 +3867,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b62a40
 namespace ns_atexit_CraftedItemDLC03_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CraftedItemDLC03_DO'
 
 extern char CraftedItemDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3875,7 +3877,7 @@ void atexit_CraftedItemDLC03_DO() { BGSDefaultObject_dtor(&CraftedItemDLC03_DO);
 
 // @f4 0x142b62a50
 namespace ns_atexit_NukaColaRecipe_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NukaColaRecipe_DO'
 
 extern char NukaColaRecipe_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3885,7 +3887,7 @@ void atexit_NukaColaRecipe_DO() { BGSDefaultObject_dtor(&NukaColaRecipe_DO); }
 
 // @f4 0x142b62a60
 namespace ns_atexit_RecipeMenuArtMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RecipeMenuArtMap'
 
 extern char RecipeMenuArtMap_at_8;
 void BSTScatterTableBase_dtor_BGSArtObject(void *object);

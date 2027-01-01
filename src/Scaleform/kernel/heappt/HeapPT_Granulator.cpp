@@ -540,7 +540,7 @@ void Scaleform_HeapPT_AllocLite_VisitMem(unsigned __int64, unsigned __int64, uns
 
 void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __int64 auiArg1, void*, unsigned int auiArg3)
 {
-	Scaleform_HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, auiArg1, (unsigned int)auiArg3);
+	Scaleform_HeapPT_AllocLite_VisitMem(auiArg0 + 0x98, auiArg1, auiArg3);
 }
 
 // @f4 0x14241def0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:427

@@ -12,10 +12,9 @@ extern void BSGFxDisplayObject_SetText(uint64_t, uint64_t);
 
 void FlashLocationText_UpdateDisplayObject(FlashLocationText* self)
 {
-  char value1;
   float value2;
 
-  value1 = (char)(((Callback0R)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 0x38)))());
+  char value1 = (char)(((Callback0R)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 0x38)))());
   if (((value1 != '\0') && ((char)reinterpret_cast<int64_t*>(self)[0x20] != '\0')) && (0.0 < self->LocationTextDisplayTimer.TimeRemaining)) {
     value2 = self->LocationTextDisplayTimer.TimeRemaining - appTimer_fRealTimeDelta;
     self->LocationTextDisplayTimer.TimeRemaining = value2;
@@ -29,5 +28,4 @@ void FlashLocationText_UpdateDisplayObject(FlashLocationText* self)
     }
   }
   HUDComponentBase_UpdateDisplayObject((uint64_t)(self));
-  return;
 }

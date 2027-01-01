@@ -81,7 +81,7 @@ struct CombatSearchRequest
     unsigned char unknown[0x170];
     const CombatPathSettings *settings;
 };
-struct CombatCostPolicy
+struct CombatPathingSearchPolicyStandard
 {
     const CombatSearchRequest *request;
     const CombatPathingState *state;
@@ -124,7 +124,7 @@ extern bool CombatMathUtilities_CalculateIntersection_Line_Sphere(const PathSegm
 extern const float real_7f7fffff; // Maximum path cost for an impassable segment.
 extern float fCombatPathingPreferredAreaExitCost_uValue_str, fCombatPathingPreferredAreaCostMult_uValue_str;
 
-float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &policy, const PathNodeLocation &arStartLocation, const PathNodeLocation &arEndLocation,
+float CombatPathingSearchPolicyStandard_CalculateCost(const CombatPathingSearchPolicyStandard &policy, const PathNodeLocation &arStartLocation, const PathNodeLocation &arEndLocation,
                     const PathTriangle &, float afDistance)
 {
     float fcost = afDistance;

@@ -142,7 +142,7 @@ public:
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
     uint32_t eSpellType;
-    uint32_t eArchetypeID;  // src: reasoned name
+    uint32_t eArchetypeID;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140c59160
@@ -236,7 +236,7 @@ public:
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
     uint32_t eSpellType;
-    uint32_t eArchetypeID;  // src: reasoned name
+    uint32_t eArchetypeID;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140c59320

@@ -292,14 +292,13 @@ public:
     virtual uint64_t QIsLooping() = 0;
 };
 
-uint64_t BGSSceneActionPackage_EndAction(uint64_t self)
+void BGSSceneActionPackage_EndAction(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface14059bf50_c*>(self)->QIsLooping();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return callResult1;
+        return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 2);
-    return callResult1;
 }
 
 // @f4 0x14059c0e0  shared/tesforms/character/BGSSceneActionPackage.cpp:178
@@ -370,15 +369,14 @@ void* AIProcess_CheckforNewPackage(void*, Actor*, unsigned char);
 void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGSScene* apParentScene)
 {
     char tmp;
-    Object3* spref;
     apThis->m14 &= -2;
     void* result = TESQuest_GetAliasedRef(apParentScene->pParentQuest, &tmp, apThis->iActorID);
-    spref = 0;
+    Object3* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result, &spref);
     void* value3 = 0;
     if (apThis->PackagesA_iSize != 0)
     {
-        value3 = ((void**)apThis->PackagesA_pBuffer)[(unsigned int)apThis->iCurrentPackIndex];
+        value3 = ((void**)apThis->PackagesA_pBuffer)[apThis->iCurrentPackIndex];
     }
     Actor* value18 = 0;
     void* value19 = spref;
@@ -403,7 +401,7 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
                     if (result3 == 0)
                     {
                         pactor->uiFlags &= -2;
-                        if ((((uint8_t)(apThis->iFlags >> 7) & 1)) == 0)
+                        if (((uint8_t)(apThis->iFlags >> 7) & 1) == 0)
                         {
                             AIProcess_CheckforNewPackage(pprocess, pactor, 1);
                         }
@@ -430,14 +428,14 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
 }   // namespace ns_BGSSceneActionPackage_CleanUpActionActor
 
 // @f4 0x14059c1d0  shared/tesforms/character/BGSSceneActionPackage.cpp:305
-struct LoadContext;
-struct SaveStream;
+struct BGSScene;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t count) throw();
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* destination, uint32_t size, uint32_t count) throw();
 
 // src: RTTI
 struct BGSSceneActionPackage {
-    void LoadGame(LoadContext* context, SaveStream* stream) throw();
+    void LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
     uint64_t unk00;
     uint64_t unk08;
@@ -450,10 +448,10 @@ struct BGSSceneActionPackage {
     uint32_t PackagesA_iSize;
 };
 
-void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, LoadContext* context, SaveStream* stream) throw();
+void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
 // Reads the selected index, keeps it inside the list, then lets the base loader continue.
-void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) throw()
+void BGSSceneActionPackage::LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw()
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, &iCurrentPackIndex, 4, 4);
     if (iCurrentPackIndex >= PackagesA_iSize) {
@@ -463,10 +461,10 @@ void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) t
 }
 
 // @f4 0x14059c240  shared/tesforms/character/BGSSceneActionPackage.cpp:321
-struct SceneWriteBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(SceneWriteBuffer* buffer, uint32_t capacity);
+struct BGSSaveFormBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
 
-struct SceneWriteBuffer
+struct BGSSaveFormBuffer
 {
     void* allocator;
     uint8_t* data;
@@ -489,9 +487,9 @@ struct SceneActionPackage
     uint32_t iCurrentPackIndex;
 };
 
-void BGSSceneAction_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer);
+void BGSSceneAction_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer);
 
-void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer)
+void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer)
 {
     buffer->WritePackageId(action->iCurrentPackIndex);
     BGSSceneAction_SaveGame(action, buffer);
@@ -690,15 +688,14 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
     int64_t v1;
     uint8_t *v2;
     uint8_t *this_00;
-    bool bstop;
     bool v4;
     int procedureIndexRunning;
 
-    bstop = false;
-    if (((apPackage != (uint8_t *)0x0) && (v2 = *(uint8_t **)(self + 8), v2 != (uint8_t *)0x0)) && (*(int64_t *)(v2 + 0x300) != 0)) {
+    bool bstop = false;
+    if (((apPackage != nullptr) && (v2 = *(uint8_t **)(self + 8), v2 != nullptr)) && (*(int64_t *)(v2 + 0x300) != 0)) {
         v4 = ((TESPackage *)(apPackage))->QualifyAsCurrentPackage((Actor *)(v2));
         if (v4) {
-            *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) = *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) | 1;
+            *(uint32_t *)(*(int64_t *)(self + 8) + 0x43c) |= 1;
             v2 = *(uint8_t **)(self + 8);
             this_00 = *(uint8_t **)(v2 + 0x300);
             if (*(uint8_t **)(this_00 + 0x20) != apPackage) {
@@ -719,13 +716,13 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
                 bstop = true;
             }
             else {
-                ((Actor *)((uint8_t *)*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
+                ((Actor *)(*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
                 bstop = true;
             }
             goto LAB;
         }
     }
-    *(int *)self = *(int *)self + 1;
+    ++*(int *)self;
 LAB:
     return (uint32_t)!bstop;
 }
@@ -759,7 +756,7 @@ int BGSSceneActionPackage_lambda_d2792d0b_operator_call(Target** slot)
 
 // @f4 0x14059c5c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -770,7 +767,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1080,7 +1077,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1089,7 +1086,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage
 
@@ -1097,8 +1094,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPackage(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionPackage(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d5150  bsresource/bsresourcestreamer.h:162
@@ -1106,8 +1103,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage
 
@@ -1116,8 +1113,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage
 
@@ -1126,8 +1123,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneAct
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage
 
@@ -1135,8 +1132,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPack
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage);
 }
 
 // @f4 0x1429d5190  bscore/bscoremath.h:47
@@ -1174,10 +1171,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPackage()
 extern float fHk2BSScaleSC_BGSSceneActionPackage;
 extern float fBS2HkScaleSC_BGSSceneActionPackage;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionPackage()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionPackage()
 {
     fBS2HkScaleSC_BGSSceneActionPackage = 1.0f / fHk2BSScaleSC_BGSSceneActionPackage;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionPackage;
 }
 
 // @f4 0x1429d5200  bspathfinding/MovementDefines.h:247
@@ -1275,7 +1271,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPackage
 
 // @f4 0x142b6df70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPackage()
 {
@@ -1283,7 +1279,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b6df80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPackage()
 {
@@ -1292,7 +1288,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b6df90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPackage()
 {
@@ -1301,7 +1297,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPac
 
 // @f4 0x142b6dfa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPackage()
 {

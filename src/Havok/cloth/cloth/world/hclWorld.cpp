@@ -22,13 +22,13 @@
 
 // @f4 0x141dced60  Havok/cloth/cloth/world/hclWorld.cpp:54
 // A small object whose first byte is a flag.
-struct FlagByte
+struct hclWorld_Options
 {
     unsigned char m_onTheFlyNotifications;
 };
 
 // src: reasoned name (sets the flag and returns the object).
-FlagByte* hclWorld_Options_ctor(FlagByte* self)
+hclWorld_Options* hclWorld_Options_ctor(hclWorld_Options* self)
 {
     self->m_onTheFlyNotifications = 1;
     return self;
@@ -315,7 +315,7 @@ struct hclCollidable {
                 oldValue = static_cast<long>(refWord.raw);
                 RefWord word;
                 word.raw = static_cast<uint32_t>(oldValue);
-                word.bits.referenceCount = word.bits.referenceCount - 1;
+                --word.bits.referenceCount;
                 newValue = static_cast<long>(word.raw);
             } while (_InterlockedCompareExchange(&refWord.raw, newValue, oldValue) != oldValue);
             if (static_cast<uint16_t>(newValue) == 0) {
@@ -477,8 +477,8 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
         {
             hclWorldListener* sub = (hclWorldListener*)(*(void**)((uint8_t*)m_worldListeners_m_data + (uint64_t)(intptr_t)offset));
             sub->preSimulationCallback(this, timestep);
-            offset = offset + 8;
-            i = i + 1;
+            offset += 8;
+            ++i;
         } while (i < m_worldListeners_m_size);
     }
     Object* result5 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
@@ -785,7 +785,6 @@ void hclWorld_addClothJobs();
 void hclWorld_startStepMultiThreaded(void)
 {
     hclWorld_addClothJobs();
-    return;
 }
 
 // @f4 0x141dcfd80  Havok/cloth/cloth/world/hclWorld.cpp:511
@@ -794,7 +793,6 @@ void hclWorld_firePostSimulateCallback();
 void hclWorld_finishStepMultiThreaded(void)
 {
     hclWorld_firePostSimulateCallback();
-    return;
 }
 
 // @f4 0x141dcfd90  Havok/cloth/cloth/world/hclWorld.cpp:221
@@ -859,7 +857,7 @@ extern "C" void hkArrayUtil_reserveMore(void* aTable, void* aSelf, unsigned int 
 extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 // A key object with a 16-bit reference count beside a flag word.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct hclAction
 {
     char pad0[8];
@@ -896,7 +894,7 @@ static __forceinline void AddRef16(volatile long* aValue)
 }
 
 // Keeps the entry alive and appends it to the owner's array.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void hclWorld::addAction(hclAction* action)
 {
     if (*(unsigned short*)((char*)action + 0x0A) != 0)
@@ -1172,7 +1170,7 @@ void hclWorld_returnBuffer(SubscriberList* list, void* target)
             }
             ++i;
             ++index;
-            entry = entry + 1;
+            ++entry;
         } while (i < count);
     }
     LeaveCriticalSection(&list->m_buffersCriticalSection);
@@ -1615,7 +1613,7 @@ int popClothJob(void* unused1, void* unused2, const void* source, void* destinat
 }
 
 // @f4 0x141dd0be0  Havok/cloth/cloth/world/hclWorld.cpp:44
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched). Original: _finishClothJob
 int finishClothJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
 
 // @f4 0x141dd0d70  Havok/common/base/algorithm/sort/hkSort.inl:92
@@ -1888,7 +1886,7 @@ template int hkArrayBase<hclCollidable const*>::getCapacity() const;
 // @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
 // src: PDB 1.10.155 name hclClothData::getName; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint64_t hclClothData_getName(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
+    return fields[2] & 0xfffffffffffffffe;
 }
 
 // @f4 0x141dd1a00  Havok/common/base/container/array/hkarray.inl:41

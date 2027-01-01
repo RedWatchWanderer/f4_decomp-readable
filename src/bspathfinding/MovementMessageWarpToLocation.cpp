@@ -345,9 +345,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToLocation(Factory* factory
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageWarpToLocation;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -594,7 +593,7 @@ void init_autoRegisterMovementMessageWarpToLocation()
 
 // @f4 0x142c03170
 namespace ns_atexit_autoRegisterMovementMessageWarpToLocation {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageWarpToLocation'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageWarpToLocation;

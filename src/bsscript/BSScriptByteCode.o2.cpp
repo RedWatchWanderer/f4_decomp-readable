@@ -41,7 +41,7 @@ public:
       error = PrepareStreamBuffer(sizeof(T));
       if (!error) {
         BSStorageDefs::StreamBuffer *active = upStreamBuffer;
-        *reinterpret_cast<T *>(active->pHead) = value;
+        *active->pHead = value;
         active->pHead += sizeof(T);
       }
     } else {
@@ -58,7 +58,6 @@ public:
   bool WriteString(BSStorage &arOutput, const BSFixedString &aString) const;
 };
 } // namespace Internal
-
 } // namespace BSScript
 
 extern void BSFixedString_ctor(BSFixedString *);

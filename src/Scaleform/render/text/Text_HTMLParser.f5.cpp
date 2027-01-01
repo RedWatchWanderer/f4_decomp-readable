@@ -12,8 +12,7 @@ bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseFloat(float* pdestVal, const 
         return false;
 
     const wchar_t* p = pstr;
-    const wchar_t* end;
-    end = pstr + len;
+    const wchar_t* end = pstr + len;
 
     double frac = 0.0;
     double value = 0.0;

@@ -221,7 +221,7 @@ void NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 
 // @f4 0x141c52670  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:67
 namespace ns_NiTCBFloatKey_Copy {
-// Same code as 0x142433c40 (matched). Original name unknown.
+// Same code as 0x142433c40 (matched). Original: NiTCBFloatKey::Copy
 
 struct DataBlock7
 {

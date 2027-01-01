@@ -49,7 +49,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControls>.
 // src: PC_PDB_2019 0x1429bed50
-int InitMovementHandlerAgentPlayerControlsCreator() {
+void InitMovementHandlerAgentPlayerControlsCreator() {
     {
         if ((S5_MovementHandlerAgentPlayerControls & 1) == 0) {
             S5_MovementHandlerAgentPlayerControls |= 1;
@@ -63,5 +63,5 @@ int InitMovementHandlerAgentPlayerControlsCreator() {
         autoRegisterMovementHandlerAgentPlayerControls = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentPlayerControls));
         MovementAgent::RegisterSaveType(128, typeString_MovementHandlerAgentPlayerControls);
     }
-    return atexit(atexit_autoRegisterMovementHandlerAgentPlayerControls);
+    atexit(atexit_autoRegisterMovementHandlerAgentPlayerControls);
 }

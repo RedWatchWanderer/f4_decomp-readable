@@ -126,13 +126,13 @@ struct Record {
 };
 
 // src: reasoned name. An object holding the record at +0x10.
-struct StateHolder {
+struct SimpleAnimationGraphManagerHolder {
     char unk00[0x10];
     Record* spLoadingTask;  // 10
 };
 
 // src: reasoned name. True when there is no record or its state is 3.
-bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const StateHolder* holder)
+bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const SimpleAnimationGraphManagerHolder* holder)
 {
     Record* record = holder->spLoadingTask;
     if (!record || record->uiState == 3) {
@@ -148,7 +148,6 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask();
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void)
 {
     SimpleAnimationGraphManagerHolder_ClearLoadingTask();
-    return;
 }
 }   // namespace ns_SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask
 
@@ -564,7 +563,7 @@ void IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(SimpleAnimationGraphMan
 
 SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_ctor(SimpleAnimationGraphManagerLoadingTask* apThis, unsigned __int64 arSimpleAnimGraphHolder, unsigned __int64 arProjectFilenameA, unsigned int aePriority)
 {
-	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, arProjectFilenameA, (unsigned int)aePriority);
+	IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(apThis, arProjectFilenameA, aePriority);
 	apThis->rSimpleAnimGraphHolder = arSimpleAnimGraphHolder;
 	apThis->pVtable = SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile;
 	apThis->pVtable60 = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource;
@@ -595,16 +594,16 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(SimpleAnimationGraph
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor
 
 // @f4 0x140822190  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct RefCounted
+struct SimpleAnimationGraphManagerLoadingTask
 {
-	virtual ~RefCounted();
+	virtual ~SimpleAnimationGraphManagerLoadingTask();
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign(RefCounted** apThis, RefCounted* apObject)
+SimpleAnimationGraphManagerLoadingTask** NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign(SimpleAnimationGraphManagerLoadingTask** apThis, SimpleAnimationGraphManagerLoadingTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	SimpleAnimationGraphManagerLoadingTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)
@@ -779,7 +778,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_SimpleAnimationGraphManagerHolder(
 }
 
 // @f4 0x142bc2b20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_SimpleAnimationGraphManagerHolder()
 {

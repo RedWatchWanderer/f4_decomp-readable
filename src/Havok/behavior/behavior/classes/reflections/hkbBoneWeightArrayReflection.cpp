@@ -8,25 +8,24 @@
 
 // @f4 0x141a89f80  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:77
 namespace ns_finishLoadedObjecthkbBoneWeightArray {
-// Same code as 0x141de4830 (matched). Original name unknown.
+// Same code as 0x141de4830 (matched).
 
 extern uint8_t hkbBoneWeightArray_vftable[];
 
 void finishLoadedObjecthkbBoneWeightArray(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *(uint32_t *)((int64_t)p + 0x24) = 0x80000000;
     p[3] = 0;
     *(uint32_t *)(p + 4) = 0;
     *p = reinterpret_cast<uint64_t>(hkbBoneWeightArray_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkbBoneWeightArray
 
 // @f4 0x141a89fb0  Havok/behavior/behavior/classes/reflections/hkbBoneWeightArrayReflection.cpp:83
 namespace ns_cleanupLoadedObjecthkbBoneWeightArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBoneWeightArray;
 

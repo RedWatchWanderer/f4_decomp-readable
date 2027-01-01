@@ -53,13 +53,16 @@ extern uint32_t bnet_Logger_s_maxDetail;
 
 uint8_t bnet_DefaultAssertHandler(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    if (bnet_Logger_s_logFct == 0) {
+    const uint64_t value1 = bnet_Logger_s_logFct;
+    if (value1 == 0) {
         return 0;
     }
-    if (static_cast<int32_t>(bnet_Logger_s_minSeverity) > static_cast<int32_t>(6)) {
+    const uint32_t value2 = bnet_Logger_s_minSeverity;
+    if (static_cast<int32_t>(value2) > 6) {
         return 0;
     }
-    if (static_cast<int32_t>(bnet_Logger_s_maxDetail) < static_cast<int32_t>(0)) {
+    const uint32_t value3 = bnet_Logger_s_maxDetail;
+    if (static_cast<int32_t>(value3) < 0) {
         return 0;
     }
     bnet_Logger_Log_bnet_BdkAssertLogT(6, reinterpret_cast<uintptr_t>("(%s, line %d ) %s : %s"), arg3, arg4, arg1, arg2);
@@ -2046,20 +2049,20 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 uint64_t bnet_HttpHeader_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1 + 0x80);
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value181);
         *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x88) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x90) = static_cast<uint64_t>(0);
     }
     const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value611 == 0)) {
+    if (value611 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value611);
         *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -2677,20 +2680,20 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper_address)(uint64_t);
 uint64_t bnet_MediaLink_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value181);
         *reinterpret_cast<uint64_t*>(arg1 + 0x70) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value521 == 0)) {
+    if (value521 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value521);
         *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -3395,7 +3398,6 @@ void bnet_PlatformEnumToString();
 void bnet_ToString_Platform(void)
 {
     bnet_PlatformEnumToString();
-    return;
 }
 
 // @f4 0x14262de20
@@ -6256,7 +6258,6 @@ namespace bnet
 	{
 	public:
 		FixedString() : length(0) { buffer[0] = 0; }
-
 		unsigned long long length;  // 00
 		char buffer[N];             // 08
 	};
@@ -6265,7 +6266,6 @@ namespace bnet
 	{
 	public:
 		HttpResponseInfo() : body(0), statusCode(-1) {}
-
 		void* body;                 // 00
 		long long statusCode;       // 08
 		void* unk10;                // 10
@@ -6279,9 +6279,7 @@ namespace bnet
 	{
 	public:
 		Callback() : code(-1), done(false) {}
-
 		virtual void Invoke() = 0;
-
 		long long code;             // 08
 		bool done;                  // 10
 		R result;                   // 11
@@ -6289,17 +6287,13 @@ namespace bnet
 	};
 
 	class ExternalAuthenticationFlow;
-
 	template <class C, class T>
 	class CallbackBind : public C
 	{
 	public:
 		typedef void (T::*Method)(long long, bool*, void*, void*);
-
 		CallbackBind(T* a_object, Method a_method) : object(a_object), method(a_method) {}
-
 		virtual void Invoke();
-
 		T* object;                  // 448
 		Method method;              // 450
 	};
@@ -8967,7 +8961,6 @@ namespace bnet
 	{
 	public:
 		FixedString() : length(0) { buffer[0] = 0; }
-
 		unsigned long long length;  // 00
 		char buffer[N];             // 08
 	};
@@ -8976,7 +8969,6 @@ namespace bnet
 	{
 	public:
 		HttpResponseInfo() : body(0), statusCode(-1) {}
-
 		void* body;                 // 00
 		long long statusCode;       // 08
 		void* unk10;                // 10
@@ -8990,9 +8982,7 @@ namespace bnet
 	{
 	public:
 		Callback() : code(-1), done(false) {}
-
 		virtual void Invoke() = 0;
-
 		long long code;             // 08
 		bool done;                  // 10
 		R result;                   // 11
@@ -9000,17 +8990,13 @@ namespace bnet
 	};
 
 	class NewGameSessionFlow;
-
 	template <class C, class T>
 	class CallbackBind : public C
 	{
 	public:
 		typedef void (T::*Method)(long long, bool*, void*, void*);
-
 		CallbackBind(T* a_object, Method a_method) : object(a_object), method(a_method) {}
-
 		virtual void Invoke();
-
 		T* object;                  // 448
 		Method method;              // 450
 	};
@@ -10085,9 +10071,8 @@ extern "C" uint64_t bnet_CodeToHttpErrorCategory(uint32_t a, uint32_t b);
 extern "C" uint64_t bnet_StatusCodeToUslError(uint32_t a, uint32_t b)
 {
     const uint64_t sentinel = 0x1000000000000ULL;
-    uint64_t r;
 
-    r = bnet_StatusCodeToGlobalBeamError(a, b);
+    uint64_t r = bnet_StatusCodeToGlobalBeamError(a, b);
     if (r != sentinel) {
         return r;
     }

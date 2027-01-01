@@ -27,6 +27,8 @@
 #include "types/Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 // @f4 0x1423d7320  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_filters::GlowFilter, 2, double>; }}}
 
@@ -2423,11 +2425,11 @@ struct BitmapFilterType {
 
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_vftable[];   // the class vtable
 
-void Scaleform_GFx_AS3_Class_ctor(BitmapFilterType* object);   // base constructor
+void Scaleform_GFx_AS3_Class_ctor(BitmapFilterType* object, Scaleform::GFx::AS3::ClassTraits::Traits&);   // base constructor
 
-BitmapFilterType* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_ctor(BitmapFilterType* object)
+BitmapFilterType* Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_ctor(BitmapFilterType* object, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(object);
+    Scaleform_GFx_AS3_Class_ctor(object, t);
     object->vtable = Scaleform_GFx_AS3_Classes_fl_filters_BitmapFilterType_vftable;
     object->FULL = "full";
     object->INNER = "inner";
@@ -3039,15 +3041,16 @@ struct DisplacementMapFilterMode
 	void** WRAP;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(DisplacementMapFilterMode* apThis);
+void Scaleform_GFx_AS3_Class_ctor(DisplacementMapFilterMode* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_clamp[];
 extern void* str_color[];
 extern void* str_ignore[];
 extern void* str_wrap[];
 
-DisplacementMapFilterMode* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor(DisplacementMapFilterMode* apThis)
+DisplacementMapFilterMode* Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_ctor(DisplacementMapFilterMode* apThis,
+    Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_filters_DisplacementMapFilterMode_vftable;
 	apThis->CLAMP = str_clamp;
 	apThis->COLOR = str_color;
@@ -4443,7 +4446,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BevelFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4558,7 +4561,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4837,7 +4840,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4977,7 +4980,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5178,7 +5181,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5215,24 +5218,26 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (!(value131 == 0)) {
-        if (!((static_cast<uint8_t>(value131) & 1) == 0)) {
+    if (value131 != 0) {
+        if ((static_cast<uint8_t>(value131) & 1) != 0) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x48) = value131 - 0x1;
         } else {
             const uint32_t value391 = *reinterpret_cast<const uint32_t*>(value131 + 0x20);
-            if (!((value391 & 0x3fffff) == 0)) {
+            if ((value391 & 0x3fffff) != 0) {
                 *reinterpret_cast<uint32_t*>(value131 + 0x20) = (value391 - 1);
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value131);
             }
         }
     }
     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value591 == 0)) {
+    if (value591 != 0) {
         Scaleform_RefCountImpl_Release(value591);
     }
     Scaleform_GFx_AS3_Instance_dtor(arg1);
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
+        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
+        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
+        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
     }
     return arg1;
 }
@@ -5397,7 +5402,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::DropShadowFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5536,7 +5541,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::GlowFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -7215,7 +7220,7 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_vftable
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_filters_BitmapFilter_MakeInstance(uint64_t arg1, uint64_t t)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(t);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, t);
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_vftable);
@@ -7878,7 +7883,7 @@ void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_angleSet(__int64 ob
     float scale = *(float*)(target + 0x3c);
     double ratio = (double)(float)value * 3.14159265358979323846;
     *(float*)(*(__int64*)(obj + 0x40) + 0x3c) = scale;
-    ratio = ratio / 180.0;
+    ratio /= 180.0;
     float f = (float)ratio;
     *(float*)(target + 0x40) = f;
     float x = cosf_2(f, ratio) * scale;
@@ -7914,7 +7919,7 @@ struct Object
 };
 
 // Stores the scaled value as a double.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BevelFilter::blurXGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
@@ -8178,7 +8183,7 @@ struct Object
 };
 
 // Stores the scaled value as a double.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BevelFilter::blurYGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
@@ -9687,7 +9692,7 @@ struct Object
 };
 
 // Stores the scaled value as a double.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BevelFilter::distanceGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
@@ -10588,7 +10593,7 @@ void DisplacementMapFilter::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementM
         if ((uintptr_t)old & 1) {
             *result = (BitmapData*)((uintptr_t)old - 1);
         } else if (old->RefCount & 0x3FFFFF) {
-            old->RefCount = old->RefCount - 1;
+            --old->RefCount;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(old);
         }
     }
@@ -10636,12 +10641,11 @@ struct DisplayBinding {
 
 void DisplayBinding::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapSet(void*, DisplayObject* display)
 {
-    RenderBinding* binding;
     MapBitmap.Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(display);
     RenderNode* replacement = 0;
     if (MapBitmap.pObject)
         replacement = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(display, display);
-    binding = FilterData;
+    RenderBinding* binding = FilterData;
     binding->SetNode(replacement);
 }
 
@@ -11134,7 +11138,6 @@ void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet(uint64_t self
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(self)->GetBevelFilterData();
     *reinterpret_cast<uint32_t*>(callResult1 + 0x1c) = (static_cast<uint32_t>(value) < 15) ? static_cast<uint32_t>(value) : 15;
-    return;
 }
 
 // @f4 0x1423e0970  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:91

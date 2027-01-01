@@ -116,7 +116,7 @@ void BSFadeNode_ClearGeomArray(void* node) throw();
 void BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_dtor(void* array) throw();
 
 // The 16-byte-aligned heap block of a BSTArray (Deallocate and destructor differ from the plain heap allocator).
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSTAlignedHeapArrayAllocatorBase {
     void* pBuffer;
     uint32_t iAllocSize;
@@ -961,30 +961,29 @@ void BSFadeNode_ClearGeomArray(uint8_t* self)
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
-    uint64_t t0;
     uint64_t t1;
     int32_t interlockedDecrement;
-    t0 = *(uint64_t *)&((fields::BSFadeNode *)self)->kGeomArray_pBuffer;
-    if ((t0 != (uint64_t)0)) {
-        if ((((fields::BSFadeNode *)self)->kGeomArray_iSize != 0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::BSFadeNode *)self)->kGeomArray_pBuffer;
+    if (t0 != (uint64_t)0) {
+        if (((fields::BSFadeNode *)self)->kGeomArray_iSize != 0) {
             v0 = (t0 + (uint64_t)0x10);
             v1 = (uint64_t)((fields::BSFadeNode *)self)->kGeomArray_iSize;
             do {
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
-                if ((t1 != (uint64_t)0)) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                    if ((interlockedDecrement == 0)) {
-                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
+                t1 = *(uint64_t*)((uint8_t*)v0);
+                if (t1 != (uint64_t)0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
+                    if (interlockedDecrement == 0) {
+                        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))(t1);
                     }
                 }
                 v0 = (v0 + (uint64_t)0x20);
                 v1 = (v1 - (uint64_t)1);
-            } while ((v1 != (uint64_t)0));
+            } while (v1 != (uint64_t)0);
             v2 = v0;
         } else {
             v2 = t0;
         }
-        *(uint16_t*)((uint8_t*)(self + 0x178) + 2) = (uint16_t)0x0; *(uint16_t*)(self + 0x178) = (uint16_t)0x0;
+        *(uint16_t*)((self + 0x178) + 2) = (uint16_t)0x0; *(uint16_t*)(self + 0x178) = (uint16_t)0x0;
         return;
     } else {
         ((fields::BSFadeNode *)self)->kGeomArray_iSize = 0;
@@ -1292,7 +1291,7 @@ struct BSTArray_BSFadeNode_FlattenedGeometryData {
 struct DoBuildGeomArray;
 void DoBuildGeomArray_Recurse(DoBuildGeomArray* builder, Node* node, void* a);
 
-// Walks a node while it is marked busy, flagging the last entry when asked.  src: reasoned name
+// Walks a node while it is marked busy, flagging the last entry when asked.  src: PDB 1.10.155 (name)
 struct DoBuildGeomArray {
     Node* pTopFadeNode;
     BSTArray_BSFadeNode_FlattenedGeometryData* pGeomArray;
@@ -1530,9 +1529,10 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->kBound_m_kCenter_x;
@@ -1550,7 +1550,7 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	v2->u18 = aValue->uiFlags;
 	}
 	}
-	return (unsigned int)iindex;
+	return v1;
 }
 }   // namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 

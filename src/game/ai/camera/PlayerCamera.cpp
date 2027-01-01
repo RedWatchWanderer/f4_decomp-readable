@@ -119,7 +119,6 @@ void TESCamera_Update();
 void PlayerCamera_UpdateFreeCamera(void)
 {
     TESCamera_Update();
-    return;
 }
 }   // namespace ns_PlayerCamera_UpdateFreeCamera
 
@@ -1238,14 +1237,14 @@ struct TESCameraState {
     uint32_t uiID;   // +0x20
 };
 
-// The object holding the node.  src: reasoned name
+// The object holding the node.  src: PDB 1.10.155 (name)
 struct PlayerCamera {
     uint8_t m_pad00[0x28];
     TESCameraState* spCurrentState;   // +0x28
     uint8_t QFreeRotationMode();
 };
 
-// Tells whether the node is usable.  src: reasoned name
+// Tells whether the node is usable.  src: PDB 1.10.155 (name)
 uint8_t PlayerCamera::QFreeRotationMode()
 {
     TESCameraState* pNode = spCurrentState;
@@ -2482,7 +2481,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
 {
     unsigned char currCameraRot[16];
     NiPoint3 currCameraPos;
-    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8)
+    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == mf8)
     {
         void* result = PlayerCamera_PopState(this);
         TESCamera_SetState(this, result);
@@ -2493,7 +2492,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
         Object3* value11;
         void* value5 = mf8;
-        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)m110)
+        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == m110)
         {
             BSTArray_Add_PlayerCamera(&m68, value5);
             value11 = (Object3*)value5;
@@ -4357,9 +4356,8 @@ float Actor_GetLooking(void*);
 
 void PlayerCamera::SetZeroOutPitch(bool abEnable)
 {
-    void* spcameraTarget;
     bZeroOutPitch = abEnable;
-    spcameraTarget = 0;
+    void* spcameraTarget = 0;
     if (abEnable != 0)
     {
         unsigned char result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m64, &spcameraTarget);
@@ -4427,7 +4425,7 @@ extern "C" void* bhkUtilFunctions_FindFirstCollisionObject(void* self);
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 extern "C" uint32_t CameraCaster_GetCollisionGroup();
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, void* b, uint32_t c, uint32_t d);
-extern "C" void* TaskQueueInterface_pInstance;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
@@ -4455,7 +4453,7 @@ namespace ns_PlayerCamera_RestoreReferenceCollisionGroup {
 extern "C" void* bhkUtilFunctions_FindFirstCollisionObject(void* self);
 extern "C" void* bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, void* b, uint32_t c, uint32_t d);
-extern "C" void* TaskQueueInterface_pInstance;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct TESObjectREFR {
     void** vtable;
@@ -4654,8 +4652,10 @@ uint64_t BSTArray_Add_PlayerCamera(uint64_t, uint64_t);
 uint64_t PlayerCamera_PushState(layout::PlayerCamera* self, uint64_t aeState)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(static_cast<uint32_t>(aeState)) * 8) + 0xe0);
-    if (!(self->spCurrentState.pPtr == 0)) {
-        if (!(self->spCurrentState.pPtr != self->CameraStatesA[6].pPtr)) {
+    TESCameraState* value2 = self->spCurrentState.pPtr;
+    if (value2 != 0) {
+        TESCameraState* value3 = self->CameraStatesA[6].pPtr;
+        if (value2 == value3) {
             const uint64_t callResult1 = BSTArray_Add_PlayerCamera((reinterpret_cast<uint64_t>(&self->TempReturnStatesA)), value1);
             return value1;
         }
@@ -5597,17 +5597,19 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BleedoutCameraState_vftable);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x180);
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-        if (!(atomicValue351 != 0)) {
+        if (atomicValue351 == 0) {
+            const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ThirdPersonState_vftable);
-    if (!(value471 == 0)) {
+    if (value471 != 0) {
         const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value471)->value));
-        if (!(atomicValue691 != 0)) {
+        if (atomicValue691 == 0) {
+            const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value471);
             reinterpret_cast<DispatchInterface_4e*>(value471)->DeleteThis();
         }
     }
@@ -6311,7 +6313,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PlayerCamera {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -6527,7 +6529,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pla
 
 // @f4 0x142bef330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCamera {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCamera()
 {
@@ -6536,7 +6538,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerCamer
 
 // @f4 0x142bef340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCamera {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerCamera()
 {
@@ -6545,7 +6547,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Playe
 
 // @f4 0x142bef350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera()
 {
@@ -6553,7 +6555,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerCamera
 
 // @f4 0x142bef360
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCamera()
 {
@@ -6561,7 +6563,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PlayerCamera()
 
 // @f4 0x142bef370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCamera {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCamera()
 {
@@ -6570,7 +6572,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerCamera()
 
 // @f4 0x142bef380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerCamera()
 {

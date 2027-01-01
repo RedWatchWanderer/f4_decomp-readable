@@ -57,7 +57,6 @@ void BSTriShape_LinkObject();
 void BSMergeInstancedTriShape_LinkObject(void)
 {
     BSTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cd7d00  bsmain/BSMergeInstancedTriShape.cpp:97
@@ -66,7 +65,6 @@ void BSTriShape_RegisterStreamables();
 void BSMergeInstancedTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cd7d10  bsmain/BSMergeInstancedTriShape.cpp:102
@@ -359,8 +357,9 @@ unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsig
 
 void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookupTableData, unsigned int aDataSize)
 {
-	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)aDataSize, apLookupTableData);
-	pLookupTableBuffer = createByteBuffer;
+	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, aDataSize, apLookupTableData);
+	unsigned __int64 v0 = createByteBuffer;
+	pLookupTableBuffer = v0;
 }
 }   // namespace ns_BSMergeInstancedTriShape_SetupShapeIdLookupTable
 
@@ -471,7 +470,6 @@ void BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
 void BSMergeInstancedTriShape_GetRenderableTris(void)
 {
     BSMergeInstancedTriShape_GetNumPrimitivesAtLodMode();
-    return;
 }
 
 // @f4 0x141cd83f0  bsmain/BSMergeInstancedTriShape.h:73

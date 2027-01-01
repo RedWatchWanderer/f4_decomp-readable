@@ -155,7 +155,7 @@ void ImageSpaceEffectDepthOfField_dtor(ImageSpaceEffectDepthOfField* apArg1)
     {
         cur = (uint8_t*)cur - 0x28;
         ImageSpaceTexture_dtor(cur);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     ImageSpaceTexture_dtor(&apArg1->mc8);
     void* value13 = apArg1->pEffectOn_m_pBase;

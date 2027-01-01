@@ -30,7 +30,6 @@ extern void (*imp_WSACleanup)(void);
 void BSSocket_KillSDM(void)
 {
     imp_WSACleanup();
-    return;
 }
 
 // @f4 0x141b670f0  bssystem/BSSocket.cpp:85
@@ -54,7 +53,7 @@ public:
     void Disconnect();
 };
 
-// src: Windows import (shutdown with SD_BOTH, WSAGetLastError); shuts the socket down, then vtable slot 2. Name unknown.
+// src: Windows import (shutdown with SD_BOTH, WSAGetLastError); shuts the socket down, then vtable slot 2.
 void BSSocket::Disconnect()
 {
     shutdown(Socket, 2);
@@ -77,7 +76,7 @@ public:
     void Close();
 };
 
-// src: Windows import (closesocket); closes the socket, marks it invalid and runs vtable slot 3. Name unknown.
+// src: Windows import (closesocket); closes the socket, marks it invalid and runs vtable slot 3.
 void BSSocket::Close()
 {
     closesocket(Socket);
@@ -110,7 +109,7 @@ extern "C" __declspec(dllimport) int __stdcall recv(uint64_t socket, char* buffe
 // Records the receive result.  src: reasoned name
 void BSSocketError_FromPlatformCode(int* result, int value);
 
-// Connection object handled here.  src: reasoned name
+// Connection object handled here.  src: PDB 1.10.155 (name)
 struct BSSocket {
     char pad000[8];
     uint64_t Socket;    // +8

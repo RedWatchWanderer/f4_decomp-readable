@@ -5,7 +5,7 @@
 #include "Setting.h"
 
 // @f4 0x142bf1f60
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegRLamp::fHUD_cLegRLampStr'
 
 extern char fHUD_cLegRLampStr;
 void BSFixedString_dtor(void *object);
@@ -13,7 +13,7 @@ void BSFixedString_dtor(void *object);
 void atexit_anonymous_namespace_QfHUD_cLegRLamp_fHUD_cLegRLampStr() { BSFixedString_dtor(&fHUD_cLegRLampStr); }
 
 // @f4 0x142bf1f70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cTorsoColor::fHUD_cTorsoColorStr'
 
 extern char fHUD_cTorsoColorStr;
 void BSFixedString_dtor(void *object);
@@ -21,7 +21,7 @@ void BSFixedString_dtor(void *object);
 void atexit_anonymous_namespace_QfHUD_cTorsoColor_fHUD_cTorsoColorStr() { BSFixedString_dtor(&fHUD_cTorsoColorStr); }
 
 // @f4 0x142bf1f80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cTorsoLamp::fHUD_cTorsoLampStr'
 
 extern char fHUD_cTorsoLampStr;
 void BSFixedString_dtor(void *object);

@@ -1889,7 +1889,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & HANDLE_IN_USE) || (rEntry.uiBits & HANDLE_AGE_MASK) != uiAge
-                || (static_cast<unsigned int>(aspObject->m_uiRefCount) >> 11) != uiIndex) {
+                || (aspObject->m_uiRefCount >> 11) != uiIndex) {
                 ahHandle.iBits = 0;
                 aspObject = 0;
             }

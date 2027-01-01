@@ -87,7 +87,6 @@ void HUDAmmoCountModel_UpdateAmmoCount();
 void HUDAmmoCountModel_UpdateHUDModel(void)
 {
     HUDAmmoCountModel_UpdateAmmoCount();
-    return;
 }
 
 // @f4 0x140a19ee0  game/ai/AIProcess.h:1380
@@ -428,13 +427,13 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(lambda_b44a3bb1* self, layou
         uint32_t flagValue = (uint32_t)0;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         flagValue = (uint32_t)(*(unsigned char*)((char*)((__int64)(ammo)) + 719) != (uint32_t)10);
-        *(__int64*)((char*)((__int64)&frame)) = (__int64)((__int64)(arEquippedItem));
-        __int64 addr = (__int64)((__int64)&frame);
+        *(__int64*)((char*)((__int64)&frame)) = (__int64)(arEquippedItem);
+        __int64 addr = (__int64)&frame;
         inner->data->Type = (int)(flagValue + (uint32_t)1);
         HUDExplosiveAmmoCounterData* target2 = inner->data;
-        __int64 global = (__int64)((__int64)(*(__int64*)pPlayer));
-        *(__int64*)((char*)((__int64)&frame) + 8) = (__int64)((__int64)(target2));
-        TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((__int64)(global), (__int64)(addr), (__int64)(ammo), (__int64)(inner));
+        __int64 global = *(__int64*)pPlayer;
+        *(__int64*)((char*)((__int64)&frame) + 8) = (__int64)(target2);
+        TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(global, addr, (__int64)(ammo), (__int64)(inner));
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -902,7 +901,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -1320,7 +1319,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDAmmoCountModel()
 // @f4 0x142bc80f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

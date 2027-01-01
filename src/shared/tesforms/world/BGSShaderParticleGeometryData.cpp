@@ -191,11 +191,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -277,7 +281,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -421,7 +425,7 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -520,7 +524,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             strtmp.pString = nullptr;
             strtmp.sLen = 0;
             strtmp.sMaxLen = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", (int)eid);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", eid);
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
@@ -907,21 +911,21 @@ void BSShaderData_dtor(BSShaderData* apThis)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSGeometry {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSGeometry* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, BSGeometry* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSGeometry* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1405,7 +1409,7 @@ namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QGravityVelocity();
 };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QGravityVelocity() { return (BSParticleShaderCubeEmitter*)(this + 0xf4c); }
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QGravityVelocity() { return this + 0xf4c; }
 }   // namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity
 
 // @f4 0x1403909c0  bsshader/shaders/BSParticleShaderEmitter.h:250
@@ -1413,7 +1417,7 @@ namespace ns_BSParticleShaderCubeEmitter_QOffsetVector {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QOffsetVector();
 };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { return (BSParticleShaderCubeEmitter*)(this + 0xf1c); }
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { return this + 0xf1c; }
 }   // namespace ns_BSParticleShaderCubeEmitter_QOffsetVector
 
 // @f4 0x1403909d0  bsshader/shaders/BSParticleShaderEmitter.h:259
@@ -1521,7 +1525,7 @@ void BSParticleShaderCubeEmitter_SetGravityVelocity(uint32_t* dest, const uint32
 
 // @f4 0x140390ae0  bsshader/shaders/BSParticleShaderEmitter.h:272
 namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPoint3 {
     uint32_t x;
     uint32_t y;

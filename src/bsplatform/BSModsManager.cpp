@@ -14738,7 +14738,6 @@ void bnet_impl_Observer_Release();
 void bnet_impl_Observer_dtor(void)
 {
     bnet_impl_Observer_Release();
-    return;
 }
 
 // @f4 0x142590e70
@@ -15432,7 +15431,6 @@ void bnet_detail_UgcFilterInfo_dtor();
 void bnet_UgcBrowseSelfInfo_dtor(void)
 {
     bnet_detail_UgcFilterInfo_dtor();
-    return;
 }
 
 // @f4 0x1425918c0

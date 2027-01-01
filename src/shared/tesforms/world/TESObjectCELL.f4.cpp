@@ -57,7 +57,6 @@
 #include "shared/Hazard.h"
 #include "shared/TESDataHandler.h"
 #include "shared/TESModel.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "NiObjectNET.h"
 #include "shared/ScatterTable.h"
@@ -123,6 +122,7 @@
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "types/hknpEventType.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1403ac3c0  shared/tesforms/world/TESObjectCELL.cpp:571
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
@@ -414,7 +414,7 @@ public:
       BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
         aHandle.uiHandle = 0;
       }
@@ -5006,6 +5006,14 @@ void TESObjectCELL::BuildTeleportDoorList(BSTObjectArena<TESObjectREFR*, BSTObje
 
 // @f4 0x1403bbb30  shared/tesforms/world/TESObjectCELL.cpp:7831
 namespace ns_TESObjectCELL_HandleExpiredReferences {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 class Actor;
 class BGSEncounterZone;
 class BGSSaveLoadGame;
@@ -5219,7 +5227,6 @@ extern unsigned TESObjectCELL_iHoursToClearCorpses_uValue_str;
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
-extern void BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_dtor(void *self);
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
@@ -5285,6 +5292,7 @@ public:
     if (slot)
       new (slot) T(value);
   }
+    ~BSTObjectArena();
 };
 
 struct LOADED_CELL_DATA {
@@ -5518,7 +5526,6 @@ void TESObjectCELL::HandleExpiredReferences() {
     NiPointer<Actor> spActor(pActor);
     BGSSaveLoadGame_QueueMoveToEditorLocation(pSaveLoadGame, *pActor);
   }
-  BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_dtor(&editordeadresetA);
 }
 }   // namespace ns_TESObjectCELL_HandleExpiredReferences
 
@@ -7215,8 +7222,6 @@ struct RoomSet {
     root = node;
   }
 };
-extern void BSTBTreePolicy_dtor_BSPointerHandle(RoomSet *);
-inline RoomSet::~RoomSet() { BSTBTreePolicy_dtor_BSPointerHandle(this); }
 struct MultiboundMap {
   void *traits;
   char table[40];
@@ -7424,11 +7429,11 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-inline uint32_t decref_13(int64_t * v1, int64_t * v4)
+inline uint32_t decref_13(int64_t * v1, int64_t * portalGraph)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
-        (*(void (**)(int64_t *))(*v4 + 8))(v4);
+        (*(void (**)(int64_t *))(*portalGraph + 8))(portalGraph);
     }
     return count;
 }
@@ -7437,24 +7442,25 @@ inline uint32_t decref_13(int64_t * v1, int64_t * v4)
 void TESObjectCELL::ClearPortalGraph()
 {
     uint8_t *self = (uint8_t *)this;
+    int64_t *v1;
     int64_t v3;
     int64_t *portalGraph;
 
     MemoryContextScope ctx0(0x18);
     if ((*(int64_t *)(self + 0xd0) != 0) && (v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8), v3 != 0)) {
-        if ((((uint8_t)self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
+        if (((self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
             ((ShadowSceneNode *)(BSShaderManager_St))->SetPortalGraph((BSPortalGraph *)((uint8_t *)0x0));
         }
         portalGraph = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
-        if (portalGraph != (int64_t *)0x0) {
+        if (portalGraph != nullptr) {
             *(uint64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8) = 0;
-            decref_13(portalGraph + 1, portalGraph);
+            v1 = portalGraph + 1;
+            decref_13(v1, portalGraph);
         }
-        if ((((uint8_t)self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != (uint8_t *)0x0)) {
+        if (((self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != nullptr)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_ClearPortalGraph
 
@@ -9348,11 +9354,10 @@ public:
 void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
 {
     uint8_t * a1 = (uint8_t *)&arCenter;
-    uint64_t *instanceS;
 
     MemoryContextScope ctx0(0x33);
-    instanceS = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-    if ((uint8_t *)*instanceS != (uint8_t *)0x0) {
+    uint64_t *instanceS = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
+    if ((uint8_t *)*instanceS != nullptr) {
         struct __declspec(align(16)) { float f0; float f1; float f2; float f3; } m_s18;
         m_s18.f0 = fBS2HkScaleSC_TESObjectCELL * *(float *)a1;
         m_s18.f1 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 4);
@@ -9360,7 +9365,6 @@ void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
         m_s18.f3 = 0.0f;
         bhkWorldM_CheckForMove_hkVector4f((uint8_t *)*instanceS,(uint8_t *)&m_s18.f0);
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_MoveExteriorWorld
 
@@ -12651,128 +12655,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_d3d174a3(co
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d3d174a3
 
 // @f4 0x1403d4b20  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor {
-
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-// The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-};
-
-
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T items[N];
-        Page* next;
-    };
-
-    typedef T value_type;
-
-    ~BSTObjectArena();
-
-    void ClearFront(bool freePages);
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
-};
-
-// Removes the front item; frees its page when it was the page's last item.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::ClearFront(bool freePages)
-{
-    front->~T();
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<T*>(link)) {
-        Page* next = *link;
-        if (page == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(page);
-            head = next;
-        } else {
-            *link = this->freePages;
-            this->freePages = head;
-            head = next;
-        }
-    }
-    --size;
-}
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::Clear(bool freePages)
-{
-    while (size) {
-        ClearFront(freePages);
-    }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(head);
-        } else {
-            head->next = this->freePages;
-            this->freePages = head;
-        }
-        head = next;
-    }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
-    if (freePages) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
-        }
-    }
-}
-
-// Frees every item and page.  src: PC_PDB_2019 0x1403d4b20
-template <>
-BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena()
-{
-    Clear(true);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1403d8db0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_Clear {

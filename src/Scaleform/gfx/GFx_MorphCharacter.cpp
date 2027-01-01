@@ -78,7 +78,6 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 void Scaleform_Array_dtor_Render_FillStyleType(void)
 {
     Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
-    return;
 }
 
 // @f4 0x14231fb80
@@ -142,7 +141,6 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 void Scaleform_ArrayBase_dtor_FillStyleType_AllocatorGH(void)
 {
     Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
-    return;
 }
 
 // @f4 0x14231fba0
@@ -200,7 +198,6 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
 void Scaleform_ArrayData_dtor_Render_FillStyleType(void)
 {
     Scaleform_ArrayDataBase_dtor_FillStyleType_AllocatorGH();
-    return;
 }
 
 // @f4 0x14231fbc0
@@ -209,7 +206,6 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH();
 void Scaleform_ArrayData_dtor_Render_StrokeStyleType(void)
 {
     Scaleform_ArrayDataBase_dtor_StrokeStyleType_AllocatorGH();
-    return;
 }
 
 // @f4 0x14231fbd0  Scaleform/kernel/sf_array.h:94
@@ -326,14 +322,14 @@ void Scaleform_RefCountImpl_Release(uint8_t*);
 void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* self)
 {
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_MorphCharacterDef_vftable;
-    if ((*(uint64_t*)(self + 0x30) != (uint64_t)0)) {
+    if (*(uint64_t*)(self + 0x30) != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x30));
     }
-    if ((*(uint64_t*)(self + 0x28) != (uint64_t)0)) {
+    if (*(uint64_t*)(self + 0x28) != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x28));
     }
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeBaseCharacterDef_vftable;
-    if ((((uint64_t*)(self + 0x20))[0] != (uint64_t)0)) {
+    if (((uint64_t*)(self + 0x20))[0] != (uint64_t)0) {
         ((Scaleform::Render::MeshProvider *)(*(uint64_t*)(self + 0x20) + (uint64_t)0x10))->Release();
     }
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Resource_vftable;
@@ -345,7 +341,7 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         Scaleform_RefCountImpl_Release(value1);
         *reinterpret_cast<uint64_t*>(self) = src;
         return self;

@@ -82,7 +82,7 @@ Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const 
 
 // @f4 0x141eb1b90  Havok/cloth/cloth/operator/moveparticles/hclMoveParticlesOperatorCpu.cpp:161
 namespace ns_hclMoveParticlesOperator_getBufferUsage {
-struct ClothBufferUsage;
+struct hclBufferUsageTracker;
 
 struct VertexParticlePair {
     uint16_t m_vertexIndex;
@@ -96,13 +96,13 @@ struct hclMoveParticlesOperator {
     char unknown1[8];
     uint32_t m_refBufferIdx;
 
-    void getBufferUsage(ClothBufferUsage* usage);
+    void getBufferUsage(hclBufferUsageTracker* usage);
 };
 
-void hclBufferUsageTracker_flagVertexRead(ClothBufferUsage* usage, uint32_t bufferIndex,
+void hclBufferUsageTracker_flagVertexRead(hclBufferUsageTracker* usage, uint32_t bufferIndex,
                    int particleIndex, int category);
 
-void hclMoveParticlesOperator::getBufferUsage(ClothBufferUsage* tracker)
+void hclMoveParticlesOperator::getBufferUsage(hclBufferUsageTracker* tracker)
 {
     for (int i = 0; i < m_vertexParticlePairs_m_size; ++i) {
         hclBufferUsageTracker_flagVertexRead(tracker, m_refBufferIdx, m_vertexParticlePairs_m_data[i].m_vertexIndex, 0);

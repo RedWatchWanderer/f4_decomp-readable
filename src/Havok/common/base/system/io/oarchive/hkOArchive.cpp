@@ -89,12 +89,13 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char
     apArg1->m0 = hkOArchive_vftable;
     (&apArg1->m_writer)[0] = 0;
     apArg1->m_byteSwap = bs;
-    Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs));
+    Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, arr, bs);
     void* memory = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (memory != 0)
     {
-        value4 = hkArrayStreamWriter_ctor(memory, arr, 0 + 1);
+        void* result3 = hkArrayStreamWriter_ctor(memory, arr, 0 + 1);
+        value4 = result3;
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {
@@ -124,9 +125,7 @@ void hkOArchive::write8u(signed char c) {
 
 void hkOArchive_write8u(int64_t self,uint8_t u)
 {
-
   ((hkStreamWriter *)(*(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr))->write(&u, 1);
-  return;
 }
 
 // @f4 0x1417c5980  Havok/common/base/system/io/oarchive/hkOArchive.cpp:58

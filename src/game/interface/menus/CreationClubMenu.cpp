@@ -907,12 +907,11 @@ static inline uint8_t compute_y(int r, int g, int b)
 uint8_t* stbi_convert_format_CreationClubMenu(uint8_t* data, int img_n, int req_comp, unsigned int x, unsigned int y)
 {
     int i, j;
-    uint8_t* good;
 
     if (req_comp == img_n)
         return data;
 
-    good = (uint8_t*)stbi_malloc(req_comp * x * y);
+    uint8_t* good = (uint8_t*)stbi_malloc(req_comp * x * y);
     if (good == 0) {
         stbi_free(data);
         stbi_g_failure_reason_CreationClubMenu = "outofmem";
@@ -1116,7 +1115,6 @@ inline void* GameHeapRealloc(void* memory, size_t size)
 // stbi__zexpand: makes room for n more output bytes, doubling the buffer as needed.
 int stbi_zexpand_CreationClubMenu(stbi__zbuf* z, char* zout, int n)
 {
-    char* q;
     int cur, limit;
     z->zout = zout;
     if (!z->z_expandable)
@@ -1128,7 +1126,7 @@ int stbi_zexpand_CreationClubMenu(stbi__zbuf* z, char* zout, int n)
     limit = (int)(z->zout_end - z->zout_start);
     while (cur + n > limit)
         limit *= 2;
-    q = (char*)GameHeapRealloc(z->zout_start, limit);
+    char* q = (char*)GameHeapRealloc(z->zout_start, limit);
     if (q == 0)
     {
         stbi_g_failure_reason_CreationClubMenu = "outofmem";
@@ -1143,8 +1141,6 @@ int stbi_zexpand_CreationClubMenu(stbi__zbuf* z, char* zout, int n)
 
 // @f4 0x140b48230  sdk/stb/stb_image.h:3629
 namespace ns_stbi_parse_huffman_block_CreationClubMenu {
-
-
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 extern int stbi_zlength_base_CreationClubMenu[31];      // stbi__zlength_base
 extern int stbi_zlength_extra_CreationClubMenu[31];      // stbi__zlength_extra
@@ -1175,10 +1171,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline)
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1229,7 +1224,6 @@ int stbi_parse_huffman_block_CreationClubMenu(stbi__zbuf* a)
         }
         else
         {
-            uint8_t* p;
             int len, dist;
             if (z == 256)
             {
@@ -1254,7 +1248,7 @@ int stbi_parse_huffman_block_CreationClubMenu(stbi__zbuf* a)
                     return 0;
                 zout = a->zout;
             }
-            p = (uint8_t*)(zout - dist);
+            uint8_t* p = (uint8_t*)(zout - dist);
             if (dist == 1)
             {
                 uint8_t v = *p;
@@ -1326,9 +1320,8 @@ static void stbi__fill_bits(stbi__zbuf* z)
 
 __forceinline static unsigned int stbi__zreceive(stbi__zbuf* z, int n)
 {
-    unsigned int k;
     if (z->num_bits < n) stbi__fill_bits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    unsigned int k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1398,7 +1391,6 @@ int stbi_compute_huffman_codes_CreationClubMenu(stbi__zbuf* a)
 
 // @f4 0x140b48980  sdk/stb/stb_image.h:3717
 namespace ns_stbi_parse_uncomperssed_block_CreationClubMenu {
-
 extern const char* stbi_g_failure_reason_CreationClubMenu;  // stbi__g_failure_reason
 
 int stbi_zexpand_CreationClubMenu(stbi__zbuf* z, char* zout, int n);  // stbi__zexpand
@@ -1424,10 +1416,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline): takes the next n bits.
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1528,8 +1519,6 @@ void stbi_init_zdefaults_CreationClubMenu()
 
 // @f4 0x140b48c70  sdk/stb/stb_image.h:3772
 namespace ns_stbi_parse_zlib_CreationClubMenu {
-
-
 extern uint8_t stbi_zdefault_length_CreationClubMenu[288];  // stbi__zdefault_length
 extern uint8_t stbi_zdefault_distance_CreationClubMenu[32];   // stbi__zdefault_distance
 
@@ -1561,10 +1550,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline)
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -2459,11 +2447,10 @@ int stbi_parse_png_file_CreationClubMenu(stbi__png *z, int scan, int req_comp)
             if (scan == 2) { s->img_n = pal_img_n; return 1; }
             if ((int)(ioff + c.length) < (int)ioff) return 0;
             if (ioff + c.length > idata_limit) {
-                stbi_uc *p;
                 if (idata_limit == 0) idata_limit = c.length > 4096 ? c.length : 4096;
                 while (ioff + c.length > idata_limit)
                     idata_limit *= 2;
-                p = (stbi_uc *)ourRealloc(z->idata, idata_limit);
+                stbi_uc *p = (stbi_uc *)ourRealloc(z->idata, idata_limit);
                 if (p == 0) return stbi__err("outofmem", "Out of memory");
                 z->idata = p;
             }
@@ -5769,35 +5756,35 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(unsigned __int64, void*, 
 
 void CreationClub_CleanupGFxValues()
 {
-	if (((unsigned char)(CreationClub_ManagerObj_Type >> 6) & 1))
+	if ((unsigned char)(CreationClub_ManagerObj_Type >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(CreationClub_ManagerObj, &CreationClub_ManagerObj, CreationClub_ManagerObj_mValue_IValue);
 	CreationClub_ManagerObj = 0;
 	}
 	unsigned int v0 = CreationClub_LoginObj_Type;
 	CreationClub_ManagerObj_Type = 1;
-	if (((unsigned char)(v0 >> 6) & 1))
+	if ((unsigned char)(v0 >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(CreationClub_LoginObj, &CreationClub_LoginObj, CreationClub_LoginObj_mValue_IValue);
 	CreationClub_LoginObj = 0;
 	}
 	unsigned int v1 = CreationClub_CreationCategoryArray_Type;
 	CreationClub_LoginObj_Type = 1;
-	if (((unsigned char)(v1 >> 6) & 1))
+	if ((unsigned char)(v1 >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(CreationClub_CreationCategoryArray, &CreationClub_CreationCategoryArray, CreationClub_CreationCategoryArray_mValue_IValue);
 	CreationClub_CreationCategoryArray = 0;
 	}
 	unsigned int v2 = CreationClub_CreationDataMap_Type;
 	CreationClub_CreationCategoryArray_Type = 1;
-	if (((unsigned char)(v2 >> 6) & 1))
+	if ((unsigned char)(v2 >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(CreationClub_CreationDataMap, &CreationClub_CreationDataMap, CreationClub_CreationDataMap_mValue_IValue);
 	CreationClub_CreationDataMap = 0;
 	}
 	unsigned int v3 = CreationClub_LibraryPluginArray_Type;
 	CreationClub_CreationDataMap_Type = 1;
-	if (((unsigned char)(v3 >> 6) & 1))
+	if ((unsigned char)(v3 >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(CreationClub_LibraryPluginArray, &CreationClub_LibraryPluginArray, CreationClub_LibraryPluginArray_mValue_IValue);
 	CreationClub_LibraryPluginArray = 0;
@@ -5948,7 +5935,8 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, apEnteredText, 0);
-	CreationClub_QueuedActions = CreationClub_QueuedActions | 8;
+	unsigned __int64 v0 = set;
+	CreationClub_QueuedActions |= 8;
 }
 }   // namespace ns_CreationClub_VirtualKeyboardDone
 
@@ -7948,24 +7936,23 @@ void BSTArray_dtor_CreationClubMenu(BSTArray* self)
 
 {
   int64_t value1;
-  int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)self->pBuffer;
-  if (destination2 != (int64_t *)0x0) {
+  int64_t *destination2 = (int64_t *)self->pBuffer;
+  if (destination2 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
-        destination2 = destination2 + 2;
-        value3 = value3 - 1;
+        destination2 += 2;
+        --value3;
       } while (value3 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -7973,7 +7960,6 @@ void BSTArray_dtor_CreationClubMenu(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_dtor_CreationClubMenu
 
@@ -7991,24 +7977,23 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(layout::BSTArray_B
 
 {
   int64_t value1;
-  int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)self->pBuffer;
-  if (destination2 != (int64_t *)0x0) {
+  int64_t *destination2 = (int64_t *)self->pBuffer;
+  if (destination2 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
-        destination2 = destination2 + 3;
-        value3 = value3 - 1;
+        destination2 += 3;
+        --value3;
       } while (value3 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -8016,7 +8001,6 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(layout::BSTArray_B
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<uint64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor
 
@@ -8928,21 +8912,18 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void CreationClub_DownloadImageRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)CreationClub_DownloadImageRequest_vftable;
-  value1 = self[4];
+  int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
     *self = (uint64_t)CreationClub_AsyncModRequest_vftable;
     return;
   }
   *self = (uint64_t)CreationClub_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_CreationClub_DownloadImageRequest_dtor
 
@@ -9001,27 +8982,24 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void CreationClub_StringStringRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)CreationClub_StringStringRequest_vftable;
-  value1 = self[6];
+  int64_t value1 = self[6];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[6] = 0;
   }
   value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
   }
   *self = (uint64_t)CreationClub_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_CreationClub_StringStringRequest_dtor
 
@@ -9056,7 +9034,7 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_DownloadCreationData(
 {
 	if (apThing)
 	{
-	if (((unsigned char)(apThing->Creation_Type >> 6) & 1))
+	if ((unsigned char)(apThing->Creation_Type >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apThing->Creation_pObjectInterface, apThing, apThing->Creation_mValue);
 	apThing->Creation_pObjectInterface = 0;
@@ -9239,7 +9217,7 @@ void CreationChanged_ConfirmResetCallback::CreationClub_CreationChanged_ConfirmR
 // @f4 0x140b5bd50
 namespace ns_CreationClub_DownloadedTextureData_vector_deleting_dtor {
 // CreationClub_DownloadedTextureData_vector_deleting_dtor: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: CreationClub::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -9916,7 +9894,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct CreationClubMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: CreationClubMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *CreationClubMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10494,24 +10472,23 @@ void BSTArray_Clear_CreationClubMenu(BSTArray* self,char abFreeMemory)
 
 {
   int64_t value1;
-  int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)self->pBuffer;
-  if (destination2 != (int64_t *)0x0) {
+  int64_t *destination2 = (int64_t *)self->pBuffer;
+  if (destination2 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
-        destination2 = destination2 + 2;
-        value3 = value3 - 1;
+        destination2 += 2;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -10519,7 +10496,6 @@ void BSTArray_Clear_CreationClubMenu(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_CreationClubMenu
 
@@ -10535,24 +10511,23 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(layout::BSTArray_
 
 {
   int64_t value1;
-  int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)self->pBuffer;
-  if (destination2 != (int64_t *)0x0) {
+  int64_t *destination2 = (int64_t *)self->pBuffer;
+  if (destination2 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
-        destination2 = destination2 + 3;
-        value3 = value3 - 1;
+        destination2 += 3;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -10560,7 +10535,6 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(layout::BSTArray_
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear
 
@@ -11089,15 +11063,15 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value1 >> 6)) & 1) != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);
         *reinterpret_cast<uint64_t*>(self) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
-    return;
 }
 }   // namespace ns_Scaleform_GFx_Value_SetNull
 
@@ -11258,12 +11232,12 @@ bool BSLegalDocumentArray::SetSize(uint32_t aiNewSize)
 
 // @f4 0x140b5ded0  game/interface/menus/CreationClubMenu.cpp:430
 namespace ns_CreationClub_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void CreationClub_DownloadedTextureData_SetTexture(void* apArg1)
+void CreationClub_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_CreationClub_DownloadedTextureData_SetTexture
@@ -13250,7 +13224,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 // @f4 0x142a85900  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -13586,7 +13560,7 @@ void init_CreationClub_strLastUsername()
 // @f4 0x142bcd0d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -13601,7 +13575,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcd130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClubMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClubMenu()
 {
@@ -13610,7 +13584,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CreationClu
 
 // @f4 0x142bcd140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreationClubMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreationClubMenu()
 {
@@ -13619,7 +13593,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CreationClub
 
 // @f4 0x142bcd150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CreationClubMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CreationClubMenu()
 {
@@ -13693,7 +13667,7 @@ void atexit_CreationClub_CreationDataMap()
 
 // @f4 0x142bcd260
 namespace ns_atexit_CreationClub_CurrentCreation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CreationClub::CurrentCreation'
 
 extern char CreationClub_CurrentCreation;
 void BSPlatform_BSCreation_dtor(void *object);

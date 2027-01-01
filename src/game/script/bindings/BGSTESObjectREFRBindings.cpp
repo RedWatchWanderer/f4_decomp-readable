@@ -472,21 +472,23 @@ void ExtraDataList_GetUniqueID(char*, uint16_t*, uint32_t*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESObjectREFRBindings_lambda_47568879_operator_call(char* self, char* aStack)
 {
-    uint16_t out1;
-    uint32_t uicontainerID;
-    out1 = 0;
-    uicontainerID = 0;
-    ExtraDataList_GetUniqueID(*reinterpret_cast<char**>((aStack + 0x18)), &out1, &uicontainerID);
+    char* value1 = *reinterpret_cast<char**>((aStack + 0x18));
+    uint16_t out1 = 0;
+    uint32_t uicontainerID = 0;
+    ExtraDataList_GetUniqueID(value1, &out1, &uicontainerID);
     uint16_t value3 = *reinterpret_cast<uint16_t*>(self);
-    if (out1 == value3) {
+    uint16_t value4 = out1;
+    if (value4 == value3) {
         char* value6 = *reinterpret_cast<char**>((self + 0x10));
         *value6 = 1;
     } else {
-        *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>((self + 0x8))) += 1;
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
+        *reinterpret_cast<uint32_t*>(value5) += 1;
     }
     char* value8 = *reinterpret_cast<char**>((self + 0x10));
     uint8_t value9 = *value8;
-    return value9 == 0;
+    bool value10 = value9 == 0;
+    return value10;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_47568879_operator_call
 
@@ -768,12 +770,12 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
     uint8_t* t14;
     uint64_t t15;
     apForm = (uint64_t)a1_in;
-    if (((uint64_t)a1_in != (uint64_t)0)) {
-        t0 = *(uint8_t*)(a1_in + 0x1a);
-        if (((uint8_t)t0 == (uint8_t)0x4)) {
+    if ((uint64_t)a1_in != (uint64_t)0) {
+        t0 = *(a1_in + 0x1a);
+        if (t0 == (uint8_t)0x4) {
             t1 = reinterpret_cast<uint64_t>(self->apContainer);
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
-            if ((t2 != (uint64_t)0)) {
+            t2 = *(uint64_t*)((uint8_t*)t1);
+            if (t2 != (uint64_t)0) {
                 t3 = self->scrapRemoveA;
                 keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t*)t2, a1_in, NO_FORM, false, (uint8_t*)t3);
                 v0 = (uint64_t)keywordItemCount;
@@ -781,13 +783,13 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
                 v0 = t1;
             }
             t5 = reinterpret_cast<uint64_t>(self->bhasgood);
-            *(uint8_t*)((uint8_t*)(uint8_t*)t5) = (uint8_t)0x1;
+            *(uint8_t*)t5 = (uint8_t)0x1;
             v4 = t5;
         } else {
-            if (((uint8_t)t0 == (uint8_t)0x8)) {
+            if (t0 == (uint8_t)0x8) {
                 t6 = reinterpret_cast<uint64_t>(self->apContainer);
-                t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
-                if ((t7 != (uint64_t)0)) {
+                t7 = *(uint64_t*)((uint8_t*)t6);
+                if (t7 != (uint64_t)0) {
                     t8 = self->scrapRemoveA;
                     TESObjectREFR_GetComponentItems((uint8_t*)t7, a1_in, (uint8_t*)t8);
                     t9 = self->scrapComponents;
@@ -797,16 +799,16 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
                     v1 = t6;
                 }
                 t11 = reinterpret_cast<uint64_t>(self->bhasgood);
-                *(uint8_t*)((uint8_t*)(uint8_t*)t11) = (uint8_t)0x1;
+                *(uint8_t*)t11 = (uint8_t)0x1;
                 v3 = t11;
             } else {
                 t12 = *(uint64_t*)(a1_in);
                 r13 = ((TESForm *)a1_in)->IsBoundObject();
-                t14 = *(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x170);
-                if (((uint8_t)r13 != (uint8_t)0x0)) {
+                t14 = *(uint8_t**)((uint8_t*)t12 + 0x170);
+                if ((uint8_t)r13 != (uint8_t)0x0) {
                     AddUnique_TESForm_BSScrapArrayAllocator((uint8_t*)self->scrapRemoveA, (uint8_t*)&apForm);
                     t15 = reinterpret_cast<uint64_t>(self->bhasgood);
-                    *(uint8_t*)((uint8_t*)(uint8_t*)t15) = (uint8_t)0x1;
+                    *(uint8_t*)t15 = (uint8_t)0x1;
                     v2 = t15;
                 } else {
                     v2 = (uint64_t)0;
@@ -1232,7 +1234,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1389,7 +1390,7 @@ unsigned char GameScript_IsRefLoadedOrWontLoad(TESObjectREFR* aObj)
 	if (!r0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, aObj->pParentCell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	unsigned char checkRefWants3D = TESObjectCELL_CheckRefWants3D(aObj->pParentCell, aObj);
 	unsigned __int64 v0 = checkRefWants3D;
@@ -2025,7 +2026,6 @@ void GameScript_MoveToBaseFunctor_SaveBaseData();
 void GameScript_MoveToOwnEditorLocFunctor_SaveImpl(void)
 {
     GameScript_MoveToBaseFunctor_SaveBaseData();
-    return;
 }
 }   // namespace ns_GameScript_MoveToOwnEditorLocFunctor_SaveImpl
 
@@ -2921,8 +2921,8 @@ bool SetPositionFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
             spVM = (IVirtualMachine*)newRef;
             if (oldRef != 0)
             {
-                long oldRefCount = _InterlockedExchangeAdd((long*)&oldRef->m8, -1);
-                if ((oldRefCount - 1) == 0)
+                long refCount = _InterlockedExchangeAdd((long*)&oldRef->m8, -1);
+                if ((refCount - 1) == 0)
                 {
                     oldRef->vf0(1);
                 }
@@ -3163,8 +3163,8 @@ bool SetAngleFunctor::LoadImpl(BSStorage* aStorage, int apArg3)
             spVM = (IVirtualMachine*)newRef;
             if (oldRef != 0)
             {
-                long oldRefCount = _InterlockedExchangeAdd((long*)&oldRef->m8, -1);
-                if ((oldRefCount - 1) == 0)
+                long refCount = _InterlockedExchangeAdd((long*)&oldRef->m8, -1);
+                if ((refCount - 1) == 0)
                 {
                     oldRef->vf0(1);
                 }
@@ -4775,7 +4775,7 @@ void mem_ObjectReference_FanMotorOn(BSScript::IVirtualMachine*, unsigned int, TE
 }   // namespace ns_GameScript_mem_ObjectReference_FanMotorOn
 
 // @f4 0x141403630  game/script/bindings/BGSTESObjectREFRBindings.cpp:3877
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsFanMotorOn
 
 void BGSMotorAction_IsOn(void*, void*, void*);
 
@@ -4818,7 +4818,7 @@ void GameScript_mem_ObjectReference_ConveyorBeltOn(void*, void*, void* apSelf, b
 }
 
 // @f4 0x1414036c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:3919
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsConveyorBeltOn
 
 void BGSConveyorBelt_IsOn(void*, void*, void*);
 
@@ -5182,7 +5182,7 @@ bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t a
 }   // namespace ns_GameScript_mem_ObjectReference_CanFastTravelToMarker
 
 // @f4 0x141403f90  game/script/bindings/BGSTESObjectREFRBindings.cpp:4202
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_CanProduceForWorkshop
 
 void Workshop_CanProduce(void*, void*, void*);
 
@@ -5902,7 +5902,7 @@ void GameScript_DropObjectHelper(unsigned __int64, unsigned __int64, unsigned __
 
 void GameScript_latentMem_ObjectReference_DropObject(unsigned __int64 apVM, unsigned __int64 auiStackID, unsigned __int64 apSelf, unsigned __int64 arg1, unsigned int arg2)
 {
-	GameScript_DropObjectHelper(apVM, auiStackID, apSelf, arg1, (unsigned int)arg2, 0);
+	GameScript_DropObjectHelper(apVM, auiStackID, apSelf, arg1, arg2, 0);
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_DropObject
 
@@ -6092,7 +6092,6 @@ uint64_t AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(uint64_
 
 uint32_t BGSTESObjectREFRBindings_lambda_c7f7a956_operator_call(uint64_t self, uint64_t apForm)
 {
-    uint64_t outputValue1;
     if (apForm == 0) {
         return 1;
     }
@@ -6101,7 +6100,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_c7f7a956_operator_call(uint64_t self, u
         return 1;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = apForm;
+    uint64_t outputValue1 = apForm;
     AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSAttachParentArray(value2, reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }
@@ -6181,9 +6180,8 @@ uint64_t GameScript_ReadExtraData_lambda_77ed0261(uint64_t, uint64_t);
 
 uint64_t GameScript_mem_ObjectReference_GetActorRefOwner(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    uint64_t outputValue1;
     uint64_t pretVal;
-    outputValue1 = reinterpret_cast<uintptr_t>(&pretVal);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&pretVal);
     pretVal = 0;
     GameScript_ReadExtraData_lambda_77ed0261(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     return pretVal;
@@ -6357,25 +6355,24 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint32_t BGSTESObjectREFRBindings_lambda_10580ac7_operator_call(lambda_412e22a1* self, TESObjectREFR* apRef)
 {
     uint64_t l18[2];
-    uint8_t t0;
     uint64_t t1;
     uint64_t r2;
     BSScrapArray_Actor_ptr* t3;
     uint32_t t4;
     uint32_t addUninitialized;
-    t0 = apRef->cFormType;
-    if ((((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0) != (uint64_t)0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0));
-        r2 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x600))(((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0), 0);
-        if (((uint8_t)r2 == (uint8_t)0x0)) {
+    uint8_t t0 = apRef->cFormType;
+    if (((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0) != (uint64_t)0) {
+        t1 = *(uint64_t*)((uint8_t*)((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0));
+        r2 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x600))(((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0), 0);
+        if ((uint8_t)r2 == (uint8_t)0x0) {
             t3 = self->outrefA;
             t4 = t3->uiAllocSize;
-            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t3);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t3) + (uint64_t)0x18), ((uint8_t*)l18), t4, 8);
-            if ((addUninitialized != 0xffffffffu)) {
-                if (((reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = ((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0);
+            if (addUninitialized != 0xffffffffu) {
+                if ((reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
+                    *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = ((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0);
                     return BSContainer::Continue;
                 } else {
                     return BSContainer::Continue;
@@ -6871,7 +6868,7 @@ void BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call(lambda_1bf5c43d* sel
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_1bf5c43d_operator_call
 
 // @f4 0x1414068e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5167
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_GetCurrentDestructionStage
 
 void BGSDestructibleObjectForm_CalcDestructionStage(void*, void*, void*);
 
@@ -7394,7 +7391,7 @@ ObjectReference* GameScript_mem_ObjectReference_GetNthLinkedRef(VirtualMachine* 
 }   // namespace ns_GameScript_mem_ObjectReference_GetNthLinkedRef
 
 // @f4 0x1414072f0  game/script/bindings/BGSTESObjectREFRBindings.cpp:5450
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_GetOpenState
 
 void BGSOpenCloseForm_GetOpenState(void*, void*, void*);
 
@@ -7831,10 +7828,9 @@ void GameScript_LogFormError_TESForm(void*, char*, void*, uint32_t, int);
 
 float GameScript_mem_ObjectReference_GetWorkshopResourceDamage(void* apVM, uint32_t auiStackID, void* apSelf, void* arg1)
 {
-    bool flag;
     float fresult;
 
-    flag = Workshop_IsWorkshopActi(apSelf);
+    bool flag = Workshop_IsWorkshopActi(apSelf);
     if (flag)
     {
         if (arg1 != NULL)
@@ -8023,9 +8019,8 @@ uint64_t GameScript_ReadExtraData_lambda_ea0ff11a(uint64_t, uint64_t);
 
 uint32_t GameScript_mem_ObjectReference_HasActorRefOwner(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    uint64_t outputValue1;
     bool bretVal;
-    outputValue1 = reinterpret_cast<uintptr_t>(&bretVal);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&bretVal);
     bretVal = false;
     GameScript_ReadExtraData_lambda_ea0ff11a(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     return static_cast<uint32_t>(bretVal);
@@ -8370,9 +8365,11 @@ void GameScript_mem_ObjectReference_IgnoreFriendlyHits(void* apVM, void* auiStac
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, layout::GameScript_RefrOrInventoryObj* apSelf)
 {
-    if (apSelf->pRef != 0) {
-        char* result3 = reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(apSelf->pRef)->Get3D());
-        return result3 != 0;
+    TESObjectREFR* value1 = apSelf->pRef;
+    if (value1 != 0) {
+        char* result3 = reinterpret_cast<char*>(value1->Get3D());
+        bool value4 = result3 != 0;
+        return value4;
     }
     return false;
 }
@@ -8397,7 +8394,7 @@ bool mem_ObjectReference_IsActivateChild(BSScript::IVirtualMachine*, unsigned in
 }   // namespace ns_GameScript_mem_ObjectReference_IsActivateChild
 
 // @f4 0x141408be0  game/script/bindings/BGSTESObjectREFRBindings.cpp:6181
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsActivationBlocked
 
 void TESObjectREFR_IsActivationBlocked(void*, void*, void*);
 
@@ -8692,7 +8689,7 @@ bool mem_ObjectReference_IsOwnedBy(BSScript::IVirtualMachine*, unsigned int, TES
 }   // namespace ns_GameScript_mem_ObjectReference_IsOwnedBy
 
 // @f4 0x141408f30  game/script/bindings/BGSTESObjectREFRBindings.cpp:6351
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_IsPowered
 
 void Workshop_IsPowered(void*, void*, void*);
 
@@ -8706,12 +8703,12 @@ uint64_t GameScript_ReadExtraData_lambda_fc5a5468(uint64_t, uint64_t);
 
 uint32_t GameScript_mem_ObjectReference_IsQuestItem(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
-    uint64_t outputValue1;
     uint8_t retVal;
-    outputValue1 = reinterpret_cast<uintptr_t>(&retVal);
+    uint64_t outputValue1 = reinterpret_cast<uintptr_t>(&retVal);
     retVal = 0;
     GameScript_ReadExtraData_lambda_fc5a5468(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
-    return static_cast<uint32_t>(retVal);
+    const uint8_t value4 = retVal;
+    return static_cast<uint32_t>(value4);
 }
 
 // @f4 0x141408f80  game/script/bindings/BGSTESObjectREFRBindings.cpp:6368
@@ -9163,7 +9160,7 @@ unsigned char TESObjectREFR_CanBeMoved();
 unsigned char GameScript_CanBeMovedByScript(TESObjectREFR* apREFR)
 {
 	unsigned char canBeMoved = TESObjectREFR_CanBeMoved();
-	if ((unsigned char)canBeMoved)
+	if (canBeMoved)
 	{
 	TESBoundObject* pe02 = apREFR->data_pObjectReference;
 	if (apREFR->data_pObjectReference->cFormType != 0x5a)
@@ -9287,28 +9284,26 @@ void MemoryManager_UpdateInitState(char *, uint32_t *);
 
 uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint32_t auiStackID,Owner *apSelf,uint8_t *arg1, int64_t arg2,uint8_t *arg3,uint8_t *arg4,uint8_t *arg5, bool arg6,bool arg7,bool arg8,bool arg9,bool arg10)
 {
-    uint8_t *v1;
-    uint32_t returnVal;
     char *v3;
     struct { uint8_t *f0; uint32_t f1; } text;
 
-    text.f0 = (uint8_t *)0x0;
+    text.f0 = nullptr;
     text.f1 = 0;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((uint8_t *)&text.f0,"",0);
     if (arg2 != 0) {
-        v3 = (char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(arg2 + 0x20) + 0x40)))(arg2 + 0x20);
+        v3 = (char *)(**(vfunc_t **)(*(int64_t *)(arg2 + 0x20) + 0x40))(arg2 + 0x20);
         BSStringT_char_1_DynamicMemoryManagementPol_Set((uint8_t *)&text.f0,v3,0);
         if ((short)text.f1 == 0) {
             TESDescription_GetDescription((uint8_t *)(arg2 + 0x30),(uint8_t *)&text.f0,(uint8_t *)0x0);
         }
     }
-    returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
-    v1 = text.f0;
-    if (text.f0 != (uint8_t *)0x0) {
+    uint32_t returnVal = nsWS_Caravan_CanShowMenu(apSelf->TESObjectREFR_GetHandle(),arg1,(uint8_t *)&text.f0, arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,apVM, auiStackID);
+    uint8_t *v1 = text.f0;
+    if (text.f0 != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),(uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate((uint8_t *)&MemoryManager_Instance_cbuffer,v1,false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,v1,false);
     }
     return returnVal;
 }
@@ -10408,7 +10403,7 @@ void GameScript_mem_ObjectReference_RemoveModFromInventoryItem(unsigned __int64 
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveModFromInventoryItem
 
 // @f4 0x14140db90  game/script/bindings/BGSTESObjectREFRBindings.cpp:7977
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_ObjectReference_Repair
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -10519,14 +10514,14 @@ void GameScript_LogFormError_TESForm(void*, const char*, void*, unsigned int, in
 
 void GameScript_mem_ObjectReference_SendStealAlarm(void* apVM, unsigned int auiStackID, void* apSelf, void* arg1)
 {
-    void* form = *(void* *)&((fields::TESObjectREFR *)apSelf)->data_pObjectReference;
-    void* instanceData = ExtraDataList_GetInstanceData(*(void* *)&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
+    void* form = *&((fields::TESObjectREFR *)apSelf)->data_pObjectReference;
+    void* instanceData = ExtraDataList_GetInstanceData(*&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
     BGSObjectInstance objInstance;
     BGSObjectInstance_ctor_TESForm(&objInstance, form, instanceData);
 
     if (arg1 != 0)
     {
-        int count = ExtraDataList_GetCount(*(void* *)&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
+        int count = ExtraDataList_GetCount(*&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
         bool flag = false;
         Actor_StealAlarm(arg1, apSelf, &objInstance, count, 0, 0, flag);
     }
@@ -11015,13 +11010,13 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* aStorage, void* apArg3, void*
 {
     float tmp;
     int value3;
-    unsigned char result;
     int result2;
     void* value8;
     IVirtualMachine* value9;
     void* value6;
     void* value7;
-    result = GameScript_LoadObjectReferenceHandle(aStorage, &m10, arDataValid);
+    void* result3;
+    unsigned char result = GameScript_LoadObjectReferenceHandle(aStorage, &m10, arDataValid);
     unsigned char value5;
     if (result != 0)
     {
@@ -11057,7 +11052,7 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* aStorage, void* apArg3, void*
         {
             if (_InterlockedDecrement((long*)&value9->uiRefCount) == 0)
             {
-                value9->vf0(1);
+                result3 = value9->vf0(1);
             }
         }
     }
@@ -11665,10 +11660,10 @@ void GameScript_mem_ObjectReference_StartWorkshop(unsigned __int64 apVM, unsigne
 {
 	Localm38 workshopContext;
 	unsigned char workshopActi = Workshop_IsWorkshopActi(apSelf);
-	if ((unsigned char)workshopActi)
+	if (workshopActi)
 	{
 	unsigned char enabled = Workshop_QEnabled();
-	if ((unsigned char)((unsigned char)arg1) != (unsigned char)enabled)
+	if (arg1 != enabled)
 	{
 	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	Workshop_ToggleWorkshopMode(&workshopContext, apSelf);
@@ -11676,7 +11671,7 @@ void GameScript_mem_ObjectReference_StartWorkshop(unsigned __int64 apVM, unsigne
 	}
 	else
 	{
-	GameScript_LogFormError_TESForm(apSelf, "StartWorkshop called on non-workshop reference.", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_WARNING);
+	GameScript_LogFormError_TESForm(apSelf, "StartWorkshop called on non-workshop reference.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
 	}
 }
 }   // namespace ns_GameScript_mem_ObjectReference_StartWorkshop
@@ -11698,16 +11693,15 @@ void GameScript_mem_ObjectReference_StoreInWorkshop(uint64_t apVM, uint32_t auiS
 {
     TESForm* v0;
     TESForm* v1;
-    bool workshopActi;
     uint32_t t1;
     uint8_t* uint;
-    workshopActi = Workshop_IsWorkshopActi((uint8_t*)apSelf);
-    if (((uint8_t)workshopActi != (uint8_t)0x0)) {
-        if ((arg1 != (uint64_t)0)) {
-            if ((arg2 > 0)) {
+    bool workshopActi = Workshop_IsWorkshopActi((uint8_t*)apSelf);
+    if ((uint8_t)workshopActi != (uint8_t)0x0) {
+        if (arg1 != (uint64_t)0) {
+            if (arg2 > 0) {
                 t1 = arg1->iFormID;
                 uint = Workshop_GetRecipe_uint(t1);
-                if (((uint64_t)uint == (uint64_t)0)) {
+                if ((uint64_t)uint == (uint64_t)0) {
                     GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_a_form_that, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
                 } else {
                     Workshop_AddStoredItem((uint8_t*)apSelf, (uint8_t*)arg1, arg2);
@@ -12173,7 +12167,7 @@ void GameScript_BindTESObjectREFRTypeToScript(void** owner)
 }
 
 // @f4 0x141416250  game/script/bindings/BGSTESObjectREFRBindings.cpp:9304
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetCurrentLocation::ObjectReference_GetCurrentLocation
 
 void TESObjectREFR_GetCurrentLocation(void*, void*, void*);
 
@@ -12215,7 +12209,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEditorLocation_ObjectReference_GetEditorLocation
 
 // @f4 0x1414162a0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9308
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetEncounterZone::ObjectReference_GetEncounterZone
 
 void TESObjectREFR_GetEncounterZone(void*, void*, void*);
 
@@ -12225,7 +12219,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetEncounterZone_O
 }
 
 // @f4 0x1414162b0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9312
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetInventoryValue::ObjectReference_GetInventoryValue
 
 void TESObjectREFR_GetInventoryValue(void*, void*, void*);
 
@@ -12235,7 +12229,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetInventoryValue_
 }
 
 // @f4 0x1414162c0  game/script/bindings/BGSTESObjectREFRBindings.cpp:9316
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetItemHealthPercent::ObjectReference_GetItemHealthPercent
 
 void TESObjectREFR_GetItemHealthPercent(void*, void*, void*);
 
@@ -12274,7 +12268,7 @@ unsigned __int64 GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetPar
 }   // namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetParentCell_ObjectReference_GetParentCell
 
 // @f4 0x141416300  game/script/bindings/BGSTESObjectREFRBindings.cpp:9339
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetScale::ObjectReference_GetScale
 
 void TESObjectREFR_GetScale(void*, void*, void*);
 
@@ -12284,7 +12278,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetScale_ObjectRef
 }
 
 // @f4 0x141416310  game/script/bindings/BGSTESObjectREFRBindings.cpp:9340
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetTriggerObjectCount::ObjectReference_GetTriggerObjectCount
 
 void TESObjectREFR_GetObjectsInZone(void*, void*, void*);
 
@@ -12294,7 +12288,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetTriggerObjectCo
 }
 
 // @f4 0x141416320  game/script/bindings/BGSTESObjectREFRBindings.cpp:9346
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetVoiceType::ObjectReference_GetVoiceType
 
 void TESObjectREFR_GetVoiceType(void*, void*, void*);
 
@@ -12306,7 +12300,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetVoiceType_Objec
 // @f4 0x141416330  game/script/bindings/BGSTESObjectREFRBindings.cpp:9348
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace {
 class TESObjectREFR;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_GetWorldSpace::ObjectReference_GetWorldSpace
 
 void TESObjectREFR_GetWorldSpace(void*, void*, void*);
 
@@ -12325,7 +12319,7 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_HasEffectKeyword_O
 }
 
 // @f4 0x141416360  game/script/bindings/BGSTESObjectREFRBindings.cpp:9363
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESObjectREFRToScript::mem_ObjectReference_IsCreated::ObjectReference_IsCreated
 
 void TESForm_IsCreated(void*, void*, void*);
 
@@ -14939,31 +14933,35 @@ int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self
     ExtraDataList* v1028;
     const lambda_77ed0261* v1029;
     __int64 ownerAsRef;
+    __int64 v1043;
+    unsigned int v1044;
     v1007 = (unsigned int)(self->usUniqueID);
     v1008 = self->aFunctor;
     v1009 = aItem->spStackData.pPtr;
-    v1010 = (unsigned int)((int)1);
-    v1011 = (unsigned int)((unsigned int)0);
+    v1010 = (unsigned int)(1);
+    v1011 = (unsigned int)0;
     LocalL:;
     if (v1009 != (__int64)0) {
         v1012 = v1009->spExtra.pPtr;
-        v1013 = (__int64)((__int64)&v_lh1);
-        v1014 = (__int64)((__int64)&v_lh0);
-        v_lh0 = (unsigned short)((unsigned short)(v1011));
+        v1013 = (__int64)&v_lh1;
+        v1014 = (__int64)&v_lh0;
+        v_lh0 = (unsigned short)(v1011);
         v_lh1 = (int)(v1011);
-        ExtraDataList_GetUniqueID((__int64)(v1012), (__int64)(v1014), (__int64)(v1013));
-        v1010 = (unsigned int)((int)1);
+        ExtraDataList_GetUniqueID((__int64)(v1012), v1014, v1013);
+        v1010 = (unsigned int)(1);
         if (v_lh0 == (unsigned short)(v1007)) {
             v1028 = v1009->spExtra.pPtr;
             v1029 = v1008->aFunctor;
-            v1010 = (unsigned int)(v1011);
-            ownerAsRef = (__int64)ExtraDataList_GetOwnerAsRef((__int64)(v1028));
-            *(__int64*)((char*)(v1029->pretVal)) = (__int64)(ownerAsRef);
+            v1010 = v1011;
+            ownerAsRef = ExtraDataList_GetOwnerAsRef((__int64)(v1028));
+            v1043 = (__int64)(v1029->pretVal);
+            *(__int64*)((char*)(v1043)) = ownerAsRef;
         }
         v1009 = v1009->spNextStack.pPtr;
         if (v1010 == (unsigned int)1) goto LocalL;
     }
-    return (int)((int)(v1010));
+    v1044 = v1010;
+    return (int)(v1044);
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call
 
@@ -15272,15 +15270,10 @@ __int64 ExtraDataList_GetOwnerAsRef(__int64);
 
 int BGSTESObjectREFRBindings_lambda_5dee284a_operator_call(__int64 self, __int64 aStack)
 {
-    unsigned int result;
-    unsigned int zero;
-    unsigned short usitemID;
-    unsigned int uicontainerID;
-
-    result = 1;
-    zero = 0;
-    usitemID = (unsigned short)zero;
-    uicontainerID = zero;
+    unsigned int result = 1;
+    unsigned int zero = 0;
+    unsigned short usitemID = (unsigned short)zero;
+    unsigned int uicontainerID = zero;
     ExtraDataList_GetUniqueID(*(__int64*)(aStack + 0x18), (__int64)&usitemID, (__int64)&uicontainerID);
     result = 1;
     if (usitemID == *(unsigned short*)(self))
@@ -18188,7 +18181,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* arFunc)
                     result->m0 = pform;
                 }
             }
-            cur = cur + 1;
+            ++cur;
         } while (((unsigned int)cur) < ArrayOfForms_iSize);
     }
     if (pScriptAddedTempFormA != 0 && pScriptAddedTempFormA->iSize > (unsigned int)value4)
@@ -18198,7 +18191,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* arFunc)
         TESForm* result2;
         do
         {
-            result2 = (TESForm*)(TESForm_GetFormByNumericID(((int*)cur2->pBuffer)[(unsigned int)cur3]));
+            result2 = TESForm_GetFormByNumericID(((int*)cur2->pBuffer)[(unsigned int)cur3]);
             if (result2 != 0 && result2->cFormType == 4)
             {
                 Object4* result3 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
@@ -18208,7 +18201,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* arFunc)
                 }
             }
             cur2 = pScriptAddedTempFormA;
-            cur3 = cur3 + 1;
+            ++cur3;
         } while (((unsigned int)cur3) < cur2->iSize);
     }
 }
@@ -18522,7 +18515,7 @@ void BGSListForm::ForEachInList(void* arFunc)
 
 // @f4 0x14141df50  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_4843f1a1 {
-// The inner object whose members are updated under a spin lock.  src: reasoned name
+// The inner object whose members are updated under a spin lock.  src: PDB 1.10.155 (name)
 struct BGSInventoryList
 {
     unsigned char unknown00[0x58];  // 0x00
@@ -19902,25 +19895,25 @@ uint64_t ExtraDataList_GetOwner(ExtraDataList*);
 
 void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventoryObj* aObj, lambda_527243cd* aFunctor)
 {
-    uint64_t outputValue1;
     layout::TESObjectREFR* value1 = reinterpret_cast<layout::TESObjectREFR*>(aObj->pRef);
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = ExtraDataList_GetOwner(value1->spExtraList.pPtr);
-        if (!(callResult1 == 0)) {
-            const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
-            if (!(value4 != 0x2d)) {
-                *reinterpret_cast<uint64_t*>(aFunctor->pretVal) = callResult1;
+    if (value1 != 0) {
+        ExtraDataList* value2 = value1->spExtraList.pPtr;
+        const uint64_t callResult1 = ExtraDataList_GetOwner(value2);
+        if (callResult1 != 0) {
+            const uint8_t container = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
+            if (container == 0x2d) {
+                const uint64_t value5 = reinterpret_cast<uint64_t>(aFunctor->pretVal);
+                *reinterpret_cast<uint64_t*>(value5) = callResult1;
                 return;
             }
             return;
         }
         return;
     }
-    outputValue1 = reinterpret_cast<uint64_t>(aFunctor);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(aFunctor);
     const uint16_t value3 = aObj->usUniqueID;
     const uint64_t container = reinterpret_cast<uint64_t>(reinterpret_cast<layout::TESObjectREFR*>(aObj->pContainer));
     const uint64_t callResult1 = GameScript_ReadInventoryObj_lambda_3586aa96(container, static_cast<uint32_t>(value3), reinterpret_cast<uintptr_t>(&outputValue1));
-    return;
 }
 }   // namespace ns_GameScript_ReadExtraData_lambda_527243cd
 
@@ -19945,27 +19938,26 @@ void GameScript_ReadInventoryObj_lambda_3bda610e(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(inventoryList == 0)) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(inventoryList + 0x78 == 0)) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
+    if (value1 != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (value1 + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_c23c2480(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_3bda610e
 
@@ -19990,27 +19982,26 @@ void GameScript_ReadInventoryObj_lambda_3df06eb0(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(inventoryList == 0)) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(inventoryList + 0x78 == 0)) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
+    if (value1 != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (value1 + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_db3841b3(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_3df06eb0
 
@@ -20035,27 +20026,26 @@ void GameScript_ReadInventoryObj_lambda_15176b79(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(inventoryList == 0)) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(inventoryList + 0x78 == 0)) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
+    if (value1 != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (value1 + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_cc843142(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_15176b79
 
@@ -20080,27 +20070,26 @@ void GameScript_ReadInventoryObj_lambda_383d2147(TESObjectREFR* arContainer, uin
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
+    const uint64_t value1 = reinterpret_cast<uint64_t>(arContainer->pInventoryList);
     localState1.value1 = static_cast<uint16_t>(usUniqueID);
     localState1.value2 = aFunctor;
-    if (!(inventoryList == 0)) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState1));
-        if (!(inventoryList + 0x78 == 0)) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
+    if (value1 != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState1));
+        if (value1 + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
             return;
         }
         return;
     }
     const uint64_t callResult1 = TESObjectREFR_HasContainer();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t callResult2 = BGSInventoryItem_GetScratchItem();
         localState2.value1 = callResult2;
         localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
         const uint64_t callResult3 = TESContainer_ForEachContainerObject_lambda_c6f33770(callResult1, reinterpret_cast<uintptr_t>(&localState2));
         return;
     }
-    return;
 }
 }   // namespace ns_GameScript_ReadInventoryObj_lambda_383d2147
 

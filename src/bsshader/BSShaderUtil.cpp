@@ -510,21 +510,21 @@ struct SceneBatch {
   unsigned capacity, allocation;
   unsigned size;
 };
-struct SceneGroup;
+struct NiCamera;
 struct BSCullingProcess;
 struct CullMethods {
   void *inherited[25];
   void (*add)(BSCullingProcess *, SceneObject *);
-  void (*begin)(BSCullingProcess *, SceneGroup *, SceneObject *, unsigned);
+  void (*begin)(BSCullingProcess *, NiCamera *, SceneObject *, unsigned);
 };
 struct BSCullingProcess {
   CullMethods *methods;
   char processState[0x190];
   bool bRecurseToGeometry;
-  void BSCullingProcess_ProcessNonRecurse_NiCamera(SceneGroup *, SceneObject *);
+  void BSCullingProcess_ProcessNonRecurse_NiCamera(NiCamera *, SceneObject *);
   void BSCullingProcess_ProcessNonRecurse(SceneObject *);
 };
-void BSShaderUtil_AccumulateSceneArray(SceneGroup *apCamera, SceneBatch *arSceneA,
+void BSShaderUtil_AccumulateSceneArray(NiCamera *apCamera, SceneBatch *arSceneA,
                    BSCullingProcess& aCuller, bool abCheckAppCull) {
   if (!apCamera)
     return;
@@ -662,13 +662,13 @@ void* BSShaderUtil_RenderScene(NiCamera* apCamera, BSShaderAccumulator* apAccumu
 
 // @f4 0x14281cb70  bsshader/BSShaderUtil.cpp:2216
 namespace ns_BSShaderUtil_RenderScenePreResolveDepth {
-struct PreviewObject;
+struct NiCamera;
 struct PreviewManager;
 struct BSShaderAccumulator;
 
 struct PreviewDispatch {
     void (*otherMethods[40])();
-    void (*StartAccumulating)(BSShaderAccumulator*, PreviewObject*);
+    void (*StartAccumulating)(BSShaderAccumulator*, NiCamera*);
     void (*windowMethods[5])();
     void (*FinishAccumulatingPreResolveDepth)(BSShaderAccumulator*);
 };
@@ -678,12 +678,12 @@ struct BSShaderAccumulator {
 };
 
 extern PreviewManager BSGraphics_gState;
-extern PreviewObject* BSShaderManager_spCamera;
+extern NiCamera* BSShaderManager_spCamera;
 
-void BSGraphics_State_SetCameraData(PreviewManager*, PreviewObject*, bool, float, float);
+void BSGraphics_State_SetCameraData(PreviewManager*, NiCamera*, bool, float, float);
 void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator*);
 
-void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* apCamera, BSShaderAccumulator* apAccumulator, bool abAddTemporalAAJitter)
+void BSShaderUtil_RenderScenePreResolveDepth(NiCamera* apCamera, BSShaderAccumulator* apAccumulator, bool abAddTemporalAAJitter)
 {
     if (apCamera) {
         BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, abAddTemporalAAJitter, 0.0f, 1.0f);
@@ -2272,10 +2272,10 @@ struct GroupCollector {
     return TimedOut;
   }
 };
-struct GeometryBatcher;
-extern void BSShaderUtil_CombineSortedObjects(GeometryBatcher *, Geometry **, unsigned, bool);
+struct NiNode;
+extern void BSShaderUtil_CombineSortedObjects(NiNode *, Geometry **, unsigned, bool);
 struct GroupDispatcher {
-  GeometryBatcher *const &batcher;
+  NiNode *const &batcher;
   const bool &mode;
   VisitControl operator()(GeometryGroup &group) {
     if (group.count)
@@ -2285,7 +2285,7 @@ struct GroupDispatcher {
 };
 extern void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(ScratchQueue<Geometry *> *);
 extern void BSTObjectArena_dtor_BSShaderUtil(ScratchQueue<GeometryGroup> *);
-void BSShaderUtil_CombineObjects(GeometryBatcher *apParent, BSScrapArray_BSTriShape_ptr *apGeoms, unsigned auiCount,
+void BSShaderUtil_CombineObjects(NiNode *apParent, BSScrapArray_BSTriShape_ptr *apGeoms, unsigned auiCount,
                    bool aDetachGeometries, unsigned start) {
   while (auiCount > 512) {
     ScratchQueue<Geometry *> sublist;
@@ -3786,12 +3786,12 @@ void BSResource_EntryBucketQueue_Process_lambda_8c53fafb(BSResource_EntryBucketQ
 
 // @f4 0x1428235d0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood {
-struct TraversalVisitor;
+struct DoEnableWeaponBlood;
 
-int DoEnableWeaponBlood_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoEnableWeaponBlood_operator_call(DoEnableWeaponBlood* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(TraversalNode* apAVObject, DoEnableWeaponBlood* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
@@ -5020,7 +5020,7 @@ BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
         NiAVObject* pprop = *(NiAVObject**)((uint8_t*)pgeom + 0x130);
         if (pprop && fpGeometryTest(pgeom) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)pprop + 0x28) & 1))) {
             *(uint16_t*)((uint8_t*)pprop + 0x28) |= 0x200;
-            *(uint8_t*)((uint8_t*)pprop + 0x2a) = uiRef;
+            *((uint8_t*)pprop + 0x2a) = uiRef;
         }
     }
     return BSVisit::BSVisitControl_Continue;
@@ -5232,9 +5232,9 @@ public:
 bool FindBloodDecalGeometryVisitor_operator_call(FindBloodDecalGeometryVisitor* arg1, uint64_t apAVObject)
 {
     const uint64_t pgeom = reinterpret_cast<DispatchInterface_16*>(apAVObject)->IsGeometry();
-    if (!(pgeom == 0)) {
+    if (pgeom != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(pgeom + 0x138);
-        if (!(value301 == 0)) {
+        if (value301 != 0) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301 + 0x30);
             if ((value421 & 0x4000000) > 0) {
                 arg1->pResult = reinterpret_cast<NiAVObject*>(apAVObject);
@@ -5452,13 +5452,12 @@ void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
 
 void BSTObjectArena_ClearFront_BSShaderUtil(BSTObjectArena* self, bool abFreeMemory)
 {
-    Page* t0;
     uint64_t t1;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + (uint64_t)0x1008);
-    t0 = self->pHead;
-    if ((reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100))) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100));
-        if ((t0 == self->pCurr)) {
+    Page* t0 = self->pHead;
+    if (reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) {
+        t1 = *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100));
+        if (t0 == self->pCurr) {
             self->ppTail = reinterpret_cast<Page**>(reinterpret_cast<uint8_t*>(self) + 0x8);
             self->pCurrAddPos = nullptr;
             self->pCurrHeadPos = nullptr;
@@ -5466,10 +5465,10 @@ void BSTObjectArena_ClearFront_BSShaderUtil(BSTObjectArena* self, bool abFreeMem
         } else {
             self->pCurrHeadPos = reinterpret_cast<char*>(t1);
         }
-        if (((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0)) {
+        if ((uint8_t)abFreeMemory != (uint8_t)0x0) {
             BSTObjectArenaScrapAlloc_Deallocate(reinterpret_cast<uint8_t*>(self), (uint8_t*)t0);
         } else {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) = reinterpret_cast<uint64_t>(self->pAvail);
+            *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) = reinterpret_cast<uint64_t>(self->pAvail);
             self->pAvail = self->pHead;
         }
         self->pHead = reinterpret_cast<Page*>(t1);
@@ -5670,7 +5669,7 @@ template bool BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Ini
     struct NiCullingProcess { char m_pad[1];
     NiCullingProcess* QCustomCullPlanes();
 };
-NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
+NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return this + 0xac; }
 
 // @f4 0x142824cd0  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSShaderUtil {
@@ -6145,7 +6144,7 @@ void InitializeUTNTFixedString()
 
 // @f4 0x142c09130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSShaderUtil {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSShaderUtil()
 {
@@ -6154,7 +6153,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSShaderUtil(
 
 // @f4 0x142c09140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSShaderUtil {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSShaderUtil()
 {
@@ -6162,7 +6161,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSShaderUt
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSShaderUtil
 
 // @f4 0x142c09150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::UndoTintExtraTag'
 
 extern char UndoTintExtraTag;
 void BSFixedString_dtor(void *object);

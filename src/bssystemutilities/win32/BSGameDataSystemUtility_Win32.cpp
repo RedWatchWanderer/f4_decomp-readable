@@ -21,7 +21,7 @@ void* BSGameDataSystemUtility_QInstance()
 {
     if ((S1_BSGameDataSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSGameDataSystemUtility_Win32 = S1_BSGameDataSystemUtility_Win32 | 1;
+        S1_BSGameDataSystemUtility_Win32 |= 1;
         BSGameDataSystemUtility_ctor(&stGameDataSystemUtility);
         stGameDataSystemUtility = BSWin32GameDataSystemUtility_vftable;
         atexit_atonexit(atexit_BSGameDataSystemUtility_QInstance_stGameDataSystemUtility);

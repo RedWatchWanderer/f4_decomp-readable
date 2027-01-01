@@ -521,7 +521,7 @@ struct HighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -552,7 +552,6 @@ void AIProcess_SetPickNewIdle(uint64_t self, uint64_t abNew)
         return;
     }
     *reinterpret_cast<uint8_t*>(value3 + 0x596) = 1;
-    return;
 }
 
 // @f4 0x140e35d80  game/ai/AIProcess_High.cpp:2112
@@ -562,13 +561,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x571.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x571];
     bool bPickNewIdle;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -612,13 +611,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59c];
     bool bDonotInterruptAnimation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -640,13 +639,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59d.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59d];
     bool bDialogueInterruptQueued;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -690,13 +689,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x572.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x572];
     bool bSkipVoiceEndIdleStop;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -720,7 +719,7 @@ struct HighProcessData {
     void* pLastCrippleValue;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -745,7 +744,7 @@ struct HighProcessData {
     ActorValueInfo* pLastCrippleValue;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1201,13 +1200,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x548.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x548];
     float fTryTalkIdleTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1274,11 +1273,15 @@ struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; HighProc
 
 void AIProcess_SetLastSeenLocation(AIProcess* self, uint64_t loc)
 {
-    if (!(self->pHigh == 0)) {
+    HighProcessData* value1 = self->pHigh;
+    if (value1 != 0) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(loc);
         MiddleHighProcessData* value3 = self->pMiddleHigh;
-        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.x) = *reinterpret_cast<const uint32_t*>(loc);
-        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.y) = *reinterpret_cast<const uint32_t*>(loc + 0x4);
-        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.z) = *reinterpret_cast<const uint32_t*>(loc + 0x8);
+        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.x) = value2;
+        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(loc + 0x4);
+        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.y) = value5;
+        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(loc + 0x8);
+        *reinterpret_cast<uint32_t*>(&value3->lastSeenPosition.z) = value7;
     }
 }
 }   // namespace ns_AIProcess_SetLastSeenLocation
@@ -1348,8 +1351,7 @@ void* SandmanKill_NotifyOfSandmanKill();
 
 void AIProcess::CallVampireFeedAttack(Actor* apActor)
 {
-    Object2* sptarget;
-    sptarget = 0;
+    Object2* sptarget = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
     void* value11 = 0;
     void* value12 = sptarget;
@@ -1651,7 +1653,7 @@ struct HighProcessData {
     void* pSandBoxLocation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1848,13 +1850,13 @@ void AIProcess::SetFistsDrawn(bool abFistsDrawn) { if (pHigh) pHigh[0x58b] = abF
 
 // @f4 0x140e37e80  game/ai/AIProcess_High.cpp:2875
 namespace ns_AIProcess_ResetSearchChatterTimer {
-// The part's setting at +0x36c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x36c];
     uint32_t fIdleChatterTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -1971,13 +1973,13 @@ void AIProcess::CheckForExpiredDetectionEvent()
 
 // @f4 0x140e380b0  game/ai/AIProcess_High.cpp:2928
 namespace ns_AIProcess_ResetDelayTimer {
-// The part's setting at +0x398.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x398];
     float fDelayTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -2105,24 +2107,23 @@ void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArena
 void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64_t arPreloadExtra)
 
 {
-  uint64_t subGraphHandleBuffer;
   int64_t value2;
   int64_t oldSubGraphHandleBuffer;
 
-  subGraphHandleBuffer = *(uint64_t *)(arPreloadExtra + 0x30);
+  uint64_t subGraphHandleBuffer = *(uint64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
     value2 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
     if (*(int *)(value2 + 0x18) != 0) {
-      BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(value2),(uint8_t)(1));
+      BGSAnimationSystemUtils_ReleaseSubGraph(arActorC,(uint64_t)(value2),(uint8_t)(1));
     }
-    BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(subGraphHandleBuffer),(uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8)));
+    BSTArray_CopyTo_SubgraphHandle_16(subGraphHandleBuffer,*(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0xf0),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2d0));
   }
   value2 = *(int64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
     oldSubGraphHandleBuffer = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
     if (*(int *)(oldSubGraphHandleBuffer + 0x58) != 0) {
-      BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(oldSubGraphHandleBuffer + 0x40),(uint8_t)(1));
+      BGSAnimationSystemUtils_ReleaseSubGraph(arActorC,(uint64_t)(oldSubGraphHandleBuffer + 0x40),(uint8_t)(1));
     }
     BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(value2 + 0x40),(uint64_t)(*(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8) + 0x40));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0x110),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x310));
@@ -2130,7 +2131,6 @@ void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64
   BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc((uint64_t)(arPreloadExtra + 0x48),(uint64_t)(self));
   BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc((uint64_t)(arPreloadExtra + 0x80),(uint64_t)(self));
   *(uint8_t *)(arPreloadExtra + 0x154) = 1;
-  return;
 }
 }   // namespace ns_AIProcess_SetPreloadedInitialSubgraphs
 
@@ -2170,9 +2170,9 @@ unsigned char AIProcess::LoadInitialSubGraphs(Actor* arActorC, unsigned __int64 
 	{
 	unsigned int cellPriority = TES_GetCellPriority(tes, arActorC->pParentCell, 0);
 	unsigned __int64 middleHighProcess = pMiddleHigh;
-	epriority.u0 = (unsigned int)cellPriority;
+	epriority.u0 = cellPriority;
 	unsigned char bresult = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, middleHighProcess);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 0;
 }
@@ -2528,11 +2528,9 @@ char AIProcess::RequestLoadAnimationsForDefaultChange(Actor* __restrict arActor)
 
     if ((&pMiddleHigh)[0] != 0)
     {
-
         Object3* value = (&pMiddleHigh->m2b8)[0];
-        unsigned char result;
         Object4* value2 = (Object4*)&pMiddleHigh->m2f0;
-        result = IsDefaultAnimationChangeNecessary(arActor, &pMiddleHigh->m2d0);
+        unsigned char result = IsDefaultAnimationChangeNecessary(arActor, &pMiddleHigh->m2d0);
         if (0 != result)
         {
             int tmp;
@@ -2596,7 +2594,6 @@ void AIProcess_ClearUnusedDefaultAnimationSet(uint64_t self, uint64_t arActor)
     }
     const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(middleHighProcess + 0x2b8);
     ClearUnusedSubgraph_bool_cdecl_Actor_BSTSmallArray_SubgraphIdentifier_2(arActor, reinterpret_cast<uintptr_t>(IsDefaultAnimationChangeNecessary_address), (middleHighProcess + 0x2d0), subGraphHandleBuffer, middleHighProcess + 0x2f0, subGraphHandleBuffer + 0x20);
-    return;
 }
 }   // namespace ns_AIProcess_ClearUnusedDefaultAnimationSet
 
@@ -2857,7 +2854,6 @@ void AIProcess_ClearUnusedWeaponAnimationSet(uint64_t self, uint64_t arActor)
     }
     const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(middleHighProcess + 0x2b8);
     ClearUnusedSubgraph_bool_cdecl_Actor_BSTSmallArray_SubgraphIdentifier_2(arActor, reinterpret_cast<uintptr_t>(IsWeaponAnimationChangeNecessary_address), (middleHighProcess + 0x310), (subGraphHandleBuffer + 0x40), middleHighProcess + 0x330, subGraphHandleBuffer + 0x60);
-    return;
 }
 
 // @f4 0x140e38f20  game/ai/AIProcess_High.cpp:3502
@@ -2946,13 +2942,13 @@ bool AIProcess_IsItemEquipQueued(const uint8_t* const* fields) {
 
 // @f4 0x140e39010  game/ai/AIProcess_High.cpp:3528
 namespace ns_AIProcess_ClearItemEquipQueued {
-// The part's setting at +0x594.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x594];
     uint8_t bItemEquipQueued;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3017,13 +3013,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x596.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x596];
     bool bpCapLineFired;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3056,13 +3052,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59a.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59a];
     bool bpCapLinePlaying;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3095,13 +3091,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59e.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59e];
     bool bpCapLineFailed;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -3215,7 +3211,6 @@ void AIProcess_SwapFurnitureSubGraphs(uint64_t self)
     }
     const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(middleHighProcess + 0x2b8);
     BGSAnimationSystemUtils_SwapSubGraphContainers((subGraphHandleBuffer + 0xa0), subGraphHandleBuffer + 0xc0);
-    return;
 }
 
 // @f4 0x140e39280  game/ai/AIProcess_High.cpp:3718
@@ -3227,7 +3222,7 @@ struct MiddleHighProcessData
     void* SubGraphHandleA_pBuffer;  // +0x2B8
 };
 
-// The owner of the attachment target.  src: reasoned name
+// The owner of the attachment target.  src: PDB 1.10.155 (name)
 struct AIProcess
 {
     char pad0[8];
@@ -3239,7 +3234,7 @@ struct AIProcess
 extern "C" void BGSAnimationSystemUtils_ReleaseSubGraph(void* aObject, void* aPoint, bool aFlag);
 
 // Applies the two requested attachment points.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void AIProcess::ReleaseFurnitureSubGraphs(void* arActor, bool aReleaseLoading, bool aReleaseCurrent)
 {
     MiddleHighProcessData* target = pMiddleHigh;
@@ -3264,7 +3259,7 @@ extern "C" {
 
 extern "C" void AIProcess_QueueAnimationAction(void* rcx)
 {
-    void* unk10 = *(void* *)&((fields::AIProcess *)rcx)->pHigh;
+    void* unk10 = *&((fields::AIProcess *)rcx)->pHigh;
 
     if (unk10 != nullptr)
     {
@@ -3305,7 +3300,7 @@ extern "C" {
 
 extern "C" void AIProcess_GetLastQueuedAnimationGraphAdjustments(void* rcx)
 {
-    void* unk10 = *(void* *)&((fields::AIProcess *)rcx)->pHigh;
+    void* unk10 = *&((fields::AIProcess *)rcx)->pHigh;
 
     if (unk10 != nullptr)
     {
@@ -3487,8 +3482,10 @@ float AIProcess_GetAwarePlayerTimer(const float* const* pointers) {
 // @f4 0x140e398e0  game/ai/AIProcess_High.cpp:3827
 void AIProcess_ModAwarePlayerTimer(layout::AIProcess* self, float afTimer)
 {
-    if (!(self->pHigh == 0)) {
-        self->pHigh->fAwarePlayerTimer = (afTimer + self->pHigh->fAwarePlayerTimer);
+    HighProcessData* value1 = self->pHigh;
+    if (value1 != 0) {
+        const float value2 = value1->fAwarePlayerTimer;
+        value1->fAwarePlayerTimer = (afTimer + value2);
     }
 }
 
@@ -4350,7 +4347,7 @@ unsigned char AIProcess::IsActorInSpokenList(unsigned __int64 apActor)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(apActor, &kLocal8);
 	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&pHigh->LastSpokenToArray, handle);
-	if ((unsigned char)tESObjectREFR)
+	if (tESObjectREFR)
 	{
 	return 1;
 	}
@@ -4609,35 +4606,44 @@ void AIProcess_SetupNewPackage(AIProcess* self)
     uint32_t outputValue1;
     MiddleHighProcessData* middleHighProcess = self->pMiddleHigh;
     self->pItemBeingUsed = nullptr;
-    if (!(middleHighProcess == 0)) {
+    if (middleHighProcess != 0) {
         middleHighProcess->iAnimActionSuccess = 2;
-        if (!(self->pHigh == 0)) {
-            self->pHigh->bContinuingPackageforPC = false;
+        HighProcessData* value471 = self->pHigh;
+        if (value471 != 0) {
+            value471->bContinuingPackageforPC = false;
         }
         AIProcess_SetCurrentActionComplete(self, 0);
         AIProcess_SetTargetActivated(self, 0);
         AIProcess_SetPackageIdleDone(self, 0);
         AIProcess_SetPackageDoneOnce(self, 0);
-        outputValue1 = BSUntypedPointerHandle_21_5_hNull;
+        const uint32_t value1031 = BSUntypedPointerHandle_21_5_hNull;
+        outputValue1 = value1031;
         AIProcess_SetFollowTarget(self, reinterpret_cast<uintptr_t>(&outputValue1));
         AIProcess_SetEscortingPlayer(self, 0);
         AIProcess_ClearTarget(self);
         AIProcess_ClearAcquireList(self);
-        MiddleHighUtil_ClearReservation(self, self->pMiddleHigh);
-        self->pMiddleHigh->pCurrentIdle = nullptr;
+        MiddleHighProcessData* value1521 = self->pMiddleHigh;
+        MiddleHighUtil_ClearReservation(self, value1521);
+        MiddleHighProcessData* value1641 = self->pMiddleHigh;
+        value1641->pCurrentIdle = nullptr;
     }
-    if (!(self->pHigh == 0)) {
-        self->pHigh->bActivateAnim = false;
+    HighProcessData* value1751 = self->pHigh;
+    if (value1751 != 0) {
+        value1751->bActivateAnim = false;
         HighProcessData* value1911 = self->pHigh;
         *reinterpret_cast<uint32_t*>(&value1911->fScriptPackageEndTime) = 0;
         HighProcessData* value2011 = self->pHigh;
         *reinterpret_cast<uint32_t*>(&value2011->fUseItemTimer) = 0;
-        self->pHigh->bStop = false;
+        HighProcessData* value2111 = self->pHigh;
+        value2111->bStop = false;
         HighProcessData* value2221 = self->pHigh;
         *reinterpret_cast<uint32_t*>(&value2221->fEvaluateAcquireTimer) = 0;
-        self->pHigh->bWeaponAlertDrawn = false;
-        self->pHigh->bFistsDrawn = false;
-        self->pHigh->bProcedureDoesEquip = false;
+        HighProcessData* value2321 = self->pHigh;
+        value2321->bWeaponAlertDrawn = false;
+        HighProcessData* value2431 = self->pHigh;
+        value2431->bFistsDrawn = false;
+        HighProcessData* value2541 = self->pHigh;
+        value2541->bProcedureDoesEquip = false;
     }
 }
 }   // namespace ns_AIProcess_SetupNewPackage
@@ -4701,7 +4707,7 @@ void AIProcess::ClearSubtitleItem()
     {
         if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
+            BSFixedStringCS_QEmptyString_local_static_guard |= 1;
             BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
             atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
@@ -4835,10 +4841,9 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 void AIProcess_RemoveAvoidPathingNode(int64_t self,int64_t apRef)
 {
-  int64_t pHigh2;
   int64_t oldAvoidAreas;
 
-  pHigh2 = *(int64_t *)&((fields::AIProcess *)self)->pHigh;
+  int64_t pHigh2 = *(int64_t *)&((fields::AIProcess *)self)->pHigh;
   if ((pHigh2 == 0) || (oldAvoidAreas = *(int64_t *)(pHigh2 + 0x2d0), oldAvoidAreas == 0)) {
     return;
   }
@@ -4849,7 +4854,6 @@ void AIProcess_RemoveAvoidPathingNode(int64_t self,int64_t apRef)
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(oldAvoidAreas), (uint64_t)(0));
-  return;
 }
 }   // namespace ns_AIProcess_RemoveAvoidPathingNode
 
@@ -4860,13 +4864,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x254.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x254];
     float fHeadTrackTargetTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -5023,9 +5027,9 @@ void AIProcess_CleanUpGreetingInfo(int64_t self)
     if (oldGreetTopic != 0) {
       DialogueItem_dtor((uint64_t)(oldGreetTopic));
       if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+        MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
       }
-      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldGreetTopic),(uint64_t)(0));
+      MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(oldGreetTopic),(uint64_t)(0));
     }
     *(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x438) = 0;
     *(uint32_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x440) = 0;
@@ -5034,7 +5038,6 @@ void AIProcess_CleanUpGreetingInfo(int64_t self)
     *(uint32_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x548) = 0xbf800000;
     *(uint16_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x54c) = 0;
   }
-  return;
 }
 }   // namespace ns_AIProcess_CleanUpGreetingInfo
 
@@ -5063,13 +5066,13 @@ extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, Actor* apActor)
 
 // @f4 0x140e3a7b0  game/ai/AIProcess_High.cpp:5345
 namespace ns_AIProcess_ClearDeathDialogue {
-// The part's setting at +0x58a.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x58a];
     uint8_t bSpeakingDeathLine;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -5221,7 +5224,7 @@ struct AIProcess
     DialogueItem* GetGreetingInfo();
 };
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 DialogueItem* AIProcess::GetGreetingInfo()
 {
     HighProcessData* node = pHigh;
@@ -5736,7 +5739,7 @@ struct HighProcessData
     TESPackage* pCommandPackage;                 // +0x430
 };
 
-// The owner of the state pointer.  src: reasoned name
+// The owner of the state pointer.  src: PDB 1.10.155 (name)
 struct AIProcess
 {
     uint64_t pMiddleLow;                 // +0x00
@@ -5808,13 +5811,13 @@ int AIProcess::QCommandType() { return pHigh ? *(int*)(pHigh + 0x55c) : 0; }
 
 // @f4 0x140e3b0d0  game/ai/AIProcess_High.cpp:5603
 namespace ns_AIProcess_SetCommandType {
-// The part's setting at +0x55c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x55c];
     uint32_t eCommandType;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -5835,9 +5838,8 @@ unsigned char AIProcess_IsPackageDone(__int64, __int64, int);
 
 unsigned char AIProcess_QBlockPackageEvalForCompanionCommand(__int64 obj, __int64 value)
 {
-    __int64 ptr;
     unsigned int value2;
-    ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
+    __int64 ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
     if (ptr != 0) {
         value2 = *(int*)(ptr + 0x55c);
         if ((int)value2 > 0) {
@@ -5864,7 +5866,7 @@ struct HighProcessData {
     TESForm* pRetrieveTarget;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -6300,13 +6302,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x3ec.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x3ec];
     float fBreathTimer;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -7719,7 +7721,7 @@ struct HighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -7975,13 +7977,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x592.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x592];
     bool bStartingAggroRadius;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8016,7 +8018,7 @@ struct HighProcessData {
     BGSSoundOutput* pOutputModel;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8040,7 +8042,7 @@ struct HighProcessData {
     void* pOutputModel;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8149,7 +8151,7 @@ struct MiddleHighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x8];
     MiddleHighProcessData* pMiddleHigh;
@@ -8525,13 +8527,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x55a.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x55a];
     bool ucTracerCounter;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8596,8 +8598,8 @@ extern unsigned char NiPoint3_ZERO[];
 uint64_t AIProcess_GetWeaponLastPos(layout::AIProcess* self, uint64_t aEquipIndex)
 {
     HighProcessData* value1 = self->pHigh;
-    if (!(value1 == 0)) {
-        if (!(static_cast<uint32_t>(aEquipIndex) == 0)) {
+    if (value1 != 0) {
+        if (static_cast<uint32_t>(aEquipIndex) != 0) {
             return (reinterpret_cast<uint64_t>(&value1->LeftWeaponLastPos));
         }
         return (reinterpret_cast<uint64_t>(&value1->RightWeaponLastPos));
@@ -8733,13 +8735,13 @@ void AIProcess::StopSoundHandle(int aeType)
 {
     if (pHigh != 0)
     {
-        if ((BSSoundHandle_IsValid((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8), aeType)) != 0)
+        if ((BSSoundHandle_IsValid(pHigh->SoundHandle + ((__int64)aeType * 8), aeType)) != 0)
         {
-            if ((BSSoundHandle_IsPlaying((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8))) != 0)
+            if ((BSSoundHandle_IsPlaying(pHigh->SoundHandle + ((__int64)aeType * 8))) != 0)
             {
-                BSSoundHandle_Stop((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8));
+                BSSoundHandle_Stop(pHigh->SoundHandle + ((__int64)aeType * 8));
             }
-            BSSoundHandle_Release((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8), 1);
+            BSSoundHandle_Release(pHigh->SoundHandle + ((__int64)aeType * 8), 1);
             (*(void**)((uint8_t*)pHigh + ((__int64)aeType * 8) + 0x3cc)) = BSSoundHandle_NullHandle;
         }
     }
@@ -8787,13 +8789,13 @@ bool AIProcess_GetMovementStopped(const uint8_t* const* fields) {
 
 // @f4 0x140e3cc70  game/ai/AIProcess_High.cpp:7845
 namespace ns_AIProcess_ClearMovementStopped {
-// The part's setting at +0x579.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x579];
     uint8_t bStop;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -8836,10 +8838,12 @@ extern float fActivateDoorFailedTimer_uValue_str;
 void AIProcess_SetDoorActivated(uint64_t self, uint64_t ahDoor, uint64_t abWithoutAnimation)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value1 == 0)) {
-        *reinterpret_cast<float*>(value1 + 0x4ac) = fActivateDoorFailedTimer_uValue_str;
+    if (value1 != 0) {
+        const float value2 = fActivateDoorFailedTimer_uValue_str;
+        *reinterpret_cast<float*>(value1 + 0x4ac) = value2;
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(ahDoor);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        *reinterpret_cast<uint32_t*>(value5 + 0x178) = *reinterpret_cast<const uint32_t*>(ahDoor);
+        *reinterpret_cast<uint32_t*>(value5 + 0x178) = value4;
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint8_t*>(value7 + 0x590) = static_cast<uint8_t>(abWithoutAnimation);
     }
@@ -8851,8 +8855,9 @@ extern float fDetectionActionTimer_uValue_str;
 void AIProcess_SetDetectionModifier(uint64_t self, float afvalue)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value1 == 0)) {
-        *reinterpret_cast<float*>(value1 + 0x48c) = fDetectionActionTimer_uValue_str;
+    if (value1 != 0) {
+        const float value2 = fDetectionActionTimer_uValue_str;
+        *reinterpret_cast<float*>(value1 + 0x48c) = value2;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<float*>(value4 + 0x488) = afvalue;
     }
@@ -8876,7 +8881,7 @@ struct HighProcessData {
     uint32_t UpdateDetectionTimer_fTargetTime;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9059,7 +9064,7 @@ struct HighProcessData {
     TESTopicInfo* pLastGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9083,7 +9088,7 @@ struct HighProcessData {
     void* pLastGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9108,7 +9113,7 @@ struct HighProcessData {
     TESTopicInfo* pNextGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9132,7 +9137,7 @@ struct HighProcessData {
     void* pNextGreeting;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -9513,13 +9518,13 @@ AITimeStamp AIProcess::GetLightLevelTimeStamp() const {
 
 // @f4 0x140e3d120  game/ai/AIProcess_High.cpp:8016
 namespace ns_AIProcess_SetLightLevelTimeStamp {
-// The part's setting at +0x49c.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x49c];
     uint32_t fLightLevelTimeStamp;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12018,8 +12023,9 @@ float AIProcess_GetSceneHeadTrackTimer(const float* const* pointers) {
 // @f4 0x140e43ed0  game/ai/AIProcess_High.cpp:8054
 void AIProcess_SetSceneHeadTrackTimer(layout::AIProcess* self, float afTime)
 {
-    if (!(self->pHigh == 0)) {
-        self->pHigh->fSceneHeadTrackTimer = afTime;
+    HighProcessData* value1 = self->pHigh;
+    if (value1 != 0) {
+        value1->fSceneHeadTrackTimer = afTime;
     }
 }
 
@@ -12239,13 +12245,13 @@ void AIProcess_ModNumberGuardsArresting_Owner::AIProcess_ModNumberGuardsArrestin
 
 // @f4 0x140e43f70  game/ai/AIProcess_High.cpp:8221
 namespace ns_AIProcess_SetNumberGuardsArresting {
-// The part's setting at +0x478.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x478];
     uint32_t iNumberGuardsPursuing;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12284,13 +12290,13 @@ bool AIProcess_GetArrested(const uint8_t* const* fields) {
 
 // @f4 0x140e44890  game/ai/AIProcess_High.cpp:8313
 namespace ns_AIProcess_SetBumped {
-// The part's setting at +0x2c8.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x2c8];
     uint32_t eBumped;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12430,23 +12436,26 @@ bool AIProcess::DoesFadeProhibitAction()
 
 // @f4 0x140e44b20  game/ai/AIProcess_High.cpp:8424
 namespace ns_AIProcess_FadeIn {
-
 void AIProcess_FadeIn(layout::AIProcess* self, uint64_t arg2, uint64_t abTeleport)
 {
-    if (self->pHigh == 0) {
+    HighProcessData* value1 = self->pHigh;
+    if (value1 == 0) {
         return;
     }
-    const uint32_t oldFadeState = self->pHigh->eFadeState;
+    const uint32_t oldFadeState = value1->eFadeState;
     if ((oldFadeState - 5) <= 1) {
         return;
     }
-    self->pHigh->eFadeState = (static_cast<uint8_t>(abTeleport) != 0) ? 3 : 1;
-    self->pHigh->pTeleportFadeRef = nullptr;
-    if (1.0f > self->pHigh->fFadeAlpha) {
+    const float value3 = 1.0f;
+    value1->eFadeState = (static_cast<uint8_t>(abTeleport) != 0) ? 3 : 1;
+    HighProcessData* value5 = self->pHigh;
+    value5->pTeleportFadeRef = nullptr;
+    HighProcessData* value7 = self->pHigh;
+    const float value8 = value7->fFadeAlpha;
+    if (value3 > value8) {
         return;
     }
-    self->pHigh->fFadeAlpha = 0.0f;
-    return;
+    value7->fFadeAlpha = 0.0f;
 }
 }   // namespace ns_AIProcess_FadeIn
 
@@ -12457,13 +12466,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x224.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x224];
     float fFadeAlpha;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -12492,7 +12501,7 @@ extern "C" void AIProcess_SkipFadeIn(AIProcess_SkipFadeIn_Struct* self, void* ob
         return;
     }
     uint32_t v = *reinterpret_cast<uint32_t*>(p + 0x220);
-    v = v - 1;
+    --v;
     if ((v & 0xFFFFFFFD) != 0) {
         return;
     }
@@ -12645,10 +12654,9 @@ void AIProcess_SetDefaultHeadTrackTarget(int64_t self,uint64_t apForActor,uint64
   uint64_t faceAnimationData;
 
   if (*(int64_t *)&((fields::AIProcess *)self)->pHigh != 0) {
-    faceAnimationData = AIProcess_GetFaceAnimationData((uint64_t)(self), (uint64_t)(apForActor));
-    SetHeadTrackTargetUtil((uint64_t)(*(uint64_t *)&((fields::AIProcess *)self)->pHigh), (uint64_t)(*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh), (uint64_t)(apForActor), (uint64_t)(0), (uint64_t)(apRef), (uint64_t)(faceAnimationData));
+    faceAnimationData = AIProcess_GetFaceAnimationData((uint64_t)(self), apForActor);
+    SetHeadTrackTargetUtil(*(uint64_t *)&((fields::AIProcess *)self)->pHigh, *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh, apForActor, (uint64_t)(0), apRef, faceAnimationData);
   }
-  return;
 }
 }   // namespace ns_AIProcess_SetDefaultHeadTrackTarget
 
@@ -12692,7 +12700,8 @@ uint64_t SetHeadTrackTargetUtil(HighProcessData*, MiddleHighProcessData*, uint64
 
 void AIProcess_SetScriptHeadTrackTarget(AIProcess* self, uint64_t apForActor, uint64_t apRef)
 {
-    if (self->pHigh == 0) {
+    HighProcessData* value1 = self->pHigh;
+    if (value1 == 0) {
         return;
     }
     if (apForActor == apRef) {
@@ -12700,8 +12709,9 @@ void AIProcess_SetScriptHeadTrackTarget(AIProcess* self, uint64_t apForActor, ui
     }
     AIProcess_ClearAllHeadTrackTargets();
     const uint64_t callResult2 = AIProcess_GetFaceAnimationData(self, apForActor);
-    SetHeadTrackTargetUtil(self->pHigh, self->pMiddleHigh, apForActor, 4, apRef, callResult2);
-    return;
+    MiddleHighProcessData* value4 = self->pMiddleHigh;
+    HighProcessData* value5 = self->pHigh;
+    SetHeadTrackTargetUtil(value5, value4, apForActor, 4, apRef, callResult2);
 }
 }   // namespace ns_AIProcess_SetScriptHeadTrackTarget
 
@@ -12880,7 +12890,6 @@ void AIProcess_ClearScriptHeadTrackTarget(uint64_t self, uint64_t apForActor)
         return;
     }
     *reinterpret_cast<uint32_t*>(apForActor + 0x2d4) = 0;
-    return;
 }
 }   // namespace ns_AIProcess_ClearScriptHeadTrackTarget
 
@@ -12898,12 +12907,12 @@ void AIProcess_ClearCombatHeadTrackTarget(uint64_t self, uint64_t apForActor)
         return;
     }
     const uint64_t callResult1 = AIProcess_GetFaceAnimationData();
+    const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint32_t*>(value4 + 0x23c) = BSUntypedPointerHandle_21_5_hNull;
+    *reinterpret_cast<uint32_t*>(value4 + 0x23c) = value3;
     *reinterpret_cast<uint8_t*>(value4 + 0x24e) = 0;
     OnNewHeadTrackTarget(value4, middleHighProcess, apForActor, callResult1);
-    return;
 }
 }   // namespace ns_AIProcess_ClearCombatHeadTrackTarget
 
@@ -13125,8 +13134,11 @@ extern float appTimer_fDelta;
 
 void AIProcess_ModDetectionModifierTimer(layout::AIProcess* self)
 {
-    if (!(self->pHigh == 0)) {
-        self->pHigh->fDetectionModifierTimer = (self->pHigh->fDetectionModifierTimer - appTimer_fDelta);
+    HighProcessData* value1 = self->pHigh;
+    if (value1 != 0) {
+        const float value2 = value1->fDetectionModifierTimer;
+        const float value3 = appTimer_fDelta;
+        value1->fDetectionModifierTimer = (value2 - value3);
     }
 }
 }   // namespace ns_AIProcess_ModDetectionModifierTimer
@@ -13547,13 +13559,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x354.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x354];
     float fDeathForce;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -13732,7 +13744,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -13824,7 +13836,7 @@ struct HighProcessData {
     TESIdleForm* pIdleToPlay;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14094,13 +14106,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x59b.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x59b];
     bool bFaceGenLoadPending;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14273,11 +14285,13 @@ void AIProcess_ClearPathLookTarget(layout::AIProcess* self, layout::BSPointerHan
     if (highProcess == 0) {
         return;
     }
-    if (highProcess->hPathLookAtTarget.iBits != ahRef->iBits) {
+    const uint32_t value2 = ahRef->iBits;
+    const uint32_t value3 = highProcess->hPathLookAtTarget.iBits;
+    if (value3 != value2) {
         return;
     }
-    highProcess->hPathLookAtTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
-    return;
+    const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
+    highProcess->hPathLookAtTarget.iBits = value4;
 }
 }   // namespace ns_AIProcess_ClearPathLookTarget
 
@@ -14291,7 +14305,7 @@ void* GetActorKnowledge_Util(Part* part, void* target)
 int GetActorKnowledge_Util(Part* part);
 #endif
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     Part* pHigh;
@@ -14531,13 +14545,13 @@ int AIProcess::GetCurrentVoiceState() { return pHigh ? *(int*)(pHigh + 0x40) : 0
 
 // @f4 0x140e46e80  game/ai/AIProcess_High.cpp:9839
 namespace ns_AIProcess_SetCurrentVoiceState {
-// The part's setting at +0x40.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x40];
     uint32_t eVoiceState;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14598,13 +14612,13 @@ extern "C" uint32_t AIProcess_GetCurrentShoutVariation(const AIProcess* self)
 
 // @f4 0x140e46ee0  game/ai/AIProcess_High.cpp:9857
 namespace ns_AIProcess_SetCurrentShoutVariation {
-// The part's setting at +0x50.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x50];
     uint32_t eCurrentShoutVariation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -14804,7 +14818,7 @@ struct HighProcessData {
     Member member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15028,13 +15042,13 @@ int AIProcess::GetPlayerActionReactionType() { return pHigh ? *(int*)(pHigh + 0x
 
 // @f4 0x140e47550  game/ai/AIProcess_High.cpp:10100
 namespace ns_AIProcess_SetPlayerActionReactionType {
-// The part's setting at +0x2dc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x2dc];
     uint32_t ePlayerActionReactionType;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15316,7 +15330,7 @@ struct HighProcessData {
     Crime* pCrimeToReactTo;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15775,7 +15789,7 @@ struct HighProcessData {
     MagicItem* MyReanimateData_pReanimateSpell;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -15851,13 +15865,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x2bc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x2bc];
     float fCachedActorHeight;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -16660,7 +16674,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -16912,7 +16926,7 @@ struct ValueTarget
     uint32_t m_uiField2C0;  // 0x2c0
 };
 
-// src: reasoned name — copies the global float's bit pattern into the target word.
+// src: PDB 1.10.155 (name) — copies the global float's bit pattern into the target word.
 void AIProcess::ResetBumpTimer()
 {
     ValueTarget* target = (ValueTarget*)pHigh;
@@ -16936,7 +16950,7 @@ extern "C" {
 
 extern "C" void AIProcess_SetCachedMovementType(void* rcx)
 {
-    void* unk10 = *(void* *)&((fields::AIProcess *)rcx)->pHigh;
+    void* unk10 = *&((fields::AIProcess *)rcx)->pHigh;
 
     if (unk10 != nullptr)
     {
@@ -17361,13 +17375,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x583.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x583];
     bool bQueuedActivation;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -17395,7 +17409,7 @@ struct HighProcessData {
     BGSAnimationSequencer member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -17449,13 +17463,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x374.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x374];
     float fMaxAlpha;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -17477,13 +17491,13 @@ struct Member {
     char unknown000[1];
 };
 
-// The part's value at +0x593.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct HighProcessData {
     char unknown000[0x593];
     bool bPlayerActivated;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18168,7 +18182,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18197,7 +18211,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18226,7 +18240,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18255,7 +18269,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18284,7 +18298,7 @@ struct HighProcessData {
     NiPoint3 member;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18472,7 +18486,6 @@ void AIProcess_SetMovementOutputData(layout::AIProcess* self, uint64_t arOutputD
     *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.y) = value16;
     const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x44);
     *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.RotationSpeed.z) = value18;
-    return;
 }
 
 // @f4 0x140e49400  game/ai/AIProcess_High.cpp:17467
@@ -18509,7 +18522,7 @@ struct HighProcessData {
     TESIdleForm* pTalkIdle;
 };
 
-// An object with an optional part at +0x10.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
@@ -18534,10 +18547,11 @@ public:
 void AIProcess_SetTalkIdle(uint64_t self, uint64_t apIdle)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value131 == 0)) {
-        const uint64_t oldTalkIdle = *reinterpret_cast<const uint64_t*>(value131 + 0x418);
-        if (!(oldTalkIdle == 0)) {
-            delete reinterpret_cast<DispatchInterface_2d*>(oldTalkIdle);
+    if (value131 != 0) {
+        const uint64_t talkIdle = *reinterpret_cast<const uint64_t*>(value131 + 0x418);
+        if (talkIdle != 0) {
+            const uint64_t value371 = *reinterpret_cast<const uint64_t*>(talkIdle);
+            delete reinterpret_cast<DispatchInterface_2d*>(talkIdle);
         }
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(value471 + 0x418) = apIdle;
@@ -18956,11 +18970,12 @@ void AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t arN
     } else {
         const uint64_t oldSubGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
         const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0x18);
-        if (!(value431 == 0)) {
+        if (value431 != 0) {
             BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, oldSubGraphHandleBuffer, 1);
         }
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        BSTArray_CopyTo_SubgraphHandle_16(arNewDefaultSubgraphHandle, *reinterpret_cast<const uint64_t*>(value601 + 0x2b8));
+        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value601 + 0x2b8);
+        BSTArray_CopyTo_SubgraphHandle_16(arNewDefaultSubgraphHandle, value671);
         const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSTArray_CopyTo_SubgraphIdentifier(arNewDefaultSubgraphID, (value791 + 0x2d0));
         return;
@@ -18979,15 +18994,17 @@ uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 
 void AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint64_t arNewFurnitureSubgraphHandle)
 {
-    if (self->pMiddleHigh == 0) {
+    MiddleHighProcessData* value131 = self->pMiddleHigh;
+    if (value131 == 0) {
         return;
     } else {
-        const uint64_t oldSubGraphHandleBuffer = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
+        const uint64_t oldSubGraphHandleBuffer = reinterpret_cast<uint64_t>(value131->SubGraphHandleA.pBuffer);
         const uint32_t value351 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0xb8);
-        if (!(value351 == 0)) {
+        if (value351 != 0) {
             BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (oldSubGraphHandleBuffer + 0xa0), 1);
         }
-        const uint64_t subGraphHandleBuffer = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
+        MiddleHighProcessData* value621 = self->pMiddleHigh;
+        const uint64_t subGraphHandleBuffer = reinterpret_cast<uint64_t>(value621->SubGraphHandleA.pBuffer);
         BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (subGraphHandleBuffer + 0xa0));
         return;
     }
@@ -19008,7 +19025,7 @@ void AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNe
     } else {
         const uint64_t oldSubGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
         const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0x58);
-        if (!(value431 == 0)) {
+        if (value431 != 0) {
             BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (oldSubGraphHandleBuffer + 0x40), 1);
         }
         const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -19264,7 +19281,6 @@ void AIProcess_UpdateHitReactionTimer(layout::AIProcess* self, float afDelta)
         return;
     }
     highProcess->fHitReactionTimer = (hitReactionTimer - afDelta);
-    return;
 }
 
 // @f4 0x140e51c30  game/ai/AIProcess_High.cpp:5187

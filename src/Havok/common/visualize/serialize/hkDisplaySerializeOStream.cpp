@@ -482,9 +482,7 @@ extern uint64_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(uint6
 
 int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
 {
-  int hkArrayBase;
-
-  hkArrayBase = (int)hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase((uint64_t)(g + 0x10));
+  int hkArrayBase = (int)hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase((uint64_t)(g + 0x10));
   return hkArrayBase + *(int *)(g + 0x28) * 0xc + 4;
 }
 

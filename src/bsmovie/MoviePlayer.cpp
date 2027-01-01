@@ -117,8 +117,8 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 apFilenam
 {
 	apThis->pFilename = apFilename;
 	apThis->pSuffix = apSuffix;
-	apThis->PreferredAudioTrack = (unsigned int)aPreferredAudioTrack;
-	apThis->Options = (unsigned char)aOptions;
+	apThis->PreferredAudioTrack = aPreferredAudioTrack;
+	apThis->Options = aOptions;
 	return apThis;
 }
 
@@ -683,7 +683,6 @@ void MoviePlayer_ClearPreloaded(uint64_t self)
     delete reinterpret_cast<DispatchInterface_1a*>(oldThreadLoadedMovie);
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
-    return;
 }
 
 // @f4 0x142484260  bsmovie/MoviePlayer.cpp:520
@@ -791,7 +790,6 @@ class MoviePlayer;
 
 class MoviePlayer
 {
-
 public:
 	virtual void V0();
 	virtual void MuteAudio();
@@ -814,7 +812,7 @@ float MoviePlayer::CalculateXOffset(float afScale, unsigned int afWidth, bool ab
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenWidth();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afWidth))) * afScale)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)(r0))) - ((float)((__int64)((unsigned __int64)(afWidth))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
 
@@ -824,7 +822,6 @@ class MoviePlayer;
 
 class MoviePlayer
 {
-
 public:
 	virtual void V0();
 	virtual void MuteAudio();
@@ -848,7 +845,7 @@ float MoviePlayer::CalculateYOffset(float afScale, unsigned int afHeight, bool a
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenHeight();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afHeight))) * afScale)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)(r0))) - ((float)((__int64)((unsigned __int64)(afHeight))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset
 
@@ -1322,7 +1319,7 @@ struct BinkMovieStoppedPlayingEvent;
 template void BSTEventSource<BinkMovieStoppedPlayingEvent>::Notify(const BinkMovieStoppedPlayingEvent&);
 
 // @f4 0x142484f70  bsmovie/MoviePlayer.h:238
-// The object whose semaphore is released.  src: reasoned name
+// The object whose semaphore is released.  src: PDB 1.10.155 (name)
 struct MoviePlayer
 {
     uint8_t pad000[0x48];
@@ -1334,7 +1331,7 @@ struct MoviePlayer
 // ReleaseSemaphore from the delay-loaded kernel import.  src: reasoned name
 extern "C" int (*imp_ReleaseSemaphore)(void* semaphore, int32_t count, int32_t* previous);
 
-// Releases one count and records that the object was released.  src: reasoned name
+// Releases one count and records that the object was released.  src: PDB 1.10.155 (name)
 void MoviePlayer::SignalBinkOpen()
 {
     imp_ReleaseSemaphore(OpenBinkSema, 1, NULL);

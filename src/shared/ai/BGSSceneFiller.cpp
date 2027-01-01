@@ -141,23 +141,21 @@ void BGSSaveGameBuffer_SaveVariableSizedValue(uint8_t*, uint32_t);
 
 void BGSSceneFillerSingleton_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
 {
-    uint32_t saveGameArrayCount;
-    uint8_t* v1;
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
     uint64_t v5;
-    saveGameArrayCount = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? (((fields::BGSSceneFillerSingleton *)self)->SceneFillers_iSize) : (0));
-    v1 = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? ((self + 0x8)) : (0));
+    uint32_t saveGameArrayCount = (((uint64_t)(self + 0x8) != (uint64_t)0) ? (((fields::BGSSceneFillerSingleton *)self)->SceneFillers_iSize) : (0));
+    uint8_t* v1 = (((uint64_t)(self + 0x8) != (uint64_t)0) ? (self + 0x8) : (0));
     BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
-    if ((saveGameArrayCount != 0)) {
+    if (saveGameArrayCount != 0) {
         v2 = 0;
         v3 = (uint64_t)saveGameArrayCount;
         do {
             BGSSceneFillerData_SaveGame((uint8_t*)(*(uint64_t*)(v1) + v2), apSaveGameBuffer);
             v2 = (v2 + (uint64_t)0xc);
             v3 = (v3 - (uint64_t)1);
-        } while ((v3 != (uint64_t)0));
+        } while (v3 != (uint64_t)0);
         v4 = v2;
         v5 = v3;
     } else {
@@ -760,7 +758,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneFiller;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller()
 {
     float v = fBS2HkScaleSC_BGSSceneFiller;
@@ -775,7 +773,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneFiller;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneFiller()
 {
     float v = fHk2BSScaleSC_BGSSceneFiller;
@@ -825,21 +823,21 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller
 
 // @f4 0x142b524b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneFiller()
 {
 }
 
 // @f4 0x142b524c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneFiller()
 {
 }
 
 // @f4 0x142b524d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneFiller()
 {

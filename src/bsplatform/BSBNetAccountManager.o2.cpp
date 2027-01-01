@@ -103,7 +103,7 @@ uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
     const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(myfirst == mylast)) {
+    if (myfirst != mylast) {
         return ((size * 0x128) + myfirst);
     }
     return (((size * 0x128) + 0x20) + self);

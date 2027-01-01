@@ -245,6 +245,7 @@ struct vc2 {
 
 void hkMemorySnapshot_clear(__int64 self)
 {
+    __int64 v1007;
     __int64 v1008;
     __int64 v1009;
     unsigned int oldAllocationsCapacityAndFlags;
@@ -262,60 +263,65 @@ void hkMemorySnapshot_clear(__int64 self)
     unsigned int v1033;
     ;
     __int64 v1035;
+    unsigned int v1036;
     unsigned int v1037;
     unsigned int providersCapacityAndFlags;
     __int64 v1054;
     __int64 v1056;
     __int64 v1057;
+    unsigned int v1058;
     unsigned int v1059;
     unsigned int v1060;
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1009 = (unsigned int)((unsigned int)0);
-    oldAllocationsCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 20));
-    *(int*)((char*)(self) + 16) = (int)((unsigned int)(v1009));
-    if ((int)(oldAllocationsCapacityAndFlags) >= (int)0) {
-        v1011 = (__int64)(((VolAt___int64*)((char*)(v1008)))->v);
-        v1012 = (unsigned int)(oldAllocationsCapacityAndFlags & (unsigned int)1073741823);
+    v1007 = self;
+    v1008 = *(__int64*)((char*)(self));
+    v1009 = (unsigned int)0;
+    oldAllocationsCapacityAndFlags = (unsigned int)(*(int*)((char*)(v1007) + 20));
+    *(int*)((char*)(v1007) + 16) = (int)((unsigned int)(v1009));
+    if ((int)(oldAllocationsCapacityAndFlags) >= 0) {
+        v1011 = ((VolAt___int64*)((char*)(v1008)))->v;
+        v1012 = oldAllocationsCapacityAndFlags & (unsigned int)1073741823;
 
-        v1014 = (__int64)(*(__int64*)((char*)(self) + 8));
-        v1015 = (unsigned int)(((unsigned int)(v1012 * (unsigned int)3)) << (unsigned char)3);
-        v1002 = (__int64)(*(__int64(**)(__int64, __int64, int))((char*)(v1011) + 32))(v1008, (__int64)(v1014), (int)((int)(v1015)));
+        v1014 = *(__int64*)((char*)(v1007) + 8);
+        v1015 = (v1012 * (unsigned int)3) << (unsigned char)3;
+        v1002 = (*(__int64(**)(__int64, __int64, int))((char*)(v1011) + 32))(v1008, v1014, (int)(v1015));
     }
-    *(__int64*)((char*)(self) + 8) = (__int64)(v1009);
-    *(int*)((char*)(self) + 20) = (int)((int)((-2147483647 - 1)));
-    v1028 = (unsigned int)((unsigned int)(v1009));
-    if ((int)*(int*)((char*)(self) + 32) > (int)((unsigned int)(v1009))) {
-        v1029 = (__int64)(v1009);
+    *(__int64*)((char*)(v1007) + 8) = v1009;
+    *(int*)((char*)(v1007) + 20) = (-2147483647 - 1);
+    v1028 = (unsigned int)(v1009);
+    if (*(int*)((char*)(v1007) + 32) > (int)((unsigned int)(v1009))) {
+        v1029 = v1009;
         do {
-            v1030 = (__int64)(*(__int64*)((char*)(self) + 24));
-            v1031 = (__int64)(*(__int64*)((char*)(self)));
-            v1032 = (__int64)(v1030 + v1029);
+            v1030 = *(__int64*)((char*)(v1007) + 24);
+            v1031 = *(__int64*)((char*)(v1007));
+            v1032 = v1030 + v1029;
             v1033 = (unsigned int)(*(int*)((char*)(v1032) + 44));
             *(int*)((char*)(v1032) + 40) = (int)((unsigned int)(v1009));
-            if ((int)(v1033) >= (int)0) {
+            if ((int)(v1033) >= 0) {
                 __assume(v1031 != 0);
-                v1035 = (__int64)(*(__int64*)((char*)(v1032) + 32));
-                v1037 = (unsigned int)((unsigned int)(v1033 & (unsigned int)1073741823) * 4);
-                ((hkMemoryAllocator*)(v1031))->bufFree((__int64)(v1035), (int)((int)(v1037)));
+                v1035 = *(__int64*)((char*)(v1032) + 32);
+                v1036 = v1033 & (unsigned int)1073741823;
+                v1037 = v1036 * 4;
+                ((hkMemoryAllocator*)(v1031))->bufFree(v1035, (int)(v1037));
             }
-            v1028 = (unsigned int)(v1028 + (unsigned int)1);
-            *(__int64*)((char*)(v1032) + 32) = (__int64)(v1009);
-            *(int*)((char*)(v1032) + 44) = (int)((int)((-2147483647 - 1)));
-            v1029 = (__int64)(v1029 + (__int64)48);
-        } while ((int)(v1028) < (int)*(int*)((char*)(self) + 32));
+            v1028 = v1028 + (unsigned int)1;
+            *(__int64*)((char*)(v1032) + 32) = v1009;
+            *(int*)((char*)(v1032) + 44) = (-2147483647 - 1);
+            v1029 = v1029 + (__int64)48;
+        } while ((int)(v1028) < *(int*)((char*)(v1007) + 32));
     }
-    providersCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 36));
-    v1054 = (__int64)(*(__int64*)((char*)(self)));
-    *(int*)((char*)(self) + 32) = (int)((unsigned int)(v1009));
-    if ((int)(providersCapacityAndFlags) >= (int)0) {
-        v1057 = (__int64)(*(__int64*)((char*)(self) + 24));
-        v1056 = (__int64)(((VolAt___int64*)((char*)(v1054)))->v);
-        v1059 = (unsigned int)((unsigned int)(providersCapacityAndFlags & (unsigned int)1073741823) * (unsigned int)3);
-        v1060 = (unsigned int)(v1059 << (unsigned char)4);
-        (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(v1054, (__int64)(v1057), (int)((int)(v1060)));
+    providersCapacityAndFlags = (unsigned int)(*(int*)((char*)(v1007) + 36));
+    v1054 = *(__int64*)((char*)(v1007));
+    *(int*)((char*)(v1007) + 32) = (int)((unsigned int)(v1009));
+    if ((int)(providersCapacityAndFlags) >= 0) {
+        v1057 = *(__int64*)((char*)(v1007) + 24);
+        v1058 = providersCapacityAndFlags & (unsigned int)1073741823;
+        v1056 = ((VolAt___int64*)((char*)(v1054)))->v;
+        v1059 = v1058 * (unsigned int)3;
+        v1060 = v1059 << (unsigned char)4;
+        (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(v1054, v1057, (int)(v1060));
     }
-    ((int*)((char*)(self) + 36))[0] = (int)((int)((-2147483647 - 1)));
-    *(__int64*)((char*)(self) + 24) = (__int64)(v1009);
+    ((int*)((char*)(v1007) + 36))[0] = (-2147483647 - 1);
+    *(__int64*)((char*)(v1007) + 24) = v1009;
     return;
 }
 }   // namespace ns_hkMemorySnapshot_clear
@@ -390,15 +396,12 @@ extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 {
-  int64_t value1;
-
-  value1 = (int64_t)provider * 0x30 + self[3];
+  int64_t value1 = (int64_t)provider * 0x30 + self[3];
   if (*(uint32_t *)(value1 + 0x28) == (*(uint32_t *)(value1 + 0x2c) & 0x3fffffff)) {
-    hkArrayUtil_reserveMore((uint64_t)(*self), (uint64_t)(value1 + 0x20), (uint64_t)(4));
+    hkArrayUtil_reserveMore(*self, (uint64_t)(value1 + 0x20), (uint64_t)(4));
   }
   *(uint32_t *)(*(int64_t *)(value1 + 0x20) + (int64_t)*(int *)(value1 + 0x28) * 4) = parent;
-  *(int *)(value1 + 0x28) = *(int *)(value1 + 0x28) + 1;
-  return;
+  ++*(int *)(value1 + 0x28);
 }
 }   // namespace ns_hkMemorySnapshot_addParentProvider
 
@@ -703,7 +706,7 @@ int64_t hkMemorySnapshot_Provider_scalar_deleting_dtor(int64_t argument1,uint64_
   int64_t memoryRouter;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;

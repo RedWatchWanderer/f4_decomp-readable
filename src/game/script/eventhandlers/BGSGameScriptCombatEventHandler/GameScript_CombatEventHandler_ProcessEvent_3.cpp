@@ -82,9 +82,9 @@ namespace BSCRC32
 template<class Key, class Value>
 struct BSTDefaultScatterTable;
 
+template<class Key>
 struct BSTScatterTableDefaultHashPolicy
 {
-    template<class Key>
     unsigned int Hash(const Key& key) const
     {
         unsigned int hash;
@@ -120,13 +120,13 @@ public:
 
     bool GetAtImpl(const Key& key, Value& value) const
     {
-        return GetAt(entries, BSTScatterTableDefaultHashPolicy().Hash(key), key, value);
+        return GetAt(entries, BSTScatterTableDefaultHashPolicy<Key>().Hash(key), key, value);
     }
 
     bool RemoveAtImpl(const Key& key)
     {
         AlwaysMatchFunctor match;
-        return ConditionalRemoveAt(entries, BSTScatterTableDefaultHashPolicy().Hash(key), key, match);
+        return ConditionalRemoveAt(entries, BSTScatterTableDefaultHashPolicy<Key>().Hash(key), key, match);
     }
 
 private:
@@ -182,7 +182,7 @@ private:
     BSTScatterTable<Key, Value> table;
 };
 
-template<class Key, class HashPolicy>
+template<class Key, template<class> class HashPolicy>
 class BSTSet
 {
 public:

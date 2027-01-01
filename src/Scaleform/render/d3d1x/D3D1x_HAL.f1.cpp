@@ -1533,7 +1533,7 @@ public:
                 matrixData[i*4+0] = matrixData[i*4+0] * cx.M[0][0] * cx.M[0][3];
                 matrixData[i*4+1] = matrixData[i*4+1] * cx.M[0][1] * cx.M[0][3];
                 matrixData[i*4+2] = matrixData[i*4+2] * cx.M[0][2] * cx.M[0][3];
-                matrixData[i*4+3] = matrixData[i*4+3] * cx.M[0][3];
+                matrixData[i*4+3] *= cx.M[0][3];
             }
             matrixData[16] = (matrixData[16] + cx.M[1][0] * 1.f/255.f) * cx.M[0][3];
             matrixData[17] = (matrixData[17] + cx.M[1][1] * 1.f/255.f) * cx.M[0][3];
@@ -4706,7 +4706,7 @@ public:
     {
       if ((fillflags & (FF_AlphaWrite|FF_Cxform)) == (FF_AlphaWrite|FF_Cxform))
         shader += ShaderDesc::ST_base_CxformAc;
-      else if ((fillflags & FF_Cxform))
+      else if (fillflags & FF_Cxform)
         shader += ShaderDesc::ST_base_Cxform;
     }
     switch(batchType)

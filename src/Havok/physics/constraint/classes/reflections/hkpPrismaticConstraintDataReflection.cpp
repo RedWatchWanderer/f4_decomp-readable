@@ -24,17 +24,16 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpPrismaticConstraintData(uint64_t *p,uint32_t finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpPrismaticConstraintData_vftable);
     hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag((uint64_t)(p + 4), (uint64_t)(finishing));
   }
-  return;
 }
 
 // @f4 0x141de87d0  Havok/physics/constraint/classes/reflections/hkpPrismaticConstraintDataReflection.cpp:153
 namespace ns_cleanupLoadedObjecthkpPrismaticConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpPrismaticConstraintData;
 

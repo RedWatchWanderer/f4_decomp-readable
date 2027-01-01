@@ -29,7 +29,7 @@ void LoadBinary(NiBlendPoint3Interpolator* interpolator, NiStream& kStream)
 {
     NiBlendInterpolator_LoadBinary(interpolator, kStream);
     NiPoint3_LoadBinary(&interpolator->m_kPoint3Value, kStream);
-    if (!(interpolator->m_kPoint3Value == NiInterpolator_INVALID_POINT3)) {
+    if (interpolator->m_kPoint3Value != NiInterpolator_INVALID_POINT3) {
         interpolator->m_bValidValue = true;
     }
 }

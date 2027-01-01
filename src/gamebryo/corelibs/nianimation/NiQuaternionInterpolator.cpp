@@ -84,7 +84,7 @@ void NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
     if (oldQuaternionData == callResult361) {
         return;
     } else {
-        if (!(callResult361 == 0)) {
+        if (callResult361 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
@@ -109,12 +109,11 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiQuaternionInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c435d0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:266
 namespace ns_NiQuaternionInterpolator_RegisterStreamables {
-class BinaryStream;
+class NiStream;
 class NiRotData {
 public:
     virtual void Slot0();
@@ -146,7 +145,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct NiQuaternionInterpolator {
@@ -154,9 +153,9 @@ struct NiQuaternionInterpolator {
     NiRotData* m_spQuaternionData;
 };
 
-extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream);
+extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, NiStream* stream);
 
-bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* kStream)
+bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, NiStream* kStream)
 {
     if (!NiKeyBasedInterpolator_RegisterStreamables(interpolator, kStream))
         return false;
@@ -319,7 +318,7 @@ extern "C" const uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 // The base interpolator constructor.  src: reasoned name
 extern "C" void NiKeyBasedInterpolator_ctor(void* self);
 
-// A reference-counted engine object with its count at +0x08.  src: reasoned name
+// A reference-counted engine object with its count at +0x08.  src: PDB 1.10.155 (name)
 struct NiRotData
 {
     virtual void Slot0();
@@ -426,17 +425,22 @@ public:
 void NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t oldQuaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(oldQuaternionData == 0)) {
+    if (oldQuaternionData != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldQuaternionData)->value));
-        if (!(atomicValue331 != 0)) {
+        if (atomicValue331 == 0) {
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldQuaternionData);
             reinterpret_cast<NiRefObject*>(oldQuaternionData)->DeleteThis();
         }
     }
-    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
+    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
+    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
+    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
 }
 }   // namespace ns_NiQuaternionInterpolator_SetPoseValue
 
@@ -452,20 +456,22 @@ unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInter
 uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 {
     const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(quaternionData != 0)) {
+    if (quaternionData == 0) {
         return quaternionData;
     }
-    return static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(quaternionData + 0x10));
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(quaternionData + 0x10);
+    return static_cast<uint64_t>(value2);
 }
 
 // @f4 0x141c43ab0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:58
 uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
 {
     const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(quaternionData != 0)) {
+    if (quaternionData == 0) {
         return quaternionData;
     }
-    return static_cast<uint64_t>(*reinterpret_cast<const uint32_t*>(quaternionData + 0x20));
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(quaternionData + 0x20);
+    return static_cast<uint64_t>(value2);
 }
 
 // @f4 0x141c43ad0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:72
@@ -480,17 +486,18 @@ unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolat
 uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 {
     const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(quaternionData != 0)) {
+    if (quaternionData == 0) {
         return quaternionData;
     }
-    return *reinterpret_cast<const uint64_t*>(quaternionData + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(quaternionData + 0x18);
+    return value2;
 }
 
 // @f4 0x141c43b00  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:94
 uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 {
     const uint64_t quaternionData = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(quaternionData != 0)) {
+    if (quaternionData == 0) {
         return quaternionData;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(quaternionData + 0x24);
@@ -514,13 +521,12 @@ void NiQuaternionInterpolator_GuaranteeTimeRange(Record* record, float fStartTim
 }
 
 // @f4 0x141c43db0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiQuaternionInterpolator::Create
 void NiQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiQuaternionInterpolator_Create(void)
 {
     NiQuaternionInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c43e00
@@ -730,7 +736,6 @@ void NiInterpolator_Update();
 void NiQuaternionInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c44020  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:78
@@ -739,7 +744,6 @@ void NiInterpolator_Update_NiColorA();
 void NiQuaternionInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c44030  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:77
@@ -770,7 +774,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiQuaternionInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c44050  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.h:75
@@ -779,7 +782,6 @@ void NiInterpolator_Update_bool();
 void NiQuaternionInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1b60  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:21
@@ -788,7 +790,7 @@ extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpola
 
 void *NiRTTI_ctor(void *thisPtr, const char *name, void *parentRTTI);
 
-void *init_NiQuaternionInterpolator_ms_RTTI(void)
+void init_NiQuaternionInterpolator_ms_RTTI(void)
 {
-    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
+    NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
 }

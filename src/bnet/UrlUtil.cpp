@@ -179,8 +179,8 @@ uint64_t bnet_UrlUtil_ImplFindDomainStart_wchar_t(uint64_t arg1)
     const uint64_t value3 = bnet_UrlUtil_FindProtocol_data;
     const uint64_t value4 = bnet_UrlUtil_FindProtocol_data_2;
     const uint64_t callResult1 = std_search_wchar_t_wchar_t(value1, value1 + (value2 * 2), value3, value3 + (value4 * 2));
-    if (!(callResult1 == value1 + (value2 * 2))) {
-        if (!(static_cast<uint64_t>((static_cast<int64_t>((callResult1 - value1)) >> 1)) == 0)) {
+    if (callResult1 != value1 + (value2 * 2)) {
+        if (static_cast<uint64_t>((static_cast<int64_t>((callResult1 - value1)) >> 1)) != 0) {
             return value1 + ((static_cast<uint64_t>((static_cast<int64_t>((callResult1 - value1)) >> 1)) + value4) * 2);
         }
         return value1;

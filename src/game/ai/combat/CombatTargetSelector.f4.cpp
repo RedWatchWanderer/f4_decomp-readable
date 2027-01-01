@@ -237,8 +237,8 @@ extern float AITimer_fTimer;  // current AI time (guess)
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 
     void Start(float afDuration)
     {

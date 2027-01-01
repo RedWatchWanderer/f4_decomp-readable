@@ -521,7 +521,6 @@ public:
 extern IMemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
-
 typedef size_t UPInt;
 typedef unsigned char UByte;
 
@@ -582,7 +581,7 @@ public:
           ValueType* GetFirst()       { return Root.pNext; }
           ValueType* GetLast ()       { return Root.pPrev; }
 
-    bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
+    bool IsEmpty()                   const { return Root.pVoidNext == (const B*)&Root; }
 
     void PushListToBack(List<T>& src)
     {
@@ -602,7 +601,6 @@ public:
 };
 
 namespace Render {
-
 class DrawableImage;
 
 struct DICommand
@@ -723,7 +721,6 @@ void DICommandQueue::DiscardCommands()
         delete page;
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_DICommandQueue_DiscardCommands
 
@@ -797,12 +794,11 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&context;
     uint8_t *image;
-    uint8_t v2;
     bool v3;
     uint32_t v4;
     uint32_t renderCaps;
 
-    v2 = (uint8_t)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x18)))(self));
+    uint8_t v2 = (uint8_t)((**(vfunc_t **)(*(int64_t *)self + 0x18))(self));
     if ((v2 & 5) == 1) {
         struct { uint64_t f0; uint64_t f1; } images;
         ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(*(int64_t *)(self + 8) + 0x50)))->updateGPUModifiedImagesRT();
@@ -831,7 +827,6 @@ void Scaleform::Render::DICommand::ExecuteRT(Scaleform::Render::DICommandContext
             return;
         }
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ExecuteRT
 
@@ -2005,7 +2000,7 @@ void* DICommandQueue::allocPage()
     else
     {
         tmp = 2;
-        Object7* result = (Object7*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x208, &tmp));
+        Object7* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x208, &tmp);
         if (result != 0)
         {
             result->m200 = 0;
@@ -2250,7 +2245,7 @@ public:
     }
           ValueType* GetFirst()       { return Root.pNext; }
           ValueType* GetLast ()       { return Root.pPrev; }
-    bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
+    bool IsEmpty()                   const { return Root.pVoidNext == (const B*)&Root; }
     void PushListToBack(List<T>& src)
     {
         if (!src.IsEmpty())
@@ -2460,7 +2455,7 @@ void DICommandQueue::popCommandSet(DICommandSet* cmdSet, DICommandSetType type)
 // @f4 0x142b36530  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

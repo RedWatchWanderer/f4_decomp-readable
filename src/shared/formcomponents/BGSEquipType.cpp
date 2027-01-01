@@ -257,13 +257,11 @@ extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
 uint64_t BGSEquipType_GetEquipSlotIndex(layout::BGSObjectInstance* arObject,int64_t apEquipSlot)
 {
-  int64_t *formAsEquipType;
   int64_t value2;
-  uint64_t value3;
 
-  value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
-  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
-  if (formAsEquipType != (int64_t *)0x0) {
+  uint64_t value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
+  int64_t *formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
+  if (formAsEquipType != nullptr) {
     value2 = (uint64_t)((BGSEquipType *)formAsEquipType)->GetEquipSlot((const TBO_InstanceData *)value3);
     if ((value2 != 0) && (value2 != apEquipSlot)) {
       value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(apEquipSlot));
@@ -579,7 +577,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType(void) {
 
 // @f4 0x142b572b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType()
 {
@@ -587,7 +585,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipTyp
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType
 
 // @f4 0x142b572c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType()
 {

@@ -111,17 +111,18 @@ void* hknpBSWorld_getActionManager(void*);
 void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg2, int aConstraintId)
 {
     __int64 tmp;
-    __int64 value;
-    int cur;
+    void* value2;
     Object2* cur2;
-    __int64 cur3;
     void* result;
-    value = (__int64)m_constraintIds_m_size;
-    cur = 0;
-    cur3 = cur;
+    void* result2;
+    void* result3;
+    __int64 value = (__int64)m_constraintIds_m_size;
+    int cur = 0;
+    __int64 cur3 = cur;
     if (value > 0)
     {
-        cur2 = (Object2*)m_constraintIds_m_data;
+        value2 = m_constraintIds_m_data;
+        cur2 = (Object2*)value2;
         do
         {
             if (cur2->m0 == aConstraintId)
@@ -129,13 +130,14 @@ void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg
                 if (cur != -1)
                 {
                     result = hknpEaseConstraintsAction_restoreConstraints(this, pWorld, 0.0f, cur);
-                    hknpActionManager_removeAction(hknpBSWorld_getActionManager(pWorld), &tmp, this);
+                    result2 = hknpBSWorld_getActionManager(pWorld);
+                    result3 = hknpActionManager_removeAction(result2, &tmp, this);
                 }
                 return;
             }
-            cur = cur + 1;
+            ++cur;
             cur2 = (Object2*)((uint8_t*)cur2 + 0x4);
-            cur3 = cur3 + 1;
+            ++cur3;
         } while (cur3 < value);
         return;
     }

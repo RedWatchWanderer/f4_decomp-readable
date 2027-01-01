@@ -373,9 +373,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActorCollision(Factory* factory
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageActorCollision;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -788,11 +787,10 @@ struct vc0 {
 };
 
 
-void MovementMessage_GetMessageType(__int64 self)
+unsigned int MovementMessage_GetMessageType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetType();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->GetType();
 }
 
 // @f4 0x140f3b9c0  bscore/BSTScatterTable.h:236
@@ -996,7 +994,7 @@ void init_autoRegisterMovementMessageActorCollision()
 
 // @f4 0x142be54b0
 namespace ns_atexit_autoRegisterMovementMessageActorCollision {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageActorCollision'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageActorCollision;

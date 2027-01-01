@@ -655,7 +655,7 @@ public:
     uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
-    hknpShapeInstance* m_instances;  // src: reasoned name
+    hknpShapeInstance* m_instances;  // src: PDB 1.10.155 (name)
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;

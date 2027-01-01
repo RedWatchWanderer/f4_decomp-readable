@@ -1096,8 +1096,8 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Acto
     }
     AIProcess_SetArrested(process, 0);
     Actor_EvaluatePackage(apSelf, 0, 0);
-    ProcessLists_StopCombatandAlarmonActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, apSelf, 1);
-    return;
+    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
 
@@ -1133,7 +1133,7 @@ void GameScript_mem_Actor_ClearExpressionOverride(unsigned __int64 apVM, unsigne
 
 // @f4 0x141387f10  game/script/bindings/BGSActorBindings.cpp:811
 namespace ns_GameScript_mem_Actor_ClearExtraArrows {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_ClearExtraArrows
 
 void Actor_RemoveExtraArrows3D(void*, void*, void*);
 
@@ -1446,7 +1446,7 @@ uint32_t ScriptValueCollector::BGSActorBindings_lambda_55c84e4c_operator_call(Sc
 
 // @f4 0x1413889a0  game/script/bindings/BGSActorBindings.cpp:1071
 namespace ns_GameScript_mem_Actor_GetCombatState {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_GetCombatState
 
 void Actor_GetCombatState(void*, void*, void*);
 
@@ -1503,10 +1503,9 @@ extern uint64_t Actor_GetPackageSetAsPcurrent(uint64_t);
 int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID,int64_t apSelf)
 {
   char spExtraList_pPtr2;
-  int64_t packageSetAsPcurrent;
   int64_t value3;
 
-  packageSetAsPcurrent = Actor_GetPackageSetAsPcurrent((uint64_t)(apSelf));
+  int64_t packageSetAsPcurrent = Actor_GetPackageSetAsPcurrent((uint64_t)(apSelf));
   int64_t result = packageSetAsPcurrent;
   if (!(((packageSetAsPcurrent == 0) || (spExtraList_pPtr2 = (char)TESPackage_GetIsCreated((uint64_t)(packageSetAsPcurrent)), spExtraList_pPtr2 == '\0')) ||
       (value3 = ExtraDataList_GetPackageExtra((uint64_t)(*(uint64_t *)&((fields::Actor *)apSelf)->spExtraList_pPtr)), value3 == 0))) {
@@ -1520,7 +1519,7 @@ int64_t GameScript_mem_Actor_GetCurrentPackage(uint64_t apVM,uint64_t auiStackID
 // @f4 0x141388a80  game/script/bindings/BGSActorBindings.cpp:1114
 namespace ns_GameScript_mem_Actor_GetDialogueTarget {
 // The reference header every resolved form carries at +0x20; the low ten bits of
-// the count decide when the object is released.  src: reasoned name
+// the count decide when the object is released.  src: PDB 1.10.155 (name)
 struct NiRefObject
 {
     virtual void Unknown00();
@@ -1842,7 +1841,7 @@ void *GameScript_mem_Actor_GetKiller(void *apVM, void *auiStackID, void *obj) {
 // @f4 0x141388f10  game/script/bindings/BGSActorBindings.cpp:1258
 namespace ns_GameScript_mem_Actor_GetForcedLandingMarker {
 // The header at +0x20 of a form reference: its second virtual slot deletes
-// the object.  src: reasoned name
+// the object.  src: PDB 1.10.155 (name)
 struct NiRefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
@@ -1861,7 +1860,7 @@ struct FormRef {
     NiRefObject header;  // +0x20
 };
 
-// An object that owns a form handle.  src: reasoned name
+// An object that owns a form handle.  src: PDB 1.10.155 (name)
 struct Actor {
     char pad00[0x100];  // +0x00
     void* spExtraList;       // +0x100
@@ -1902,7 +1901,7 @@ uint64_t GameScript_mem_Actor_GetLowestRelationshipRank(uint64_t apVM, uint64_t 
 {
     const uint64_t pnpc = Actor_GetActorBase(apSelf);
     const uint64_t pworst = TESNPC_GetWorstRelationship(pnpc);
-    if (!(pworst == 0)) {
+    if (pworst != 0) {
         const uint64_t callResult3 = BGSRelationship_GetRelationshipLevel(pworst);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BGSRelationship_iNumericValueForRelationShip) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult3)))) * 4));
         return static_cast<uint64_t>(value4);
@@ -2005,7 +2004,7 @@ bool GameScript_mem_Actor_IsAlarmed(void*, uint32_t, Actor* apSelf)
 
 // @f4 0x141389300  game/script/bindings/BGSActorBindings.cpp:1420
 namespace ns_GameScript_mem_Actor_IsAllowedToFly {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_IsAllowedToFly
 
 void Actor_CanFly(void*, void*, void*);
 
@@ -3134,7 +3133,7 @@ bool PlayIdleWithTarget(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
 
 // @f4 0x14138a250  game/script/bindings/BGSActorBindings.cpp:1953
 namespace ns_GameScript_mem_Actor_PlaySubGraphAnimation {
-// src: reasoned name; reference-counted object returned by event target resolution.
+// src: PDB 1.10.155 (name); reference-counted object returned by event target resolution.
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager();
     long uiRefCount;
@@ -4222,7 +4221,7 @@ uint64_t AIProcess_SetAvoidPlayer(AIProcess*, uint8_t);
 void GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID, Actor* apSelf, uint64_t arg1)
 {
     AIProcess* pproc = apSelf->pCurrentProcess;
-    if (!(pproc == 0)) {
+    if (pproc != 0) {
         AIProcess_SetAvoidPlayer(pproc, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
         return;
     } else {
@@ -4247,10 +4246,9 @@ void Actor_SetCommandState(void* item, uint8_t flag, void* context);
 
 void GameScript_mem_Actor_SetCommandState(void* apVM, void* auiStackID, void* apSelf, uint8_t arg1)
 {
-    BSPointerHandle_TESObjectREFR* first;
     void* holder = BSTSingletonSDMBase_pinstanceS_ViewCaster;
     uint32_t firstId;
-    first = TESObjectREFR_GetHandle(apSelf, &firstId);
+    BSPointerHandle_TESObjectREFR* first = TESObjectREFR_GetHandle(apSelf, &firstId);
     uint32_t secondId;
     BSPointerHandle_TESObjectREFR* second = ViewCasterBase_QActivatePickRef(holder, &secondId);
     if (second->iBits == first->iBits)
@@ -4392,7 +4390,7 @@ void GameScript_mem_Actor_SetOverrideVoiceType(void* apVM, void* auiStackID, cha
 
 // @f4 0x14138b680  game/script/bindings/BGSActorBindings.cpp:2625
 namespace ns_GameScript_mem_Actor_ShowBarterMenu {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_ShowBarterMenu
 
 void BarterMenu_OpenBarterMenu(void*, void*, void*);
 
@@ -4479,9 +4477,9 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     struct { uint8_t **f0; char *f1; } m_s28;
     uint8_t s18[16];
 
-    if (arg1 != (uint8_t *)0x0) {
+    if (arg1 != nullptr) {
         v2 = arg1[0x1a] == 0x41 ? arg1 : (uint8_t *)0x0;
-        if (v2 != (uint8_t *)0x0) {
+        if (v2 != nullptr) {
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));
             if ((v1 != '\0') && (*(int64_t *)&((fields::Actor *)arg1)->pCurrentProcess != 0)) {
                 reinterpret_cast<Actor*>(apSelf)->InitiateCannibalPackage(reinterpret_cast<Actor *>(arg1));
@@ -4506,7 +4504,6 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apVM + 0x1e0)))(apVM,&m_s28.f0,auiStackID,2);
     BSFixedString_dtor(s18);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
-    return;
 }
 }   // namespace ns_GameScript_mem_Actor_StartCannibal
 
@@ -4636,7 +4633,7 @@ bool TrapSoul(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, Actor* ar
 
 // @f4 0x14138bfa0  game/script/bindings/BGSActorBindings.cpp:2894
 namespace ns_GameScript_mem_Actor_UnequipAll {
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_UnequipAll
 
 void Actor_UnequipAll(void*, void*, void*);
 
@@ -6406,7 +6403,7 @@ void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBle
 // @f4 0x141390ec0  game/script/bindings/BGSActorBindings.cpp:3257
 namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_CanFlyHere::Actor_CanFlyHere
 
 void Actor_CanFlyHere(void*, void*, void*);
 
@@ -6419,7 +6416,7 @@ void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* ap
 // @f4 0x141390ed0  game/script/bindings/BGSActorBindings.cpp:3266
 namespace ns_GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_Dismount::Actor_Dismount
 
 void Actor_InitiateDismountPackage(void*, void*, void*);
 
@@ -6498,7 +6495,7 @@ void EnableAI(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, bool arg1
 // @f4 0x141390f40  game/script/bindings/BGSActorBindings.cpp:3276
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetBribeAmount::Actor_GetBribeAmount
 
 void Actor_CalculateBribeAmount(void*, void*, void*);
 
@@ -6511,7 +6508,7 @@ void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount(
 // @f4 0x141390f50  game/script/bindings/BGSActorBindings.cpp:3277
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetCrimeFaction::Actor_GetCrimeFaction
 
 void Actor_GetCrimeTrackingFaction(void*, void*, void*);
 
@@ -6576,7 +6573,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingSt
 // @f4 0x141390fc0  game/script/bindings/BGSActorBindings.cpp:3289
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetGoldAmount::Actor_GetGoldAmount
 
 void TESObjectREFR_GetGoldAmount(void*, void*, void*);
 
@@ -6602,7 +6599,7 @@ uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM
 // @f4 0x141390ff0  game/script/bindings/BGSActorBindings.cpp:3295
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_GetLightLevel::Actor_GetLightLevel
 
 void Actor_CalculateNormalizedLightLevel(void*, void*, void*);
 
@@ -6656,7 +6653,7 @@ bool IsAIEnabled(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf)
 // @f4 0x141391050  game/script/bindings/BGSActorBindings.cpp:3313
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsAlerted::Actor_IsAlerted
 
 void Actor_GetAlert(void*, void*, void*);
 
@@ -6669,7 +6666,7 @@ void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apAr
 // @f4 0x141391060  game/script/bindings/BGSActorBindings.cpp:3316
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsArrestingTarget::Actor_IsArrestingTarget
 
 void Actor_IsArrestingActor(void*, void*, void*);
 
@@ -6682,7 +6679,7 @@ void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingT
 // @f4 0x141391070  game/script/bindings/BGSActorBindings.cpp:3317
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsBeingRidden::Actor_IsBeingRidden
 
 void Actor_IsBeingRidden(void*, void*, void*);
 
@@ -6713,7 +6710,7 @@ bool IsBeingRiddenBy(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, Ac
 // @f4 0x1413910a0  game/script/bindings/BGSActorBindings.cpp:3320
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsBribed::Actor_IsBribed
 
 void Actor_GetBribedbyPlayer(void*, void*, void*);
 
@@ -6837,7 +6834,7 @@ unsigned char GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCo
 // @f4 0x1413910f0  game/script/bindings/BGSActorBindings.cpp:3326
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsDoingFavor::Actor_IsDoingFavor
 
 void Actor_GetCommandState(void*, void*, void*);
 
@@ -6882,7 +6879,7 @@ bool GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying(void* apArg1
 // @f4 0x141391140  game/script/bindings/BGSActorBindings.cpp:3330
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsGhost::Actor_IsGhost
 
 void Actor_GetGhost(void*, void*, void*);
 
@@ -7230,7 +7227,7 @@ bool GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights(
 // @f4 0x1413911f0  game/script/bindings/BGSActorBindings.cpp:3336
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsInKillMove::Actor_IsInKillMove
 
 void Actor_InKillMove(void*, void*, void*);
 
@@ -7257,7 +7254,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene(void*,
 // @f4 0x141391220  game/script/bindings/BGSActorBindings.cpp:3338
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsIntimidated::Actor_IsIntimidated
 
 void Actor_GetIntimidatedbyPlayer(void*, void*, void*);
 
@@ -7270,7 +7267,7 @@ void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(vo
 // @f4 0x141391230  game/script/bindings/BGSActorBindings.cpp:3339
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsOnMount::Actor_IsOnMount
 
 void Actor_IsOnMount(void*, void*, void*);
 
@@ -7283,7 +7280,7 @@ void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apAr
 // @f4 0x141391240  game/script/bindings/BGSActorBindings.cpp:3340
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsOverEncumbered::Actor_IsOverEncumbered
 
 void Actor_IsOverEncumbered(void*, void*, void*);
 
@@ -7310,7 +7307,7 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerT
 // @f4 0x141391270  game/script/bindings/BGSActorBindings.cpp:3343
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsRunning::Actor_IsRunning
 
 void Actor_IsRunning(void*, void*, void*);
 
@@ -7506,7 +7503,7 @@ void RemoveFromFaction(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, 
 // @f4 0x1413913c0  game/script/bindings/BGSActorBindings.cpp:3366
 namespace ns_GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_ResetHealthAndLimbs::Actor_ResetHealthAndLimbs
 
 void Actor_RestoreFullHealthAndConditions(void*, void*, void*);
 
@@ -7719,7 +7716,7 @@ void SetPlayerTeammate(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf, 
 // @f4 0x141391570  game/script/bindings/BGSActorBindings.cpp:3422
 namespace ns_GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_WillIntimidateSucceed::Actor_WillIntimidateSucceed
 
 void Actor_CalculateIntimidateSuccess(void*, void*, void*);
 
@@ -7732,7 +7729,7 @@ void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillInti
 // @f4 0x141391580  game/script/bindings/BGSActorBindings.cpp:3429
 namespace ns_GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems {
 class Actor;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_DogDropItems::Actor_DogDropItems
 
 void Actor_DropDogItems(void*, void*, void*);
 

@@ -210,9 +210,9 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 	p102->u8 = 1;
 	}
 	}
-	Type4_0* v2;
-	v2 = p102->p0;
-	if (!p102->p0 || p102->p0->u1a != 0x29)
+	Type4_0* v1 = p102->p0;
+	Type4_0* v2 = v1;
+	if (!v1 || v1->u1a != 0x29)
 	{
 	v2 = 0;
 	}
@@ -311,7 +311,7 @@ Object* BSTCachedCalculation_lambda_98a736ae_operator_call(Object* apArg1)
 namespace ns_BSTCachedCalculation_lambda_9bcf67cd_operator_call {
 class LazySource;
 
-// src: reasoned name. The object found through the slot: its flags word at +0x10.
+// src: PDB 1.10.155 (name). The object found through the slot: its flags word at +0x10.
 struct TESObjectREFR {
     char unk00[0x10];
     uint32_t iFormFlags;  // 10
@@ -840,7 +840,7 @@ Object* BSTCachedCalculation_lambda_bcb0777f_operator_call(Object* apThis)
 namespace ns_BSTCachedCalculation_lambda_bcc29f0d_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0xc.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0xc.
 struct ViewCasterData {
     char unk00[0xc];
     uint32_t hDialoguePickRef;  // c
@@ -1159,7 +1159,7 @@ LazyTestOver_G* BSTCachedCalculation_lambda_ccbb3670_operator_call(LazyTestOver_
 namespace ns_BSTCachedCalculation_lambda_cd9435bf_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x0.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x0.
 struct ViewCasterData {
     uint32_t hActivatePickRef;  // 0
 };
@@ -1277,22 +1277,22 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
-        if (!(value241 != 0)) {
+        if (value241 == 0) {
             const uint64_t inputEnableManager = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
             const uint64_t callResult421 = BSInputEnableManager_UserEventEnabled(inputEnableManager, 12);
             const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
             *reinterpret_cast<uint8_t*>(value201) = static_cast<uint8_t>(callResult421);
-            if (!(value471 != 0)) {
+            if (value471 == 0) {
                 *reinterpret_cast<uint8_t*>(value201 + 0x1) = 1;
             }
         }
         const uint8_t value591 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         const uint8_t value631 = *reinterpret_cast<const uint8_t*>(value201);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<uint32_t>(value631));
-        if (!(value591 != 0)) {
+        if (value591 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x1) = 1;
         }
     }
@@ -1568,22 +1568,23 @@ uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
     };
     LocalRecord1 localRecord1;
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x10);
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t callResult191 = BSTCachedCalculation_lambda_074410dc_operator_call(value151);
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(callResult191);
         BGSObjectInstance_ctor_TESForm(reinterpret_cast<uintptr_t>(&localRecord1), value321, 0);
         const uint8_t value401 = *reinterpret_cast<const uint8_t*>(self + 0x10);
-        if (!(value401 == 0)) {
+        if (value401 != 0) {
             BGSObjectInstance_operator_assign(self, reinterpret_cast<uintptr_t>(&localRecord1));
         } else {
             BGSObjectInstance_ctor(self, reinterpret_cast<uintptr_t>(&localRecord1));
             *reinterpret_cast<uint8_t*>(self + 0x10) = 1;
         }
         const uint64_t value82 = localRecord1.value8;
-        if (!(value82 == 0)) {
+        if (value82 != 0) {
             const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
-            if (!(atomicValue801 != 0)) {
+            if (atomicValue801 == 0) {
+                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value82);
                 reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(1);
             }
         }
@@ -2161,7 +2162,7 @@ const BSString& BSTCachedCalculation_lambda_ec15795b_operator_call(CachedCalcula
                 auto thirdArg = args->third;
                 MultiActivateManager_ButtonInfo* third = BSTCachedCalculation_lambda_9752f469_operator_call(thirdArg);
                 auto text = third->TextStr_pString;
-                const char* suffix = third->TextStr_pString != 0 ? text : (char*)(str_OnDeleteExtra + 0x10);
+                const char* suffix = third->TextStr_pString != 0 ? text : (str_OnDeleteExtra + 0x10);
                 BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&result, suffix);
                 newCapacity = result.capacity;
                 newLength = result.length;
@@ -2294,7 +2295,7 @@ CachedFlag* CachedFlag::BSTCachedCalculation_lambda_f2190dfd_operator_call() {
 namespace ns_BSTCachedCalculation_lambda_f242fd34_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x8.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x8.
 struct ViewCasterData {
     char unk00[0x8];
     uint32_t hTelekinesisPickRef;  // 8
@@ -4188,7 +4189,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x1.
+// Original: BSTValueEventSink<RolloverSuppressedEvent>::BSTEventValueData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x1.
 struct BSTValueEventSink_RolloverSuppressedEvent_BSTEventValueData {
     char unk00[0x1];
     bool OptionalValue_hasValue;  // 1
@@ -5324,7 +5325,8 @@ uint32_t * BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(int64_t argumen
   EventOut *out = (EventOut *)argument2;
   uint8_t *flagOut = &out->j;
 
-  SpinLockGuard guard((BSSpinLock *)(argument1 + 0x50));
+  uint32_t *value1 = (uint32_t *)(argument1 + 0x50);
+  SpinLockGuard guard((BSSpinLock *)(value1));
   out->l = 0;
   if (*(char *)(argument1 + 0x40) != '\0') {
     out->a = *(uint32_t *)(argument1 + 8);
@@ -6935,14 +6937,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDCommmandModeEvent;
 class BSTEventSource_HUDCommmandModeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDCommmandModeEvent* source) = 0;
+    virtual int ProcessEvent(const HUDCommmandModeEvent* event, BSTEventSource_HUDCommmandModeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6955,12 +6957,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDCommmandModeEvent_Notify(const HUDCommmandModeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDCommmandModeEvent::BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDCommmandModeEvent::BSTEventSource_HUDCommmandModeEvent_Notify(const HUDCommmandModeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7077,14 +7079,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDRolloverIsCrime;
 class BSTEventSource_HUDRolloverIsCrime;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDRolloverIsCrime* source) = 0;
+    virtual int ProcessEvent(const HUDRolloverIsCrime* event, BSTEventSource_HUDRolloverIsCrime* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7097,12 +7099,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDRolloverIsCrime_Notify(const HUDRolloverIsCrime* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDRolloverIsCrime::BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDRolloverIsCrime::BSTEventSource_HUDRolloverIsCrime_Notify(const HUDRolloverIsCrime* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8355,14 +8357,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDRolloverStateEvent;
 class BSTEventSource_HUDRolloverStateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDRolloverStateEvent* source) = 0;
+    virtual int ProcessEvent(const HUDRolloverStateEvent* event, BSTEventSource_HUDRolloverStateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8375,12 +8377,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDRolloverStateEvent_Notify(const HUDRolloverStateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDRolloverStateEvent::BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDRolloverStateEvent::BSTEventSource_HUDRolloverStateEvent_Notify(const HUDRolloverStateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8497,14 +8499,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PipboyLightEvent;
 class BSTEventSource_PipboyLightEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PipboyLightEvent* source) = 0;
+    virtual int ProcessEvent(const PipboyLightEvent* event, BSTEventSource_PipboyLightEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8517,12 +8519,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PipboyLightEvent_Notify(const PipboyLightEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PipboyLightEvent::BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PipboyLightEvent::BSTEventSource_PipboyLightEvent_Notify(const PipboyLightEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8639,14 +8641,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerActivatePickRefEvent;
 class BSTEventSource_PlayerActivatePickRefEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerActivatePickRefEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerActivatePickRefEvent* event, BSTEventSource_PlayerActivatePickRefEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8659,12 +8661,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerActivatePickRefEvent_Notify(const PlayerActivatePickRefEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerActivatePickRefEvent::BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerActivatePickRefEvent::BSTEventSource_PlayerActivatePickRefEvent_Notify(const PlayerActivatePickRefEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8781,14 +8783,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerCrosshairModeEvent;
 class BSTEventSource_PlayerCrosshairModeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerCrosshairModeEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerCrosshairModeEvent* event, BSTEventSource_PlayerCrosshairModeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8801,12 +8803,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerCrosshairModeEvent_Notify(const PlayerCrosshairModeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerCrosshairModeEvent::BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerCrosshairModeEvent::BSTEventSource_PlayerCrosshairModeEvent_Notify(const PlayerCrosshairModeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -10326,7 +10328,7 @@ void* UserEvents_QSecondaryActivate()
 {
     if ((UserEvents_QSecondaryActivate_local_static_guard & 1) == 0)
     {
-        UserEvents_QSecondaryActivate_local_static_guard = UserEvents_QSecondaryActivate_local_static_guard | 1;
+        UserEvents_QSecondaryActivate_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSecondaryActivate_SecondaryActivateStr, "SecondaryActivate");
         atexit_atonexit(atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr);
     }
@@ -10346,7 +10348,7 @@ void* UserEvents_QSpecialActivate()
 {
     if ((UserEvents_QSpecialActivate_local_static_guard & 1) == 0)
     {
-        UserEvents_QSpecialActivate_local_static_guard = UserEvents_QSpecialActivate_local_static_guard | 1;
+        UserEvents_QSpecialActivate_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSpecialActivate_SpecialActivateStr, "SpecialActivate");
         atexit_atonexit(atexit_UserEvents_QSpecialActivate_SpecialActivateStr);
     }
@@ -10512,18 +10514,21 @@ struct BSTOptional_BSTOptional_BGSLocalizedString {
 
 void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(BSTOptional_BSTOptional_BGSLocalizedString* typed1, uint64_t arValue)
 {
-    if (!(typed1->hasValue == 0)) {
-        if (!(arValue == reinterpret_cast<uintptr_t>(typed1))) {
+    const uint8_t value61 = typed1->hasValue;
+    if (value61 != 0) {
+        if (arValue != reinterpret_cast<uintptr_t>(typed1)) {
             const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
-            if (!(value201 == 0)) {
-                if (!(typed1->field8 == 0)) {
+            if (value201 != 0) {
+                const uint8_t value261 = typed1->field8;
+                if (value261 != 0) {
                     BSFixedStringCS_operator_assign();
                 } else {
                     BSFixedStringCS_ctor_2();
                     typed1->field8 = 1;
                 }
             } else {
-                if (!(typed1->field8 == 0)) {
+                const uint8_t value571 = typed1->field8;
+                if (value571 != 0) {
                     BSFixedStringCS_dtor();
                     typed1->field8 = 0;
                 }
@@ -10532,7 +10537,7 @@ void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(BSTOptional_BSTOptional
     } else {
         typed1->field8 = 0;
         const uint8_t value821 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
-        if (!(value821 == 0)) {
+        if (value821 != 0) {
             BSFixedStringCS_ctor_2();
             typed1->field8 = 1;
         }
@@ -11192,7 +11197,7 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
 void ReleaseHandleTableReferences()
 {
     int i = 0x1fffff;
@@ -11210,7 +11215,7 @@ void ReleaseHandleTableReferences()
 
 // @f4 0x142bcb060
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRolloverModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRolloverModel()
 {
@@ -11218,7 +11223,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRolloverModel
 
 // @f4 0x142bcb070
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRolloverModel()
 {
@@ -11226,7 +11231,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRolloverM
 
 // @f4 0x142bcb080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDRolloverModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDRolloverModel()
 {
@@ -11235,7 +11240,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HUDRolloverModel(
 
 // @f4 0x142bcb090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDRolloverModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDRolloverModel()
 {
@@ -11244,7 +11249,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDRolloverModel(
 
 // @f4 0x142bcb0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDRolloverModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDRolloverModel()
 {
@@ -11253,7 +11258,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HUDRolloverMo
 
 // @f4 0x142bcb0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDRolloverModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDRolloverModel()
 {
@@ -11262,7 +11267,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HUDRollove
 
 // @f4 0x142bcb0c0
 namespace ns_atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSecondaryActivate::SecondaryActivateStr'
 
 extern char UserEvents_QSecondaryActivate_SecondaryActivateStr;
 void BSFixedString_dtor(void *object);
@@ -11272,7 +11277,7 @@ void atexit_UserEvents_QSecondaryActivate_SecondaryActivateStr() { BSFixedString
 
 // @f4 0x142bcb0d0
 namespace ns_atexit_UserEvents_QSpecialActivate_SpecialActivateStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSpecialActivate::SpecialActivateStr'
 
 extern char UserEvents_QSpecialActivate_SpecialActivateStr;
 void BSFixedString_dtor(void *object);

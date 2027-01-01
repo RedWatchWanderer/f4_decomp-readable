@@ -155,34 +155,56 @@ int BSTranslateFileError_ulong(int);
 int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned char abFailIfExists)
 {
     int eresult;
+    unsigned int v1004;
+    __int64 v1005;
+    __int64 v1006;
     unsigned int v1011;
+    unsigned int v1020;
+    unsigned int v1021;
+    __int64 v1025;
     unsigned int v1030;
+    unsigned int v1039;
+    unsigned int v1040;
     unsigned int v1041;
     __int64 v1042;
     __int64 v1043;
     unsigned int v1048;
     unsigned int v1061;
+    unsigned int v1070;
+    unsigned int v1074;
+    unsigned int v1080;
     int t10;
-    v1011 = (int)((int (*)(void))((__int64)(*(__int64*)imp_MoveFileA)))();
+    v1004 = (unsigned int)(abFailIfExists);
+    v1005 = apcNewPath;
+    v1006 = apcOldPath;
+    v1011 = ((int (*)(void))(*(__int64*)imp_MoveFileA))();
     if (v1011 != (unsigned int)0) {
-        { eresult = (int)((int)(0)); goto exit_p2; }
+        v1020 = (unsigned int)0;
+        v1021 = v1020;
+        { eresult = (int)(v1021); goto exit_p2; }
     }
-    if ((unsigned char)(abFailIfExists) == (unsigned char)0) {
-        v1030 = (int)((int (*)(__int64))((__int64)(*(__int64*)imp_DeleteFileA)))((__int64)(apcNewPath));
-        v1041 = (unsigned int)((v1030 != (unsigned int)0) ? (unsigned int)((unsigned int)0) : (unsigned int)((int)6));
+    if ((unsigned char)(v1004) == (unsigned char)0) {
+        v1025 = v1005;
+        v1030 = ((int (*)(__int64))(*(__int64*)imp_DeleteFileA))(v1025);
+        v1039 = (unsigned int)0;
+        v1040 = (unsigned int)(6);
+        v1041 = (v1030 != (unsigned int)0) ? v1039 : v1040;
         if (v1041 == (unsigned int)0) {
-            v1042 = (__int64)(apcNewPath);
-            v1043 = (__int64)(apcOldPath);
-            v1048 = (int)((int (*)(__int64, __int64))((__int64)(*(__int64*)imp_MoveFileA)))((__int64)(v1043), (__int64)(v1042));
+            v1042 = v1005;
+            v1043 = v1006;
+            v1048 = ((int (*)(__int64, __int64))(*(__int64*)imp_MoveFileA))(v1043, v1042);
             if (v1048 == (unsigned int)0) {
-                v1061 = (int)((int (*)(void))((__int64)(*(__int64*)imp_GetLastError)))();
-                t10 = (int)BSTranslateFileError_ulong((int)((int)(v1061)));
-                { eresult = (int)(t10); goto exit_p2; }
+                v1061 = ((int (*)(void))(*(__int64*)imp_GetLastError))();
+                v1070 = v1061;
+                t10 = BSTranslateFileError_ulong((int)(v1070));
+                { eresult = t10; goto exit_p2; }
             }
         }
-        { eresult = (int)((int)(v1041)); goto exit_p2; }
+        v1074 = v1041;
+        { eresult = (int)(v1074); goto exit_p2; }
     }
-    eresult = (int)((int)(6));
+    v1080 = (unsigned int)(6);
+    eresult = (int)(v1080);
     exit_p2:
     return eresult;
 }
@@ -497,7 +519,7 @@ struct BSSystemFile {
     int DoSetEndOfFile() const;
 };
 
-// src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong). Name unknown.
+// src: Windows import (SetEndOfFile, GetLastError); 0 on success, else the translated error (BSTranslateFileError_ulong).
 int BSSystemFile::DoSetEndOfFile() const
 {
     if (SetEndOfFile(hFile)) {
@@ -532,7 +554,7 @@ extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* auiSiz
 extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 
 
-// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
+// src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6.
 int BSSystemFile::DoFlush() const
 {
     return FlushFileBuffers(hFile) ? BSSystemFile::EC_NONE : BSSystemFile::EC_FAILED;
@@ -736,7 +758,7 @@ struct BSSystemFile {
     int DoClose() const;
 };
 
-// src: Windows import (CloseHandle); closes the file handle. Name unknown.
+// src: Windows import (CloseHandle); closes the file handle.
 int BSSystemFile::DoClose() const
 {
     return CloseHandle(hFile);

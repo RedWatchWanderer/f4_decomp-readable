@@ -13,6 +13,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140800740  shared/animation/AnimationSystemUtils.cpp:538
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -45,51 +46,6 @@ struct AnimationGraphData {
     };
 };
 
-
-template <class T, class A, int N> class BSTObjectArena : public A {
-public:
-    struct Page {
-        T Data[N];
-        Page *pNext;
-    };
-    struct Iterator {
-        T *pEntry;
-        Page *pPage;
-        Iterator(T *apEntry, Page *apPage) : pEntry(apEntry), pPage(apPage) {}
-        T &operator*() const { return *pEntry; }
-        bool operator!=(const Iterator &arOther) const { return pEntry != arOther.pEntry; }
-        Iterator &operator++()
-        {
-            if (++pEntry >= pPage->Data + N) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pEntry = pPage->Data;
-            }
-            return *this;
-        }
-    };
-    Page *pHead;
-    Page **ppTail;
-    Page *pCurr;
-    Page *pAvail;
-    T *pCurrAddPos;
-    T *pCurrHeadPos;
-    unsigned int Size;
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-    Iterator end() const
-    {
-        T *pLimit = pCurrAddPos;
-        if (pCurr && pLimit >= pCurr->Data + N && pCurr->pNext)
-            pLimit = pCurr->pNext->Data;
-        return Iterator(pLimit, 0);
-    }
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-};
 
 class BSAnimationGraphManager {
 public:

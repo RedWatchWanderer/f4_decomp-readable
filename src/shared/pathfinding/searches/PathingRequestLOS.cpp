@@ -76,14 +76,14 @@ PathingRequestLOS* PathingRequestLOS::PathingRequestLOS_ctor_2(const PathingRequ
 }   // namespace ns_PathingRequestLOS_ctor_2
 
 // @f4 0x140796db0  shared/pathfinding/searches/PathingRequestLOS.cpp:44
-struct Virtual3
+struct PathingRequestLOS
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestLOS_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestLOS_operator_assign(void* apOut, PathingRequestLOS* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;
@@ -270,15 +270,20 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
+void PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x160));
-    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x164));
-    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x168));
-    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x16c));
-    return reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x170));
+    const float value4 = *reinterpret_cast<const float*>(self + 0x160);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value4);
+    const float value7 = *reinterpret_cast<const float*>(self + 0x164);
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value7);
+    const float value10 = *reinterpret_cast<const float*>(self + 0x168);
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(value10);
+    const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
+    reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(value13);
+    const float value16 = *reinterpret_cast<const float*>(self + 0x170);
+    reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
 }
 }   // namespace ns_PathingRequestLOS_Write
 
@@ -489,9 +494,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS(Factory* 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestLOS;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -811,13 +815,13 @@ void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathi
 
 // @f4 0x140797730  bspathfinding/BSPathingLOSGridMap.h:193
 // src: unknown; atomically increments a reference count kept at +0x80.
-struct RefCountedAt80
+struct BSPathingLOSGridMap
 {
     uint8_t data[0x80];
     long    iRefCount;   // +0x80
 };
 
-void BSPathingLOSGridMap_IncRef(RefCountedAt80* object)
+void BSPathingLOSGridMap_IncRef(BSPathingLOSGridMap* object)
 {
     _InterlockedIncrement(&object->iRefCount);
 }
@@ -950,7 +954,7 @@ void init_autoRegisterPathingRequestLOS()
 
 // @f4 0x142bbe5a0
 namespace ns_atexit_autoRegisterPathingRequestLOS {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestLOS'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestLOS;

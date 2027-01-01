@@ -144,9 +144,9 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(uns
 
 void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int64 arObjectToCheckC, unsigned int aIdleFormIDC, unsigned __int64 arDynamicAnimationFilenameC, unsigned __int64 arClipDataC, Arg4* arOutMovementData, unsigned char abRequireTweenability)
 {
-	arOutMovementData->IdleFormID = (unsigned int)aIdleFormIDC;
+	arOutMovementData->IdleFormID = aIdleFormIDC;
 	BSFixedString_operator_assign(&arOutMovementData->DynamicAnimationFilename, arDynamicAnimationFilenameC);
-	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(arObjectToCheckC, arClipDataC, arOutMovementData, (unsigned char)abRequireTweenability);
+	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(arObjectToCheckC, arClipDataC, arOutMovementData, abRequireTweenability);
 }
 
 // @f4 0x140286020  shared/pathfinding/movement/MovementTweenerAnimationUtils.cpp:93
@@ -341,8 +341,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Movem
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils
 
@@ -351,8 +351,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Moveme
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils
 
@@ -422,7 +422,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAnimationUtils()
 
 // @f4 0x142b61b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils()
 {
@@ -430,7 +430,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTwe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAnimationUtils
 
 // @f4 0x142b61b10
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAnimationUtils()
 {

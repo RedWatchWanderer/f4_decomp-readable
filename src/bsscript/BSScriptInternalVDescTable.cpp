@@ -29,7 +29,6 @@ void BSScript_Internal_VDescTable_RemoveTable();
 void BSScript_Internal_VDescTable_dtor(void)
 {
     BSScript_Internal_VDescTable_RemoveTable();
-    return;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_dtor
 
@@ -186,7 +185,6 @@ namespace BSScript
             RawType eType;
         } uData;
     };
-
 }
 
 // Stand-ins for the function-local `static const BSTTuple<BSFixedString, TypeInfo> kEmpty;` in VDescTable::GetName
@@ -198,7 +196,6 @@ extern "C" void atexit_BSScript_Internal_VDescTable_QEmpty_instance();
 
 namespace BSScript
 {
-
     namespace Internal
     {
         class VDescTable
@@ -249,12 +246,11 @@ namespace BSScript
             aruiIndex = 0;
             if (pkSlots)
             {
-                unsigned int uiStart;
                 unsigned int uimask = uiSize - 1;
                 unsigned int uiCRC;
                 const char* pKey = arKey.QString();
                 BSCRC32::GenerateCRC(uiCRC, pKey, BSCRC32::FORCE_CASE_LOWER, 0);
-                uiStart = uiCRC & uimask;
+                unsigned int uiStart = uiCRC & uimask;
                 uiCRC = uiStart;
                 unsigned int uiSlotIdx = uiStart;
                 unsigned int uicurrIndex = pkSlots[uiStart].uiIndex;
@@ -440,7 +436,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescT
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -449,7 +445,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable() { B
 
 // @f4 0x142c07c40
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -459,7 +455,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable() { B
 
 // @f4 0x142c07c50
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -469,7 +465,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable() { BSFi
 
 // @f4 0x142c07c60
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -478,7 +474,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);

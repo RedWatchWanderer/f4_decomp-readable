@@ -77,15 +77,13 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void Perks_dtor(Perks* self)
 
 {
-  int64_t *value1;
-
-  value1 = (int64_t *)self->pPerkRankA;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+  int64_t *value1 = (int64_t *)self->pPerkRankA;
+  if ((value1 != nullptr) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
   value1 = (int64_t *)self->pPerkRankA;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -93,17 +91,17 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pTemporaryPerksA;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+  if ((value1 != nullptr) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
   value1 = (int64_t *)self->pTemporaryPerksA;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -111,17 +109,17 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pPermanentPerksA;
-  if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
+  if ((value1 != nullptr) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
   value1 = (int64_t *)self->pPermanentPerksA;
-  if (value1 != (int64_t *)0x0) {
+  if (value1 != nullptr) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
       *(uint32_t *)(value1 + 2) = 0;
@@ -129,11 +127,10 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
-  return;
 }
 }   // namespace ns_Perks_dtor
 
@@ -359,15 +356,15 @@ void Perks::AddTemporaryPerk(Actor& arOwner, BGSPerk* apPerk) {
 
 // @f4 0x1409c8cf0  game/ai/Perks.cpp:324
 class EventSource;
-class EventSink;
+class BGSPerk;
 class EventManager;
 
 extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
 
-void TaskQueueInterface_QueueRemovePerk(EventManager* manager, EventSource* source, EventSink* sink, bool flag);
+void TaskQueueInterface_QueueRemovePerk(EventManager* manager, EventSource* source, BGSPerk* sink, bool flag);
 
 // src: reasoned name. Registers a non-null sink for the source with the manager (flag = true).
-void Perks_RemoveTemporaryPerk(void* unused, EventSource* arOwner, EventSink* apPerk)
+void Perks_RemoveTemporaryPerk(void* unused, EventSource* arOwner, BGSPerk* apPerk)
 {
     if (apPerk) {
         TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, true);
@@ -1211,9 +1208,9 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = auiArg1;
@@ -1240,8 +1237,7 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
 	if (r1)
 	{
-	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, (unsigned int)auiArg1);
-
+	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, auiArg1);
 	}
 	return r1;
 	}
@@ -1289,8 +1285,7 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
 	if (r1)
 	{
-	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, (unsigned int)auiArg1);
-
+	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, auiArg1);
 	}
 	return r1;
 	}
@@ -2140,7 +2135,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Per
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks
 
 // @f4 0x142bc6390
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 {
@@ -2148,7 +2143,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Perks()
 
 // @f4 0x142bc63a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
 {
@@ -2156,7 +2151,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Perks
 
 // @f4 0x142bc63b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Perks()
 {

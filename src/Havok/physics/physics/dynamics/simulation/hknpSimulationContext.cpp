@@ -97,7 +97,7 @@ struct SpaceSplitter
     int m_numLinks;
 };
 
-struct World
+struct hknpWorld
 {
     uint8_t pad0[0x170];
     SpaceSplitter* m_spaceSplitter;
@@ -105,7 +105,7 @@ struct World
     uint8_t m_contactCachingEnabled;
 };
 
-struct StepInput
+struct hknpStepInput
 {
     uint8_t pad0[0x10];
     int m_numCpuThreads;
@@ -127,12 +127,12 @@ struct SimulationContext
     uint8_t pad2ea0[0x100];
     void* m_deferredCommandStreamAllocator;
 
-    void hknpSimulationContext_init(World* world, const StepInput& stepInfo, void* tempAllocator);
+    void hknpSimulationContext_init(hknpWorld* world, const hknpStepInput& stepInfo, void* tempAllocator);
 };
 
-void hknpSimulationThreadContext_init(ThreadContext*, World*, CommandGrid*, void*, int, bool, bool);
+void hknpSimulationThreadContext_init(ThreadContext*, hknpWorld*, CommandGrid*, void*, int, bool, bool);
 
-void SimulationContext::hknpSimulationContext_init(World* world, const StepInput& stepInfo, void* tempAllocator)
+void SimulationContext::hknpSimulationContext_init(hknpWorld* world, const hknpStepInput& stepInfo, void* tempAllocator)
 {
     int numSpu = stepInfo.m_numSpuThreads;
     int numCpu = stepInfo.m_numCpuThreads;

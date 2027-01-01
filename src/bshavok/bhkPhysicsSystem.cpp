@@ -112,7 +112,6 @@ void NiObject_LinkObject();
 void bhkPhysicsSystem_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 }   // namespace ns_bhkPhysicsSystem_LinkObject
 
@@ -123,7 +122,6 @@ void NiObject_RegisterStreamables();
 void bhkPhysicsSystem_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 }   // namespace ns_bhkPhysicsSystem_RegisterStreamables
 
@@ -155,7 +153,6 @@ void NiObject_IsEqual();
 void bhkPhysicsSystem_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 }   // namespace ns_bhkPhysicsSystem_IsEqual
 
@@ -318,7 +315,7 @@ struct ShapeOwner
     const CollisionShape* m_world;
 };
 
-struct CollisionBody
+struct bhkWorld
 {
     unsigned char bodyState[0x60];
     const CollisionShape* spWorldNP;
@@ -329,10 +326,10 @@ struct ShapeFilter
     unsigned char filterState[0x18];
     const ShapeOwner* spSystemInstance;
 
-    bool bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const;
+    bool bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) const;
 };
 
-bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const
+bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) const
 {
     return spSystemInstance && spSystemInstance->m_world == arWorld->spWorldNP;
 }
@@ -532,9 +529,9 @@ struct Acc6d0_uint64_t {
 bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
 {
     uint64_t pworld;
-    if ((*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr != (uint64_t)0)) {
-            pworld = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
-        if ((pworld != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr != (uint64_t)0) {
+            pworld = (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
+        if (pworld != (uint64_t)0) {
             bhkWorld_RemovePhysicsSystem((uint8_t*)pworld, (uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr);
             return true;
         } else {
@@ -725,7 +722,7 @@ int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? *(int*)(spSyst
 
 void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
 {
-    return *(void* *)&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
+    return *&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
 }
 
 // @f4 0x141d84f00  bshavok/bhkPhysicsSystem.cpp:208
@@ -776,7 +773,6 @@ void NiObject_LinkObject();
 void bhkRagdollSystem_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141d84fc0  bshavok/bhkPhysicsSystem.cpp:693
@@ -786,7 +782,6 @@ void NiObject_RegisterStreamables();
 void bhkRagdollSystem_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 }   // namespace ns_bhkRagdollSystem_RegisterStreamables
 
@@ -818,7 +813,6 @@ void NiObject_IsEqual();
 void bhkRagdollSystem_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 }   // namespace ns_bhkRagdollSystem_IsEqual
 
@@ -968,7 +962,6 @@ void bhkPhysicsSystem_CreateUniqueSystem();
 void bhkRagdollSystem_CreateUniqueSystem(void)
 {
     bhkPhysicsSystem_CreateUniqueSystem();
-    return;
 }
 
 // @f4 0x141d85e20  bshavok/bhkPhysicsSystem.cpp:772
@@ -977,7 +970,6 @@ void bhkPhysicsSystem_RemoveSubSystemFromWorld();
 void bhkRagdollSystem_RemoveSubSystemFromWorld(void)
 {
     bhkPhysicsSystem_RemoveSubSystemFromWorld();
-    return;
 }
 
 // @f4 0x141d85e30  bshavok/bhkPhysicsSystem.cpp:756
@@ -993,23 +985,21 @@ void bhkRagdollSystem_CreateInstanceImpl(bhkRagdollSystem* self, unsigned __int6
 }   // namespace ns_bhkRagdollSystem_CreateInstanceImpl
 
 // @f4 0x141d87260  bshavok/bhkPhysicsSystem.cpp:348
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkPhysicsSystem::Create
 void bhkPhysicsSystem_CreateObject();
 
 void CreateNS_bhkPhysicsSystem_Create(void)
 {
     bhkPhysicsSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141d87270  bshavok/bhkPhysicsSystem.cpp:682
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkRagdollSystem::Create
 void bhkRagdollSystem_CreateObject();
 
 void CreateNS_bhkRagdollSystem_Create(void)
 {
     bhkRagdollSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141d87310  bscore/bstarrayalg.h:197

@@ -149,11 +149,12 @@ struct BGSRefCollectionAlias
 	unsigned char ucMaxInitialCount;
 };
 extern void* BGSRefCollectionAlias_vftable[];
-void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis);
+void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis, TESQuest*, unsigned int, const BSFixedString&);
 
-BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis)
+BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis, TESQuest* apQuest, unsigned int aiID,
+    const BSFixedString& aName)
 {
-	BGSRefAlias_ctor_BSFixedString(apThis);
+	BGSRefAlias_ctor_BSFixedString(apThis, apQuest, aiID, aName);
 	apThis->pVtable = BGSRefCollectionAlias_vftable;
 	apThis->ucMaxInitialCount = 1;
 	return apThis;
@@ -161,21 +162,21 @@ BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollection
 }   // namespace ns_BGSRefCollectionAlias_ctor_BSFixedString
 
 // @f4 0x1402abd00  shared/tesforms/character/BGSRefCollectionAlias.cpp:52
-struct RecordReader;
+struct TESFile;
 struct AliasRecord
 {
     uint8_t aliasState[0x48];
     uint8_t ucMaxInitialCount;
 
-    bool BGSRefCollectionAlias_Load(RecordReader* reader);
+    bool BGSRefCollectionAlias_Load(TESFile* reader);
 };
 
-uint32_t TESFile_GetTESChunk(RecordReader* reader);
-bool TESFile_NextChunk(RecordReader* reader);
-bool TESFile_GetChunkData_uint(RecordReader* reader, void* destination, uint32_t bytes);
-bool BGSRefAlias_Load(AliasRecord* alias, RecordReader* reader);
+uint32_t TESFile_GetTESChunk(TESFile* reader);
+bool TESFile_NextChunk(TESFile* reader);
+bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
+bool BGSRefAlias_Load(AliasRecord* alias, TESFile* reader);
 
-bool AliasRecord::BGSRefCollectionAlias_Load(RecordReader* reader)
+bool AliasRecord::BGSRefCollectionAlias_Load(TESFile* reader)
 {
     bool advanced;
     if (TESFile_GetTESChunk(reader) != 'SCLA')
@@ -608,7 +609,6 @@ struct Type1_70
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -627,16 +627,17 @@ void BSTArray_ForEach_lambda_1a7bc838(unsigned __int64, unsigned __int64);
 
 void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiAliasID)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiAliasID);
-	if ((unsigned int)uint != 0xffffffff)
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
+	if (uint != 0xffffffff)
 	{
-	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(uint)];
+	unsigned int v0 = uint;
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
 	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)uint * 3) * 8), arFunc);
+	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -666,7 +667,6 @@ struct Type1_70
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -685,16 +685,17 @@ void BSTArray_ForEach_lambda_d437f942(unsigned __int64, unsigned __int64);
 
 void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiAliasID)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiAliasID);
-	if ((unsigned int)uint != 0xffffffff)
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
+	if (uint != 0xffffffff)
 	{
-	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(uint)];
+	unsigned int v0 = uint;
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
 	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)uint * 3) * 8), arFunc);
+	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -982,7 +983,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefCollectionAlias()
 
 // @f4 0x142b61eb0
 namespace ns_atexit_BGSRefAlias_CollType {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::CollType'
 
 extern char BGSRefAlias_CollType;
 void BSFixedString_dtor(void *object);
@@ -1007,7 +1008,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

@@ -301,7 +301,7 @@ struct BSPCGamepadDeviceDelegate {
     virtual void Handle(Arg* arg) = 0;  // vtable +0x40
 };
 
-// An object with an optional part at +0xb0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
     BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;
@@ -334,7 +334,7 @@ struct BSPCGamepadDeviceDelegate {
     virtual void Handle(Arg* arg) = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0xb0.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
     BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;

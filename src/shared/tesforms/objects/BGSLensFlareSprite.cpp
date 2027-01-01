@@ -122,18 +122,18 @@ void TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(unsigned __int64, v
 unsigned char BGSLensFlareSprite::Load(unsigned __int64 apFile)
 {
 	unsigned int tESChunk = TESFile_GetTESChunk(apFile);
-	if ((unsigned int)tESChunk == 0x4d414e44)
+	if (tESChunk == 0x4d414e44)
 	{
 	TESFile_NextChunk(apFile);
 	}
 	unsigned int tESChunk2 = TESFile_GetTESChunk(apFile);
-	if ((unsigned int)tESChunk2 == 0x4d414e46)
+	if (tESChunk2 == 0x4d414e46)
 	{
 	TESTexture_LoadTextureChunk(&SpriteTexture, apFile);
 	TESFile_NextChunk(apFile);
 	}
 	unsigned int tESChunk3 = TESFile_GetTESChunk(apFile);
-	if ((unsigned int)tESChunk3 == 0x4453464c)
+	if (tESChunk3 == 0x4453464c)
 	{
 	TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(apFile, &Data);
 	TESFile_NextChunk(apFile);

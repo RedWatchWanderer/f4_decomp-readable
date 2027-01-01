@@ -141,13 +141,13 @@ namespace hkcdSimdTreeUtils
 		{
 			hkVector4ComparisonMask::Mask m = mask.getMask();
 			valsOut->m_quad = _mm_shuffle_epi8(vals.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
-			return (int)_mm_popcnt_u32((unsigned int)m);
+			return _mm_popcnt_u32((unsigned int)m);
 		}
 
 		static __forceinline int compactAndCount(hkVector4ComparisonMask::Mask mask, const hkIntVector& vals, hkIntVector* __restrict valsOut)
 		{
 			valsOut->m_quad = _mm_shuffle_epi8(vals.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-			return (int)_mm_popcnt_u32((unsigned int)mask);
+			return _mm_popcnt_u32((unsigned int)mask);
 		}
 	};
 

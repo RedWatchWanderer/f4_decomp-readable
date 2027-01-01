@@ -113,11 +113,8 @@ void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPo
 // src: PDB 1.10.155 (function name, class names, member names)
 void MenuCursor::CenterCursor()
 {
-    float amount;
-    float scale;
-
-    amount = (float)(this->iMaxCursorY - this->iMinCursorY);
-    scale = (float)(this->iMaxCursorX - this->iMinCursorX);
+    float amount = (float)(this->iMaxCursorY - this->iMinCursorY);
+    float scale = (float)(this->iMaxCursorX - this->iMinCursorX);
     MenuCursor_SetCursorPos(this, ((int)((float)this->iMaxCursorX - scale * this->fRightConstraintPct) + (int)(scale * this->fLeftConstraintPct + (float)this->iMinCursorX)) / 2, ((int)((float)this->iMaxCursorY - amount * this->fBottomConstraintPct) + (int)(amount * this->fTopConstraintPct + (float)this->iMinCursorY)) / 2);
 }
 
@@ -182,20 +179,20 @@ void MenuCursor::RefreshCursorPos()
 
 // @f4 0x142113cb0  bsmenu/MenuCursor.cpp:143
 namespace ns_MenuCursor_ForceCursorPos {
-// An object with a byte flag at +0x54.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct MenuCursor {
     char unknown000[0x54];
     uint8_t bForceOSCursorPos;
 
-    void MenuCursor_ForceCursorPos();
+    void MenuCursor_ForceCursorPos(int aiX, int aiY);
 };
 
-void MenuCursor_SetCursorPos(MenuCursor* object);
+void MenuCursor_SetCursorPos(MenuCursor* object, int, int);
 
 // Runs the shared step, then sets the flag to 1.
-void MenuCursor::MenuCursor_ForceCursorPos()
+void MenuCursor::MenuCursor_ForceCursorPos(int aiX, int aiY)
 {
-    MenuCursor_SetCursorPos(this);
+    MenuCursor_SetCursorPos(this, aiX, aiY);
     bForceOSCursorPos = 1;
 }
 }   // namespace ns_MenuCursor_ForceCursorPos
@@ -283,9 +280,7 @@ void MenuCursor_SetCursorPos(MenuCursor*, int, int);  // MenuCursor::SetCursorPo
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void MenuCursor::SetCursorConstraintsRaw(uint32_t auiTLX, uint32_t auiTLY, uint32_t auiWidth, uint32_t auiHeight)
 {
-    float amount;
-
-    amount = 1.0f / (float)(this->iMaxCursorX - this->iMinCursorX);
+    float amount = 1.0f / (float)(this->iMaxCursorX - this->iMinCursorX);
     this->fLeftConstraintPct = (float)(auiTLX - this->iMinCursorX) * amount;
     this->fRightConstraintPct = (float)(this->iMaxCursorX - auiTLX - auiWidth) * amount;
     amount = 1.0f / (float)(this->iMaxCursorY - this->iMinCursorY);

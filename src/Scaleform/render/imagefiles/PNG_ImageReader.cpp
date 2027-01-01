@@ -189,11 +189,15 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-    if (!(atomicValue171 != 0)) {
-        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value61 & 0xfffffffffffffffcULL));
+    const uint32_t atomicValue171 = reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
+    if (atomicValue171 == 0) {
+        const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
+        reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
     }
-    reinterpret_cast<DispatchInterface_32*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
+    const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    reinterpret_cast<DispatchInterface_32*>(value361)->Free(value431);
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_dtor
@@ -337,7 +341,6 @@ struct LibPNGInput
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -373,7 +376,7 @@ LibPNGInput* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(LibPNGInput* 
 	Scaleform_RefCountImpl_Release(u1982);
 	}
 	apThis->p0 = Scaleform_Render_PNG_Input_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -421,7 +424,7 @@ extern "C" MemoryBufferImage* Scaleform_Render_PNG_MemoryBufferImage_scalar_dele
 
 // @f4 0x142421620
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor {
-// src: reasoned name unknown; kept as the placeholder.
+// Original: Scaleform::Render::PNG::PNGFileImageSource::scalar deleting destructor. src: reasoned name: a placeholder.
 // Scalar deleting destructor shape: resets the vtable, destroys the owned
 // object at +0x40, runs the base teardown and optionally returns the memory
 // to the allocator singleton.
@@ -533,7 +536,6 @@ struct PNGFileImageSource
 
 class Input
 {
-
 public:
 	virtual void V0();
 	virtual void ReadData();
@@ -547,7 +549,7 @@ unsigned char Scaleform_Render_PNG_PNGFileImageSource_Decode(PNGFileImageSource*
 	if (p402)
 	{
 	unsigned char r0 = p402->Decode(apThis->Format, pdest, copyScanline, arg);
-	return (unsigned char)r0;
+	return r0;
 	}
 	return 0;
 }
@@ -689,13 +691,19 @@ bool Scaleform_Render_ImageFileWriter_IsWriter()
 // The callee operates on a stored object at offset +8 of the receiver.
 extern "C" void png_read_image(void* object);
 
-struct OwnerHolder {
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+struct LibPNGInput {
     void* reserved; // +0x00
     void* object;   // +0x08
 };
+}
+}
+}
 
 // src: reasoned name — passes the held object to png_read_image and reports success.
-int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
+int Scaleform_Render_PNG_LibPNGInput_ReadData(Scaleform::Render::PNG::LibPNGInput* self)
 {
     png_read_image(self->object);
     return true;
@@ -954,7 +962,7 @@ void init_Scaleform_Render_PNG_FileWriter_Instance()
 
 // @f4 0x142c01bb0
 namespace ns_atexit_Scaleform_Render_PNG_FileReader_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileReader_Instance;
@@ -967,7 +975,7 @@ void atexit_Scaleform_Render_PNG_FileReader_Instance()
 
 // @f4 0x142c01bc0
 namespace ns_atexit_Scaleform_Render_PNG_FileWriter_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileWriter::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileWriter_Instance;

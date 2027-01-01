@@ -136,7 +136,7 @@ public:
                                                    float& blendOutDuration);
 };
 
-// src: reasoned name, hkbGeneratorTransitionEffect activation override
+// src: PDB 1.10.155 (name), hkbGeneratorTransitionEffect activation override
 void hkbGeneratorTransitionEffect::activate(const hkbContext& context)
 {
     m_timeInTransition = 0.0f;

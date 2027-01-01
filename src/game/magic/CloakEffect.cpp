@@ -82,11 +82,11 @@ struct CloakEffect
 	unsigned __int64 uiNextTargetCheck;
 };
 extern void* CloakEffect_vftable[];
-void ActiveEffect_ctor(CloakEffect* apThis);
+void ActiveEffect_ctor(CloakEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-CloakEffect* CloakEffect_ctor(CloakEffect* apThis)
+CloakEffect* CloakEffect_ctor(CloakEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ActiveEffect_ctor(apThis);
+	ActiveEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = CloakEffect_vftable;
 	apThis->uiNextTargetCheck = 0;
 	return apThis;
@@ -711,7 +711,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Clo
 
 // @f4 0x142bd4a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect()
 {
@@ -719,7 +719,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CloakEffect
 
 // @f4 0x142bd4a80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect()
 {
@@ -727,7 +727,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CloakEffect(
 
 // @f4 0x142bd4a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CloakEffect()
 {

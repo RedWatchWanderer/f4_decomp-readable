@@ -35,7 +35,7 @@ static inline bool IsBethesdaHost(const char* apHost)
 	return bnet_impl_StringUtil_FindString_2(apHost, "bnet.run") || bnet_impl_StringUtil_FindString_2(apHost, "api.bethesda.net");
 }
 
-// src: reasoned name (bnet::ServerInfo ctor)
+// src: PDB 1.10.155 (name) (bnet::ServerInfo ctor)
 bnet::ServerInfo::ServerInfo(const char* apHost, uint16_t ausPort)
 {
 	unk2bc0 = 8;
@@ -138,12 +138,11 @@ void* bnet_impl_StringUtil_CodePointLength_char(void*);
 
 void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short apArg3)
 {
-    Object2* cur;
-    __int64 cur2;
     void* result;
     void* result2;
-    cur = (Object2*)&apArg1->m10;
-    cur2 = 0x14;
+    void* result3;
+    Object2* cur = (Object2*)&apArg1->m10;
+    __int64 cur2 = 0x14;
     do
     {
         ((Object2*)((uint8_t*)cur - 0x8))->m0 = 0;
@@ -159,12 +158,12 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
         else
         {
             result2 = bnet_impl_StringUtil_CodePointLength_char(apArg2);
-            bnet_impl_detail_FixedString_Append_char_256_0_1_uint64((uint8_t*)cur - 0x10, apArg2, result2);
+            result3 = bnet_impl_detail_FixedString_Append_char_256_0_1_uint64((uint8_t*)cur - 0x10, apArg2, result2);
         }
         L_86: ;
         ((Object2*)((uint8_t*)cur - 0x8))->m218 = apArg3;
         cur = (Object2*)((uint8_t*)cur + 0x230);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) != 0);
 }
 }   // namespace ns_bnet_ServerInfo_SetAllServers

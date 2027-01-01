@@ -382,7 +382,7 @@ namespace hkcdSimdTreeUtils
 		{
 			hkVector4ComparisonMask::Mask m = mask.getMask();
 			valsOut->m_quad = _mm_shuffle_epi8(vals.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
-			return (int)_mm_popcnt_u32((unsigned int)m);
+			return _mm_popcnt_u32((unsigned int)m);
 		}
 	};
 
@@ -832,7 +832,7 @@ namespace hkcdSimdTreeUtils
 		{
 			hkVector4ComparisonMask::Mask m = mask.getMask();
 			valsOut->m_quad = _mm_shuffle_epi8(vals.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
-			return (int)_mm_popcnt_u32((unsigned int)m);
+			return _mm_popcnt_u32((unsigned int)m);
 		}
 	};
 

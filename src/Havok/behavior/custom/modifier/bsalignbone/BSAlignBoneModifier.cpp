@@ -63,13 +63,13 @@ struct hkMemoryAllocator {
     virtual void* blockAlloc(int size);
 };
 
-struct LocalBSAlignBoneModifier;
+struct BSAlignBoneModifier;
 
-void* BSAlignBoneModifier_ctor(void* memory, const LocalBSAlignBoneModifier* source);
+void* BSAlignBoneModifier_ctor(void* memory, const BSAlignBoneModifier* source);
 
 // src: RTTI (slot 15 of BSAlignBoneModifier's vtable). Clones the modifier: a
 // 0xE0-byte block from the thread's heap, copy-constructed with BSAlignBoneModifier_ctor (null when out of memory).
-void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
+void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xE0);
@@ -83,7 +83,7 @@ void* BSAlignBoneModifier_cloneNode(const LocalBSAlignBoneModifier* object)
 // @f4 0x141f5baa0
 namespace ns_BSAlignBoneModifier_dtor {
 // BSAlignBoneModifier_dtor: runs hkStringPtr_dtor on its part at +0x60, then hkbNode_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct hkStringPtr {
     uint64_t m_stringAndFlag;  // 00
 
@@ -199,7 +199,6 @@ struct Result2
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -215,13 +214,13 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 {
 	hkStringPtr_dtor(&apThis->m_targetName);
 	hkbNode_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned int v1;
-	v1 = 0xe0;
-	if ((unsigned short)apThis->ua != 0xffff)
+	unsigned short v0 = apThis->ua;
+	unsigned int v1 = 0xe0;
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)apThis->ua;
+	v1 = v0;
 	}
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r2->p58->blockFree(apThis, v1);
@@ -235,7 +234,6 @@ class Type;
 
 class Type
 {
-
 public:
 	virtual void V0();
 	virtual void GetTargetInfoImpl(unsigned __int64, unsigned int, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
@@ -248,6 +246,6 @@ void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsig
 	Type* instanceS = BSIAlignBoneModifierSingleton_pInstanceS;
 	if (instanceS)
 	{
-	instanceS->GetTargetInfoImpl(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
+	instanceS->GetTargetInfoImpl(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
 	}
 }

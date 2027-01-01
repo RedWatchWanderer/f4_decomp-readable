@@ -251,31 +251,17 @@ uint64_t MagicUtilities_GetAssociatedResource();
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 uint64_t MagicUtilities_GetAssociatedResourceReason(void)
-
 {
-
-  int64_t associatedResource;
-
-  int64_t instance;
-
-  associatedResource = MagicUtilities_GetAssociatedResource();
-
-  instance = BSTSingletonImplicit_ActorValue_QInstance();
+  int64_t associatedResource = MagicUtilities_GetAssociatedResource();
+  int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
   if (associatedResource != *(int64_t *)(instance + 0x200)) {
-
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-
     if (associatedResource != *(int64_t *)(instance + 0x120)) {
-
       return MagicSystem::NOCAST_OK;
-
     }
-
   }
-
   return MagicSystem::NOCAST_ITEM_CHARGE;
-
 }
 }   // namespace ns_MagicUtilities_GetAssociatedResourceReason
 
@@ -703,7 +689,6 @@ class MagicItem;
 
 class MagicItem
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -819,10 +804,10 @@ float MagicUtilities_GetCooldownTimer(MagicItem* apSpell)
 	if (apSpell)
 	{
 	unsigned int r0 = apSpell->GetSpellType();
-	unsigned int v0 = (unsigned int)r0 - 2;
-	if ((v0))
+	unsigned int v0 = r0 - 2;
+	if (v0)
 	{
-	if ((v0 - 1))
+	if (v0 - 1)
 	{
 	return 0.0f;
 	}
@@ -1587,7 +1572,7 @@ void ActiveEffectList::ActiveEffectList_ForEach_CountActorValueEffects(CountActo
 
 // @f4 0x140c744a0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_CountActorValueEffects {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -1769,24 +1754,34 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
 
 bool CountActorValueEffects_operator_call(CountActorValueEffects* arg1, layout::BSTSmartPointer_ActiveEffect* arg2)
 {
-    if (!(arg2->pPtr == 0)) {
-        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(arg2->pPtr));
-        if (!(callResult241 == 0)) {
-            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(arg2->pPtr);
-            if (!((static_cast<uint8_t>((callResult371->data.iFlags >> 1)) & 1) == 0)) {
-                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(arg2->pPtr);
-                if (callResult551->data.pPrimaryAV == arg1->pActorValue) {
+    ActiveEffect* value131 = arg2->pPtr;
+    if (value131 != 0) {
+        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value131));
+        if (callResult241 != 0) {
+            ActiveEffect* value341 = arg2->pPtr;
+            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(value341);
+            const uint32_t value421 = callResult371->data.iFlags;
+            if ((static_cast<uint8_t>((value421 >> 1)) & 1) != 0) {
+                ActiveEffect* value521 = arg2->pPtr;
+                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(value521);
+                const layout::ActorValueInfo* value601 = arg1->pActorValue;
+                layout::ActorValueInfo* value631 = callResult551->data.pPrimaryAV;
+                if (value631 == value601) {
                     arg1->bFound = true;
                 } else {
-                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(arg2->pPtr);
-                    if (!(callResult751->data.pSecondaryAV != arg1->pActorValue)) {
+                    ActiveEffect* value721 = arg2->pPtr;
+                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(value721);
+                    const layout::ActorValueInfo* value801 = arg1->pActorValue;
+                    layout::ActorValueInfo* value831 = callResult751->data.pSecondaryAV;
+                    if (value831 == value801) {
                         arg1->bFound = true;
                     }
                 }
             }
         }
     }
-    return arg1->bFound == static_cast<uint8_t>(0);
+    const uint8_t value981 = arg1->bFound;
+    return value981 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_CountActorValueEffects_operator_call
 
@@ -1850,7 +1845,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 extern "C" void atexit_atonexit(void *callback);
 extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities;
 
-// src: reasoned name - registers the static callback with the global registrar.
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'. src: reasoned name - registers the static callback with the global registrar.
 void RegisterStaticCallback()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities);
@@ -1986,7 +1981,7 @@ void init_bhkConvert_vHk2BSScaleSC_MagicUtilities()
 // @f4 0x142bd5730
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2001,7 +1996,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities()
 {
@@ -2010,7 +2005,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilit
 
 // @f4 0x142bd57a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtilities()
 {
@@ -2019,7 +2014,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicUtiliti
 
 // @f4 0x142bd57b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicUtilities()
 {

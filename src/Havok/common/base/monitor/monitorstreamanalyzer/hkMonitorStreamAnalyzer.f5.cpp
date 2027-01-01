@@ -997,7 +997,7 @@ void hkMonitorStreamAnalyzer::getTimerLimits(const hkArrayBase<hkMonitorStreamAn
 
             {
                 bool needRebase = false;
-                double fullRange = double((unsigned int)0xffffffff) * ((frameInfos[0][j].m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0) ? frameInfos[0][j].m_timerFactor0 : frameInfos[0][j].m_timerFactor1);
+                double fullRange = double(0xffffffff) * ((frameInfos[0][j].m_absoluteTimeCounter == hkMonitorStreamFrameInfo::ABSOLUTE_TIME_TIMER_0) ? frameInfos[0][j].m_timerFactor0 : frameInfos[0][j].m_timerFactor1);
                 double halfRange = fullRange * 0.5;
                 double maxSoFar = 0.0;
                 for (int i = 0; i < numThreads; ++i)
@@ -1078,7 +1078,6 @@ void hkMonitorStreamAnalyzer::getTimerLimits(const hkArrayBase<hkMonitorStreamAn
         hkMonitorStreamAnalyzer_g_lastFrameTime = maxFrameTime;
     }
 }
-
 }   // namespace ns_hkMonitorStreamAnalyzer_getTimerLimits
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_REAL_MAX")

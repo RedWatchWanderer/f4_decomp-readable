@@ -732,9 +732,8 @@ bnet::AsyncOperationProxy UnfollowUgcAuthorById(bnet::User& user, const char* us
 {
     UrlString url("/ugc-content/author-unfollow");
     url.Append("?user_id=");
-    const char* path;
     url.Append(userId);
-    path = url.c_str();
+    const char* path = url.c_str();
     bnet::Context context;
     return bnet_g_bnet->Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668))
         bnet::UgcQueryRequest((__int64)&user, (__int64)&context, (__int64)path, 3, (__int64)&callback)));
@@ -859,9 +858,8 @@ bnet::AsyncOperationProxy UnfollowUgcAuthorByName(bnet::User& user, const char* 
 {
     UrlString url("/ugc-content/author-unfollow");
     url.Append("?user_name=");
-    const char* path;
     url.Append(userName);
-    path = url.c_str();
+    const char* path = url.c_str();
     bnet::Context context;
     return bnet_g_bnet->Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668))
         bnet::UgcQueryRequest((__int64)&user, (__int64)&context, (__int64)path, 3, (__int64)&callback)));

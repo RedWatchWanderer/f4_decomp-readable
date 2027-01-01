@@ -272,7 +272,6 @@ void DOFIsActive();
 void ImageSpaceEffectBokehDepthOfField_IsActive(void)
 {
     DOFIsActive();
-    return;
 }
 
 // @f4 0x142875c90  gamebryo/corelibs/nimain/NiTArray.inl:19

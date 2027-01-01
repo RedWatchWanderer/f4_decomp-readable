@@ -622,7 +622,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl(hkTaskQue
                 if (finishedTaskGraphInfo.m_ownerWaitingMode != 3 &&
                     (numAvailableTasksCpu > 1 ||
                     (numAvailableTasksCpu == 1 &&
-                    ((TASK_TYPE == 1 && groupId != finishedTaskGraphId)))))
+                    (TASK_TYPE == 1 && groupId != finishedTaskGraphId))))
                 {
                     finishedTaskGraphInfo.m_ownerWaitingMode = (hkTaskQueue::WaitingMode)3;
                     m_graphSignals[finishedTaskGraphId.value()].release(1);
@@ -769,7 +769,5 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl(hkTaskQue
 }
 
 template hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<1>(hkTaskQueue::PrioritizedTask*, hkTaskQueue::WaitingMode, hkHandle<unsigned char,255,hkTaskQueue::GraphIdDiscriminant>, const hkTaskQueue::PrioritizedTask*);
-
-
 }   // namespace ns_hkTaskQueueEx_finishTaskAndGetNextImpl_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

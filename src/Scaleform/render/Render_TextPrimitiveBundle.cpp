@@ -413,7 +413,7 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         Scaleform_RefCountImpl_Release(value1);
         *reinterpret_cast<uint64_t*>(self) = src;
         return self;
@@ -429,10 +429,10 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -760,10 +760,14 @@ struct Obj_V {
     char field_38;
 };
 
-struct Obj_A {
+namespace Scaleform {
+namespace Render {
+struct BundleEntry {
     char pad_0[0x28];
     Obj_V *pBundle;
 };
+}
+}
 
 struct Obj_B;
 
@@ -781,12 +785,16 @@ struct Obj_B {
     Obj_BVtbl *vtbl;
 };
 
-struct Obj_C {
+namespace Scaleform {
+namespace Render {
+struct Renderer2DImpl {
     char pad_0[0x50];
     Obj_B *pHal;
 };
+}
+}
 
-void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Obj_A *p, Obj_C *r)
+void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Scaleform::Render::BundleEntry *p, Scaleform::Render::Renderer2DImpl *r)
 {
     Obj_V *v = p->pBundle;
     if (v) {
@@ -1050,12 +1058,13 @@ void Scaleform_Render_Bundle_InsertEntry();
 void Scaleform_Render_TextPrimitiveBundle_InsertEntry(void)
 {
     Scaleform_Render_Bundle_InsertEntry();
-    return;
 }
 
 // @f4 0x1424782d0  Scaleform/render/Render_TextMeshProvider.h:427
 // Object whose only known field is the 64-bit counter at 0x88.
-struct Unk {
+namespace Scaleform {
+namespace Render {
+struct TextMeshProvider {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -1075,11 +1084,13 @@ struct Unk {
     void* Layers_Data_pHeap;
     unsigned __int64 PinCount;
 };
+}
+}
 
-static_assert(offsetof(Unk, PinCount) == 0x88, "counter must sit at 0x88");
+static_assert(offsetof(Scaleform::Render::TextMeshProvider, PinCount) == 0x88, "counter must sit at 0x88");
 
 // Increments the counter at 0x88.
-void Scaleform_Render_TextMeshProvider_Pin(Unk* object)
+void Scaleform_Render_TextMeshProvider_Pin(Scaleform::Render::TextMeshProvider* object)
 {
     ++object->PinCount;
 }
@@ -1174,15 +1185,13 @@ extern void Scaleform_Render_TextPrimitiveBundle_startPrimitive(uint64_t, uint64
 
 uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t self,int64_t item,int64_t qp,uint8_t waitForCache)
 {
-  uint64_t processPrimitive;
-
   if (*(int *)(qp + 0x2c) != 0) {
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
   if (item != *(int64_t *)(qp + 0x48)) {
-    Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self + -0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));
+    Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self - 0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));
   }
-  processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));
+  uint64_t processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));
   return processPrimitive;
 }
 
@@ -1856,7 +1865,11 @@ bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* ar
 
 // @f4 0x142478a60  Scaleform/render/Render_TextPrimitiveBundle.cpp:434
 namespace ns_Scaleform_Render_TextPrimitiveBundle_UpdateMesh {
-struct LinkManager;
+namespace Scaleform {
+namespace Render {
+struct TextPrimitiveBundle;
+}
+}
 struct LinkHandle;
 struct LinkEntry;
 
@@ -1881,12 +1894,12 @@ struct BundleEntry
     LinkData* pSourceNode;  // 0x38
 };
 
-bool Scaleform_Render_Bundle_findEntryIndex(LinkManager* manager, LinkEntry** entry, BundleEntry* item);
+bool Scaleform_Render_Bundle_findEntryIndex(Scaleform::Render::TextPrimitiveBundle* manager, LinkEntry** entry, BundleEntry* item);
 Scaleform_Render_TextMeshProvider* Scaleform_Render_TreeCacheText_GetMeshProvider(LinkData* data);
-void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(LinkManager* manager, LinkHandle** handle);
+void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(Scaleform::Render::TextPrimitiveBundle* manager, LinkHandle** handle);
 
 // Releases the item's link if the manager knows the item and the link is still held.
-void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(LinkManager* manager, BundleEntry* entry)
+void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(Scaleform::Render::TextPrimitiveBundle* manager, BundleEntry* entry)
 {
     LinkEntry* index;
     if (Scaleform_Render_Bundle_findEntryIndex(manager, &index, entry))
@@ -1991,19 +2004,19 @@ void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool
 
 // @f4 0x142478ee0  Scaleform/render/render_containers.h:1147
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr {
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
-  int64_t value1;
+  int64_t
 
-  value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
+  value1 = (uint64_t)Scaleform_Memory_pGlobalHeap->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
-      memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
+      memcpy((void *)(value1), (const void *)(source), index * 8);
     }
     if (index < size) {
-      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size_t)((size - index) * 8));
+      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size - index) * 8);
     }
   }
   return value1;
@@ -2482,14 +2495,13 @@ void* malloc_2(void*);
 void* png_malloc_warn(Object* apArg1, void* apArg2)
 {
     void* value6;
-    int value;
     void* result;
     if (apArg1 == 0)
     {
         return 0;
     }
-    value = apArg1->m158;
-    apArg1->m158 = apArg1->m158 | 0x100000;
+    int value = apArg1->m158;
+    apArg1->m158 |= 0x100000;
     if (apArg2 != 0)
     {
         void* value4;
@@ -2520,7 +2532,7 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
 // @f4 0x142b380b0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -2550,7 +2562,7 @@ void init_Scaleform_Render_SKI_TextPrimitive_Instance()
 }
 
 // @f4 0x142c01c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_TextPrimitive::Instance3D'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_TextPrimitive_Instance3D;
@@ -2561,7 +2573,7 @@ void atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D()
 }
 
 // @f4 0x142c01c30
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_TextPrimitive::Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_TextPrimitive_Instance;

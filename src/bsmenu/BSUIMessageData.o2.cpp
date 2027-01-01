@@ -33,7 +33,7 @@ void* UIMessageDataFactory_CreateT_BSUIScaleformData(std_unique_ptr_BSUIScalefor
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    BSUIScaleformData* memory = (BSUIScaleformData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    BSUIScaleformData* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
     if (memory != 0)
     {
         UIMessage_ctor(memory);
@@ -105,7 +105,7 @@ void* BSUIScaleformData_scalar_deleting_dtor(BSUIScaleformData* apArg1, int apAr
 // @f4 0x142b15000  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

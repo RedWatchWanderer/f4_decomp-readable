@@ -72,7 +72,7 @@ typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
 {
-  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x20)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument2), (uint64_t)(argument1[1] & 0xfffffffffffffffe), (uint64_t)(argument3));
+  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x20)))((uint64_t)((int64_t *)*argument1), argument2, argument1[1] & 0xfffffffffffffffe, (uint64_t)(argument3));
   return argument2;
 }
 
@@ -81,7 +81,7 @@ typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
 {
-  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x28)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument2), (uint64_t)(argument1[1] & 0xfffffffffffffffe), (uint64_t)(argument3));
+  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x28)))((uint64_t)((int64_t *)*argument1), argument2, argument1[1] & 0xfffffffffffffffe, (uint64_t)(argument3));
   return argument2;
 }
 
@@ -137,7 +137,7 @@ bool hkFileSystem::Iterator::advance()
             if (m_impl->getNext(m_entry))
                 return true;
 
-            m_impl = (Impl*)0;
+            m_impl = nullptr;
         }
 
         if (m_todo.getSize() == 0)
@@ -456,7 +456,7 @@ Iterator::~Iterator()
 
 // @f4 0x1416dee20  Havok/common/base/system/io/reader/buffered/hkBufferedStreamReader.h:26
 namespace ns_hkBufferedStreamReader_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -486,7 +486,7 @@ void hkBufferedStreamReader_operator_new(unsigned long long nbytes)
 
 // @f4 0x1416dee50  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.h:25
 namespace ns_hkBufferedStreamWriter_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

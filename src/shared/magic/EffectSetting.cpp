@@ -1171,13 +1171,12 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 layout::EffectSetting* EffectSetting_CreateFilter()
 {
     layout::EffectSetting* result;
-    uint8_t* allocate;
     layout::EffectSetting* r1;
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
+    if ((uint64_t)allocate != (uint64_t)0) {
         r1 = EffectSetting_ctor(allocate);
         result = r1;
     } else {
@@ -1384,7 +1383,7 @@ void* EffectSetting::GetAssociatedKeyword()
 // @f4 0x14006fd50  shared/magic/EffectSetting.cpp:799
 namespace ns_EffectSetting_HasKeyword {
 struct PluginFileList;
-struct KeywordQueryContext;
+struct TBO_InstanceData;
 
 
 struct EffectSetting
@@ -1401,13 +1400,13 @@ struct EffectSetting
         return *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(this) + archetypeOffset);
     }
 
-    bool HasKeyword(const BGSKeyword* keyword, const KeywordQueryContext* context) const;
+    bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* context) const;
 };
 
-bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const BGSKeyword* keyword, const KeywordQueryContext* context);
+bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const BGSKeyword* keyword, const TBO_InstanceData* context);
 uint32_t EffectArchetypes_GetAssociatedFormType(int32_t archetype);
 
-bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const KeywordQueryContext* apData) const
+bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const
 {
     bool bresult = BGSKeywordForm_HasKeyword(this, apKeyword, apData);
     if (!bresult && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == KYWD_ID && apKeyword)
@@ -2190,87 +2189,45 @@ struct EffectSettingDataSaveStruct   // the members used here
 };
 
 void EffectSettingDataSaveStruct_CopyTo(EffectSettingDataSaveStruct* self,layout::EffectSetting_EffectSettingData* apData)
-
 {
-
   apData->iFlags = self->iFlags;
-
   *reinterpret_cast<uint32_t*>(&apData->fBaseCost) = *reinterpret_cast<uint32_t*>(&self->fBaseCost);
-
-  apData->pAssociatedForm = reinterpret_cast<TESForm*>((uint64_t)(uint32_t)self->uiAssociatedForm);
-
-  apData->pAssociatedSkill = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiAssociatedSkill);
-
-  apData->pResistVariable = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiResistVariable);
-
+  apData->pAssociatedForm = reinterpret_cast<TESForm*>((uint64_t)self->uiAssociatedForm);
+  apData->pAssociatedSkill = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiAssociatedSkill);
+  apData->pResistVariable = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiResistVariable);
   apData->iNumCounterEffects = self->iNumCounterEffects;
-
-  apData->pLight = reinterpret_cast<TESObjectLIGH*>((uint64_t)(uint32_t)self->uiLight);
-
+  apData->pLight = reinterpret_cast<TESObjectLIGH*>((uint64_t)self->uiLight);
   *reinterpret_cast<uint32_t*>(&apData->fTaperWeight) = *reinterpret_cast<uint32_t*>(&self->fTaperWeight);
-
-  apData->pEffectShader = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEffectShader);
-
-  apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>((uint64_t)(uint32_t)self->uiEnchantEffect);
-
+  apData->pEffectShader = reinterpret_cast<TESEffectShader*>((uint64_t)self->uiEffectShader);
+  apData->pEnchantEffect = reinterpret_cast<TESEffectShader*>((uint64_t)self->uiEnchantEffect);
   apData->iMinimumSkill = self->iMinimumSkill;
-
   apData->iSpellmakingArea = self->iSpellmakingArea;
-
   *reinterpret_cast<uint32_t*>(&apData->fSpellmakingChargeTime) = *reinterpret_cast<uint32_t*>(&self->fSpellmakingChargeTime);
-
   *reinterpret_cast<uint32_t*>(&apData->fTaperCurve) = *reinterpret_cast<uint32_t*>(&self->fTaperCurve);
-
   *reinterpret_cast<uint32_t*>(&apData->fTaperDuration) = *reinterpret_cast<uint32_t*>(&self->fTaperDuration);
-
   *reinterpret_cast<uint32_t*>(&apData->fSecondaryAVWeight) = *reinterpret_cast<uint32_t*>(&self->fSecondaryAVWeight);
-
   apData->eArchetype = self->eArchetype;
-
-  apData->pPrimaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiPrimaryAV);
-
-  apData->pProjectileBase = reinterpret_cast<layout::BGSProjectile*>((uint64_t)(uint32_t)self->uiProjectileBase);
-
-  apData->pExplosion = reinterpret_cast<BGSExplosion*>((uint64_t)(uint32_t)self->uiExplosion);
-
+  apData->pPrimaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiPrimaryAV);
+  apData->pProjectileBase = reinterpret_cast<layout::BGSProjectile*>((uint64_t)self->uiProjectileBase);
+  apData->pExplosion = reinterpret_cast<BGSExplosion*>((uint64_t)self->uiExplosion);
   apData->eCastingType = self->eCastingType;
-
   apData->eDelivery = self->eDelivery;
-
-  apData->pSecondaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)(uint32_t)self->uiSecondaryAV);
-
-  apData->pCastingArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiCastingArt);
-
-  apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiHitEffectArt);
-
-  apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>((uint64_t)(uint32_t)self->uiImpactDataSet);
-
+  apData->pSecondaryAV = reinterpret_cast<layout::ActorValueInfo*>((uint64_t)self->uiSecondaryAV);
+  apData->pCastingArt = reinterpret_cast<BGSArtObject*>((uint64_t)self->uiCastingArt);
+  apData->pHitEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)self->uiHitEffectArt);
+  apData->pImpactDataSet = reinterpret_cast<BGSImpactDataSet*>((uint64_t)self->uiImpactDataSet);
   *reinterpret_cast<uint32_t*>(&apData->fSkillUsageMult) = *reinterpret_cast<uint32_t*>(&self->fSkillUsageMult);
-
-  apData->pDualCastData = reinterpret_cast<BGSDualCastData*>((uint64_t)(uint32_t)self->uiDualCastData);
-
+  apData->pDualCastData = reinterpret_cast<BGSDualCastData*>((uint64_t)self->uiDualCastData);
   *reinterpret_cast<uint32_t*>(&apData->fDualCastScale) = *reinterpret_cast<uint32_t*>(&self->fDualCastScale);
-
-  apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)(uint32_t)self->uiEnchantEffectArt);
-
-  apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiHitVisuals);
-
-  apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)(uint32_t)self->uiEnchantVisuals);
-
-  apData->pEquipAbility = reinterpret_cast<SpellItem*>((uint64_t)(uint32_t)self->uiEquipAbility);
-
-  apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>((uint64_t)(uint32_t)self->uiImageSpaceMod);
-
-  apData->pPerk = reinterpret_cast<BGSPerk*>((uint64_t)(uint32_t)self->uiPerk);
-
+  apData->pEnchantEffectArt = reinterpret_cast<BGSArtObject*>((uint64_t)self->uiEnchantEffectArt);
+  apData->pHitVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)self->uiHitVisuals);
+  apData->pEnchantVisuals = reinterpret_cast<BGSReferenceEffect*>((uint64_t)self->uiEnchantVisuals);
+  apData->pEquipAbility = reinterpret_cast<SpellItem*>((uint64_t)self->uiEquipAbility);
+  apData->pImageSpaceMod = reinterpret_cast<TESImageSpaceModifier*>((uint64_t)self->uiImageSpaceMod);
+  apData->pPerk = reinterpret_cast<BGSPerk*>((uint64_t)self->uiPerk);
   apData->eCastingSoundLevel = self->eCastingSoundLevel;
-
   *reinterpret_cast<uint32_t*>(&apData->fAIScore) = *reinterpret_cast<uint32_t*>(&self->fAIScore);
-
   *reinterpret_cast<uint32_t*>(&apData->fAIDelayTime) = *reinterpret_cast<uint32_t*>(&self->fAIDelayTime);
-
-  return;
-
 }
 }   // namespace ns_EffectSettingDataSaveStruct_CopyTo
 
@@ -2402,12 +2359,12 @@ unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int aP0, unsign
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
+	v1->u0 = aP0;
 	v1->u8 = aP1;
 	}
 	}
@@ -2417,7 +2374,7 @@ unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int aP0, unsign
 
 // @f4 0x140070bd0  shared/fileio/TESFile.h:665
 namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair {
-struct PluginFile;
+struct TESFile;
 
 struct BSStreamer_ScrapStreamer
 {
@@ -2468,9 +2425,9 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, SoundPair* apData, uint32_t auiCount)
+bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(TESFile* file, SoundPair* apData, uint32_t auiCount)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
@@ -3822,7 +3779,7 @@ void init_sEffectSettingFactory()
 
 // @f4 0x142b53080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
 {
@@ -3830,7 +3787,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
 // @f4 0x142b53090
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {

@@ -99,19 +99,16 @@ uint64_t Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(uint8_t *,
 void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,uint8_t *cxform)
 {
     int64_t controlContext;
-    bool v2;
-    uint8_t *this_00;
     uint64_t v3;
     __m128 buf_88[2];
     struct { uint8_t **f0; int64_t *f1; int64_t *f2; uint8_t rest[56]; } m_s68;
-    uint64_t s18;
 
-    s18 = security_cookie ^ (uint64_t)buf_88;
-    this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,rect,cxform);
+    uint64_t s18 = security_cookie ^ (uint64_t)buf_88;
+    uint8_t *this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,rect,cxform);
     if ((*(int64_t *)(self + 0xb0) != 0) && (controlContext = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), controlContext != 0)) {
         ((Scaleform::Render::ContextImpl::Context*)controlContext)->DIChangesRequired = 1;
     }
-    v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
+    bool v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
     if (!v2) {
         Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform (*(uint8_t **)(self + 0x50),this_00);
         v3 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)this_00 + 0x18))(this_00);
@@ -119,14 +116,13 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,u
             ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(self + 0x50)))->ExecuteCommandsAndWait();
         }
     }
-    if (m_s68.f2 != (int64_t *)0x0) {
+    if (m_s68.f2 != nullptr) {
         (*(void (**)(int64_t *))(*m_s68.f2 + 0x10))(m_s68.f2);
     }
     m_s68.f0 = (uint8_t **)(&Scaleform_Render_DICommand_vftable);
-    if (m_s68.f1 != (int64_t *)0x0) {
+    if (m_s68.f1 != nullptr) {
         (*(void (**)(int64_t *))(*m_s68.f1 + 0x10))(m_s68.f1);
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_ColorTransform
 

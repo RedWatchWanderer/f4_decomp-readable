@@ -3592,9 +3592,8 @@ public:
 void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
 {
     TESObjectLIGH* plightObj = 0;
-    bool bDefaultLight; // Q14: marks the default light object, kept for the bytes (the PDB lists no such local)
     NiPointer<NiNode> spNode;
-    bDefaultLight = false;
+    bool bDefaultLight = false;
     NiAVObject* pObject3D = Get3D(false); // Q14: the player's third-person object, kept for the bytes (the PDB lists no such local)
     {
         TESObjectLIGH** ppLight = &plightObj;
@@ -3675,7 +3674,7 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
                             fGreen = fScale;
                         else if (fGreen < 0.0f)
                             fGreen = 0.0f;
-                        plightObj->data_color = (uint32_t)(((unsigned char)(int)fRed | ((unsigned short)(unsigned char)(int)fBlue << 8)) | ((uint32_t)(unsigned char)(int)fGreen << 16));
+                        plightObj->data_color = ((unsigned char)(int)fRed | ((unsigned short)(unsigned char)(int)fBlue << 8)) | ((uint32_t)(unsigned char)(int)fGreen << 16);
                     }
                     spNiPipboyLight = plightObj->GenDynamic(0, spNode ? spNode : pObject3D, true, true, false, &spPipboyLight, fPipboyLightShadowDepthBias_uValue_str, false);
                     if (spPipboyLight && !Is3rdPersonVisible())
@@ -3830,7 +3829,7 @@ public:
 
     NiMatrix3& operator*=(const NiMatrix3& mat)
     {
-        *this = *this * mat;
+        *this *= mat;
         return *this;
     }
 

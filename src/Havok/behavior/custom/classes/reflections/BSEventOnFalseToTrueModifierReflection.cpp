@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1330  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:199
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSEventOnFalseToTrueModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSEventOnFalseToTrueModifier(void* apThis)
 
 // @f4 0x141df1350  Havok/behavior/custom/classes/reflections/BSEventOnFalseToTrueModifierReflection.cpp:205
 namespace ns_cleanupLoadedObjectBSEventOnFalseToTrueModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSEventOnFalseToTrueModifier;
 

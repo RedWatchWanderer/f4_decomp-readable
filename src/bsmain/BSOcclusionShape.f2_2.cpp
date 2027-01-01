@@ -124,7 +124,7 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
                   if (kPlane.Distance(apQuadPoints[iVertex]) >= 0.0f)
                       ballneg = false;
                   else
-                      ivertNegativeFlag[iVertex] = ivertNegativeFlag[iVertex] | (1 << iPlane);
+                      ivertNegativeFlag[iVertex] |= (1 << iPlane);
               }
               if (ballneg)
                   return false;
@@ -144,7 +144,7 @@ bool BSOcclusionShape::TestQuadVisible(const NiFrustumPlanes& aViewPlanes, NiPoi
 
           bool bedgevis = true;
           unsigned int uitestplanes = uiStartFlag ^ uiEndFlag;
-          if ((uitestplanes & uitestplanes))
+          if (uitestplanes & uitestplanes)
           {
               const NiPoint3& kStart = apQuadPoints[uiStart];
               NiPoint3 klinev = apQuadPoints[uiEnd] - kStart;

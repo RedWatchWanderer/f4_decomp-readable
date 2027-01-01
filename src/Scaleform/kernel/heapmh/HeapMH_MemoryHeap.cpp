@@ -6,6 +6,8 @@
 #include "layout/Lock.h"
 #include "layout/MemoryHeapMH.h"
 
+namespace Scaleform { struct AllocInfo; }
+
 // @f4 0x1420390e0  Scaleform/kernel/SF_Atomic.h:1082
 namespace ns_Scaleform_Lock_Locker_ctor {
 struct Locker { layout::Lock* pLock; };   // the members used here
@@ -273,7 +275,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void Scaleform_Lock_DoLock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 
 // @f4 0x1420399b0  Scaleform/kernel/SF_Atomic.h:1104
@@ -282,7 +283,6 @@ extern void (*imp_EnterCriticalSection)(void);
 void Scaleform_LockSafe_DoLock(void)
 {
     imp_EnterCriticalSection();
-    return;
 }
 
 // @f4 0x1420399c0  Scaleform/kernel/sf_radixtree.h:203
@@ -399,7 +399,6 @@ void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(void*, Scaleform_HeapMH_PageMH*,
 
 void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 {
-    Scaleform_HeapMH_PageMH* result;
     Scaleform_MemoryHeapMH* value2;
     Object3* value8;
     Object4* grEq;
@@ -409,7 +408,7 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
     if (ptr == 0)
         return;
 
-    result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
+    Scaleform_HeapMH_PageMH* result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
     if (result != 0)
     {
         value2 = result->pHeap;
@@ -899,7 +898,6 @@ extern void (*imp_LeaveCriticalSection)(void);
 void Scaleform_Lock_Unlock(void)
 {
     imp_LeaveCriticalSection();
-    return;
 }
 
 // @f4 0x14203a590  Scaleform/kernel/SF_Atomic.h:1112
@@ -908,7 +906,6 @@ extern void (*imp_LeaveCriticalSection)(void);
 void Scaleform_LockSafe_Unlock(void)
 {
     imp_LeaveCriticalSection();
-    return;
 }
 
 // @f4 0x14203a5a0  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:1009
@@ -954,7 +951,7 @@ struct MemoryHeapMH {
 };
 
 // Runs one request through the owner's handler, passing a scratch buffer.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void MemoryHeapMH::allocMem(void* parentInfo, void* thisPtr, void* size,
                    void* info, bool globalLocked)
 {
@@ -977,13 +974,13 @@ void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap(const layout::MemoryHeapM
 
 // @f4 0x14203a670  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:360
 namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2 {
-void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* target, void* argument, void* scratch);
+void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* target, void* argument, void* scratch, bool);
 
 // Calls Scaleform_HeapMH_AllocEngineMH_Alloc_2 on the object's target (+0xC8) with the argument and a scratch buffer on the stack.
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, void* size)
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2(const char* object, void* size, const Scaleform::AllocInfo* info, bool globalLocked)
 {
     char pageInfo[0x20];
-    Scaleform_HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), size, pageInfo);
+    Scaleform_HeapMH_AllocEngineMH_Alloc_2(*reinterpret_cast<void* const*>(object + 0xC8), size, pageInfo, globalLocked);
 }
 }   // namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_MemoryHeap_2
 

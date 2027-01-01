@@ -18,16 +18,15 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpPulleyConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpPulleyConstraintData_vftable);
   }
-  return;
 }
 
 // @f4 0x141df2ce0  Havok/physics/constraint/classes/reflections/hkpPulleyConstraintDataReflection.cpp:131
 namespace ns_cleanupLoadedObjecthkpPulleyConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpPulleyConstraintData;
 

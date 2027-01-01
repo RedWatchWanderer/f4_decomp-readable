@@ -60,7 +60,6 @@ L_kill:
 
 // @f4 0x140d20ac0  game/ai/combat/ChainExplosion.cpp:160
 namespace ns_ChainExplosion_ProcessTarget {
-
 struct BSPointerHandleSmartPointer
 {
     Actor* m_pObject;
@@ -116,7 +115,7 @@ bool ChainExplosion::ProcessTarget(float afDelta)
         }
         else
         {
-            fTimer = fTimer - afDelta;
+            fTimer -= afDelta;
             if (fTimer <= 0.0f)
                 bWaiting = false;
             else

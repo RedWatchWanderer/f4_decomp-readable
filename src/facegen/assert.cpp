@@ -14,5 +14,4 @@ typedef uint64_t code_t(...);
 
 void fr2Assert(void)
 {
-  return;
 }

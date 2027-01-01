@@ -72,7 +72,7 @@ void* MovementHandlerAgentAngleGain_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentAngleGain & 1) == 0)
     {
-        S4_MovementHandlerAgentAngleGain = S4_MovementHandlerAgentAngleGain | 1;
+        S4_MovementHandlerAgentAngleGain |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentAngleGain, "Angle Gain");
         atexit_atonexit(atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString);
     }
@@ -586,7 +586,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentAngleGain()
 
 // @f4 0x142c03940
 namespace ns_atexit_autoRegisterMovementHandlerAgentAngleGain {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentAngleGain'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentAngleGain;
@@ -599,7 +599,7 @@ void atexit_autoRegisterMovementHandlerAgentAngleGain()
 
 // @f4 0x142c039d0
 namespace ns_atexit_MovementHandlerAgentAngleGain_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentAngleGain::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentAngleGain;
 void BSFixedString_dtor(void *object);

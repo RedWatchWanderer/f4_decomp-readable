@@ -193,9 +193,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageBlocked(Factory* factory, uint3
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageBlocked;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -429,7 +428,7 @@ void init_autoRegisterMovementMessageBlocked()
 
 // @f4 0x142c03190
 namespace ns_atexit_autoRegisterMovementMessageBlocked {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageBlocked'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageBlocked;

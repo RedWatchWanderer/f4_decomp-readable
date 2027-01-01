@@ -705,19 +705,19 @@ uint64_t TESObjectCELL_SetWarnToLeave(uint64_t, uint32_t);
 
 void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef, bool abIsPublic)
 {
-    if (!(apDoorRef == 0)) {
+    if (apDoorRef != 0) {
         const uint64_t callResult311 = DoorTeleportData_GetTeleportCell();
-        if (!(callResult311 == 0)) {
+        if (callResult311 != 0) {
             const uint64_t callResult471 = TESObjectCELL_GetOwner(callResult311);
-            if (!(callResult471 == 0)) {
+            if (callResult471 != 0) {
                 TESObjectCELL_SetTempPublic(callResult311, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
                 TESObjectCELL_SetWarnToLeave(callResult311, 0);
             }
         }
         const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(apDoorRef + 0xb8);
-        if (!(parentCell == 0)) {
+        if (parentCell != 0) {
             const uint64_t callResult941 = TESObjectCELL_GetOwner(parentCell);
-            if (!(callResult941 == 0)) {
+            if (callResult941 != 0) {
                 TESObjectCELL_SetTempPublic(parentCell, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
                 TESObjectCELL_SetWarnToLeave(parentCell, 0);
             }
@@ -1018,7 +1018,7 @@ void DoorTeleportData::Copy(Arg1* apCopy)
 	rotation_y = apCopy->rotation_y;
 	rotation_z = apCopy->rotation_z;
 	unsigned char u242 = apCopy->cFlags;
-	cFlags = (unsigned char)u242;
+	cFlags = u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
 
@@ -1434,7 +1434,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1451,7 +1451,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b55290
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData()
 {
@@ -1459,7 +1459,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportDat
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportData
 
 // @f4 0x142b552a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TeleportData()
 {
@@ -1467,7 +1467,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Telep
 
 // @f4 0x142b552b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData()
 {
@@ -1476,7 +1476,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportData
 
 // @f4 0x142b552c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData()
 {
@@ -1485,7 +1485,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TeleportData()
 
 // @f4 0x142b552d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TeleportData()
 {

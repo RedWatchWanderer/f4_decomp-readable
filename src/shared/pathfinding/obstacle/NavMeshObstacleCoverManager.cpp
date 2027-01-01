@@ -1329,7 +1329,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 
 // @f4 0x140288510  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,NiPointer<BSNavmeshObstacleCoverDataArray>,BSTScatterTableD...
 
 void BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray()
 {
@@ -1492,8 +1492,8 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
 }
 
 // @f4 0x1429bf410  bsresource/bsresourcestreamer.h:162
@@ -1501,8 +1501,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMes
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager
 
@@ -1520,10 +1520,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager {
 extern float fHk2BSScaleSC_NavMeshObstacleCoverManager;
 extern float fBS2HkScaleSC_NavMeshObstacleCoverManager;
 
-float init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
+void init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
 {
     fBS2HkScaleSC_NavMeshObstacleCoverManager = 1.0f / fHk2BSScaleSC_NavMeshObstacleCoverManager;
-    return 1.0f / fHk2BSScaleSC_NavMeshObstacleCoverManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager
 
@@ -1533,7 +1532,7 @@ extern "C" float vBS2HkScaleSC_NavMeshObstacleCoverManager;
 extern "C" float vBS2HkScaleSC_m128_f32_1_NavMeshObstacleCoverManager;
 extern "C" float vBS2HkScaleSC_m128_f32_2_NavMeshObstacleCoverManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleCoverManager()
 {
     float v = fBS2HkScaleSC_NavMeshObstacleCoverManager;
@@ -1549,7 +1548,7 @@ extern "C" float vHk2BSScaleSC_NavMeshObstacleCoverManager;
 extern "C" float vHk2BSScaleSC_m128_f32_1_NavMeshObstacleCoverManager;
 extern "C" float vHk2BSScaleSC_m128_f32_2_NavMeshObstacleCoverManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager()
 {
     float v = fHk2BSScaleSC_NavMeshObstacleCoverManager;
@@ -1561,7 +1560,7 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager()
 
 // @f4 0x142b61be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager()
 {
@@ -1570,7 +1569,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObst
 
 // @f4 0x142b61bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager()
 {

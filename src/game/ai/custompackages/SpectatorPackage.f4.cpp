@@ -421,7 +421,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
+            || (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {
@@ -589,8 +589,8 @@ public:
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 class SpectatorThreatInfo {
 public:
-    ActorHandle hSource;   // 00  src: reasoned name (the actor making the threat)
-    ActorHandle hTarget;   // 04  src: reasoned name (the actor it threatens)
+    ActorHandle hSource;   // 00  src: PDB 1.10.155 (name) (the actor making the threat)
+    ActorHandle hTarget;   // 04  src: PDB 1.10.155 (name) (the actor it threatens)
     int32_t eThreatLevel; // meaning unknown
     uint64_t iLastPerceivedTime; // meaning unknown
     float fRadius; // meaning unknown

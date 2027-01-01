@@ -173,7 +173,7 @@ extern "C" TextLayout* Scaleform_Render_TextLayout_scalar_deleting_dtor(TextLayo
     self->vtable = &Scaleform_Render_TextLayout_vftable;
     Scaleform_Render_TextLayout_Clear(self);
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->Data_Data_Data));
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self->Data_Data_Data);
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;

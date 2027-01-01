@@ -126,8 +126,7 @@ void ActorState::ActorState_SetGunState(int aeState, uint8_t abVal)
             unsigned int old = this->mc;
             int diff = (int)((old >> 0xe) & 0xf) - 6;
             bool b = diff == 0 || diff == 2;
-            int v;
-            v = (b != 0);
+            int v = (b != 0);
             v += 7;
             this->mc = (old ^ (v << 0xe)) & 0x3c000 ^ old;
             return;
@@ -184,8 +183,8 @@ extern void* ActorState_vftable[];
 
 ActorState* ActorState_ctor(ActorState* apThis)
 {
-	apThis->uc = apThis->uc & 0xfff00100;
-	apThis->uc = apThis->uc | 0x100100;
+	apThis->uc &= 0xfff00100;
+	apThis->uc |= 0x100100;
 	apThis->pVtable = ActorState_vftable;
 	apThis->u8 = 0x80000000;
 	return apThis;

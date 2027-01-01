@@ -6,13 +6,12 @@
 #include <windows.h>
 
 // @f4 0x141d55550  bsgraphics/win32/directxtex/BC.cpp:725
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: DirectX::D3DXDecodeBC1
 void DirectX_DecodeBC1();
 
 void DirectX_D3DXDecodeBC1(void)
 {
     DirectX_DecodeBC1();
-    return;
 }
 
 // @f4 0x141d559b0  bsgraphics/win32/directxtex/BC.cpp:731

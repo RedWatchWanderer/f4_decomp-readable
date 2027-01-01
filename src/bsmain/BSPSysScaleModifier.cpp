@@ -33,14 +33,15 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
     NiPSysModifier_CopyMembers();
     const uint64_t oldTableCurve = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
     const uint64_t tableCurve = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!(oldTableCurve == tableCurve)) {
-        if (!(tableCurve == 0)) {
+    if (oldTableCurve != tableCurve) {
+        if (tableCurve != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(tableCurve)->value);
         }
         *reinterpret_cast<uint64_t*>(pkDest + 0x30) = tableCurve;
-        if (!(oldTableCurve == 0)) {
+        if (oldTableCurve != 0) {
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
-            if (!(atomicValue521 != 0)) {
+            if (atomicValue521 == 0) {
+                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(oldTableCurve);
                 reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }
@@ -123,7 +124,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysScaleModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfe390  bsmain/BSPSysScaleModifier.cpp:104
@@ -132,7 +132,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysScaleModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfe3a0  bsmain/BSPSysScaleModifier.cpp:109
@@ -163,9 +162,7 @@ extern uint64_t NiPSysModifier_IsEqual(void);
 
 uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
 {
-  uint64_t equal;
-
-  equal = NiPSysModifier_IsEqual();
+  uint64_t equal = NiPSysModifier_IsEqual();
   if ((char)equal == '\0') {
     return (uint8_t)(equal);
   }
@@ -233,11 +230,10 @@ void BSFixedString_dtor(uint64_t);
 uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *self,uint64_t pcName,int64_t apTableCurve)
 
 {
-  uint64_t value1;
   uint8_t auStackX_8 [8];
 
-  value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(3000));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(3000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *self = (uint64_t)BSPSysScaleModifier_vftable;
   self[6] = apTableCurve;
@@ -378,13 +374,12 @@ BSPSysScaleModifier* BSPSysScaleModifier_ctor(BSPSysScaleModifier* apThis)
 }   // namespace ns_BSPSysScaleModifier_ctor
 
 // @f4 0x141cfe680  bsmain/BSPSysScaleModifier.cpp:88
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysScaleModifier::Create
 void BSPSysScaleModifier_CreateObject();
 
 void CreateNS_BSPSysScaleModifier_Create(void)
 {
     BSPSysScaleModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cfe6d0  gamebryo/corelibs/nimain/nismartpointer.h:143

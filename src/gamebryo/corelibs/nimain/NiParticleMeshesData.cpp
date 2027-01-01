@@ -43,7 +43,7 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
     if (oldParticleMeshes == callResult241) {
         return;
     } else {
-        if (!(callResult241 == 0)) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
@@ -74,7 +74,6 @@ struct NiParticleMeshesData
 
 class NiNode
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -113,9 +112,9 @@ unsigned char NiParticlesData_RegisterStreamables();
 unsigned char NiParticleMeshesData_RegisterStreamables(NiParticleMeshesData* apThis, unsigned __int64 kStream)
 {
 	unsigned char registerStreamables = NiParticlesData_RegisterStreamables();
-	if (!(unsigned char)registerStreamables)
+	if (!registerStreamables)
 	{
-	return (unsigned char)registerStreamables;
+	return registerStreamables;
 	}
 	apThis->m_spParticleMeshes->RegisterStreamables(kStream);
 	return 1;
@@ -269,7 +268,8 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     Object2* value5 = 0;
     if (memory != 0)
     {
-        value5 = (Object2*)(NiNode_ctor(memory, 0));
+        Object2* result4 = NiNode_ctor(memory, 0);
+        value5 = result4;
     }
     if (apArg1->m_spParticleMeshes != (void*)value5)
     {
@@ -666,7 +666,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, ui
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((MemoryManager*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
     }
 

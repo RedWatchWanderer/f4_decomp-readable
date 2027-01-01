@@ -37,7 +37,7 @@ void target(hkbClipTrigger* p) {
 }   // namespace ns_cleanupLoadedObjecthkbEventRangeData
 
 // @f4 0x141de2a50  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:205
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbEventRangeDataArray_vftable;
 
@@ -51,7 +51,7 @@ void finishLoadedObjecthkbEventRangeDataArray(void* p)
 
 // @f4 0x141de2a70  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:211
 namespace ns_cleanupLoadedObjecthkbEventRangeDataArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbEventRangeDataArray;
 
@@ -260,10 +260,9 @@ void hkbEventRangeData_operator_delete(int64_t p)
   int64_t memoryRouter;
 
   if (p != 0) {
-    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbEventRangeData_operator_delete
 

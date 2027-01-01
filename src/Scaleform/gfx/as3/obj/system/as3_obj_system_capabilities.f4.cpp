@@ -2076,7 +2076,7 @@ namespace Scaleform
                 {
                     Release();
                     SetKind(kObject);
-                    value = (Object*)0;
+                    value = nullptr;
                 }
 
                 void Assign(Class* v);

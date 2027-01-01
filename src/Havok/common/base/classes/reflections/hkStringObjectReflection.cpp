@@ -8,7 +8,7 @@
 
 // @f4 0x141de5e60  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:67
 namespace ns_finishLoadedObjecthkStringObject {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -16,7 +16,7 @@ extern unsigned char hkStringObject_vftable[];
 
 void finishLoadedObjecthkStringObject(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hkStringObject_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -25,7 +25,7 @@ void finishLoadedObjecthkStringObject(uint64_t p)
 
 // @f4 0x141de5e90  Havok/common/base/classes/reflections/hkStringObjectReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkStringObject {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkStringObject;
 

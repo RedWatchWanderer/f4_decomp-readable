@@ -201,7 +201,7 @@ void hkcdPlanarGeometryPlanesCollection::weldPlanes(void* planesRemapTableOut)
     remapTable.m_data = 0;
     remapTable.m_size = 0;
     remapTable.m_capacityAndFlags = 0x80000000;
-    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &weldedPlanes, (planesRemapTableOut != 0 ? (void*)(planesRemapTableOut) : (void*)(&remapTable)));
+    hkcdPlanarGeometryWeldUtil_weldPlanes(&m20, &weldedPlanes, (planesRemapTableOut != 0 ? planesRemapTableOut : (void*)(&remapTable)));
     hkArray_hkcdPlanarGeometryPrimitives_Plane_hkContainerHeapAllocator_swap(&m20, &weldedPlanes);
     hkcdPlanarGeometryPredicates_OrientationCacheBase_12* value8 = m_cache;
     if (value8 != 0)

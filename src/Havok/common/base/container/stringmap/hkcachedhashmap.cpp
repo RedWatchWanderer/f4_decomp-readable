@@ -21,11 +21,9 @@ struct Allocator {
 
 uint64_t * hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t *self)
 {
-  uint64_t memory;
-
-  memory = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x180));
+  uint64_t memory = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x180));
   *self = memory;
-  hkString_memSet((uint64_t)(memory), (uint64_t)(0xff), (uint64_t)(0x180));
+  hkString_memSet(memory, (uint64_t)(0xff), (uint64_t)(0x180));
   *(uint32_t *)(self + 1) = 0;
   *(uint32_t *)((int64_t)self + 0xc) = 0xf;
   return self;
@@ -75,11 +73,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkCachedHashMap_operator_new_hkContainerHeapAllocator(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
-  return;
 }
 }   // namespace ns_hkCachedHashMap_operator_new_hkContainerHeapAllocator
 
@@ -593,10 +588,8 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t key)
 {
-  uint64_t findKey;
-
-  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(key));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
+  uint64_t findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(argument1, key);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(argument1, argument2, findKey);
   return argument2;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasKey

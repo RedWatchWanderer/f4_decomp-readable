@@ -33,6 +33,9 @@
 #include "BSTEventSource.inl"
 #include "BSFixedString.h"
 
+class BSFixedString;
+namespace BSResource { class Location; }
+
 // @f4 0x140d0cbb0  game/misc/AppResourceCaching.cpp:478
 // Does nothing (an empty override or callback).
 void AppResourceCaching_CacheESMOp_NotifyCached()
@@ -587,7 +590,7 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry* entries, uint32_t auiHas
             BSTScatterTableEntry* cur = phead;
             bool found = false;
             do {
-                if ((static_cast<uint8_t>(((static_cast<uint64_t>(cur->Item.uiExt) << 32) | cur->Item.uiFile) == k01) & static_cast<uint8_t>(cur->Item.uiDir == k2))) {
+                if (static_cast<uint8_t>(((static_cast<uint64_t>(cur->Item.uiExt) << 32) | cur->Item.uiFile) == k01) & static_cast<uint8_t>(cur->Item.uiDir == k2)) {
                     found = true;
                     break;
                 }
@@ -774,14 +777,14 @@ void* BSTSmallArray_BSTTuple_BSFixedString_BSResource_LooseFileLocation_4_ctor(v
 // @f4 0x140d0de40  game/misc/AppResourceCaching.cpp:104
 namespace ns_AppResourceCaching_CacheESMOp_ctor {
 // Base constructor of the object.
-void BSResource_CacheDrive_Op_ctor(ConstructedObject* object);
+void BSResource_CacheDrive_Op_ctor(ConstructedObject* object, const BSFixedString&, BSResource::Location&);
 
 extern const char AppResourceCaching_CacheESMOp_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object)
+ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object, const BSFixedString& arPath, BSResource::Location& arSource)
 {
-    BSResource_CacheDrive_Op_ctor(object);
+    BSResource_CacheDrive_Op_ctor(object, arPath, arSource);
     object->vtable = &AppResourceCaching_CacheESMOp_vftable;
     return object;
 }
@@ -3452,17 +3455,14 @@ void BSTScatterTableBase_Rehash_AppResourceCaching_HPol(uint64_t);
 void BSTScatterTableBase_SetAtImpl_AppResourceCaching_2(BSTScatterTableBase* self,uint32_t *aKey,uint64_t aValue)
 
 {
-  uint32_t value1;
-  char noOpPreviousValueFunctor;
   uint8_t auStackX_8 [8];
 
-  value1 = *aKey;
-  noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+  uint32_t value1 = *aKey;
+  char noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   while (noOpPreviousValueFunctor == '\0') {
     BSTScatterTableBase_Rehash_AppResourceCaching_HPol((uint64_t)(self));
-    noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(value1),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+    noOpPreviousValueFunctor = (char)(BSTScatterTableKernel_SetAt_AppResourceCaching_Internal_HPol_NoOpPreviousValueFunctor((uint64_t)(self),(uint64_t)(self->pTable),value1,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   }
-  return;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_AppResourceCaching_2
 
@@ -3474,17 +3474,14 @@ void BSTScatterTableBase_Rehash_ID_AppResourceCaching(uint64_t);
 void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2(layout::BSTScatterTableBase_ID_unsigned_int* self,layout::BSResource_ID* aKey,uint64_t aValue)
 
 {
-  uint32_t file;
-  char appResourceCaching;
   uint8_t auStackX_8 [8];
 
-  file = aKey->uiFile;
-  appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(file),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+  uint32_t file = aKey->uiFile;
+  char appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   while (appResourceCaching == '\0') {
     BSTScatterTableBase_Rehash_ID_AppResourceCaching((uint64_t)(self));
-    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),(uint32_t)(file),(uint64_t)(aKey),(uint64_t)(aValue),(uint64_t)(auStackX_8)));
+    appResourceCaching = (char)(BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_ID_AppResourceCaching((uint64_t)(self),(uint64_t)(self->pTable),file,(uint64_t)(aKey),aValue,(uint64_t)(auStackX_8)));
   }
-  return;
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_AppResourceCaching_2
 
@@ -3550,12 +3547,12 @@ unsigned char BSResource_QPathSeparator(int);
 inline void Help_1(__int64 v1007, unsigned int v1009)
 {
     ;
-    *(unsigned char*)((char*)(v1007)) = (unsigned char)((unsigned char)(v1009));
+    *(unsigned char*)((char*)(v1007)) = (unsigned char)(v1009);
 }
 
 static inline void Help_2(unsigned char& v1015, unsigned int v1009)
 {
-    v1015 = (unsigned char)((unsigned char (*)(int))((__int64)((*(__int64*)imp_toupper))))((int)((int)(v1009)));
+    v1015 = ((unsigned char (*)(int))((*(__int64*)imp_toupper)))((int)(v1009));
 }
 
 static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
@@ -3566,15 +3563,18 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
 __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __int64 apSource)
 {
     __int64 ps;
+    __int64 v1006;
     __int64 pd;
     bool bcontinue;
 
 
     unsigned char v1015;
     unsigned char pathSeparator;
+    __int64 v1039;
     unsigned int v1010;
-    ps = (__int64)((__int64)(apSource));
-    pd = (__int64)((__int64)(apDest));
+    v1006 = apDest;
+    ps = apSource;
+    pd = apDest;
 
     bcontinue = ((unsigned char)1);
     unsigned int c;
@@ -3584,27 +3584,28 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
             __int64& v1005_in1 = ps;
             v1009_in1 = (unsigned int)(*(signed char*)((char*)(v1005_in1)));
         }
-        ps = (__int64)(ps + (__int64)1);
+        ps = ps + (__int64)1;
         if (c != (unsigned int)0) {
             if (c != (unsigned int)47) {
                 if (c != (unsigned int)92) {
-                    v1010 = (unsigned int)(c + (int)(-97));
+                    v1010 = c + -97;
                     if (v1010 > (unsigned int)25) goto LocalL;
                     Help_2(v1015, c);
-                    *(unsigned char*)((char*)(pd)) = (unsigned char)(v1015);
+                    *(unsigned char*)((char*)(pd)) = v1015;
                     goto LCopy;
                 }
             }
-            pathSeparator = (unsigned char)BSResource_QPathSeparator((int)((int)(c)));
-            *(unsigned char*)((char*)(pd)) = (unsigned char)(pathSeparator);
+            pathSeparator = BSResource_QPathSeparator((int)(c));
+            *(unsigned char*)((char*)(pd)) = pathSeparator;
             goto LCopy;
         }
         bcontinue = ((unsigned char)0);
         LocalL:Help_1(pd, c);
         LCopy:;
-        pd = (__int64)(pd + (__int64)1);
+        pd = pd + (__int64)1;
     } while (bcontinue != (unsigned char)0);
-    return (__int64)(apDest);
+    v1039 = v1006;
+    return v1039;
 }
 
 // @f4 0x142a9e0b0  bsresource/bsresourcestreamer.h:162
@@ -3654,7 +3655,7 @@ void init_AppResourceCaching_FullDir()
 
 // @f4 0x142bd8c40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppResourceCaching {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AppResourceCaching()
 {

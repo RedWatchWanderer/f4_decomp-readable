@@ -7,7 +7,7 @@
 
 // @f4 0x141e03800  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:72
 namespace ns_finishLoadedObjecthknpBodyQualityLibrary {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpBodyQualityLibrary_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -20,7 +20,7 @@ void finishLoadedObjecthknpBodyQualityLibrary(void* p)
 
 // @f4 0x141e03820  Havok/physics/physics/classes/reflections/hknpBodyQualityLibraryReflection.cpp:78
 namespace ns_cleanupLoadedObjecthknpBodyQualityLibrary {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpBodyQualityLibrary;
 

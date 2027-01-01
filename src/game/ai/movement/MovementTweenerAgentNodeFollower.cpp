@@ -298,7 +298,7 @@ void* MovementTweenerAgentNodeFollower_GetAgentType()
 {
     if ((S2_MovementTweenerAgentNodeFollower & 1) == 0)
     {
-        S2_MovementTweenerAgentNodeFollower = S2_MovementTweenerAgentNodeFollower | 1;
+        S2_MovementTweenerAgentNodeFollower |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentNodeFollower, "Node Follower");
         atexit_atonexit(atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString);
     }
@@ -317,7 +317,7 @@ void* MovementTweenerAgentNodeFollower_QClassAgentType()
 {
     if ((S2_MovementTweenerAgentNodeFollower & 1) == 0)
     {
-        S2_MovementTweenerAgentNodeFollower = S2_MovementTweenerAgentNodeFollower | 1;
+        S2_MovementTweenerAgentNodeFollower |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentNodeFollower, "Node Follower");
         atexit_atonexit(atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString);
     }
@@ -1237,7 +1237,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 
 // @f4 0x142be5780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTweenerAgentNodeFollower()
 {
@@ -1246,7 +1246,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementTwe
 
 // @f4 0x142be5790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAgentNodeFollower {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTweenerAgentNodeFollower()
 {
@@ -1255,7 +1255,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementTwee
 
 // @f4 0x142be57a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower()
 {
@@ -1263,7 +1263,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgent
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementTweenerAgentNodeFollower
 
 // @f4 0x142be57b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ITweenerNodeFollowerSetup::TypeString'
 
 extern char ITweenerNodeFollowerSetup_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1271,7 +1271,7 @@ void BSFixedString_dtor(void *object);
 void atexit_ITweenerNodeFollowerSetup_TypeString() { BSFixedString_dtor(&ITweenerNodeFollowerSetup_TypeString); }
 
 // @f4 0x142be57c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerAgentNodeFollower'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementTweenerAgentNodeFollower;
@@ -1283,7 +1283,7 @@ void atexit_autoRegisterMovementTweenerAgentNodeFollower()
 
 // @f4 0x142be57d0
 namespace ns_atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerAgentNodeFollower::QClassAgentType::typeString'
 
 extern char typeString_MovementTweenerAgentNodeFollower;
 void BSFixedString_dtor(void *object);

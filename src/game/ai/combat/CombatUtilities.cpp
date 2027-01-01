@@ -1386,7 +1386,7 @@ struct NiPoint3 {
     float z;
 };
 
-struct MovementController;
+struct BGSProjectile;
 
 struct Projectile {
     void CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& target, bool immediate);
@@ -1395,13 +1395,13 @@ struct Projectile {
     NiPoint3 data_Location;
 };
 
-MovementController* Projectile_GetProjectileBase(Projectile* actor);
+BGSProjectile* Projectile_GetProjectileBase(Projectile* actor);
 float Projectile_GetSpeed(Projectile* actor);
-void CombatUtilities_ComputeProjectileTime_BGSProjectile(MovementController* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
+void CombatUtilities_ComputeProjectileTime_BGSProjectile(BGSProjectile* controller, const NiPoint3& from, const NiPoint3& to, bool immediate, float speed);
 
 // Moves the actor from its position toward target at its current speed.
 void Projectile::CombatUtilities_ComputeProjectileTime_Projectile(const NiPoint3& aTargetedPoint, bool abHighArc) {
-    MovementController* pprojectileBase = Projectile_GetProjectileBase(this);
+    BGSProjectile* pprojectileBase = Projectile_GetProjectileBase(this);
     NiPoint3 to = aTargetedPoint;
     NiPoint3 from = data_Location;
     CombatUtilities_ComputeProjectileTime_BGSProjectile(pprojectileBase, from, to, abHighArc, Projectile_GetSpeed(this));
@@ -1940,16 +1940,16 @@ public:
     int unk0cc;
     NiPoint3 data_Location;  // 0xd0
 
-    void CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
+    bool CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
 };
 
 bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3* from, const NiPoint3* to, float scale, const NiPoint3* dir, float angle, NiPoint3* result);
 
-void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
+bool Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
     NiPoint3 projectileVelocity;
     GetLinearVelocity(&projectileVelocity);
     float scale = GetGravity();
-    CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
+    return CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2
 
@@ -3197,8 +3197,8 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
     uint8_t t6;
     uint64_t r7;
     float niPoint;
-    if (((uint64_t)apAttacker != (uint64_t)0)) {
-        if (((uint64_t)apTarget != (uint64_t)0)) {
+    if ((uint64_t)apAttacker != (uint64_t)0) {
+        if ((uint64_t)apTarget != (uint64_t)0) {
             if (!(afTime >= fCombatAnticipatedLocationMinTime_uValue_str)) {
                 t0 = ((fields::Actor *)apAttacker)->data_Location_y;
                 *(float*)(attackerAnticipatedLocation) = ((fields::Actor *)apAttacker)->data_Location_x;
@@ -3208,7 +3208,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
             } else {
                 t2 = ((fields::Actor *)apAttacker)->cFormType;
                 r3 = CalculateAnticipatedPathLocation(((t2 == (uint8_t)0x41) ? (uint64_t)apAttacker : (uint64_t)0), afTime, ((uint8_t*)attackerAnticipatedLocation));
-                if (((uint8_t)r3 == (uint8_t)0x0)) {
+                if ((uint8_t)r3 == (uint8_t)0x0) {
                     CombatUtilities_CalculateAnticipatedLocationSimple(apAttacker, afTime, ((uint8_t*)attackerAnticipatedLocation));
                 }
             }
@@ -3222,7 +3222,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
             } else {
                 t6 = ((fields::Actor *)apTarget)->cFormType;
                 r7 = CalculateAnticipatedPathLocation(((t6 == (uint8_t)0x41) ? (uint64_t)apTarget : (uint64_t)0), afTime, ((uint8_t*)targetAnticipatedLocation));
-                if (((uint8_t)r7 == (uint8_t)0x0)) {
+                if ((uint8_t)r7 == (uint8_t)0x0) {
                     CombatUtilities_CalculateAnticipatedLocationSimple(apTarget, afTime, ((uint8_t*)targetAnticipatedLocation));
                 }
                 v0 = ((t6 == (uint8_t)0x41) ? (uint64_t)apTarget : (uint64_t)0);
@@ -3281,7 +3281,6 @@ void BGSWorldLocation_GetDistanceSquared();
 void CombatUtilities_CalculateDistanceSquared_BGSWorldLocation(void)
 {
     BGSWorldLocation_GetDistanceSquared();
-    return;
 }
 }   // namespace ns_CombatUtilities_CalculateDistanceSquared_BGSWorldLocation
 
@@ -4543,13 +4542,15 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
-    if (!(arItem->pObject->cFormType != 0x2b)) {
+    TESForm* value1 = arItem->pObject;
+    const uint8_t value31 = value1->cFormType;
+    if (value31 == 0x2b) {
         TBO_InstanceData* instanceData = arItem->spInstanceData.pPtr;
-        if (!(instanceData == 0)) {
+        if (instanceData != 0) {
             const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(instanceData) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
-            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arItem->pObject) + 0x2a8);
+            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
             result = (static_cast<uint8_t>((value301 >> 0x17)) & 1);
         }
     } else {
@@ -4679,8 +4680,7 @@ float CalculateActorRange_lambda_275958fa_lambda_d3c7e972(void* apAttacker, void
 float CombatUtilities_CalculateItemAttackRange(void* apAttacker, void* apTarget)
 {
     char itemFunctor[1] = {};
-    void** rangeFunctor;
-    rangeFunctor = &apAttacker;
+    void** rangeFunctor = &apAttacker;
     return CalculateActorRange_lambda_275958fa_lambda_d3c7e972(apAttacker, apTarget, itemFunctor, &rangeFunctor);
 }
 
@@ -5162,7 +5162,7 @@ uint64_t CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfS
 float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocation* arStartLocation, uint64_t arEndLocation, BSPathingLocation* arIntersection)
 {
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
-    if (!(static_cast<uint8_t>(callResult1) != 0)) {
+    if (static_cast<uint8_t>(callResult1) == 0) {
         const float value2 = arStartLocation->Location.x;
         const float value3 = arStartLocation->Location.y;
         const float value4 = arIntersection->Location.y;
@@ -7269,7 +7269,9 @@ namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLin
 struct NavmeshInfo;
 struct Navmesh;
 struct NavmeshReference;
-struct NavmeshQueryFilter;
+namespace CombatNavmeshUtilities {
+struct CheckStraightPathLineOfSightFilter;
+}
 
 struct BSFastNavmeshEdgeLocation
 {
@@ -7282,13 +7284,13 @@ struct BSFastNavmeshEdgeLocation
 
 bool BSPathingLocation_ResolveNavMeshInfo(const BSPathingLocation* start);
 bool BSPathingLocation_HasNavMeshData(const BSPathingLocation* start);
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, BSFastNavmeshEdgeLocation* result, const NavmeshQueryFilter* filter);
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation(const BSPathingLocation* start, const Point3* target, BSFastNavmeshEdgeLocation* result, const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter* filter);
 Navmesh* BSNavmesh_QNavmeshInfo(NavmeshInfo* meshInfo);
 BSPathingLocation* BSPathingLocation_ctor_ushort(BSPathingLocation* position, const Point3* point, Navmesh* mesh, uint16_t triangle);
 void BSPathingLocation_operator_assign(BSPathingLocation* output, const BSPathingLocation* position);
 void BSPathingLocation_dtor(BSPathingLocation* position);
 
-bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* arStartLocation, const Point3* arEndLocation, BSPathingLocation* arIntersection, const NavmeshQueryFilter* arFilter)
+bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities(const BSPathingLocation* arStartLocation, const Point3* arEndLocation, BSPathingLocation* arIntersection, const CombatNavmeshUtilities::CheckStraightPathLineOfSightFilter* arFilter)
 {
     if (BSPathingLocation_ResolveNavMeshInfo(arStartLocation) && BSPathingLocation_HasNavMeshData(arStartLocation))
     {
@@ -7523,7 +7525,7 @@ struct FindEdgePredicateB
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -7581,7 +7583,7 @@ struct FindEdgeFunctor
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -7987,7 +7989,7 @@ public:
     EquippedItemData* equipData;
 };
 
-// src: reasoned name (minimum and maximum distances calculated together)
+// src: PDB 1.10.155 (name) (minimum and maximum distances calculated together)
 class CombatRange {
 public:
     float fMinRange;
@@ -9477,11 +9479,11 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->pNavMesh = amValue->pNavMesh;
-	ploc->usTriangle = (unsigned short)amValue->usTriangle;
+	ploc->usTriangle = amValue->usTriangle;
 	ploc->iEdgeIndex = amValue->iEdgeIndex;
 	}
 	return iindex;
@@ -10093,7 +10095,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 // @f4 0x142beb030
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -10108,7 +10110,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beb090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities()
 {
@@ -10116,7 +10118,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtili
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities
 
 // @f4 0x142beb0a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities()
 {
@@ -10124,7 +10126,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142beb0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities()
 {
@@ -10133,7 +10135,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilit
 
 // @f4 0x142beb0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 {
@@ -10142,7 +10144,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 
 // @f4 0x142beb0d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities()
 {
@@ -10151,7 +10153,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilitie
 
 // @f4 0x142beb0e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities()
 {

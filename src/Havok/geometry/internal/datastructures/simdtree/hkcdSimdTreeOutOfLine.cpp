@@ -7,22 +7,24 @@
 #include <cstdint>
 
 // @f4 0x14184be40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:421
-struct CallbackTarget
+struct hkcdSimdTree {
+struct LeafCollector
 {
     virtual void unk00() = 0;
     virtual void addLeaves(void* buffer, int32_t count) = 0;
+};
 };
 
 struct WorkBuffer
 {
     uint8_t data[0x100];
     int32_t count;
-    CallbackTarget* target;
+    hkcdSimdTree::LeafCollector* target;
 };
 
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(void* arg0, void* arg1, WorkBuffer* buffer);
 
-void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget* collector)
+void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, hkcdSimdTree::LeafCollector* collector)
 {
     WorkBuffer buffer;
     buffer.target = collector;
@@ -34,7 +36,7 @@ void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget*
 }
 
 // @f4 0x14184be90  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:429
-struct Handler {
+struct hkcdSimdTree_LeafCollector {
     virtual void unk00() = 0;
     virtual void addLeaves(void* data, int32_t count) = 0;
 };
@@ -42,12 +44,12 @@ struct Handler {
 struct Context {
     uint8_t m_leaves[0x100];
     int32_t m_numLeaves;
-    Handler* m_collector;
+    hkcdSimdTree_LeafCollector* m_collector;
 };
 
 extern "C" void hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(void* first, void* second, void* buffer, void* fourth, uint32_t value);
 
-void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, Handler* collector, void* nmp, uint32_t root)
+void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, hkcdSimdTree_LeafCollector* collector, void* nmp, uint32_t root)
 {
     Context query;
     query.m_collector = collector;
@@ -89,7 +91,6 @@ void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_TransposedAabb(void)
 {
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery();
-    return;
 }
 
 // @f4 0x14184bf40  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
@@ -158,412 +159,228 @@ void hkcdSimdTree::aabbOverlaps(const hkAabb& aabb, hkcdSimdTreeUtils::LeafColle
 // @f4 0x14184f240  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_3 {
 struct hkcdFourAabb
-
 {
-
 	hkVector4 m_lx;
-
 	hkVector4 m_hx;
-
 	hkVector4 m_ly;
-
 	hkVector4 m_hy;
-
 	hkVector4 m_lz;
-
 	hkVector4 m_hz;
-
 };
 
 namespace hkcdSimdTree
-
 {
-
 	struct TransposedAabb : public hkcdFourAabb
-
 	{
-
 	};
 
 	struct Node : public hkcdFourAabb
-
 	{
-
 		unsigned int m_data[4];
-
 	};
-
 }
 
 extern "C" const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
-
 namespace hkcdSimdTreeUtils
-
 {
-
 	struct CompactAndCount_SSE42
-
 	{
-
 		static __forceinline int compactAndCount(hkVector4ComparisonParameter mask, hkIntVector& v)
-
 		{
-
 			const int m = mask.getMask();
-
 			v.m_quad = _mm_shuffle_epi8(v.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
-
 			return _mm_popcnt_u32(m);
-
 		}
-
 	};
 
 	struct BufferedQueryCallback
-
 	{
-
 		virtual ~BufferedQueryCallback();
-
 		virtual void processPairs(const unsigned int* a, const unsigned int* b, int count) = 0;
-
 	};
 
 	struct BufferedQuery
-
 	{
-
 		unsigned int m_bufferA[256];
-
 		unsigned int m_bufferB[256];
-
 		BufferedQueryCallback* m_callback;
-
 		int m_count;
-
 		__forceinline void processSimdTreeLeaves(const hkIntVector& a, const hkIntVector& b, int n)
-
 		{
-
 			a.storeNotAligned<4>(m_bufferA + m_count);
-
 			b.storeNotAligned<4>(m_bufferB + m_count);
-
 			m_count += n;
-
 		}
-
 		__forceinline void flushIfNeeded()
-
 		{
-
 			if (m_count >= 192)
-
 			{
-
 				m_callback->processPairs(m_bufferA, m_bufferB, m_count);
-
 				m_count = 0;
-
 			}
-
 		}
-
 	};
 
 	template <int N, typename QUERY>
-
 	struct PairwiseQueryWrapper
-
 	{
-
 		hkIntVector m_operand;
-
 		QUERY& m_query;
-
 		__forceinline void processSimdTreeLeaves(const hkIntVector& leaves, int n)
-
 		{
-
 			m_query.processSimdTreeLeaves(m_operand, leaves, n);
-
 		}
-
 		__forceinline void flushIfNeeded()
-
 		{
-
 			m_query.flushIfNeeded();
-
 		}
-
 	};
 
 	template <typename COMPACT, int A, int B, int C, typename QUERY>
-
 	void aabbOverlaps_Internal(const hkcdSimdTree::TransposedAabb& aabbT, const hkcdSimdTree::Node* nodes, QUERY& query, const unsigned int* stackBase, unsigned int* __restrict stack)
-
 	{
-
 		hk_size_t stackSize = stack - stackBase;
-
 		while (stackSize)
-
 		{
-
 			const hkcdSimdTree::Node& node = nodes[*--stack];
-
 			hkIntVector data; data.load<4>(node.m_data);
 			hkIntVector children; children.setShiftRight32<1>(data);
-
 			hkVector4Comparison y; y.setAnd(aabbT.m_ly.lessEqual(node.m_hy), node.m_ly.lessEqual(aabbT.m_hy));
-
 			hkVector4Comparison x; x.setAnd(aabbT.m_lx.lessEqual(node.m_hx), node.m_lx.lessEqual(aabbT.m_hx));
-
 			hkVector4Comparison z; z.setAnd(aabbT.m_lz.lessEqual(node.m_hz), node.m_lz.lessEqual(aabbT.m_hz));
-
 			hkVector4Comparison mask; mask.setAnd(y, x); mask.setAnd(mask, z);
-
 			hkIntVector lowBit; lowBit.setShiftLeft32<31>(data);
-
 			const hkVector4Comparison isInternal = lowBit.equalZeroS32();
-
 			hkVector4Comparison leafMask; leafMask.setAndNot(mask, isInternal);
-
 			mask.m_mask = _mm_and_ps(mask.m_mask, isInternal.m_mask);
-
 			hkIntVector internals = children;
-
 			const int numInternals = COMPACT::compactAndCount(mask, internals);
-
 			internals.storeNotAligned<4>(stack);
-
 			stack += numInternals;
-
 			hkIntVector leaves = children;
-
 			const int numLeaves = COMPACT::compactAndCount(leafMask, leaves);
-
 			stackSize = stack - stackBase;
-
 			query.processSimdTreeLeaves(leaves, numLeaves);
-
 			query.flushIfNeeded();
-
 		}
-
 	}
 
 	// src: PC_PDB_2019 0x14184f240
-
 	template void aabbOverlaps_Internal<CompactAndCount_SSE42, 0, 0, 1, PairwiseQueryWrapper<1, BufferedQuery> >(const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, PairwiseQueryWrapper<1, BufferedQuery>&, const unsigned int*, unsigned int* __restrict);
-
 }
 }   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_3
 
 // @f4 0x14184f3f0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:718
 namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_4 {
 struct hkcdFourAabb
-
 {
-
 	hkVector4 m_lx;
-
 	hkVector4 m_hx;
-
 	hkVector4 m_ly;
-
 	hkVector4 m_hy;
-
 	hkVector4 m_lz;
-
 	hkVector4 m_hz;
-
 };
 
 namespace hkcdSimdTree
-
 {
-
 	struct TransposedAabb : public hkcdFourAabb
-
 	{
-
 	};
 
 	struct Node : public hkcdFourAabb
-
 	{
-
 		unsigned int m_data[4];
-
 	};
-
 }
 
 extern "C" const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
-
 namespace hkcdSimdTreeUtils
-
 {
-
 	struct CompactAndCount_SSE42
-
 	{
-
 		static __forceinline int compactAndCount(hkVector4ComparisonParameter mask, hkIntVector& v)
-
 		{
-
 			const int m = mask.getMask();
-
 			v.m_quad = _mm_shuffle_epi8(v.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
-
 			return _mm_popcnt_u32(m);
-
 		}
-
 	};
 
 	struct BufferedQueryCallback
-
 	{
-
 		virtual ~BufferedQueryCallback();
-
 		virtual void processPairs(const unsigned int* a, const unsigned int* b, int count) = 0;
-
 	};
 
 	struct BufferedQuery
-
 	{
-
 		unsigned int m_bufferA[256];
-
 		unsigned int m_bufferB[256];
-
 		BufferedQueryCallback* m_callback;
-
 		int m_count;
-
 		__forceinline void processSimdTreeLeaves(const hkIntVector& a, const hkIntVector& b, int n)
-
 		{
-
 			a.storeNotAligned<4>(m_bufferA + m_count);
-
 			b.storeNotAligned<4>(m_bufferB + m_count);
-
 			m_count += n;
-
 		}
-
 		__forceinline void flushIfNeeded()
-
 		{
-
 			if (m_count >= 192)
-
 			{
-
 				m_callback->processPairs(m_bufferA, m_bufferB, m_count);
-
 				m_count = 0;
-
 			}
-
 		}
-
 	};
 
 	template <int N, typename QUERY>
-
 	struct PairwiseQueryWrapper
-
 	{
-
 		hkIntVector m_operand;
-
 		QUERY& m_query;
-
 		__forceinline void processSimdTreeLeaves(const hkIntVector& leaves, int n)
-
 		{
-
 			m_query.processSimdTreeLeaves(leaves, m_operand, n);
-
 		}
-
 		__forceinline void flushIfNeeded()
-
 		{
-
 			m_query.flushIfNeeded();
-
 		}
-
 	};
 
 	template <typename COMPACT, int A, int B, int C, typename QUERY>
-
 	void aabbOverlaps_Internal(const hkcdSimdTree::TransposedAabb& aabbT, const hkcdSimdTree::Node* nodes, QUERY& query, const unsigned int* stackBase, unsigned int* __restrict stack)
-
 	{
-
 		hk_size_t stackSize = stack - stackBase;
-
 		while (stackSize)
-
 		{
-
 			const hkcdSimdTree::Node& node = nodes[*--stack];
-
 			hkIntVector data; data.load<4>(node.m_data);
 			hkIntVector children; children.setShiftRight32<1>(data);
-
 			hkVector4Comparison y; y.setAnd(aabbT.m_ly.lessEqual(node.m_hy), node.m_ly.lessEqual(aabbT.m_hy));
-
 			hkVector4Comparison x; x.setAnd(aabbT.m_lx.lessEqual(node.m_hx), node.m_lx.lessEqual(aabbT.m_hx));
-
 			hkVector4Comparison z; z.setAnd(aabbT.m_lz.lessEqual(node.m_hz), node.m_lz.lessEqual(aabbT.m_hz));
-
 			hkVector4Comparison mask; mask.setAnd(y, x); mask.setAnd(mask, z);
-
 			hkIntVector lowBit; lowBit.setShiftLeft32<31>(data);
-
 			const hkVector4Comparison isInternal = lowBit.equalZeroS32();
-
 			hkVector4Comparison leafMask; leafMask.setAndNot(mask, isInternal);
-
 			mask.m_mask = _mm_and_ps(mask.m_mask, isInternal.m_mask);
-
 			hkIntVector internals = children;
-
 			const int numInternals = COMPACT::compactAndCount(mask, internals);
-
 			internals.storeNotAligned<4>(stack);
-
 			stack += numInternals;
-
 			hkIntVector leaves = children;
-
 			const int numLeaves = COMPACT::compactAndCount(leafMask, leaves);
-
 			stackSize = stack - stackBase;
-
 			query.processSimdTreeLeaves(leaves, numLeaves);
-
 			query.flushIfNeeded();
-
 		}
-
 	}
 
 	// src: PC_PDB_2019 0x14184f3f0
-
 	template void aabbOverlaps_Internal<CompactAndCount_SSE42, 0, 0, 1, PairwiseQueryWrapper<0, BufferedQuery> >(const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, PairwiseQueryWrapper<0, BufferedQuery>&, const unsigned int*, unsigned int* __restrict);
-
 }
 }   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_4
 
@@ -1648,7 +1465,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -1843,7 +1660,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2038,7 +1855,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2233,7 +2050,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2420,7 +2237,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2563,7 +2380,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2706,7 +2523,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
@@ -2849,7 +2666,7 @@ namespace hkcdSimdTreeUtils
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
         {
             out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
-            return static_cast<int>(_mm_popcnt_u32(mask));
+            return _mm_popcnt_u32(mask);
         }
 
         static __forceinline int compactAndCount(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)

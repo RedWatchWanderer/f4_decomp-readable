@@ -107,13 +107,13 @@ void BSWindModifier::CopyMembers(Arg1* apDest)
 
 // @f4 0x141cbb940  bsmain/BSWindModifier.cpp:126
 namespace ns_BSWindModifier_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x30.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSWindModifier {
     char unknown000[0x30];
     uint32_t fStrength;
@@ -138,7 +138,6 @@ void NiPSysModifier_LinkObject();
 void BSWindModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cbb9a0  bsmain/BSWindModifier.cpp:147
@@ -147,18 +146,17 @@ void NiPSysModifier_RegisterStreamables();
 void BSWindModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cbb9b0  bsmain/BSWindModifier.cpp:156
 namespace ns_BSWindModifier_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x30.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSWindModifier {
     char unknown000[0x30];
     uint32_t fStrength;
@@ -354,7 +352,6 @@ void BSWindModifier_CreateObject();
 void CreateNS_BSWindModifier_Create(void)
 {
     BSWindModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141cbbc40
@@ -363,7 +360,6 @@ void NiPSysModifier_dtor();
 void BSWindModifier_dtor(void)
 {
     NiPSysModifier_dtor();
-    return;
 }
 
 // @f4 0x141cbbc50

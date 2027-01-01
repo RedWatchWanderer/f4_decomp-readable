@@ -171,7 +171,7 @@ void Scaleform_GFx_MovieImpl_RestoreViewport(MovieImpl* apThis)
 
 // @f4 0x142108f20  Scaleform/gfx/GFx_PlayerImpl.cpp:4968
 namespace ns_Scaleform_GFx_MovieImpl_ScheduleGC {
-// Scaleform_GFx_MovieImpl_ScheduleGC: calls virtual function 12 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_ScheduleGC: calls ScheduleGC of the object held at +0x18.
 // src: reasoned (name unknown)
 class ASMovieRootBase {
 public:
@@ -436,10 +436,10 @@ struct Color
 
 void Color::SetColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a)
 {
-	u2 = (unsigned char)r;
-	u1 = (unsigned char)g;
-	u3 = (unsigned char)((unsigned char)a);
-	u0 = (unsigned char)b;
+	u2 = r;
+	u1 = g;
+	u3 = a;
+	u0 = b;
 }
 }   // namespace ns_Scaleform_Render_Color_SetColor_uchar
 
@@ -717,12 +717,11 @@ void Scaleform::GFx::MovieImpl::SetGeolocationInterval(int geolocationId, int in
     uint8_t *self = (uint8_t *)this;
     struct { int64_t *v; } w_v1;
 
-    w_v1.v = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(self + 0x10) + 0x18)))(self + 0x10,0xb);
-    if (w_v1.v != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*w_v1.v + 0x28)))(w_v1.v,geolocationId,interval);
+    w_v1.v = (int64_t *)(**(vfunc_t **)(*(int64_t *)(self + 0x10) + 0x18))(self + 0x10,0xb);
+    if (w_v1.v != nullptr) {
+        (**(vfunc_t **)(*w_v1.v + 0x28))(w_v1.v,geolocationId,interval);
         Scaleform_RefCountImpl_Release(w_v1.v);
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetGeolocationInterval
 
@@ -1357,13 +1356,17 @@ struct Value
     float element16;
 };
 
-struct Destination
+namespace Scaleform {
+namespace Render {
+struct ScreenToWorld
 {
     char prefix[16];
     Value MatProj;
 };
+}
+}
 
-void Scaleform_Render_ScreenToWorld_SetProjection(Destination* destination, const Value* source)
+void Scaleform_Render_ScreenToWorld_SetProjection(Scaleform::Render::ScreenToWorld* destination, const Value* source)
 {
     destination->MatProj.element1 = source->element1;
     destination->MatProj.element2 = source->element2;
@@ -1410,11 +1413,9 @@ struct Scaleform__GFx__MovieImpl
 
 void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__MovieImpl* arLocation)
 {
-    Scaleform__GFx__MovieImpl* pThis;
-    pThis = (Scaleform__GFx__MovieImpl*)apThis;
-    float x;
-    x = ((float*)arLocation)[0];
-    pThis->SetSafeRect(x, ((((float*)arLocation))[1]), (((float*)arLocation)[2]), (((float*)arLocation)[3]));
+    Scaleform__GFx__MovieImpl* pThis = (Scaleform__GFx__MovieImpl*)apThis;
+    float x = ((float*)arLocation)[0];
+    pThis->SetSafeRect(x, (((float*)arLocation)[1]), (((float*)arLocation)[2]), (((float*)arLocation)[3]));
 }
 
 // @f4 0x142109fd0  Scaleform/gfx/GFx_PlayerImpl.h:1216
@@ -2330,7 +2331,8 @@ void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
 void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
-    if (!(reinterpret_cast<uint64_t>(self->CurrentDragStates[0].pCharacter) != ch)) {
+    layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
+    if (reinterpret_cast<uint64_t>(value1) == ch) {
         self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
         self->CurrentDragStates[0].pCharacter = nullptr;
         self->CurrentDragStates[0].pTopmostEntity = nullptr;
@@ -2338,7 +2340,7 @@ void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t
 }
 
 // @f4 0x14210a860  Scaleform/gfx/GFx_PlayerImpl.cpp:4963
-// Scaleform_GFx_MovieImpl_SuspendGC: calls virtual function 11 of the object held at +0x18.
+// Scaleform_GFx_MovieImpl_SuspendGC: calls SuspendGC of the object held at +0x18.
 // src: reasoned (name unknown)
 class Inner_14210a860 {
 public:
@@ -2476,7 +2478,7 @@ static __forceinline Node* NodeFromLink(void* link)
 }
 
 // Removes every table entry with the key, then notifies the list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void MovieImpl::UnregisterFonts(void* pdefImpl)
 {
     uint64_t index = 0;

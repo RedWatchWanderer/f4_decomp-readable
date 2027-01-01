@@ -69,7 +69,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysAirFieldInheritVelocityCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c67f30  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:82
@@ -78,7 +77,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysAirFieldInheritVelocityCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c67f40  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:87
@@ -87,7 +85,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysAirFieldInheritVelocityCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c67f50  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:92
@@ -96,7 +93,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysAirFieldInheritVelocityCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c67f60  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:97
@@ -105,7 +101,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysAirFieldInheritVelocityCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c68020  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:26
@@ -116,15 +111,15 @@ extern const void* const NiPSysAirFieldInheritVelocityCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldInheritVelocityCtlr_ctor_char();
+    CombatInventoryItem* NiPSysAirFieldInheritVelocityCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldInheritVelocityCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysAirFieldInheritVelocityCtlr_vftable;
     return this;
 }
@@ -367,7 +362,6 @@ void NiPSysAirFieldInheritVelocityCtlr_CreateObject();
 void CreateNS_NiPSysAirFieldInheritVelocityCtlr_Create(void)
 {
     NiPSysAirFieldInheritVelocityCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c68170
@@ -376,7 +370,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysAirFieldInheritVelocityCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c68180

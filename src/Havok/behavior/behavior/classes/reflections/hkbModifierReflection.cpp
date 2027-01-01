@@ -13,17 +13,16 @@ extern void hkbNode_ctor_hkFinishLoadedObjectFlag(void);
 
 void finishLoadedObjecthkbModifier(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkbNode_ctor_hkFinishLoadedObjectFlag();
     *p = reinterpret_cast<uint64_t>(hkbModifier_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkbModifier
 
 // @f4 0x1419cefb0  Havok/behavior/behavior/classes/reflections/hkbModifierReflection.cpp:105
 namespace ns_cleanupLoadedObjecthkbModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbModifier;
 

@@ -198,7 +198,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::findVisibleTriangles(hkcdWinged
 		if (tstate == 2)
 		{
 			ne->m_vertex->m_referee = ne;
-			chainLength = chainLength + 1;
+			++chainLength;
 			edgeChain = ne;
 		}
 	}
@@ -208,7 +208,7 @@ hkcdWingedEdge::WingedEdgeStatus hkcdWingedEdge::findVisibleTriangles(hkcdWinged
 		return (WingedEdgeStatus)2;
 	}
 	m_freeTriangle[m_numFreeTriangle] = initialTriangle;
-	m_numFreeTriangle = m_numFreeTriangle + 1;
+	++m_numFreeTriangle;
 	return status;
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

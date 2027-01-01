@@ -20,7 +20,7 @@ void* BSTaskletManager_QInstance()
 {
     if ((S1_BSTaskletManager_Win32 & 1) == 0)
     {
-        S1_BSTaskletManager_Win32 = S1_BSTaskletManager_Win32 | 1;
+        S1_BSTaskletManager_Win32 |= 1;
         BSWin32TaskletManager_ctor(Instance_BSTaskletManager_Win32, 6);
         atexit_atonexit(atexit_BSTaskletManager_QInstance_Instance);
     }
@@ -29,7 +29,7 @@ void* BSTaskletManager_QInstance()
 }   // namespace ns_BSTaskletManager_QInstance
 
 // @f4 0x142bfdef0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTaskletManager::QInstance::Instance'
 
 extern char Instance_BSTaskletManager_Win32;
 void BSWin32TaskletManager_dtor(void *object);

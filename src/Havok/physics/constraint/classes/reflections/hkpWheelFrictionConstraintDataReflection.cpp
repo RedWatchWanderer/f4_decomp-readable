@@ -46,7 +46,6 @@ void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishi
     *(uint64_t *)(p + 0xa4) = 0;
     *(uint64_t *)(p + 0xac) = 0;
   }
-  return;
 }
 
 // @f4 0x141df33c0  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:118
@@ -61,7 +60,7 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpWheelFrictionConstraintData(uint64_t *p,int finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpWheelFrictionConstraintData_vftable);
     if (finishing != 0) {
@@ -69,13 +68,12 @@ void finishLoadedObjecthkpWheelFrictionConstraintData(uint64_t *p,int finishing)
       *(uint64_t *)((int64_t)p + 0xcc) = 0;
     }
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkpWheelFrictionConstraintData
 
 // @f4 0x141df3420  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:172
 namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpWheelFrictionConstraintData;
 

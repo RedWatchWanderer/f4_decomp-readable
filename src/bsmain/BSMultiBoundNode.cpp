@@ -81,14 +81,15 @@ void BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64
     const uint64_t multiBound = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x140);
     const uint64_t callResult421 = reinterpret_cast<BSMultiBound*>(multiBound)->CreateClone(arCloneData);
     const uint64_t oldMultiBound = *reinterpret_cast<const uint64_t*>(pDest + 0x140);
-    if (!(oldMultiBound == callResult421)) {
-        if (!(callResult421 == 0)) {
+    if (oldMultiBound != callResult421) {
+        if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
         *reinterpret_cast<uint64_t*>(pDest + 0x140) = callResult421;
-        if (!(oldMultiBound == 0)) {
+        if (oldMultiBound != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMultiBound)->value));
-            if (!(atomicValue811 != 0)) {
+            if (atomicValue811 == 0) {
+                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldMultiBound);
                 reinterpret_cast<NiRefObject*>(oldMultiBound)->DeleteThis();
             }
         }
@@ -137,7 +138,7 @@ void BSMultiBoundNode_LinkObject(BSMultiBoundNode* self, uint64_t arStream)
     if (reinterpret_cast<uint64_t>(oldMultiBound) == callResult241) {
         return;
     } else {
-        if (!(callResult241 == 0)) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         self->spMultiBound.m_pObject = reinterpret_cast<BSMultiBound*>(callResult241);
@@ -875,7 +876,6 @@ void BSMultiBoundNode_CreateObject();
 void CreateNS_BSMultiBoundNode_Create(void)
 {
     BSMultiBoundNode_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSMultiBoundNode_Create
 

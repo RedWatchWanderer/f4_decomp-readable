@@ -442,7 +442,7 @@ void InitializeDISFixedString()
 
 // @f4 0x142c09490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
 {
@@ -450,7 +450,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData
 
 // @f4 0x142c094a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDismember::BSShaderDismembermentExtraData::sTag'
 
 extern char BSDismember_BSShaderDismembermentExtraData_sTag;
 void BSFixedString_dtor(void *object);

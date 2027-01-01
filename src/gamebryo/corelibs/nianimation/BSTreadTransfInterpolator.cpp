@@ -21,7 +21,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void BSTreadTransfInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c49c20  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:86
@@ -164,7 +163,6 @@ void NiKeyBasedInterpolator_IsEqual();
 void BSTreadTransfInterpolator_IsEqual(void)
 {
     NiKeyBasedInterpolator_IsEqual();
-    return;
 }
 
 // @f4 0x141c4a170  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:31
@@ -597,7 +595,6 @@ void BSTreadTransfInterpolator_CreateObject();
 void CreateNS_BSTreadTransfInterpolator_Create(void)
 {
     BSTreadTransfInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c4a480  gamebryo/corelibs/nimain/nismartpointer.h:36
@@ -702,7 +699,6 @@ void NiInterpolator_Update();
 void BSTreadTransfInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c4a6e0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:83
@@ -711,7 +707,6 @@ void NiInterpolator_Update_NiColorA();
 void BSTreadTransfInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c4a6f0  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:82
@@ -720,7 +715,6 @@ void NiInterpolator_Update_NiPoint3();
 void BSTreadTransfInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c4a700  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:81
@@ -729,7 +723,6 @@ void NiInterpolator_Update_NiQuaternion();
 void BSTreadTransfInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c4a710  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:79
@@ -738,7 +731,6 @@ void NiInterpolator_Update_bool();
 void BSTreadTransfInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1e40  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:24

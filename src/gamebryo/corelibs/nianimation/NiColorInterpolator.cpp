@@ -148,7 +148,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiColorInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c1ee10  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:259
@@ -435,17 +434,22 @@ public:
 void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
     const uint64_t oldColorData = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(oldColorData == 0)) {
+    if (oldColorData != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColorData)->value));
-        if (!(atomicValue331 != 0)) {
+        if (atomicValue331 == 0) {
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(oldColorData);
             reinterpret_cast<DispatchInterface141c1f260_2a*>(oldColorData)->DeleteThis();
         }
     }
-    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
+    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
+    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
+    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
 }
 
 // @f4 0x141c1f2c0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:41
@@ -648,13 +652,12 @@ void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float fStartTim
 }   // namespace ns_NiColorInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c1f5f0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:242
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiColorInterpolator::Create
 void NiColorInterpolator_CreateObject();
 
 void CreateNS_NiColorInterpolator_Create(void)
 {
     NiColorInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c1f600
@@ -821,7 +824,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiColorInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c1f7b0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:74
@@ -830,7 +832,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiColorInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c1f7c0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:77
@@ -839,7 +840,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiColorInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c1f7d0  gamebryo/corelibs/nianimation/NiColorInterpolator.h:73
@@ -848,7 +848,6 @@ void NiInterpolator_Update_bool();
 void NiColorInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0a80  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:20

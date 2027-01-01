@@ -241,7 +241,7 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(TESObjectREFR* apPer
     }
     float* pvalue = *reinterpret_cast<float**>(r9);
     float xmm0 = rbx->unk18;
-    xmm0 = xmm0 * *pvalue;
+    xmm0 *= *pvalue;
     *pvalue = xmm0;
     SendPerkEntryRun(rbx, 0, apPerkOwner);
 }
@@ -1208,11 +1208,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(apOwner == 0)) {
+    uint32_t outputValue1 = value61;
+    if (value61 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
@@ -1393,11 +1392,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(apOwner == 0)) {
+    uint32_t outputValue1 = value61;
+    if (value61 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
@@ -1744,7 +1742,7 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
 
 // @f4 0x140562b00  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1755,7 +1753,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, Closable21e* apAlias)
+int BGSEntryPointFunction_lambda_ba46875e_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2111,7 +2109,7 @@ void BGSLocalizedString_ctor(void*);
 BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_ctor(BGSEntryPointFunctionDataText* apThis, unsigned __int64 apParent, unsigned short ausID)
 {
 	apThis->pParent = apParent;
-	apThis->ID = (unsigned short)ausID;
+	apThis->ID = ausID;
 	apThis->pVtable = BGSEntryPointFunctionDataText_vftable;
 	BGSLocalizedString_ctor(&apThis->cText);
 	return apThis;
@@ -2953,7 +2951,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2962,7 +2960,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnt
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEntryPointFunction);
 }
 
 // @f4 0x1429d3930  bsmain/bspointerhandlemanager.h:614
@@ -3137,7 +3135,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b6d2a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction()
 {
@@ -3145,7 +3143,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPoi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEntryPointFunction
 
 // @f4 0x142b6d2b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPointFunction()
 {
@@ -3153,7 +3151,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEntryPoin
 
 // @f4 0x142b6d2c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEntryPointFunction()
 {

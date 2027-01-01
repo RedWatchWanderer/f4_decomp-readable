@@ -66,8 +66,9 @@ uint64_t BGSDialogueBranch_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
     const uint64_t quest = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(quest == 0)) {
-        TESQuest_RemoveBranch(quest, *reinterpret_cast<const uint32_t*>(self + 0x38), self);
+    if (quest != 0) {
+        const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        TESQuest_RemoveBranch(quest, value281, self);
     }
     reinterpret_cast<BGSDialogueBranch*>(self)->InitializeData();
     return TESForm_dtor(self);
@@ -121,7 +122,6 @@ void BGSDialogueBranch_ClearData(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->InitializeData();
-    return;
 }
 
 // @f4 0x1405602b0  shared/tesforms/character/BGSDialogueBranch.cpp:61
@@ -159,11 +159,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -246,7 +250,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -335,7 +339,7 @@ bool BGSDialogueBranch::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -745,7 +749,7 @@ void BGSDialogueBranch::SetStartingTopic(TESTopic* value) {
 
 // @f4 0x140560880  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -756,7 +760,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSDialogueBranch_lambda_782ae04c_operator_call(void* self, Closable21e* apAlias)
+int BGSDialogueBranch_lambda_782ae04c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

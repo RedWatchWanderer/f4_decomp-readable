@@ -47,8 +47,8 @@ Scaleform::Render::Cxform::Cxform()
 uint8_t Scaleform_Render_Cxform_operator_eq(layout::Render_Cxform* argument1,layout::Render_Cxform* argument2)
 {
   if (((((argument1->M[0][0] == argument2->M[0][0]) && (argument1->M[0][1] == argument2->M[0][1])) && (argument1->M[0][2] == argument2->M[0][2])) &&
-      ((argument1->M[0][3] == argument2->M[0][3] && (argument1->M[1][0] == argument2->M[1][0])))) &&
-     ((argument1->M[1][1] == argument2->M[1][1] && ((argument1->M[1][2] == argument2->M[1][2] && (argument1->M[1][3] == argument2->M[1][3])))))) {
+      (argument1->M[0][3] == argument2->M[0][3] && (argument1->M[1][0] == argument2->M[1][0]))) &&
+     (argument1->M[1][1] == argument2->M[1][1] && (argument1->M[1][2] == argument2->M[1][2] && (argument1->M[1][3] == argument2->M[1][3])))) {
     return 1;
   }
   return 0;
@@ -274,8 +274,8 @@ void Cxform::GetAsFloat2x4Aligned_NonOpt(Object2* __restrict rows)
 uint8_t Scaleform_Render_Cxform_IsIdentity(layout::Render_Cxform* self)
 {
   if (((((self->M[0][0] == 1.0f) && (self->M[0][1] == 1.0f)) &&
-       (self->M[0][2] == 1.0f)) && ((self->M[0][3] == 1.0f && (self->M[1][0] == 0.0)))) &&
-     ((self->M[1][1] == 0.0 && ((self->M[1][2] == 0.0 && (self->M[1][3] == 0.0)))))) {
+       (self->M[0][2] == 1.0f)) && (self->M[0][3] == 1.0f && (self->M[1][0] == 0.0))) &&
+     (self->M[1][1] == 0.0 && (self->M[1][2] == 0.0 && (self->M[1][3] == 0.0)))) {
     return 1;
   }
   return 0;
@@ -464,7 +464,6 @@ void Scaleform_Render_Cxform_SetToAppend_NonOpt(layout::Render_Cxform* self,layo
   self->M[0][1] = c0->M[0][1] * c1->M[0][1];
   self->M[0][2] = c0->M[0][2] * c1->M[0][2];
   self->M[0][3] = c0->M[0][3] * c1->M[0][3];
-  return;
 }
 
 // @f4 0x1421ade40  Scaleform/render/Render_CxForm.cpp:93

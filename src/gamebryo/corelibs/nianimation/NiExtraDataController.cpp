@@ -107,7 +107,6 @@ void NiSingleInterpController_LinkObject();
 void NiExtraDataController_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c54f90  gamebryo/corelibs/nianimation/NiExtraDataController.cpp:142
@@ -245,23 +244,25 @@ struct NiExtraDataController {
 void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
     const uint64_t value181 = typed1->m_spExtraData;
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         typed1->m_spExtraData = 0;
         const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
-        if (!(atomicValue381 != 0)) {
+        if (atomicValue381 == 0) {
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value181);
             reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
         }
     }
     NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
-    if (typed1->m_pkTarget == 0) {
+    const uint64_t value611 = typed1->m_pkTarget;
+    if (value611 == 0) {
         return;
     } else {
-        const uint64_t callResult741 = NiObjectNET_GetExtraData(typed1->m_pkTarget, reinterpret_cast<uintptr_t>(typed1) + 0x50);
+        const uint64_t callResult741 = NiObjectNET_GetExtraData(value611, reinterpret_cast<uintptr_t>(typed1) + 0x50);
         const uint64_t value791 = typed1->m_spExtraData;
         if (value791 == callResult741) {
             return;
         } else {
-            if (!(callResult741 == 0)) {
+            if (callResult741 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
             typed1->m_spExtraData = callResult741;
@@ -272,6 +273,7 @@ void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkT
                 if (atomicValue1061 != 0) {
                     return;
                 } else {
+                    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(value791);
                     reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
                     return;
                 }

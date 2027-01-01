@@ -43,14 +43,15 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowParabolicLight_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
-    if (!(value261 == 0)) {
+    if (value261 != 0) {
+        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value261);
         reinterpret_cast<BSCullingProcess*>(value261)->Invoke(1);
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);
     const uint32_t shadowMapCount = *reinterpret_cast<const uint32_t*>(self + 0x190);
     *reinterpret_cast<uint64_t*>(self + 0x140) = static_cast<uint64_t>(0);
-    if (!(shadowMapCount != 2)) {
+    if (shadowMapCount == 2) {
         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x198);
         *reinterpret_cast<uint64_t*>(value841 + 0x1d0) = static_cast<uint64_t>(0);
     }
@@ -288,13 +289,13 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x1428db930  bsshader/BSShadowParabolicLight.h:55
-struct Light
+struct BSShadowParabolicLight
 {
     char pad[0x190];
     int uiShadowMapCount;
 };
 
-bool BSShadowParabolicLight_GetIsDualParabolicLight(Light* self)
+bool BSShadowParabolicLight_GetIsDualParabolicLight(BSShadowParabolicLight* self)
 {
     return self->uiShadowMapCount == 2;
 }
@@ -340,7 +341,7 @@ int BSShadowParabolicLight_GetPassExtraParam(const BSShadowParabolicLight*)
 }   // namespace ns_BSShadowParabolicLight_GetPassExtraParam
 
 // @f4 0x142c0bc10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShadowParabolicLight::Accumulate::kpbculler'
 
 extern char kpbculler;
 void BSParabolicCullingProcess_dtor(void *object);

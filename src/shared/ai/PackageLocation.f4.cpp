@@ -365,7 +365,7 @@ public:
             const uint32_t uiAge = uiBits & 0x3E00000;
             BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arPtr = static_cast<T*>(rEntry.pPointer);
-            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge || (uint32_t)arPtr->m_uiRefCount >> 11 != uiIndex)
+            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge || arPtr->m_uiRefCount >> 11 != uiIndex)
                 arPtr = 0;
         }
         else

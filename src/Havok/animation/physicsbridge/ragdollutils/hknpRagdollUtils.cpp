@@ -131,10 +131,6 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
         __int64 second;
         __int64 unused2[63];
     } locals;
-    unsigned int result;
-    unsigned int index;
-    __int64 ptr;
-    int value;
     __int64 cursor;
     unsigned int index2;
     unsigned char flag;
@@ -146,10 +142,10 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     __int64 value6;
     unsigned int value7;
     __int64 value8;
-    result = 0;
-    index = 0;
-    ptr = obj2;
-    value = result;
+    unsigned int result = 0;
+    unsigned int index = 0;
+    __int64 ptr = obj2;
+    int value = result;
     if (((fields::hkaSkeleton *)obj)->m_bones_m_size > (int)result) {
         cursor = 0;
         do {
@@ -408,14 +404,12 @@ void hknpRagdollUtils_ConstraintTree_dtor(ConstraintTree* __restrict apArg1)
         void* constraint;
         do
         {
-            constraint = (((void**)apArg1->m_storage_m_data))[offset];
+            constraint = ((void**)apArg1->m_storage_m_data)[offset];
             if (constraint)
             {
-                void* value;
-                value = constraint;
-                Object2* tls;
+                void* value = constraint;
                 hknpRagdollUtils_ConstraintTreeNode_dtor(value);
-                tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                Object2* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 (&tls->m58)[0]->blockFree(value, 0x30);
             }
             i++;
@@ -795,11 +789,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpRagdollUtils_ConstraintTreeNode_operator_new(void)
 {
-  int64_t memoryRouter;
-
-  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                      (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
-  return;
 }
 }   // namespace ns_hknpRagdollUtils_ConstraintTreeNode_operator_new
 

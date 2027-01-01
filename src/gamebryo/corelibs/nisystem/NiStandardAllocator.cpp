@@ -343,7 +343,7 @@ extern "C" void* __cdecl memset(void*, int, size_t);
 unsigned __int64 NiStandardAllocator_ReallocateExternal(void*, unsigned __int64 pvMemory, Arg2* stSizeInBytes, Arg3* stAlignment, unsigned int eEventType)
 {
 	unsigned __int64 result;
-	if ((unsigned int)eEventType != NI_EXTERNAL_ALGINEDREALLOC)
+	if (eEventType != NI_EXTERNAL_ALGINEDREALLOC)
 	{
 	unsigned __int64 sizeInBytes = stSizeInBytes->u0;
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -539,8 +539,8 @@ unsigned int ourMemalignRealloc(unsigned __int64 apPtr, unsigned int aAlignment,
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, apPtr, aSize, (unsigned int)aAlignment, 1);
-	return (unsigned int)uint;
+	unsigned int uint = MemoryManager_Reallocate_uint(MemoryManager_Instance_cbuffer, apPtr, aSize, aAlignment, 1);
+	return uint;
 	}
 	return 0;
 }

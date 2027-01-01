@@ -155,13 +155,13 @@ void* bnet_UgcUploadDetails_GetRefContentId(void* rcx)
 // @f4 0x1426b0820
 namespace ns_bnet_UgcUploadDetails_GetRefFilename {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcUploadDetails_GetRefFilename(Obj* self) { return (Obj*)(self + 0xc8); }
+Obj* bnet_UgcUploadDetails_GetRefFilename(Obj* self) { return self + 0xc8; }
 }   // namespace ns_bnet_UgcUploadDetails_GetRefFilename
 
 // @f4 0x1426b0870
 namespace ns_bnet_UgcUploadDetails_GetRefPartCount {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcUploadDetails_GetRefPartCount(Obj* self) { return (Obj*)(self + 0x1f0); }
+Obj* bnet_UgcUploadDetails_GetRefPartCount(Obj* self) { return self + 0x1f0; }
 }   // namespace ns_bnet_UgcUploadDetails_GetRefPartCount
 
 // @f4 0x1426b08f0
@@ -207,5 +207,5 @@ void* bnet_UgcUploadDetails_GetRefStatus(void* object)
 // @f4 0x1426b0960
 namespace ns_bnet_UgcUploadDetails_GetRefUploadId {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcUploadDetails_GetRefUploadId(Obj* self) { return (Obj*)(self + 0x1e8); }
+Obj* bnet_UgcUploadDetails_GetRefUploadId(Obj* self) { return self + 0x1e8; }
 }   // namespace ns_bnet_UgcUploadDetails_GetRefUploadId

@@ -28,7 +28,6 @@ void bnet_BaseCallbackJob_dtor();
 void bnet_CallbackSequence_dtor(void)
 {
     bnet_BaseCallbackJob_dtor();
-    return;
 }
 
 // @f4 0x1426624e0

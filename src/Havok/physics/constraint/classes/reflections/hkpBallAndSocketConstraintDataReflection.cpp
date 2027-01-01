@@ -24,7 +24,7 @@ extern unsigned char hkpBallAndSocketConstraintData_vftable[];
 
 void finishLoadedObjecthkpBallAndSocketConstraintData(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         hkpConstraintData_ctor(p);
         *reinterpret_cast<uint64_t*>(p) = reinterpret_cast<uintptr_t>(hkpBallAndSocketConstraintData_vftable);
     }
@@ -33,7 +33,7 @@ void finishLoadedObjecthkpBallAndSocketConstraintData(uint64_t p)
 
 // @f4 0x141df1950  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpBallAndSocketConstraintData;
 

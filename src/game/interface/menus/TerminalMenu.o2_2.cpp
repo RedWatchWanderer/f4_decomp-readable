@@ -394,7 +394,7 @@ void init_bhkConvert_vHk2BSScaleSC_TerminalMenu()
 // @f4 0x142bd0d60
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -421,7 +421,7 @@ void atexit_TerminalRunResultsCallback_RunCallbackCS()
 
 // @f4 0x142bd0e30
 namespace ns_atexit_TerminalRunResultsCallback_sCallbackTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TerminalRunResultsCallback::sCallbackTypeC'
 
 extern char TerminalRunResultsCallback_sCallbackTypeC;
 void BSFixedString_dtor(void *object);
@@ -480,7 +480,7 @@ void atexit_HackingGame_AllWordsMap()
                         {
                             BSFixedStringCS_dtor(cur3);
                             cur3 = (uint8_t*)cur3 + 0x8;
-                            cur4 = cur4 - 1;
+                            --cur4;
                         } while ((cur4) != 0);
                         value8 = cur3;
                     }
@@ -490,7 +490,7 @@ void atexit_HackingGame_AllWordsMap()
                 }
                 BSTArrayBase_dtor((uint8_t*)cur2 + 0x10);
                 BSTArrayHeapAllocator_dtor(cur2);
-                cur = cur - 1;
+                --cur;
                 cur2 = (Object2*)((uint8_t*)cur2 + 0x20);
             } while ((cur) != 0);
             value10 = cur2;
@@ -619,7 +619,7 @@ void atexit_HackingGame_UsedBonuses()
 
 // @f4 0x142bd10c0
 namespace ns_atexit_TerminalMenuUtils_holotapeMenuItemHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TerminalMenuUtils::holotapeMenuItemHandler'
 
 extern char TerminalMenuUtils_holotapeMenuItemHandler;
 void BGSTerminal_MenuItem_dtor(void *object);
@@ -629,7 +629,7 @@ void atexit_TerminalMenuUtils_holotapeMenuItemHandler() { BGSTerminal_MenuItem_d
 
 // @f4 0x142bd10d0
 namespace ns_atexit_TerminalMenuUtils_pHolotapeMovie {
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'TerminalMenuUtils::pHolotapeMovie'
 
 extern void* TerminalMenuUtils_pHolotapeMovie;
 
@@ -668,7 +668,7 @@ void atexit_TerminalMenuUtils_spTerminalRef()
 
 // @f4 0x142bd1120
 namespace ns_atexit_TerminalMenuUtils_strBackLevel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TerminalMenuUtils::strBackLevel'
 
 extern char TerminalMenuUtils_strBackLevel;
 void BSFixedString_dtor(void *object);
@@ -701,7 +701,7 @@ void atexit_HackingGame_strGameBoard()
 
 // @f4 0x142bd1190
 namespace ns_atexit_TerminalMenuUtils_strHolotapeActivate {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TerminalMenuUtils::strHolotapeActivate'
 
 extern char TerminalMenuUtils_strHolotapeActivate;
 void BSFixedString_dtor(void *object);
@@ -711,7 +711,7 @@ void atexit_TerminalMenuUtils_strHolotapeActivate() { BSFixedString_dtor(&Termin
 
 // @f4 0x142bd11a0
 namespace ns_atexit_TerminalMenu_AdvanceMovie_thButtonState {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TerminalMenu::AdvanceMovie::thButtonState'
 
 extern char thButtonState;
 void BSFixedString_dtor(void *object);
@@ -721,7 +721,7 @@ void atexit_TerminalMenu_AdvanceMovie_thButtonState() { BSFixedString_dtor(&thBu
 
 // @f4 0x142bd11b0
 namespace ns_atexit_TerminalMenu_AdvanceMovie_tmButtons {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TerminalMenu::AdvanceMovie::tmButtons'
 
 extern char tmButtons;
 void BSFixedString_dtor(void *object);

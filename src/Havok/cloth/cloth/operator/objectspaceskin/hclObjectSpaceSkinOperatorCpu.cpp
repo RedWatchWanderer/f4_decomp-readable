@@ -95,9 +95,9 @@ namespace ns_hclObjectSpaceSkinOperator_getTransformSetUsage {
 // usage with the dependency collector, one entry per listed index, or the whole usage block (+0x48) when the list is
 // empty. Real name unknown.
 
-struct hclOperatorDependencies;
-void hclTransformSetUsageTracker_flagTransformRead(hclOperatorDependencies* deps, uint32_t buffer, uint16_t index, uint32_t flags);
-void hclObjectSpaceDeformer_flagTransformsRead(void* usage, hclOperatorDependencies* deps, uint32_t buffer);
+struct hclTransformSetUsageTracker;
+void hclTransformSetUsageTracker_flagTransformRead(hclTransformSetUsageTracker* deps, uint32_t buffer, uint16_t index, uint32_t flags);
+void hclObjectSpaceDeformer_flagTransformsRead(void* usage, hclTransformSetUsageTracker* deps, uint32_t buffer);
 
 // src: Havok (hkArray<T>)
 template <class T>
@@ -120,7 +120,7 @@ public:
     virtual void spuElfsSupported();
     virtual void notifyPreExecution();
     virtual void getBufferUsage();
-    virtual void RegisterUsage(hclOperatorDependencies* deps) const;
+    virtual void RegisterUsage(hclTransformSetUsageTracker* deps) const;
 
     char unk08[0x30 - 0x08];
     hkArray<uint16_t> m_transformSubset;     // 30
@@ -129,7 +129,7 @@ public:
     char m_objectSpaceDeformer_m_fourBlendEntries[0x10];              // 48
 };
 
-void hclObjectSpaceSkinOperator::RegisterUsage(hclOperatorDependencies* tracker) const
+void hclObjectSpaceSkinOperator::RegisterUsage(hclTransformSetUsageTracker* tracker) const
 {
     int count = m_transformSubset.m_size;
     if (count > 0) {

@@ -44,7 +44,7 @@ public:
 
 struct hkbEventProperty
 {
-    hkbEventProperty() : m_id((uint32_t)0xffffffff), m_payload(0) {}
+    hkbEventProperty() : m_id(0xffffffff), m_payload(0) {}
 
     uint32_t m_id;   // 00
     uint8_t pad04[0x4];
@@ -53,7 +53,7 @@ struct hkbEventProperty
 
 struct hkbEventProperty_68
 {
-    hkbEventProperty_68() : m_id((uint32_t)0xffffffff), m_payload(0) {}
+    hkbEventProperty_68() : m_id(0xffffffff), m_payload(0) {}
 
     uint32_t m_id;   // 00
     uint8_t pad04[0x4];
@@ -62,7 +62,7 @@ struct hkbEventProperty_68
 
 struct hkbEventProperty_78
 {
-    hkbEventProperty_78() : m_id((uint32_t)0xffffffff), m_payload(0) {}
+    hkbEventProperty_78() : m_id(0xffffffff), m_payload(0) {}
 
     uint32_t m_id;   // 00
     uint8_t pad04[0x4];
@@ -71,7 +71,7 @@ struct hkbEventProperty_78
 
 struct hkbEventProperty_88
 {
-    hkbEventProperty_88() : m_id((uint32_t)0xffffffff), m_payload(0) {}
+    hkbEventProperty_88() : m_id(0xffffffff), m_payload(0) {}
 
     uint32_t m_id;   // 00
     uint8_t pad04[0x4];
@@ -298,15 +298,12 @@ extern void hkbAttachmentModifier_ctor(uint64_t, uint64_t);
 
 void hkbAttachmentModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
   if (value1 == 0) {
     return;
   }
-  hkbAttachmentModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbAttachmentModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbAttachmentModifier_cloneNode
 
@@ -617,7 +614,7 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141ecba40  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.h:29
 namespace ns_hkbAttachmentModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -647,7 +644,7 @@ void hkbAttachmentModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x141ecba70  Havok/behavior/behavior/attachment/hkbAttachmentSetup.h:22
 namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentModifier {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

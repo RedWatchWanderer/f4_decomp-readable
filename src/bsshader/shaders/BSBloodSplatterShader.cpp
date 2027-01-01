@@ -403,11 +403,11 @@ DirectX::XMMATRIX BSShaderUtil::GetXMFromNi(const NiTransform& kNi)
 
 // @f4 0x1428339f0  bsshader/ShadowSceneNode.h:439
 struct Obj { char m_pad[1]; };
-Obj* ShadowSceneNode_QAverageLightPos(Obj* self) { return (Obj*)(self + 0x218); }
+Obj* ShadowSceneNode_QAverageLightPos(Obj* self) { return self + 0x218; }
 
 // @f4 0x142833a00  bsshader/BSShader.h:192
 // An object with a pointer at +0x38.
-struct Holder
+struct NiTexture
 {
 	void* unk00;
 	void* unk08;
@@ -420,7 +420,7 @@ struct Holder
 };
 
 // Returns the object's pointer at +0x38, or null when there is no object.
-void* BSShader_QBSGraphicsTexture(const Holder* apTexture)
+void* BSShader_QBSGraphicsTexture(const NiTexture* apTexture)
 {
 	return apTexture ? apTexture->pRendererTexture : 0;
 }
@@ -473,7 +473,7 @@ void init_BSBloodSplatterShader_spDefaultFlareTexture()
 
 // @f4 0x142c093f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSBloodSplatterShader()
 {

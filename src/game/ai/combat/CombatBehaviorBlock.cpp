@@ -417,7 +417,7 @@ void CombatBehaviorBash::Update()
 // @f4 0x1410f31f0  game/ai/combat/CombatBehaviorBlock.cpp:43
 namespace ns_CombatBehaviorTreeBlock_Initialize {
 
-struct BehaviorTree;
+struct CombatBehaviorTreeBlock;
 struct TreeNode {
     const void* dispatch;
     FixedString name;
@@ -425,12 +425,12 @@ struct TreeNode {
     TreeNode** children;
     uint32_t count, capacity;
 };
-struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+struct CombatBehaviorTree_TreeBuilder : BSTArrayHeapAllocator, BSTArrayBase {
     void Release();
 };
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 void BSTArrayBase_dtor(BSTArrayBase*);
-inline void TreeBranch::Release() {
+inline void CombatBehaviorTree_TreeBuilder::Release() {
     if (data) {
         Deallocate();
         size = 0;
@@ -444,12 +444,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 TreeNode* CombatBehaviorTreeNode_ctor(TreeNode*);
-TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
-TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
-TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+CombatBehaviorTree_TreeBuilder* CombatBehaviorTree_AddNode(CombatBehaviorTree_TreeBuilder*, const char*, TreeNode*);
+CombatBehaviorTree_TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_comma(CombatBehaviorTree_TreeBuilder*, CombatBehaviorTree_TreeBuilder*);
+CombatBehaviorTree_TreeBuilder* CombatBehaviorTree_TreeBuilder_operator_index(CombatBehaviorTree_TreeBuilder*, CombatBehaviorTree_TreeBuilder*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(CombatBehaviorTree_TreeBuilder*);
 void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
-void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+void CombatBehaviorTree_CreateTree(CombatBehaviorTreeBlock*, TreeNode*);
 FixedString* BSFixedString_ctor_char(FixedString*, const char*);
 FixedString* BSFixedString_operator_assign_2(FixedString*, FixedString*);
 void BSFixedString_dtor(FixedString*);
@@ -544,7 +544,7 @@ inline ParryCondition* MakeParryCondition(const Predicate& predicate) {
     return node;
 }
 // src: branch names identify the parry and block behavior tree.
-void BuildBlockBehaviorTree(BehaviorTree* tree) {
+void BuildBlockBehaviorTree(CombatBehaviorTreeBlock* tree) {
     IdleNode* parryIdle;
     if (IdleNode* storage=AllocateNode<IdleNode>()) {
         CombatBehaviorTreeNode_ctor(storage);
@@ -574,7 +574,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomParry->name,BSFixedString_ctor_char(&randomParryName,randomParryLabel));
     BSFixedString_dtor(&randomParryName);
     CombatBehaviorTreeNode_AddChild(reinterpret_cast<TreeNode*>(randomParry), parry);
-    TreeBranch parryBranch;
+    CombatBehaviorTree_TreeBuilder parryBranch;
     CombatBehaviorTree_AddNode(&parryBranch,"Parry",parry);
     TreeNode* parrySelector;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -628,7 +628,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomThreat->name,BSFixedString_ctor_char(&randomThreatName,randomThreatLabel));
     BSFixedString_dtor(&randomThreatName);
     CombatBehaviorTreeNode_AddChild(randomThreat,threat);
-    TreeBranch threatBranch;
+    CombatBehaviorTree_TreeBuilder threatBranch;
     CombatBehaviorTree_AddNode(&threatBranch,"Block Threat",threat);
     TreeNode* bash;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -657,7 +657,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomBash->name,BSFixedString_ctor_char(&randomBashName,randomBashLabel));
     BSFixedString_dtor(&randomBashName);
     CombatBehaviorTreeNode_AddChild(randomBash,bash);
-    TreeBranch bashBranch;
+    CombatBehaviorTree_TreeBuilder bashBranch;
     CombatBehaviorTree_AddNode(&bashBranch,"Bash",bash);
     TreeNode* block;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -686,7 +686,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomBlock->name,BSFixedString_ctor_char(&randomBlockName,randomBlockLabel));
     BSFixedString_dtor(&randomBlockName);
     CombatBehaviorTreeNode_AddChild(randomBlock,block);
-    TreeBranch blockBranch;
+    CombatBehaviorTree_TreeBuilder blockBranch;
     CombatBehaviorTree_AddNode(&blockBranch,"Block",block);
     TreeNode* offensive;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -715,7 +715,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomOffensive->name,BSFixedString_ctor_char(&randomOffensiveName,randomOffensiveLabel));
     BSFixedString_dtor(&randomOffensiveName);
     CombatBehaviorTreeNode_AddChild(randomOffensive,offensive);
-    TreeBranch offensiveBranch;
+    CombatBehaviorTree_TreeBuilder offensiveBranch;
     CombatBehaviorTree_AddNode(&offensiveBranch,"Offensive Bash",offensive);
     TreeNode* defensive;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -744,7 +744,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomDefensive->name,BSFixedString_ctor_char(&randomDefensiveName,randomDefensiveLabel));
     BSFixedString_dtor(&randomDefensiveName);
     CombatBehaviorTreeNode_AddChild(randomDefensive,defensive);
-    TreeBranch defensiveBranch;
+    CombatBehaviorTree_TreeBuilder defensiveBranch;
     CombatBehaviorTree_AddNode(&defensiveBranch,"Bash",defensive);
     TreeNode* attack;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -773,7 +773,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_operator_assign_2(&randomAttack->name,BSFixedString_ctor_char(&randomAttackName,randomAttackLabel));
     BSFixedString_dtor(&randomAttackName);
     CombatBehaviorTreeNode_AddChild(randomAttack,attack);
-    TreeBranch attackBranch;
+    CombatBehaviorTree_TreeBuilder attackBranch;
     CombatBehaviorTree_AddNode(&attackBranch,"Block Attack",attack);
     TreeNode* blockSelector;
     if (TreeNode* storage=AllocateNode<TreeNode>()) {
@@ -814,7 +814,7 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     BSFixedString_dtor(&modeName);
     char modeLabel[260];
     FormatTextBuffer(modeLabel,sizeof(modeLabel),"ValueNode - %s","Block/Parry Selector");
-    TreeBranch modeBranch;
+    CombatBehaviorTree_TreeBuilder modeBranch;
     CombatBehaviorTree_AddNode(&modeBranch,modeLabel,mode);
     ContextNode* context;
     if (ContextNode* storage=AllocateNode<ContextNode>()) {
@@ -826,34 +826,34 @@ void BuildBlockBehaviorTree(BehaviorTree* tree) {
     } else {
         context=0;
     }
-    TreeBranch parryIdleBranch;
-    TreeBranch* parryIdleBranchLink=CombatBehaviorTree_AddNode(&parryIdleBranch,"Parry Idle",parryIdle);
-    TreeBranch* parryChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&parryBranch,parryIdleBranchLink);
-    TreeBranch parrySelectorBranch;
-    TreeBranch* parrySelectorBranchLink=CombatBehaviorTree_AddNode(&parrySelectorBranch,"Parry Selector",parrySelector);
-    TreeBranch* parrySelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(parrySelectorBranchLink,parryChildren);
-    TreeBranch parryRepeatBranch;
-    TreeBranch* parryRepeatBranchLink=CombatBehaviorTree_AddNode(&parryRepeatBranch,"Parry Repeat",parryRepeat);
-    TreeBranch* parryRepeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(parryRepeatBranchLink,parrySelectorChildren);
-    TreeBranch blockIdleBranch;
-    TreeBranch* blockIdleBranchLink=CombatBehaviorTree_AddNode(&blockIdleBranch,"Block Idle",blockIdle);
-    TreeBranch* blockChildren=CombatBehaviorTree_TreeBuilder_operator_index(&blockBranch,&bashBranch);
-    TreeBranch* attackChildren=CombatBehaviorTree_TreeBuilder_operator_index(&attackBranch,&defensiveBranch);
+    CombatBehaviorTree_TreeBuilder parryIdleBranch;
+    CombatBehaviorTree_TreeBuilder* parryIdleBranchLink=CombatBehaviorTree_AddNode(&parryIdleBranch,"Parry Idle",parryIdle);
+    CombatBehaviorTree_TreeBuilder* parryChildren=CombatBehaviorTree_TreeBuilder_operator_comma(&parryBranch,parryIdleBranchLink);
+    CombatBehaviorTree_TreeBuilder parrySelectorBranch;
+    CombatBehaviorTree_TreeBuilder* parrySelectorBranchLink=CombatBehaviorTree_AddNode(&parrySelectorBranch,"Parry Selector",parrySelector);
+    CombatBehaviorTree_TreeBuilder* parrySelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(parrySelectorBranchLink,parryChildren);
+    CombatBehaviorTree_TreeBuilder parryRepeatBranch;
+    CombatBehaviorTree_TreeBuilder* parryRepeatBranchLink=CombatBehaviorTree_AddNode(&parryRepeatBranch,"Parry Repeat",parryRepeat);
+    CombatBehaviorTree_TreeBuilder* parryRepeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(parryRepeatBranchLink,parrySelectorChildren);
+    CombatBehaviorTree_TreeBuilder blockIdleBranch;
+    CombatBehaviorTree_TreeBuilder* blockIdleBranchLink=CombatBehaviorTree_AddNode(&blockIdleBranch,"Block Idle",blockIdle);
+    CombatBehaviorTree_TreeBuilder* blockChildren=CombatBehaviorTree_TreeBuilder_operator_index(&blockBranch,&bashBranch);
+    CombatBehaviorTree_TreeBuilder* attackChildren=CombatBehaviorTree_TreeBuilder_operator_index(&attackBranch,&defensiveBranch);
     attackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(attackChildren,&offensiveBranch);
     attackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(attackChildren,blockChildren);
     attackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(attackChildren,&threatBranch);
     attackChildren=CombatBehaviorTree_TreeBuilder_operator_comma(attackChildren,blockIdleBranchLink);
-    TreeBranch blockSelectorBranch;
-    TreeBranch* blockSelectorBranchLink=CombatBehaviorTree_AddNode(&blockSelectorBranch,"Block Selector",blockSelector);
-    TreeBranch* blockSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(blockSelectorBranchLink,attackChildren);
-    TreeBranch blockRepeatBranch;
-    TreeBranch* blockRepeatBranchLink=CombatBehaviorTree_AddNode(&blockRepeatBranch,"Block Repeat",blockRepeat);
-    TreeBranch* blockRepeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(blockRepeatBranchLink,blockSelectorChildren);
+    CombatBehaviorTree_TreeBuilder blockSelectorBranch;
+    CombatBehaviorTree_TreeBuilder* blockSelectorBranchLink=CombatBehaviorTree_AddNode(&blockSelectorBranch,"Block Selector",blockSelector);
+    CombatBehaviorTree_TreeBuilder* blockSelectorChildren=CombatBehaviorTree_TreeBuilder_operator_index(blockSelectorBranchLink,attackChildren);
+    CombatBehaviorTree_TreeBuilder blockRepeatBranch;
+    CombatBehaviorTree_TreeBuilder* blockRepeatBranchLink=CombatBehaviorTree_AddNode(&blockRepeatBranch,"Block Repeat",blockRepeat);
+    CombatBehaviorTree_TreeBuilder* blockRepeatChildren=CombatBehaviorTree_TreeBuilder_operator_index(blockRepeatBranchLink,blockSelectorChildren);
     blockRepeatChildren=CombatBehaviorTree_TreeBuilder_operator_comma(blockRepeatChildren,parryRepeatChildren);
-    TreeBranch* modeChildren=CombatBehaviorTree_TreeBuilder_operator_index(&modeBranch,blockRepeatChildren);
-    TreeBranch contextBranch;
-    TreeBranch* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Block Context",context);
-    TreeBranch* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,modeChildren);
+    CombatBehaviorTree_TreeBuilder* modeChildren=CombatBehaviorTree_TreeBuilder_operator_index(&modeBranch,blockRepeatChildren);
+    CombatBehaviorTree_TreeBuilder contextBranch;
+    CombatBehaviorTree_TreeBuilder* contextBranchLink=CombatBehaviorTree_AddNode(&contextBranch,"Block Context",context);
+    CombatBehaviorTree_TreeBuilder* contextChildren=CombatBehaviorTree_TreeBuilder_operator_index(contextBranchLink,modeChildren);
     CombatBehaviorTree_CreateTree(tree,CombatBehaviorTree_TreeBuilder_GetNode(contextChildren));
     contextBranch.Release();
     modeBranch.Release();
@@ -1220,7 +1220,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextBlock(void* result, 
 
 // @f4 0x1410f47e0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBash {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -1458,7 +1458,7 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextBlock
 
 // @f4 0x1410f4ad0  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorParry {
-// A growable buffer with its used size at +0x0c.  src: reasoned name
+// A growable buffer with its used size at +0x0c.  src: PDB 1.10.155 (name)
 struct CombatBehaviorStack {
     char unknown000[0xc];
     uint32_t uiSize;
@@ -2002,7 +2002,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->Condition_Value_Function = arCondition->Value_Function;
 	apThis->Condition_Value_Data1_Value_Function = arCondition->Value_Data1_Value_Function;
 	apThis->u38 = arCondition->u10;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorFunc2_CombatBehaviorTarget
@@ -3625,7 +3625,7 @@ void* CombatBehaviorTreeConditionalNode_GetClassType_CombatBehaviorFunc2_CombatB
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBehaviorTarget, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBehaviorTarget);
     }
@@ -3645,7 +3645,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBash & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBash = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBash | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBash |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBash);
     }
@@ -3687,7 +3687,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack);
     }
@@ -3707,7 +3707,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat);
     }
@@ -3727,7 +3727,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetClassType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParry);
     }
@@ -3868,7 +3868,7 @@ void* CombatBehaviorTreeConditionalNode_GetType_CombatBehaviorFunc2_CombatBehavi
 {
     if ((CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget & 1) == 0)
     {
-        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget = CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget | 1;
+        CombatBehaviorTreeConditionalNode_local_static_guard_CombatBehaviorFunc2_CombatBehaviorTarget |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBehaviorTarget, "CombatBehaviorTreeConditionalNode");
         atexit_atonexit(atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBehaviorTarget);
     }
@@ -3917,7 +3917,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlock & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlock = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlock | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlock |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlock);
     }
@@ -3937,7 +3937,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockAttack |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack);
     }
@@ -3957,7 +3957,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorBlockThreat |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat);
     }
@@ -3976,7 +3976,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorParry |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetClassType_type, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParry);
     }
@@ -4251,12 +4251,12 @@ TransferList* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee()
 // @f4 0x1410f6f90  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_SaveGame {
 struct Context;
-struct Arg;
+struct BGSSaveFormBuffer;
 
-void CombatBehaviorContextMelee_SaveGame(char* data, Arg* arg);
+void CombatBehaviorContextMelee_SaveGame(char* data, BGSSaveFormBuffer* arg);
 
 // Passes the data at the blob's stored offset on.
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_SaveGame(Context* context, Blob* apThread, Arg* apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_SaveGame(Context* context, Blob* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatBehaviorContextMelee_SaveGame(apThread->base + apThread->offset, apSaveGameBuffer);
 }
@@ -4786,7 +4786,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bebd40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorBlock()
 {
@@ -4795,7 +4795,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142bebd50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorBlock()
 {
@@ -4804,7 +4804,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142bebd60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorBlock()
 {
@@ -4813,7 +4813,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorBlock(
 
 // @f4 0x142bebd70
 namespace ns_atexit_BlockTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BlockTree'
 
 extern char BlockTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -4850,7 +4850,7 @@ void atexit_BSTSingletonImplicit_instance_CombatBehaviorContextMelee()
 
 // @f4 0x142bebde0
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBehaviorTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorE...'
 
 extern char CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBehaviorTarget;
 void BSFixedString_dtor(void *object);
@@ -4860,7 +4860,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorFunc2_CombatBeh
 
 // @f4 0x142bebdf0
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBash {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -4870,7 +4870,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBash() { BSFixed
 
 // @f4 0x142bebe00
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlock {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_GetClassType_type;
 void BSFixedString_dtor(void *object);
@@ -4880,7 +4880,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlock() { BSFixe
 
 // @f4 0x142bebe10
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack;
 void BSFixedString_dtor(void *object);
@@ -4890,7 +4890,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockAttack() { 
 
 // @f4 0x142bebe20
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat;
 void BSFixedString_dtor(void *object);
@@ -4900,7 +4900,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorBlockThreat() { 
 
 // @f4 0x142bebe30
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorParry {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_GetClassType_type;
 void BSFixedString_dtor(void *object);

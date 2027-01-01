@@ -14,7 +14,7 @@
 
 // @f4 0x1413f0a40  game/script/bindings/BGSTESGlobalBindings.cpp:25
 namespace ns_GameScript_mem_GlobalVariable_SetValue {
-// The engine's fixed string (only its destructor is needed here).  src: reasoned name
+// The engine's fixed string (only its destructor is needed here).  src: PDB 1.10.155 (name)
 class BSFixedString
 {
 public:
@@ -278,7 +278,7 @@ namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float {
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -340,9 +340,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, float extra);
 
-Item* BSScript_TypeTraits_TESGlobal_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESGlobal_ExtractFromVariable(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float(ItemSource* arSelf, ItemCallback apStub, float p1, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESGlobal_float(BSScript_Variable* arSelf, ItemCallback apStub, float p1, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
@@ -696,7 +696,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings()
 
 // @f4 0x142bfa0e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -706,7 +706,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings() { BSFixed
 
 // @f4 0x142bfa0f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -716,7 +716,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings() { BSFixed
 
 // @f4 0x142bfa100
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -726,7 +726,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings() { BSFixedStr
 
 // @f4 0x142bfa110
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -736,7 +736,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings() { BSFixedSt
 
 // @f4 0x142bfa120
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);

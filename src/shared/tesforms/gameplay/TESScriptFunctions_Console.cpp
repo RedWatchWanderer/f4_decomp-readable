@@ -589,7 +589,8 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
     const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
-    if (!(Script_m_bSystemOutput == 0)) {
+    const uint8_t value731 = Script_m_bSystemOutput;
+    if (value731 != 0) {
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -736,12 +737,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, TESObjectREFR* apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    if (!(apRefObject == 0)) {
+    if (apRefObject != 0) {
         const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
         TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
-        TES_ToggleCollision(tes);
-        if (!(Script_m_bSystemOutput == 0)) {
+        const uint64_t value431 = tes;
+        TES_ToggleCollision(value431);
+        const uint8_t value791 = Script_m_bSystemOutput;
+        if (value791 != 0) {
             const uint8_t collisionDisable = TES_bCollisionDisable;
             const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("Collision -> %s"), (collisionDisable != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
@@ -1437,7 +1440,7 @@ namespace ns_Script_ToggleAO {
 // "debug", "blur" or a lighting strength, followed by optional radius and blur sigma.
 // Prints the current settings when the effect is active.
 
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct ScriptData;
 struct ObjectReference;
 struct Script;
@@ -1480,14 +1483,14 @@ extern float ImageSpaceEffectAmbientOcclusion_fLightingStrength;   // lighting s
 extern float ImageSpaceEffectAmbientOcclusion_fRadius;   // radius
 extern float ImageSpaceEffectAmbientOcclusion_fBlurSigma;   // blur sigma
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const ScriptData* data, uint32_t* offset, ObjectReference* object,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const ScriptData* data, uint32_t* offset, ObjectReference* object,
                    ObjectReference* container, Script* script, ScriptLocals* locals, ...);
 bool Interface3D_Renderer_Offscreen_QDebugMode();
 void Interface3D_Renderer_Offscreen_SetDebugMode(bool enable, int32_t unused, int32_t channel);
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
 bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float sigma);
 
-bool Script_ToggleAO(const ScriptParameter* apParameters, const ScriptData* apCompiledParams, ObjectReference* apRefObject,
+bool Script_ToggleAO(const SCRIPT_PARAMETER* apParameters, const ScriptData* apCompiledParams, ObjectReference* apRefObject,
                    ObjectReference* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
     char input[512];
@@ -3523,8 +3526,6 @@ void* ConsoleLog_PrintLine(void*, const char*, void*, int);
 bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
     unsigned int& auiOffset)
 {
-    int tmp;
-    void* spref;
     unsigned char tmp3[4];
     int tmp4;
     Object* value2;
@@ -3536,8 +3537,8 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
     {
         value2 = (Object*)BSUntypedPointerHandle_21_5_hNull;
     }
-    tmp = value2->m0;
-    spref = 0;
+    int tmp = value2->m0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp, &spref);
     TESObjectREFR* value9 = (TESObjectREFR*)spref;
     if (spref != 0)
@@ -4017,7 +4018,7 @@ bool Script_ToggleGrassUpdateFunction(const SCRIPT_PARAMETER* apParameters, cons
 
 // @f4 0x14051d160  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:7960
 namespace ns_Script_SetFogDepthFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct Script;
 struct ScriptEventList;
@@ -4094,19 +4095,17 @@ struct DisplayManager
 extern DisplayManager* tes;
 extern bool Atmosphere_bOverrideFogDistance;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* offset, ObjectReference* subject, ObjectReference* owner, Script* script,
     ScriptEventList* events, ...);
 BSFogProperty* Atmosphere_GetFog(Atmosphere* controller);
 
-bool Script_SetFogDepthFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetFogDepthFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
-    int32_t imaxDepth;
-    int32_t iminDepth;
-    iminDepth = 0;
-    imaxDepth = 0;
+    int32_t iminDepth = 0;
+    int32_t imaxDepth = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
         &iminDepth, &imaxDepth))
     {
@@ -4477,9 +4476,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_ToggleAnimations(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    ProcessLists_ToggleAnimation(BSTSingletonSDMBase_pinstanceS_ProcessLists);
-    if (!(Script_m_bSystemOutput == 0)) {
-        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x216);
+    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    ProcessLists_ToggleAnimation(value41);
+    const uint8_t value401 = Script_m_bSystemOutput;
+    if (value401 != 0) {
+        const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
@@ -5106,7 +5108,7 @@ bool Script_PrintNPCDialog(void* apParameters, void* const& apCompiledParams, TE
 
 // @f4 0x14051e790  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:6914
 namespace ns_Script_CenterOnCellFunction {
-struct ScriptCommand;
+struct SCRIPT_PARAMETER;
 struct ScriptTarget;
 struct Script;
 struct ScriptLocals;
@@ -5132,7 +5134,7 @@ struct Console
 
 extern Actor* pPlayer;
 
-bool Script_ParseParameters(const ScriptCommand* command, const uint8_t* data, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* command, const uint8_t* data, uint32_t* offset,
                   ScriptTarget* target, ScriptTarget* caller, Script* script, ScriptLocals* locals,
                   char* destination);
 void PlayerCharacter_CenterOnCell(Actor* actor, const char* destination, bool immediate);
@@ -5140,7 +5142,7 @@ Console* Console_GetVMBridge(bool create);
 void BSStringT_char_512_FixedLengthMemoryManagementPol_Set(BSStaticStringT_512* buffer, const char* text, size_t length);
 void BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_assign(BSStaticStringT_512* buffer, const char* text);
 
-bool Script_CenterOnCellFunction(const ScriptCommand* apParameters, const uint8_t* apCompiledParams, ScriptTarget* apRefObject,
+bool Script_CenterOnCellFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, ScriptTarget* apRefObject,
                   ScriptTarget* apContainer, Script* apScript, ScriptLocals* apScriptLocals, ScriptOutput* afReturnValue, unsigned int& auiOffset)
 {
     char cellName[512] = { 0 };
@@ -5994,7 +5996,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
 
 // @f4 0x14051ff60  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:3222
 namespace ns_Script_SetTargetFalloff {
-struct CommandParameter;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct Script;
 struct ScriptLocals;
@@ -6020,12 +6022,12 @@ extern NiColorA NiColorA_WHITE;
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-bool Script_ParseParameters(const CommandParameter* parameters, const void* scriptData,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const void* scriptData,
     uint32_t* opcodeOffset, ObjectReference* reference, ObjectReference* container,
     Script* script, ScriptLocals* locals, ...);
 void ConsoleLog_PrintLine(Console* console, const char* message, ...);
 
-bool Script_SetTargetFalloff(const CommandParameter* apParameters, const void* apCompiledParams,
+bool Script_SetTargetFalloff(const SCRIPT_PARAMETER* apParameters, const void* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -6054,7 +6056,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint8_t Script_SetTargetDOF()
 {
-    if (!(Script_m_bSystemOutput == 0)) {
+    const uint8_t value281 = Script_m_bSystemOutput;
+    if (value281 != 0) {
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
@@ -6272,7 +6275,7 @@ bool Cmd_ToggleFlyCam_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     }
     PlayerCamera_ToggleFreeCameraMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ifreezeTime == 1 || ifreezeTime == 2 || ifreezeTime == 5);
     const bool flying = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3);
-    reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->SetEnabled(flying || bcameraPreviouslyEnabled);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(flying || bcameraPreviouslyEnabled);
     if (flying) {
         ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
     } else {
@@ -6383,7 +6386,7 @@ bool Script_ToggleNavmeshInfos(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x1405207e0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:15035
 namespace ns_Script_SetFreeCameraSpeedMult {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct Script;
 struct ScriptLocals;
@@ -6398,12 +6401,12 @@ struct FloatSetting
 extern FloatSetting fFreeCameraTranslationSpeed_G;
 extern FloatSetting fFreeCameraRotationSpeed_G;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
                    ObjectReference* subject, ObjectReference* container, Script* script,
                    ScriptLocals* locals, ...);
 void SettingHandlerMap_SettingUpdated(FloatSetting* setting);
 
-bool Script_SetFreeCameraSpeedMult(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetFreeCameraSpeedMult(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -7426,7 +7429,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (apRefObject) {
-        NiAVObject* root = reinterpret_cast<TESObjectREFR*>(apRefObject)->Get3D();
+        NiAVObject* root = apRefObject->Get3D();
         if (root) {
             void* node = reinterpret_cast<NiObject*>(root)->IsNode();
             if (node && *reinterpret_cast<void**>(static_cast<char*>(node) + 0x18)) {
@@ -7691,7 +7694,7 @@ inline bool IsCulled(const NiAVObject* object)
 // The player as its virtuals class.
 inline PlayerCharacter* Player()
 {
-    return reinterpret_cast<PlayerCharacter*>(pPlayer);
+    return pPlayer;
 }
 
 // src: STRING "Show1stPerson" in the console command table (its execute slot points here); named the way the modding
@@ -7902,31 +7905,30 @@ void BSFixedString_dtor(uint8_t *);
 bool Script_SetDisplayPlayerID(uint8_t *apParameters,const char* apCompiledParams,uint8_t *apRefObject, uint8_t *apContainer,uint8_t *apScript,uint8_t *apScriptLocals,float& afReturnValue, unsigned int& auiOffset)
 {
     bool v1;
-    uint32_t strtoui;
     char *v3;
     uint64_t name;
     char *pend [2];
     char pstring [512];
 
     pstring[0] = '\0';
-    if (apParameters != (uint8_t *)0x0) {
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
+    if (apParameters != nullptr) {
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), apCompiledParams, *&auiOffset, (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
         if (!v1) {
             return false;
         }
     }
-    pend[0] = (char *)0x0;
-    strtoui = (uint32_t)(_strtoui64(pstring,pend,0x10));
-    ((BGSSaveLoadManager *)(pSaveLoadManager))->ChangeDisplayPlayerID(strtoui & 0xffffffff);
+    pend[0] = nullptr;
+    uint32_t strtoui = (uint32_t)(_strtoui64(pstring,pend,0x10));
+    pSaveLoadManager->ChangeDisplayPlayerID(strtoui & 0xffffffff);
     if ((int)strtoui != 0) {
         BSFixedString_ctor((uint8_t *)(&name));
-        ((BGSSaveLoadManager *)(pSaveLoadManager))->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&name)));
+        pSaveLoadManager->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&name)));
         v3 = ((char *)(((BSFixedString *)((uint8_t *)(&name)))->QString()));
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list filtered for player ID %08X ('%s')"), strtoui & 0xffffffff, v3);
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("SaveGame list filtered for player ID %08X ('%s')", strtoui & 0xffffffff, v3);
         BSFixedString_dtor((uint8_t *)(&name));
     }
     else {
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list displaying ALL."));
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("SaveGame list displaying ALL.");
     }
     return true;
 }
@@ -8062,7 +8064,7 @@ bool Cmd_ToggleTrees_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 
 // @f4 0x140523210  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8620
 namespace ns_Script_ReloadShaders {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct Script;
 struct BSShader {
@@ -8097,7 +8099,7 @@ void BSShaderManager_ReloadShaders_bool(bool reportErrors);
 void ImageSpaceManager_ReloadShaders(ImageSpaceManager*);
 void BSSystemFileStreamer_UncacheAll(bool enable);
 void ConsoleLog_PrintLine(Console*, const char* format, ...);
-bool Script_ParseParameters(const ScriptParameters*, const uint8_t*, unsigned* cursor, ObjectReference* subject,
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const uint8_t*, unsigned* cursor, ObjectReference* subject,
                    ObjectReference* source, Script* script, ScriptLocals* locals, char* name);
 void BSDFDecals_Compute_ReloadShaders();
 void BSDismemberCompute_ReloadShaders();
@@ -8106,7 +8108,7 @@ void BSShadowDirectionalLight_Compute_ReloadShaders();
 void BSDFTiledLighting_ReloadShaders();
 void BSMeshCombinerComputeShader_ReloadShaders();
 
-bool Script_ReloadShaders(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
+bool Script_ReloadShaders(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
     ObjectReference* apContainer, Script* apScript, ScriptLocals* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
     char cshaderNameA[512] = {0};
@@ -8893,19 +8895,19 @@ bool Script_ShowPivotFunction(const SCRIPT_PARAMETER* apParameters, const char* 
 
 // @f4 0x140524d70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18911
 namespace ns_Script_ForceEnablePlayerControls {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptState;
 struct ObjectReference;
 struct ControlMap;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
     ObjectReference* subject, ObjectReference* caller, Script* script, ScriptState* state, ...);
 void BSInputEnableManager_ForceUserEventEnabled(ControlMap* controls, uint32_t mask, bool enabled);
 void BSInputEnableManager_ForceOtherEventEnabled(ControlMap* controls, uint32_t mask, bool enabled);
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-bool Script_ForceEnablePlayerControls(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
+bool Script_ForceEnablePlayerControls(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, ObjectReference* apRefObject,
     ObjectReference* apContainer, Script* apScript, ScriptState* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
     int imovement = 1;
@@ -9423,21 +9425,19 @@ uint8_t Script_ReloadCurrentClimate(const SCRIPT_PARAMETER* apParameters, const 
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 
 {
-  int64_t *currentClimate;
-  int64_t value2;
   uint64_t value3;
 
-  value2 = Sky_GetInstance();
-  currentClimate = *(int64_t **)(value2 + 0x40);
-  value2 = TESForm_GetFile((uint64_t)(currentClimate),(uint32_t)(0xffffffff));
+  int64_t value2 = Sky_GetInstance();
+  int64_t *currentClimate = *(int64_t **)(value2 + 0x40);
+  value2 = TESForm_GetFile((uint64_t)(currentClimate),0xffffffff);
   if (value2 != 0) {
     value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(value3),(uint64_t)(currentClimate));
+    TESFile_OpenTES(value3,(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm(value3,(uint64_t)(currentClimate));
     reinterpret_cast<TESForm*>(currentClimate)->ClearData();
     reinterpret_cast<TESForm*>(currentClimate)->Load(reinterpret_cast<TESFile*>(value3));
     value3 = Sky_GetInstance();
-    Sky_SetCurrentClimate((uint64_t)(value3),(uint64_t)(currentClimate),(uint8_t)(1));
+    Sky_SetCurrentClimate(value3,(uint64_t)(currentClimate),(uint8_t)(1));
   }
   return 1;
 }
@@ -9455,17 +9455,15 @@ uint8_t Script_ReloadCurrentWeather(const SCRIPT_PARAMETER* apParameters, const 
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 
 {
-  int64_t *currentWeather;
-  int64_t value2;
   uint64_t threadSafeFile;
 
-  value2 = Sky_GetInstance();
-  currentWeather = *(int64_t **)(value2 + 0x48);
-  value2 = TESForm_GetFile((uint64_t)(currentWeather),(uint32_t)(0xffffffff));
+  int64_t value2 = Sky_GetInstance();
+  int64_t *currentWeather = *(int64_t **)(value2 + 0x48);
+  value2 = TESForm_GetFile((uint64_t)(currentWeather),0xffffffff);
   if (value2 != 0) {
     threadSafeFile = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(threadSafeFile),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(threadSafeFile),(uint64_t)(currentWeather));
+    TESFile_OpenTES(threadSafeFile,(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm(threadSafeFile,(uint64_t)(currentWeather));
     reinterpret_cast<TESForm*>(currentWeather)->ClearData();
     reinterpret_cast<TESForm*>(currentWeather)->Load(reinterpret_cast<TESFile*>(threadSafeFile));
   }
@@ -10062,7 +10060,7 @@ bool Script_ShowWhoDetectsPlayer(const SCRIPT_PARAMETER* apParameters, const cha
 
 // @f4 0x140525880  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:11988
 namespace ns_Script_RunCellTest {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ObjectReference;
@@ -10070,12 +10068,12 @@ struct GameState;
 
 extern GameState* tes;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
                   uint32_t* cursor, ObjectReference* subject, ObjectReference* target,
                   Script* script, ScriptLocals* locals, ...);
 void TES_RunCellTest(GameState* state, uint32_t commandValue);
 
-bool Script_RunCellTest(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_RunCellTest(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
@@ -10297,17 +10295,17 @@ bool Script_SetGamma(const SCRIPT_PARAMETER* apParameters, const char* apCompile
 
 // @f4 0x140525ad0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:11931
 namespace ns_Script_WasteMemory {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ScriptReference;
 
-uint8_t Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+uint8_t Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
                       uint32_t* offset, ScriptReference* callingReference,
                       ScriptReference* containingReference, Script* script,
                       ScriptLocals* locals, ...);
 
-bool Script_WasteMemory(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_WasteMemory(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    ScriptReference* apRefObject, ScriptReference* apContainer,
                    Script* apScript, ScriptLocals* apScriptLocals, void* afReturnValue, unsigned int& auiOffset)
 {
@@ -11064,10 +11062,9 @@ void* UIMessageQueue_AddMessage(void*, void*, int);
 
 bool Script_HideMenu(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-    int iindex;
     unsigned char movieName[272];
     unsigned char tmp3[8];
-    iindex = 0;
+    int iindex = 0;
     unsigned char result = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, movieName, &iindex);
     if (result == 0)
     {
@@ -11538,7 +11535,7 @@ bool Script_SetTreeBranchAnimationRange(void* apParameters, void* apCompiledPara
 
 // @f4 0x140527290  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:13718
 namespace ns_Script_SetTreeLeafFlexibility {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct TreeManager;
@@ -11579,11 +11576,11 @@ struct TESObjectREFR
 };
 
 extern TreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
     TESObjectREFR* subject, TESObjectREFR* container, Script* script, ScriptLocals* locals, ...);
 void BSTreeManager_SetTreeFlexibility(TreeManager* manager, TESObjectTREE* tree, float value, uint32_t setting);
 
-bool Script_SetTreeLeafFlexibility(const ScriptParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetTreeLeafFlexibility(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float*, unsigned int& auiOffset)
 {
@@ -11978,7 +11975,7 @@ bool Cmd_SetTreeLeafFrequency_Execute(const SCRIPT_PARAMETER* apParameters, cons
 
 // @f4 0x140527510  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:13818
 namespace ns_Script_SetTreeWindDirection {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct Script;
 struct ScriptEventList;
@@ -12000,18 +11997,16 @@ struct TreeManager
 
 extern TreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* opcodeOffset, ObjectReference* subject, ObjectReference* owner,
     Script* script, ScriptEventList* events, ...);
 
-bool Script_SetTreeWindDirection(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetTreeWindDirection(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double*, unsigned int& auiOffset)
 {
-    float fvalueY;
-    float fvalueX;
-    fvalueX = 0.0f;
-    fvalueY = 0.0f;
+    float fvalueX = 0.0f;
+    float fvalueY = 0.0f;
 
     const bool parsed = Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject,
         apContainer, apScript, apScriptLocals, &fvalueX, &fvalueY);
@@ -12026,7 +12021,7 @@ bool Script_SetTreeWindDirection(const ScriptParameter* apParameters, const uint
 
 // @f4 0x1405275b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:13844
 namespace ns_Script_SetTreeWindMagnitude {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct Script;
 struct ScriptEventList;
@@ -12034,12 +12029,12 @@ struct TreeManager;
 
 extern TreeManager* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* opcodeOffset, ObjectReference* subject, ObjectReference* owner,
     Script* script, ScriptEventList* events, ...);
 void BSTreeManager_SetWindMagnitude(TreeManager* manager, float value);
 
-bool Script_SetTreeWindMagnitude(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetTreeWindMagnitude(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -15333,12 +15328,12 @@ bool Script_ToggleMTRFunction()
 
 // @f4 0x14052b180  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:20447
 namespace ns_Script_DynamicResolution {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 class TESObjectREFR;
 struct Console;
-bool Script_ParseParameters(const ScriptParameter*, const uint8_t*, uint32_t*, TESObjectREFR*,
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const uint8_t*, uint32_t*, TESObjectREFR*,
                    TESObjectREFR*, Script*, ScriptLocals*, ...);
 void ConsoleLog_PrintLine(Console*, const char* format, ...);
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -15348,7 +15343,7 @@ extern float BSGraphics_gRenderTargetManager_fRatioIncreasePerSeconds, BSGraphic
 extern bool BSGraphics_gRenderTargetManager_bIncreaseResolution, BSGraphics_gRenderTargetManager_bFreezeResolution, BSGraphics_gRenderTargetManager_bUpdateResolutionOnlyWhenMoving;
 extern int BSGraphics_gRenderTargetManager_iNbFramePause;
 
-bool Script_DynamicResolution(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_DynamicResolution(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, double*, unsigned int& auiOffset)
 {
@@ -15401,7 +15396,7 @@ bool Script_DynamicResolution(const ScriptParameter* apParameters, const uint8_t
 
 // @f4 0x14052b5f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:20388
 namespace ns_Script_SetBookViewport {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ScriptReference;
@@ -15414,13 +15409,13 @@ extern float fFPBookViewportY2; // viewport bottom
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern bool bResizeBookViewportThisFrame; // viewport values changed
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
                    uint32_t* offset, ScriptReference* callingReference,
                    ScriptReference* containingReference, Script* script,
                    ScriptLocals* locals, ...);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 
-bool Script_SetBookViewport(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetBookViewport(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    ScriptReference* apRefObject, ScriptReference* apContainer,
                    Script* apScript, ScriptLocals* apScriptLocals, void* afReturnValue, unsigned int& auiOffset)
 {
@@ -15514,17 +15509,14 @@ unsigned char Script_SwitchSkeletonFunction(unsigned __int64 apParameters, unsig
 	Localm18 uiskeleton;
 	uiskeleton.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiskeleton);
-	unsigned __int64 v2;
-	v2 = parseParameters;
-	if ((unsigned char)parseParameters)
+	unsigned __int64 v2 = parseParameters;
+	if (parseParameters)
 	{
-	unsigned __int64 v1;
-	v1 = parseParameters;
+	unsigned __int64 v1 = parseParameters;
 	if (apRefObject)
 	{
-	unsigned __int64 v0;
-	v0 = parseParameters;
-	if ((apRefObject->cFormType == 0x41 ? apRefObject : 0))
+	unsigned __int64 v0 = parseParameters;
+	if (apRefObject->cFormType == 0x41 ? apRefObject : 0)
 	{
 	unsigned __int64 setHasChargenSkeleton = Actor_SetHasChargenSkeleton(apRefObject, uiskeleton.u0 > 0, 1);
 	v0 = setHasChargenSkeleton;
@@ -15601,21 +15593,21 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     uint8_t *this_00;
     int iregionIndex;
 
-    if (apRefObject != (uint8_t *)0x0) {
+    if (apRefObject != nullptr) {
         iregionIndex = 0x7fffffff;
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), apCompiledParams, *&auiOffset, (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
         if (!v1) {
             return false;
         }
         self = (uint8_t *)((TESObjectREFR *)apRefObject)->GetVisualsRace();
         this_00 = *(uint8_t * *)&((fields::TESObjectREFR *)apRefObject)->data_pObjectReference;
-        if ((this_00 == (uint8_t *)0x0) || (this_00[0x1a] != (uint8_t)0x2d)) {
-            this_00 = (uint8_t *)0x0;
+        if ((this_00 == nullptr) || (this_00[0x1a] != (uint8_t)0x2d)) {
+            this_00 = nullptr;
         }
-        if ((self != (uint8_t *)0x0) && (this_00 != (uint8_t *)0x0)) {
+        if ((self != nullptr) && (this_00 != nullptr)) {
             SVar2 = ((uint32_t)(((TESActorBase *)(this_00))->GetSex()));
             facialBoneRegion = ((uint8_t *)(((TESRace *)(self))->GetFacialBoneRegionByIndex((SEX)(SVar2), iregionIndex)));
-            if (facialBoneRegion != (uint8_t *)0x0) {
+            if (facialBoneRegion != nullptr) {
                 BSFaceGenUtils::AddBoneTint((TESObjectREFR *)(apRefObject), *(int *)(facialBoneRegion + 0x88));
                 return true;
             }
@@ -15623,7 +15615,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     }
     else {
         if (Script_m_bSystemOutput != '\0') {
-            ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("No Reference Selected"));
+            ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("No Reference Selected");
         }
     }
     return true;
@@ -15780,17 +15772,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 uint8_t Script_PlayEventCamera(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
-    uint64_t pform;
-    uint64_t pref;
-    pform = static_cast<uint64_t>(0);
-    pref = static_cast<uint64_t>(0);
+    uint64_t pform = static_cast<uint64_t>(0);
+    uint64_t pref = static_cast<uint64_t>(0);
     const uint64_t callResult1 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pform), reinterpret_cast<uintptr_t>(&pref));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value4 = pform;
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4 + 0x1a);
-            if (!(value5 != 0x63)) {
-                PlayerCamera_PlayDialogueCameraEventCam(BSTSingletonSDMBase_pinstanceS_PlayerCamera, value4, pref, pref);
+            if (value5 == 0x63) {
+                const uint64_t value6 = pref;
+                const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+                PlayerCamera_PlayDialogueCameraEventCam(value7, value4, value6, value6);
                 return 1;
             }
             return 0;
@@ -15827,11 +15819,11 @@ unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 apParameters, u
 	Localm88 pCompareRefr;
 	pCompareRefr.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pCompareRefr);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pCompareRefr.k10, apRefObject);
 	unsigned char bresult = Script_HasSharedPowerGridConditionFunction(&pCompareRefr.k10, pCompareRefr.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }
@@ -16291,7 +16283,7 @@ char __fastcall Script_FireAssertFunction(
 namespace ns_Script_ForcePersistentFunction {
 struct Console;
 struct PersistenceManager;
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct ExtraDataList;
 struct TESObjectREFR;
 struct Cell;
@@ -16378,7 +16370,7 @@ inline void PrintPersistenceChange(TESObjectREFR* reference, const char* format)
     ConsoleLog_PrintLine(console, format, reference->GetEditorId(), formId);
 }
 
-bool Script_ForcePersistentFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_ForcePersistentFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     if (apRefObject)
@@ -16937,15 +16929,11 @@ extern uint64_t TaskQueueInterface_pInstance;
 uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    uint32_t stored;
-    uint32_t scrapped;
-    uint32_t trianglesBefore;
-    uint32_t drawsBefore;
-    drawsBefore = 0;
-    trianglesBefore = 0;
+    uint32_t drawsBefore = 0;
+    uint32_t trianglesBefore = 0;
     Workshop_GetLoadedCounts(reinterpret_cast<uintptr_t>(&drawsBefore), reinterpret_cast<uintptr_t>(&trianglesBefore), apRefObject, apContainer);
-    scrapped = 0;
-    stored = 0;
+    uint32_t scrapped = 0;
+    uint32_t stored = 0;
     Workshop_ScrapAll(reinterpret_cast<uintptr_t>(&scrapped), reinterpret_cast<uintptr_t>(&stored));
     TaskQueueInterface_QueueGetWorkshopBudgetCounts(TaskQueueInterface_pInstance, drawsBefore, trianglesBefore, scrapped, stored);
     return 1;
@@ -17325,7 +17313,7 @@ bool Script_GetOrbisModInfoFunction(const SCRIPT_PARAMETER* apParameters, const 
 
 // @f4 0x14052d5c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12396
 namespace ns_Script_SetConsoleOutputFileFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ObjectReference;
@@ -17334,12 +17322,12 @@ struct ScriptLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ScriptLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* offset, ObjectReference* subject, ObjectReference* container, Script* script,
     ScriptLocals* locals, ...);
 void ConsoleLog_PrintLine(ScriptLog* log, const char* format, ...);
 
-bool Script_SetConsoleOutputFileFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetConsoleOutputFileFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {

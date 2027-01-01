@@ -399,7 +399,7 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             pbsgtex->pTexture2D = (void*)nil;
             pbsgtex->uiMinLOD = (unsigned char)nil;
             device = (D3DDevice*)BSGraphics_pDevice;
-            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, (void**)&pbsgtex->pSRView);
+            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, &pbsgtex->pSRView);
             ((Unknown*)pD3DTex3D)->vtbl->Release(pD3DTex3D);
 
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -943,13 +943,11 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 3:
     case 4:
         return 128;
-
     case 5:
     case 6:
     case 7:
     case 8:
         return 96;
-
     case 9:
     case 10:
     case 11:
@@ -965,7 +963,6 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 21:
     case 22:
         return 64;
-
     case 23:
     case 24:
     case 25:
@@ -1002,7 +999,6 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 92:
     case 93:
         return 32;
-
     case 48:
     case 49:
     case 50:
@@ -1018,7 +1014,6 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 85:
     case 86:
         return 16;
-
     case 60:
     case 61:
     case 62:
@@ -1041,10 +1036,8 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 98:
     case 99:
         return 8;
-
     case 66:
         return 1;
-
     case 70:
     case 71:
     case 72:
@@ -1120,15 +1113,17 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
 }   // namespace ns_BSGraphics_GetMipSizes
 
 // @f4 0x141d36800  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:317
-struct BSGraphics_GetChunkSizes_Entry
+namespace BSTextureStreamer {
+struct ChunkDesc
 {
     uint8_t  unk00[0xc];
     uint32_t uiUncompressedSize; // 0x0c
     uint8_t  unk10[8];
 };
+}
 
 // Reasoned: gathers the value of each entry.
-void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSGraphics_GetChunkSizes_Entry* apSrcA, uint32_t auiChunkCount)
+void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSTextureStreamer::ChunkDesc* apSrcA, uint32_t auiChunkCount)
 {
     for (uint32_t i = 0; i < auiChunkCount; ++i)
         apuiOutSizes[i] = apSrcA[i].uiUncompressedSize;
@@ -1824,7 +1819,6 @@ void LoadTextureData(Texture *apTexture, const char *apData,
   BSGraphics_FillInitData(apTexture->Header, auiFirstMip, apData + uioffset,
                 auiDataSize - uioffset, srd);
   if (BSGraphics_gState_ImmediateTextureLoads) {
-    ID3D11Texture2D *pnewtex;
     ID3D11ShaderResourceView *pnewsrv;
     desc.Width = apTexture->Header.width >> auiFirstMip;
     desc.Height = apTexture->Header.height >> auiFirstMip;
@@ -1837,7 +1831,7 @@ void LoadTextureData(Texture *apTexture, const char *apData,
     desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
     desc.CPUAccessFlags = 0;
     desc.MiscFlags = (apTexture->Header.flags & 1) ? D3D11_RESOURCE_MISC_TEXTURECUBE : 0;
-    pnewtex = 0;
+    ID3D11Texture2D *pnewtex = 0;
     BSGraphics_pDevice->methods->CreateTexture2D(BSGraphics_pDevice, &desc, srd, &pnewtex);
     if (pnewtex) {
       BSGraphics_RegisterD3DTexture(pnewtex);

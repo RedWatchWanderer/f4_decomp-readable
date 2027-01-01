@@ -100,7 +100,6 @@ void NiExtraData_LinkObject();
 void NiIntegersExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bc45e0  gamebryo/corelibs/nimain/NiIntegersExtraData.cpp:141
@@ -109,7 +108,6 @@ void NiExtraData_RegisterStreamables();
 void NiIntegersExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc45f0  gamebryo/corelibs/nimain/NiIntegersExtraData.cpp:146
@@ -319,7 +317,7 @@ NiIntegersExtraData* NiIntegersExtraData_ctor_uint(NiIntegersExtraData* apThis, 
 	NiExtraData_ctor();
 	apThis->m_piValue = 0;
 	apThis->pVtable = NiIntegersExtraData_vftable;
-	NiIntegersExtraData_SetArray(apThis, (unsigned int)uiSize, piValue);
+	NiIntegersExtraData_SetArray(apThis, uiSize, piValue);
 	return apThis;
 }
 }   // namespace ns_NiIntegersExtraData_ctor_uint

@@ -304,19 +304,19 @@ public:
     uint64_t unk68;
     uint64_t CoverEdgeSegment_fOffsetArray;
     uint64_t CoverEdgeSegment_fLOSOffsetArray;
-    NiPoint3 CoverLocation;      // src: reasoned name
-    NiPoint3 AttackLocation; // src: reasoned name
+    NiPoint3 CoverLocation;      // src: PDB 1.10.155 (name)
+    NiPoint3 AttackLocation; // src: PDB 1.10.155 (name)
     uint64_t unk98;
     uint64_t unkA0;
-    int32_t eActorStance;           // src: reasoned name
+    int32_t eActorStance;           // src: PDB 1.10.155 (name)
 };
 
-// The search's pending request, which holds the chosen cover location.  src: reasoned name
+// The search's pending request, which holds the chosen cover location.  src: PDB 1.10.155 (name)
 struct CombatCoverSearchResult {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t spCoverSearch;
-    NiPointer<CombatCoverLocation> spCoverLocation;  // src: reasoned name
+    NiPointer<CombatCoverLocation> spCoverLocation;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -363,11 +363,11 @@ public:
     uint64_t CoverLocationKeySet_pTerminator;
     uint64_t unk120;
     uint64_t CoverLocationKeySet_pTable;
-    CombatCoverSearchResult* pCoverSearchResult;  // src: reasoned name
+    CombatCoverSearchResult* pCoverSearchResult;  // src: PDB 1.10.155 (name)
     uint64_t pRequest;
     uint64_t spSearchArea_m_pObject;
-    uint32_t eResult;         // src: reasoned name
-    NiPoint3 CoverLocation;      // src: reasoned name
+    uint32_t eResult;         // src: PDB 1.10.155 (name)
+    NiPoint3 CoverLocation;      // src: PDB 1.10.155 (name)
     uint32_t CurrentLocation_x;
     uint32_t CurrentLocation_y;
     uint32_t CurrentLocation_z;
@@ -1303,7 +1303,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -3228,7 +3228,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

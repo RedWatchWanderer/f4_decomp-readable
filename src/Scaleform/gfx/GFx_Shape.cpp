@@ -106,7 +106,6 @@ namespace Scaleform
 {
 namespace GFx
 {
-
 class PathAllocator
 {
 public:
@@ -141,12 +140,11 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
     else
     {
         unsigned long pageSize = DefaultPageSize;
-        Page* pPage;
 
         if (sizeInNewPage > pageSize)
             pageSize = sizeInNewPage;
 
-        pPage = (Page*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, (unsigned __int64)pageSize + sizeof(Page), 0);
+        Page* pPage = (Page*)Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, (unsigned __int64)pageSize + sizeof(Page), 0);
 
         if (!pPage)
             return 0;
@@ -172,7 +170,6 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
 
     return pResult;
 }
-
 }  // namespace GFx
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_GFx_PathAllocator_AllocMemoryBlock
@@ -339,31 +336,29 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
 {
     uint8_t *v1;
     int64_t v2;
-    char needsResolving;
-    uint8_t *this_00;
     struct { uint8_t *v; } w_this_01;
     int64_t *v4;
     struct { uint8_t *v; } w_home_8;
     struct { int64_t v; } w_home_10;
 
-    this_00 = (uint8_t *)(*(::Scaleform::MemoryHeap **)context)->Alloc(0xa0, nullptr);
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = (uint8_t *)(*(::Scaleform::MemoryHeap **)context)->Alloc(0xa0, nullptr);
+    if (this_00 != nullptr) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(this_00,::Scaleform::Render::ContextImpl::EntryData::ET_Shape);
         *(uint8_t ***)this_00 = (uint8_t **)(&Scaleform_Render_TreeShape_NodeData_vftable);
         *(uint64_t *)(this_00 + 0x90) = 0;
         *(uint32_t *)(this_00 + 0x98) = 0;
     }
     w_this_01.v = Scaleform_Render_ContextImpl_Context_createEntryHelper(context,this_00);
-    needsResolving = ((::Scaleform::GFx::ShapeBaseCharacterDef *)self)->NeedsResolving();
+    char needsResolving = ((::Scaleform::GFx::ShapeBaseCharacterDef *)self)->NeedsResolving();
     if (needsResolving != '\0') {
         Scaleform_GFx_MovieDefImpl_BindTaskData_GetShapeMeshProvider (*(uint8_t **)(defImpl + 0x38), (uint8_t *)&w_home_8.v, *(uint8_t **)(self + 0x20));
-        if (w_home_8.v == (uint8_t *)0x0) {
+        if (w_home_8.v == nullptr) {
             v4 = (int64_t *)(*(uint64_t (**)(uint8_t *, int64_t *, int64_t))(*(int64_t *)self + 0x68))(self,&w_home_10.v,*(int64_t *)(defImpl + 0x38) + 0x30);
             v2 = *v4;
             if (v2 != 0) {
                 ((::Scaleform::Render::MeshProvider *)(v2 + 0x10))->AddRef();
             }
-            if (w_home_8.v != (uint8_t *)0x0) {
+            if (w_home_8.v != nullptr) {
                 (*(void (**)(uint8_t *))(*(int64_t *)(w_home_8.v + 0x10) + 0x10))(w_home_8.v + 0x10);
             }
             w_home_8.v = (uint8_t *)*v4;
@@ -373,20 +368,20 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
             ((Scaleform::GFx::MovieDefImpl::BindTaskData *)(*(uint8_t **)(defImpl + 0x38)))->AddShapeMeshProvider((Scaleform::Render::ShapeMeshProvider *)(*(uint8_t **)(self + 0x20)), (Scaleform::Render::ShapeMeshProvider *)(w_home_8.v)) ;
         }
         ((Scaleform::Render::TreeShape *)(w_this_01.v))->SetShape((Scaleform::Render::ShapeMeshProvider *)(w_home_8.v));
-        if (w_home_8.v != (uint8_t *)0x0) {
+        if (w_home_8.v != nullptr) {
             (*(void (**)(uint8_t *))(*(int64_t *)(w_home_8.v + 0x10) + 0x10))(w_home_8.v + 0x10);
         }
     }
     else {
         ((Scaleform::Render::TreeShape *)(w_this_01.v))->SetShape((Scaleform::Render::ShapeMeshProvider *)(*(uint8_t **)(self + 0x20)));
     }
-    if (w_this_01.v != (uint8_t *)0x0) {
-        *(int64_t *)(w_this_01.v + 8) = *(int64_t *)(w_this_01.v + 8) + 1;
+    if (w_this_01.v != nullptr) {
+        ++*(int64_t *)(w_this_01.v + 8);
     }
     *(uint8_t **)a1 = w_this_01.v;
-    if (w_this_01.v != (uint8_t *)0x0) {
+    if (w_this_01.v != nullptr) {
         v1 = w_this_01.v + 8;
-        *(int64_t *)v1 = *(int64_t *)v1 + -1;
+        --*(int64_t *)v1;
         if (*(int64_t *)v1 == 0) {
             Scaleform_Render_ContextImpl_Entry_destroyHelper(w_this_01.v);
         }

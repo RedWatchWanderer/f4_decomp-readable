@@ -2731,13 +2731,13 @@ struct hknpShapeQueryInfo
 
     hknpShapeQueryInfo()
     {
-        m_body = (const hknpBody*)0;
-        m_rootShape = (const hknpShape*)0;
+        m_body = nullptr;
+        m_rootShape = nullptr;
         m_shapeKeyPath.reset();
-        m_parentShape = (const hknpShape*)0;
+        m_parentShape = nullptr;
         m_shapeScale.setAll(1.0f);
-        m_shapeToWorld = (const hkTransformf*)0;
-        m_shapeKeyMask = (const hknpShapeKeyMask*)0;
+        m_shapeToWorld = nullptr;
+        m_shapeKeyMask = nullptr;
         m_shapeScaleOffset.setZero();
         m_shapeIsScaled = 0;
         m_shapeScaleMode = 0;
@@ -7400,13 +7400,13 @@ struct hknpShapeQueryInfo
 
     hknpShapeQueryInfo()
     {
-        m_body = (const hknpBody*)0;
-        m_rootShape = (const hknpShape*)0;
+        m_body = nullptr;
+        m_rootShape = nullptr;
         m_shapeKeyPath.reset();
-        m_parentShape = (const hknpShape*)0;
+        m_parentShape = nullptr;
         m_shapeScale.setAll(1.0f);
-        m_shapeToWorld = (const hkTransformf*)0;
-        m_shapeKeyMask = (const hknpShapeKeyMask*)0;
+        m_shapeToWorld = nullptr;
+        m_shapeKeyMask = nullptr;
         m_shapeScaleOffset.setZero();
         m_shapeIsScaled = 0;
         m_shapeScaleMode = 0;
@@ -7979,13 +7979,13 @@ struct hknpShapeQueryInfo
 
     hknpShapeQueryInfo()
     {
-        m_body = (const hknpBody*)0;
-        m_rootShape = (const hknpShape*)0;
+        m_body = nullptr;
+        m_rootShape = nullptr;
         m_shapeKeyPath.reset();
-        m_parentShape = (const hknpShape*)0;
+        m_parentShape = nullptr;
         m_shapeScale.setAll(1.0f);
-        m_shapeToWorld = (const hkTransformf*)0;
-        m_shapeKeyMask = (const hknpShapeKeyMask*)0;
+        m_shapeToWorld = nullptr;
+        m_shapeKeyMask = nullptr;
         m_shapeScaleOffset.setZero();
         m_shapeIsScaled = 0;
         m_shapeScaleMode = 0;

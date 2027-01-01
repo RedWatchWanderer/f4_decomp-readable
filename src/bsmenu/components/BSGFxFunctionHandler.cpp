@@ -68,7 +68,6 @@ public:
 
 
 namespace Scaleform {
-
 class RefCountVImpl_Scaleform_RefCountImplCore_dtor
 {
 public:
@@ -77,7 +76,6 @@ public:
 };
 
 namespace GFx {
-
 class Value
 {
 public:
@@ -97,7 +95,7 @@ public:
         Type = 0;
     }
 
-    bool IsManagedValue() const { return ((uint32_t)Type >> 6) & 1; }
+    bool IsManagedValue() const { return (Type >> 6) & 1; }
 
     ObjectInterface* pObjectInterface;  // 0x00
     uint32_t Type;                      // 0x08
@@ -111,7 +109,6 @@ public:
     virtual ~FunctionHandler() throw() {}
     virtual void Call(void* params);
 };
-
 }
 }
 
@@ -233,11 +230,17 @@ void BSGFxFunctionHandler::ClearFunctionHandler()
 }   // namespace ns_BSGFxFunctionHandler_ClearFunctionHandler
 
 // @f4 0x1420f0470  bsmenu/components/BSGFxFunctionHandler.cpp:71
-struct Arg;
+namespace Scaleform {
+namespace GFx {
+struct FunctionHandler {
+struct Params;
+};
+}
+}
 // Takes the forwarded argument.  src: reasoned name
 struct Part {
     virtual void Unknown00();
-    virtual void CallFlashFunction(Arg* arg) = 0;  // vtable +0x8
+    virtual void CallFlashFunction(Scaleform::GFx::FunctionHandler::Params* arg) = 0;  // vtable +0x8
 };
 
 // An object with an optional part at +0x58.  src: reasoned name
@@ -245,11 +248,11 @@ struct Owner {
     char unknown000[0x58];
     Part* pOwner;
 
-    void BSGFxFunctionHandler_Call(Arg* arg);
+    void BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void Owner::BSGFxFunctionHandler_Call(Arg* arg)
+void Owner::BSGFxFunctionHandler_Call(Scaleform::GFx::FunctionHandler::Params* arg)
 {
     if (pOwner)
         pOwner->CallFlashFunction(arg);
@@ -283,33 +286,28 @@ struct Vol_0_uint64_t
 uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFuncName, uint64_t arFlashTarget)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
-    uint8_t* t3;
-    uint64_t t4;
     *(uint64_t*)(self) = (uint64_t)BSGFxFunctionBase_vftable;
-    t0 = Scaleform_Memory_pGlobalHeap;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
-    if ((r2 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-        ((Vol_8_uint32_t*)((uint8_t*)(uint8_t*)r2))->f = 1;
-        ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
-        ((uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x10))[0] = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x18) = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x30) = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x38) = 0;
+    uint64_t t0 = Scaleform_Memory_pGlobalHeap;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x50);
+    if (r2 != (uint64_t)0) {
+        *(uint64_t*)((uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+        ((Vol_8_uint32_t*)((uint8_t*)r2))->f = 1;
+        ((Vol_0_uint64_t*)((uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
+        ((uint64_t*)((uint8_t*)r2 + 0x10))[0] = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)r2 + 0x18) = 0;
+        *(uint64_t*)((uint8_t*)r2 + 0x30) = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)r2 + 0x38) = 0;
         BSFixedStringCS_ctor((uint8_t*)(r2 + (uint64_t)0x50));
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)r2 + 0x58) = (uint64_t)0;
         v0 = r2;
     } else {
         v0 = 0;
     }
     *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject = v0;
     BSFixedStringCS_ctor_2((self + 0x10), (uint8_t*)arFuncName);
-    t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
+    uint64_t t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
     *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->rOwner = arOwner;
     BSGFxFunctionHandler_InitFunctionHandler((uint8_t*)t4, self, (uint8_t*)arFuncName, (uint8_t*)arFlashTarget);
     return (uint64_t)self;
@@ -391,7 +389,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct BSGFxFunctionHandler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: BSGFxFunctionHandler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *BSGFxFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -409,7 +407,7 @@ void *BSGFxFunctionHandler::BSGFxFunctionHandler_scalar_deleting_dtor(unsigned i
 // @f4 0x142b151d0  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

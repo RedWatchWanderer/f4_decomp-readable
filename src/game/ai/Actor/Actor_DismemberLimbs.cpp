@@ -240,7 +240,7 @@ struct ExplodeLimbs {
           bbloodymess(bloodyMess), dismemberBodyPart(applyPart) {}
 };
 
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSBodyPartData *BGSBodyPartData_pPlayerBodyPartData;
 extern BGSBodyPartData *BGSBodyPartData_pDefaultBodyPartData;
 extern bool bDisableAllGore_uValue_str;

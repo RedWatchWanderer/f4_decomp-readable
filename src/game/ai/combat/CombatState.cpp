@@ -300,7 +300,6 @@ void CombatState_dtor(layout::CombatState* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_CombatState_dtor
 
@@ -410,7 +409,7 @@ extern float AITimer_fTimer;
 void CombatState::FiredProjectile(Projectile*)
 {
     float temp = AITimer_fTimer;
-    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = *(int*)&temp;
 }
 }   // namespace ns_CombatState_FiredProjectile
 
@@ -443,7 +442,7 @@ extern float AITimer_fTimer;
 void CombatState::PerformedMeleeAttack()
 {
     float temp = AITimer_fTimer;
-    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = *(int*)&temp;
 }
 }   // namespace ns_CombatState_PerformedMeleeAttack
 
@@ -1638,7 +1637,7 @@ bool CombatState::CheckShouldFlee()
                     fconfidence = (float)cCurrentConfidence;
                     if ((cCurrentConfidence & 0xfb) != 0)
                     {
-                        fconfidence = fconfidence + fConfidenceModifier;
+                        fconfidence += fConfidenceModifier;
                     }
                     fconfidenceLevel = TESAIForm_GetConfidenceLevel_float(fconfidence);
                     bresult = (fconfidenceLevel > fThreatRatio);
@@ -1879,11 +1878,11 @@ struct CombatUnreachableTarget {
     float fDistance;   // 20
 };
 
-class FoundFloatKey;
-CombatUnreachableTarget* CombatState_GetUnreachableTarget(FoundFloatKey* key);   // finds the object
+class CombatState;
+CombatUnreachableTarget* CombatState_GetUnreachableTarget(CombatState* key);   // finds the object
 
 // src: PDB 1.10.155 (name). Returns the found object's +0x20 float, or 0 when there is none.
-float CombatState_GetUnreachableTargetDistance(FoundFloatKey* key)
+float CombatState_GetUnreachableTargetDistance(CombatState* key)
 {
     CombatUnreachableTarget* punreachableTarget = CombatState_GetUnreachableTarget(key);
     return punreachableTarget ? punreachableTarget->fDistance : 0.0f;
@@ -1899,7 +1898,7 @@ extern unsigned char BGSWorldLocation_INVALID[];
 uint64_t CombatState_GetUnreachableTargetLocation()
 {
     const uint64_t punreachableTarget = CombatState_GetUnreachableTarget();
-    if (!(punreachableTarget == 0)) {
+    if (punreachableTarget != 0) {
         return (punreachableTarget + 8);
     }
     return reinterpret_cast<uintptr_t>(BGSWorldLocation_INVALID);
@@ -1924,7 +1923,7 @@ extern "C" Result* CombatState_GetUnreachableTarget();
 extern "C" float AITimer_fTimer;
 // The value used when the lookup fails.  src: reasoned name
 
-// Subtracts the looked-up value from the base.  src: reasoned name
+// Subtracts the looked-up value from the base.  src: PDB 1.10.155 (name)
 float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
 {
     Result* punreachableTarget = CombatState_GetUnreachableTarget();
@@ -3278,21 +3277,21 @@ OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destina
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct CombatThreat {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    CombatThreat* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, CombatThreat* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    CombatThreat* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

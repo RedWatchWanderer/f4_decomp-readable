@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141e02ab0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:166
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpBallGun_ctor(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjecthknpBallGun(void* apThis)
 
 // @f4 0x141e02ad0  Havok/physics/physics/classes/reflections/hknpBallGunReflection.cpp:172
 namespace ns_cleanupLoadedObjecthknpBallGun {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpBallGun;
 

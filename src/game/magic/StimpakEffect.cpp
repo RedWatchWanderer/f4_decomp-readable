@@ -187,17 +187,20 @@ uint64_t ValueModifierEffect_ModifyActorValue(uint64_t, uint64_t, float, uint64_
 
 uint32_t StimpakEffect_lambda_f958ac1b_operator_call(lambda_f958ac1b* self, uint64_t apForm)
 {
-    if (!(apForm == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self->aeType);
-        if (!(value2 == 10)) {
+    if (apForm != 0) {
+        const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeType);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
+        if (value2 != 10) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x170);
-            if (!(value3 != value2)) {
+            if (value3 == value2) {
                 const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
-                if (!((static_cast<uint8_t>((value4 >> 1)) & 1) != 0)) {
+                if ((static_cast<uint8_t>((value4 >> 1)) & 1) == 0) {
                     const uint64_t value5 = reinterpret_cast<uint64_t>(self->arFunctor);
+                    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x8);
+                    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
                     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
-                    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value5 + 0x8));
-                    const float value10 = *reinterpret_cast<const float*>(*reinterpret_cast<const uint64_t*>(value5 + 0x10));
+                    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value6);
+                    const float value10 = *reinterpret_cast<const float*>(value7);
                     const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value8, value9, value10, apForm);
                     return BSContainer::Continue;
                 }
@@ -206,11 +209,13 @@ uint32_t StimpakEffect_lambda_f958ac1b_operator_call(lambda_f958ac1b* self, uint
             return BSContainer::Continue;
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
-        if (!((static_cast<uint8_t>((value3 >> 1)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value3 >> 1)) & 1) == 0) {
             const uint64_t value4 = reinterpret_cast<uint64_t>(self->arFunctor);
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4);
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value4 + 0x8));
-            const float value9 = *reinterpret_cast<const float*>(*reinterpret_cast<const uint64_t*>(value4 + 0x10));
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
+            const float value9 = *reinterpret_cast<const float*>(value6);
             const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value7, value8, value9, apForm);
             return BSContainer::Continue;
         }
@@ -396,12 +401,12 @@ struct Result1
 };
 
 extern void* StimpakEffect_vftable[];
-void DualValueModifierEffect_ctor();
+void DualValueModifierEffect_ctor(StimpakEffect*, Actor*, MagicItem*, EffectItem*);
 Result1* BSTSingletonImplicit_ActorValue_QInstance();
 
-StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis)
+StimpakEffect* StimpakEffect_ctor(StimpakEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	DualValueModifierEffect_ctor();
+	DualValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = StimpakEffect_vftable;
 	apThis->EssentialTeammate = 0;
 	Result1* instance = BSTSingletonImplicit_ActorValue_QInstance();
@@ -862,7 +867,7 @@ void init_bhkConvert_vHk2BSScaleSC_StimpakEffect()
 // @f4 0x142bd61a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -877,7 +882,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffect()
 {
@@ -886,7 +891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StimpakEffe
 
 // @f4 0x142bd6210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect()
 {
@@ -894,7 +899,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StimpakEffect
 
 // @f4 0x142bd6220
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StimpakEffect()
 {

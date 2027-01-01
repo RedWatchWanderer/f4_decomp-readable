@@ -35,9 +35,7 @@ extern uint8_t ZoneEntry_vftable[];
 uint64_t * ZoneEntry_ctor(uint64_t *self,uint32_t *ahRef,uint32_t aBodyId)
 
 {
-  uint32_t value1;
-
-  value1 = *ahRef;
+  uint32_t value1 = *ahRef;
   *(uint32_t *)(self + 3) = aBodyId;
   *(uint32_t *)(self + 1) = 0;
   self[2] = 0;
@@ -603,20 +601,17 @@ ZoneEntry* BGSZoneTargetListener::RemoveTargetFromZone(int aZoneBodyId, layout::
 // @f4 0x14062fff0  shared/havok/BGSZoneTargetListener.cpp:212
 uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBodyId)
 {
-    uint8_t *result;
-    uint32_t home_8;
-
-    result = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
-    if (result != (uint8_t *)0x0) {
+    uint8_t *result = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
+    if (result != nullptr) {
         do {
             if (*(int *)(result + 0x18) == aBodyId) break;
             result = *(uint8_t **)(result + 0x10);
         } while (result > 0);
-        if (result != (uint8_t *)0x0) {
+        if (result != nullptr) {
             return result;
         }
     }
-    home_8 = *ahZone;
+    uint32_t home_8 = *ahZone;
     result = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint32_t *))(*(int64_t *)self + 8))(self,&home_8);
     *(uint64_t *)(result + 0x10) = *(uint64_t *)&((fields::BGSZoneTargetListener *)self)->pZones;
     *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones = result;
@@ -1401,14 +1396,14 @@ extern "C" Entry* ZoneEntry_GetTargetEntry(const EntryList* list, const Key& ahT
 
 // @f4 0x1406308c0  shared/havok/BGSZoneTargetListener.h:143
 // Reasoned: a singly linked list of entries keyed by id.
-struct ZoneEntry_GetZoneEntry_hknpBodyId_Node
+struct ZoneEntry
 {
     uint8_t             unk00[0x10];
-    ZoneEntry_GetZoneEntry_hknpBodyId_Node* pNext; // 0x10
+    ZoneEntry* pNext; // 0x10
     int32_t             BodyId;   // 0x18
 };
 
-ZoneEntry_GetZoneEntry_hknpBodyId_Node* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry_GetZoneEntry_hknpBodyId_Node* node, int32_t aZoneBodyId)
+ZoneEntry* ZoneEntry_GetZoneEntry_hknpBodyId(ZoneEntry* node, int32_t aZoneBodyId)
 {
     for (; node; node = node->pNext)
     {
@@ -1646,13 +1641,13 @@ void UpdateFlagMask(bhkTTNode* record, unsigned int auiFlags, bool abTF)
 
 // @f4 0x140630a40  shared/havok/BGSZoneTargetListener.h:92
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TargetEntry {
     uint8_t unknown0[64];
     int eMaterialAtHit;
 };
 
 // Stores the incoming value into the object's field.
-void TargetEntry_SetMaterialAtHit(Owner* p, int aeMat) { p->eMaterialAtHit = aeMat; }
+void TargetEntry_SetMaterialAtHit(TargetEntry* p, int aeMat) { p->eMaterialAtHit = aeMat; }
 
 // @f4 0x140630a50  bshavok/bhkttnode.h:45
 namespace ns_bhkTTNode_SetNext {
@@ -1799,7 +1794,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSZoneTargetListener()
 
 // @f4 0x142b700a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener()
 {
@@ -1807,7 +1802,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTarg
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener
 
 // @f4 0x142b700b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener()
 {

@@ -370,7 +370,7 @@ struct NiPosData_141c40680
     int32_t index;
 };
 
-struct NiStream_141c40680;
+struct NiStream;
 
 struct NiPathController
 {
@@ -393,7 +393,7 @@ void NiTimeController_LinkObject(void*);
 NiRefObject* NiStream_GetObjectFromLinkID(void*);
 float NiPathController_GetTotalPathLength(const NiPathController*);
 
-void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* kStream)
+void NiPathController_LinkObject(NiPathController* object, NiStream* kStream)
 {
     NiTimeController_LinkObject(object);
 
@@ -1049,15 +1049,25 @@ void NiFloatData_ReplaceAnim(__int64, __int64, int, int);
 void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, unsigned int uiNumKeys, int eType)
 {
     __int64 v1007;
+    unsigned int v1008;
+    unsigned int v1009;
     NiPathController* v1010;
+    __int64 v1011;
     __int64 v1012;
+    __int64 v1013;
+    unsigned int v1027;
     __int64 v1028;
+    unsigned int v1029;
     unsigned int v1030;
     __int64 allocate;
     __int64 v1044;
+    __int64 v1045;
     __int64 v1059;
     NiFloatData* v1060;
+    NiFloatData* v1076;
+    unsigned int v1077;
     unsigned int v1078;
+    __int64 v1079;
     NiFloatData* pctData;
     unsigned char ucSize;
     __int64 v1098;
@@ -1069,47 +1079,57 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
     __int64 t13;
     __int64 t17;
     int t19;
-    v1007 = (unsigned int)((unsigned int)0);
+    v1007 = (unsigned int)0;
+    v1008 = (unsigned int)(eType);
+    v1009 = uiNumKeys;
     v1010 = self;
+    v1011 = pkKeys;
     if ((__int64)self->m_spPctData.m_pObject == v1007) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
-            v1012 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
-            MemoryManager_UpdateInitState((__int64)(MemoryManager_Instance_cbuffer_global), (__int64)(v1012));
+        if (*(int*)MemoryManager_Instance_uiinitFence_global != 2) {
+            v1012 = (__int64)MemoryManager_Instance_uiinitFence_global;
+            v1013 = (__int64)MemoryManager_Instance_cbuffer_global;
+            MemoryManager_UpdateInitState(v1013, v1012);
         }
-        v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
-        v1030 = (unsigned int)((unsigned int)((unsigned int)0) + (unsigned int)40);
-        allocate = (__int64)MemoryManager_Allocate((__int64)(v1028), (int)((int)(v1030)), (int)((int)(0)), (int)((int)(0)));
-        v1044 = (__int64)(allocate);
+        v1027 = (unsigned int)0;
+        v1028 = (__int64)MemoryManager_Instance_cbuffer_global;
+        v1029 = (unsigned int)0;
+        v1030 = v1027 + (unsigned int)40;
+        allocate = MemoryManager_Allocate(v1028, (int)(v1030), (int)(v1029), (int)(v1027));
+        v1044 = allocate;
         if (allocate != (__int64)0) {
-            NiObject_ctor((__int64)(allocate));
-            v1059 = (__int64)((__int64)NiFloatData_vftable);
+            v1045 = allocate;
+            NiObject_ctor(v1045);
+            v1059 = (__int64)NiFloatData_vftable;
             *(int*)((char*)(v1044) + 16) = (int)((unsigned int)(v1007));
-            *(__int64*)((char*)(v1044)) = (__int64)(v1059);
-            *(__int64*)((char*)(v1044) + 24) = (__int64)(v1007);
+            *(__int64*)((char*)(v1044)) = v1059;
+            *(__int64*)((char*)(v1044) + 24) = v1007;
             *(int*)((char*)(v1044) + 32) = (int)((unsigned int)(v1007));
-            *(unsigned char*)((char*)(v1044) + 36) = (unsigned char)((unsigned char)(v1007));
+            *(unsigned char*)((char*)(v1044) + 36) = (unsigned char)(v1007);
         } else {
-            v1044 = (__int64)(v1007);
+            v1044 = v1007;
         }
         v1060 = v1010->m_spPctData.m_pObject;
         if (reinterpret_cast<__int64>(v1060) != v1044) {
             if (v1044 != (__int64)0) {
-                t13 = (__int64)((__int64)&*(int*)((char*)(v1044) + 8));
+                t13 = (__int64)&*(int*)((char*)(v1044) + 8);
                 _InterlockedIncrement((long*)(t13));
             }
-            v1010->m_spPctData.m_pObject = reinterpret_cast<NiFloatData*>((__int64)(v1044));
+            v1010->m_spPctData.m_pObject = reinterpret_cast<NiFloatData*>(v1044);
             if (v1060 != (__int64)0) {
-                t17 = (__int64)((__int64)&v1060->m_uiRefCount);
+                t17 = (__int64)&v1060->m_uiRefCount;
                 t19 = (int)_InterlockedDecrement((long*)(t17));
-                if (t19 == (int)0) {
+                if (t19 == 0) {
                     (*(__int64*)((char*)(v1060)));
                     ((NiRefObject*)(v1060))->DeleteThis();
                 }
             }
         }
     }
-    v1078 = (unsigned int)(uiNumKeys);
-    NiFloatData_ReplaceAnim((__int64)(v1010->m_spPctData.m_pObject), (__int64)(pkKeys), (int)((int)(v1078)), (int)((int)(eType)));
+    v1076 = v1010->m_spPctData.m_pObject;
+    v1077 = v1008;
+    v1078 = v1009;
+    v1079 = v1011;
+    NiFloatData_ReplaceAnim((__int64)(v1076), v1079, (int)(v1078), (int)(v1077));
     pctData = v1010->m_spPctData.m_pObject;
     v1010->m_uiLastPctIdx = (int)((unsigned int)(v1007));
     if (pctData != (__int64)0) {
@@ -1117,14 +1137,14 @@ void NiPathController_ReplacePctData(NiPathController* self, __int64 pkKeys, uns
         ucSize = (unsigned int)(pctData->m_ucKeySize);
         v1098 = (__int64)(pctData->m_pkKeys);
     } else {
-        v1098 = (__int64)(v1007);
-        ucSize = (unsigned char)((unsigned char)0);
+        v1098 = v1007;
+        ucSize = (unsigned char)0;
     }
     v1099 = (unsigned int)(*(int*)((char*)(v1098)));
-    v1100 = (unsigned int)((unsigned int)(v1007) + (unsigned int)(-1));
+    v1100 = (unsigned int)(v1007) + (unsigned int)(-1);
     *reinterpret_cast<int*>(&v1010->m_fLoKeyTime) = (int)(v1099);
-    v1101 = (unsigned int)((unsigned char)(ucSize));
-    v1102 = (unsigned int)(v1100 * v1101);
+    v1101 = (unsigned int)(ucSize);
+    v1102 = v1100 * v1101;
     v1103 = (unsigned int)(*(int*)((char*)(v1102) + v1098));
     *reinterpret_cast<int*>(&v1010->m_fHiKeyTime) = (int)(v1103);
     return;
@@ -1346,7 +1366,7 @@ namespace ns_NiPathController_SetConstantVelocityData {
 // Computes the object's current value.  src: reasoned name
 extern "C" float NiPathController_GetTotalPathLength(void* aSelf);
 
-// The object.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiPathController
 {
     char pad000[0x48];
@@ -1357,7 +1377,7 @@ struct NiPathController
 };
 
 // Refreshes the value when the object is dirty.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void NiPathController::SetConstantVelocityData()
 {
     if (m_uFlags & 1)
@@ -1370,13 +1390,12 @@ void NiPathController::SetConstantVelocityData()
 }   // namespace ns_NiPathController_SetConstantVelocityData
 
 // @f4 0x141c42410  gamebryo/corelibs/nianimation/NiPathController.cpp:653
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPathController::Create
 void NiPathController_CreateObject();
 
 void CreateNS_NiPathController_Create(void)
 {
     NiPathController_CreateObject();
-    return;
 }
 
 // @f4 0x141c42420  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -1631,7 +1650,7 @@ bool NiPathController_IsTransformController(const NiPathController*)
 // @f4 0x141c42690  gamebryo/corelibs/nianimation/NiPathController.inl:71
 namespace ns_NiPathController_SetAllowFlip {
 // NiPathController_SetAllowFlip: sets or clears flag 0x4 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1660,7 +1679,7 @@ void NiPathController::NiPathController_SetAllowFlip(bool bAllowFlip)
 // @f4 0x141c426b0  gamebryo/corelibs/nianimation/NiPathController.inl:81
 namespace ns_NiPathController_SetBank {
 // NiPathController_SetBank: sets or clears flag 0x8 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1722,7 +1741,7 @@ void NiPathController::NiPathController_SetBit(bool bVal, unsigned short uMask) 
 // @f4 0x141c42720  gamebryo/corelibs/nianimation/NiPathController.inl:173
 namespace ns_NiPathController_SetCVDataNeedsUpdate {
 // NiPathController_SetCVDataNeedsUpdate: sets or clears flag 0x1 of the 16-bit flags at +0x48.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct NiPathController {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

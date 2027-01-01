@@ -103,12 +103,12 @@ void MovementHandlerAgentDirectControl_RegisterWithController(UnkObject* self, v
 }
 
 // @f4 0x140f37d10  game/ai/movement/MovementHandlerAgentDirectControl.cpp:59
-struct Obj {
+struct MovementHandlerAgentDirectControl {
     char m_pad_0x0[0x48];
     void* pRegisterInterface;
 };
 
-void MovementHandlerAgentDirectControl_UnregisterWithController(Obj* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
+void MovementHandlerAgentDirectControl_UnregisterWithController(MovementHandlerAgentDirectControl* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 
 // @f4 0x140f37d30  game/ai/movement/MovementHandlerAgentDirectControl.cpp:72
 namespace ns_MovementHandlerAgentDirectControl_Init {
@@ -176,7 +176,7 @@ void* MovementHandlerAgentDirectControl_GetAgentType()
 {
     if ((S2_MovementHandlerAgentDirectControl & 1) == 0)
     {
-        S2_MovementHandlerAgentDirectControl = S2_MovementHandlerAgentDirectControl | 1;
+        S2_MovementHandlerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectControl, "Direct Control");
         atexit_atonexit(atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -196,7 +196,7 @@ void* MovementHandlerAgentDirectControl_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentDirectControl & 1) == 0)
     {
-        S2_MovementHandlerAgentDirectControl = S2_MovementHandlerAgentDirectControl | 1;
+        S2_MovementHandlerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectControl, "Direct Control");
         atexit_atonexit(atexit_MovementHandlerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -561,10 +561,10 @@ extern "C" void RampValueAndDecrementTimer_float(float* arValue, float* arTarget
         float bval = *arTargetValue;
         float aval = *arValue;
         float t = (bval - aval) * afDeltaTime;
-        t = t / cval;
-        t = t + aval;
+        t /= cval;
+        t += aval;
         *arValue = t;
-        *afTimer = *afTimer - afDeltaTime;
+        *afTimer -= afDeltaTime;
         return;
     }
     if (cval > 0.0f) {
@@ -1187,7 +1187,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectControl
 
 // @f4 0x142be5180
 namespace ns_atexit_autoRegisterMovementHandlerAgentDirectControl {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentDirectControl'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentDirectControl;
@@ -1199,7 +1199,7 @@ void atexit_autoRegisterMovementHandlerAgentDirectControl()
 }   // namespace ns_atexit_autoRegisterMovementHandlerAgentDirectControl
 
 // @f4 0x142be5190
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentDirectControl::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentDirectControl;
 void BSFixedString_dtor(void *object);

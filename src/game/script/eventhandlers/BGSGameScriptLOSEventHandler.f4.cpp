@@ -1930,9 +1930,9 @@ public:
 
     uint64_t unk08;
     BSScript::Object* pObject;
-    uint64_t ViewerHandle;   // src: reasoned name
-    uint64_t TargetHandle;   // src: reasoned name
-    int32_t eEventType;            // src: reasoned name
+    uint64_t ViewerHandle;   // src: PDB 1.10.155 (name)
+    uint64_t TargetHandle;   // src: PDB 1.10.155 (name)
+    int32_t eEventType;            // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141331a40

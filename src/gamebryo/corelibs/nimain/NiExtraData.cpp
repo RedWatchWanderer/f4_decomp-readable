@@ -35,7 +35,7 @@ extern "C" void NiObject_CopyMembers(void* key, void* value, void* container);
 extern "C" void* BSFixedString_operator_assign(void* dest, const void* source);
 
 
-// An entry with a reference-counted pointer at +0x10.  src: reasoned name
+// An entry with a reference-counted pointer at +0x10.  src: PDB 1.10.155 (name)
 struct NiExtraData
 {
     uint8_t unknown000[0x10];   // 0x00
@@ -43,7 +43,7 @@ struct NiExtraData
     void CopyMembers(NiExtraData* dest, void* container);
 };
 
-// Copies this entry's pointer into another entry.  src: reasoned name
+// Copies this entry's pointer into another entry.  src: PDB 1.10.155 (name)
 void NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
 {
     NiObject_CopyMembers(this, pDest, kCloning);
@@ -738,7 +738,6 @@ void NiExtraData_CreateObject();
 void CreateNS_NiExtraData_Create(void)
 {
     NiExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141b970b0

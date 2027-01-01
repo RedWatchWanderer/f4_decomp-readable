@@ -2219,7 +2219,7 @@ void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* a
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
         Object* pparams = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
         pparams->formId = ahOwner->iBits;
-        InventoryInterface_Handle_operator_assign((uint32_t*)&pparams->handle, ahItem);
+        InventoryInterface_Handle_operator_assign(&pparams->handle, ahItem);
         pparams->flag3 = aForFeaturedItem;
         pparams->value = aStackID;
         pparams->flag1 = 1;
@@ -12360,7 +12360,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -13449,7 +13449,7 @@ struct QuickContainerGroupedStack
     BSTArray<uint16_t, BSTSmallArrayHeapAllocator<8> > aStackIDs;
 };
 
-// The owner the grouping lambda asks whether a stack belongs in the list (virtual slot 53).
+// The owner the grouping lambda asks whether a stack belongs in the list (virtual slot 53, original GetIsValidInventoryItem).
 class ExamineMenu
 {
 public:
@@ -13506,7 +13506,7 @@ public:
     virtual void GetCanRepairSelectedItem();
     virtual void GetCurrent3D();
     virtual void GetCurrent3DLoaded();
-    virtual bool ShouldShowStack(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
+    virtual bool GetIsValidInventoryItem(const BGSInventoryItem& arItem, uint16_t auiStackIndex);
 };
 
 // The stack-grouping lambda that asks the captured owner about each ungrouped stack.
@@ -13533,7 +13533,7 @@ struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d
         if (!bFound)
         {
             uint16_t uiIndex = rStackIndex;
-            if (rpOwner->ShouldShowStack(rItem, uiIndex))
+            if (rpOwner->GetIsValidInventoryItem(rItem, uiIndex))
             {
                 QuickContainerGroupedStack kEntry;
                 kEntry.pStack = &arStack;

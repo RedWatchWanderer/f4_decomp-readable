@@ -149,7 +149,6 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SE
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 
 namespace Scaleform {
-
 class Lock {
 public:
     CRITICAL_SECTION cs;
@@ -193,8 +192,8 @@ public:
     const ValueType* GetFirst() const { return Root.pNext; }
           ValueType* GetFirst()       { return Root.pNext; }
 
-    bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    bool IsEmpty()                   const { return Root.pVoidNext == (const B*)&Root; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 
     static const ValueType* GetNext(const ValueType* p) { return p->pNext; }
     static       ValueType* GetNext(      ValueType* p) { return p->pNext; }
@@ -202,11 +201,9 @@ public:
 private:
     ListNode<B> Root;
 };
-
 }
 
 namespace Scaleform {
-
 class MemoryHeap
 {
 public:
@@ -216,11 +213,9 @@ public:
     virtual void v09(); virtual void v10(); virtual void v11();
     virtual void Free(void* ptr);
 };
-
 }
 
 namespace Scaleform { namespace Render {
-
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 class FontCacheHandle;
@@ -303,7 +298,6 @@ void FontCacheHandleManager::ProcessKillList()
     Lock::Locker scopeLock(getLock());
     destroyFontList_NTS(Font_KillList);
 }
-
 }}
 }   // namespace ns_Scaleform_Render_FontCacheHandleManager_ProcessKillList
 

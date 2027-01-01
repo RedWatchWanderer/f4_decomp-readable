@@ -159,20 +159,20 @@ void LoadGameSizeFromBuffer_char_uint(char*, uint32_t*, uint32_t);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
 {
-    uint32_t uidataSize;
     char* buffer = *reinterpret_cast<char**>(self);
     if (buffer == 0) {
         return 0;
     }
     uint8_t value2 = *buffer;
     uint32_t esizeType = value2 >> 6;
-    uidataSize = 0x0;
+    uint32_t uidataSize = 0x0;
     LoadGameSizeFromBuffer_char_uint((buffer + 0x2), &uidataSize, esizeType);
-    return uidataSize;
+    uint32_t value5 = uidataSize;
+    return value5;
 }
 
 // @f4 0x140d0aff0  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:151
-// The reader: the packed-data pointer at +0x00.  src: reasoned name
+// The reader: the packed-data pointer at +0x00.  src: PDB 1.10.155 (name)
 struct BGSUnloadedFormBuffer {
     uint8_t* Buffer;   // +0x00
     int32_t GetUncompressedSize();
@@ -183,7 +183,7 @@ struct BGSUnloadedFormBuffer {
 extern "C" int32_t LoadGameSizeFromBuffer_char_uint(const uint8_t* pData, int32_t* pOut, uint32_t uiType);
 
 // Reads the pair of typed values and returns the second when set, else the
-// first.  src: reasoned name
+// first.  src: PDB 1.10.155 (name)
 int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
 {
     uint8_t* pData = Buffer;
@@ -246,12 +246,12 @@ uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 }
 
 // @f4 0x140d0b0e0  game/savegame/buffers/BGSLoadGameBuffer.h:68
-struct UnkObject {
+struct BGSLoadGameBuffer {
     uint64_t unk00;
     void* Buffer_pBuffer;
 };
 
-void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
+void* BGSLoadGameBuffer_QBufferPtr(BGSLoadGameBuffer* self) {
     return self->Buffer_pBuffer;
 }
 

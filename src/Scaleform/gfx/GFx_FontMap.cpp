@@ -119,11 +119,8 @@ extern void Scaleform_HashSetBase_add_FontMap(uint64_t, uint64_t, uint64_t, uint
 
 void Scaleform_HashSetBase_Add_FontMap(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_FontMap((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
-  return;
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_FontMap(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 
 // @f4 0x1422e40c0  Scaleform/kernel/sf_hash.h:383
@@ -1047,7 +1044,6 @@ HashsetCachedNodeEntry<StringLHMapEntryNode, StringLHMapEntryNode::NodeHashF>::H
 namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_FontMap {
 // src: PC_PDB_2019 0x1422e4870
 // Copying a hash node copies the string handle and then the entry name and its two words.
-
 namespace Scaleform
 {
 	class String
@@ -1059,7 +1055,6 @@ namespace Scaleform
 
 		String() {}                     // no code: the handle is set by the helpers
 		String(const String& src);      // 0x142122aa0
-
 		void* m_pHandle;                // 0x0
 	};
 
@@ -1068,10 +1063,8 @@ namespace Scaleform
 	public:
 		StringLH() {}
 		StringLH(const StringLH& src) { CopyConstructHelper(src.m_String); }
-
 	private:
 		void CopyConstructHelper(const String& src);    // 0x142124880
-
 		String m_String;                // 0x0
 	};
 
@@ -1089,13 +1082,11 @@ namespace Scaleform
 			};
 		};
 	}
-
 	template <class K, class H>
 	class StringLH_HashNode
 	{
 	public:
 		StringLH_HashNode(const StringLH_HashNode& src);
-
 		StringLH First;                 // 0x0
 		K Second;                       // 0x8
 	};
@@ -1114,7 +1105,6 @@ namespace Scaleform
 namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_FontMap_MapEntry_NodeRef {
 // src: PC_PDB_2019 0x1422e48c0
 // Same node as 0x1422e4870, built from a pair of pointers to its two members.
-
 namespace Scaleform
 {
 	class String
@@ -1126,7 +1116,6 @@ namespace Scaleform
 
 		String() {}                     // no code: the handle is set by the helpers
 		String(const String& src);      // 0x142122aa0
-
 		void* m_pHandle;                // 0x0
 	};
 
@@ -1136,10 +1125,8 @@ namespace Scaleform
 		StringLH() {}
 		StringLH(const StringLH& src) { CopyConstructHelper(src.m_String); }
 		StringLH(const String& src) { CopyConstructHelper(src); }
-
 	private:
 		void CopyConstructHelper(const String& src);    // 0x142124880
-
 		String m_String;                // 0x0
 	};
 
@@ -1157,7 +1144,6 @@ namespace Scaleform
 			};
 		};
 	}
-
 	template <class K, class H>
 	class StringLH_HashNode
 	{
@@ -1171,7 +1157,6 @@ namespace Scaleform
 
 		StringLH_HashNode(const StringLH_HashNode& src);
 		StringLH_HashNode(const NodeRef& src);
-
 		StringLH First;                 // 0x0
 		K Second;                       // 0x8
 	};
@@ -1464,14 +1449,11 @@ extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
 void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *src)
 {
-  int64_t value1;
-
-  Scaleform_String_operator_assign_SF_String((uint64_t)(self), (uint64_t)(*src));
-  value1 = src[1];
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self), *src);
+  int64_t value1 = src[1];
   Scaleform_String_operator_assign_SF_String((uint64_t)(self + 8), (uint64_t)(value1));
   *(uint32_t *)(self + 0x10) = *(uint32_t *)(value1 + 8);
   *(uint32_t *)(self + 0x14) = *(uint32_t *)(value1 + 0xc);
-  return;
 }
 
 // @f4 0x1422e4c30  Scaleform/gfx/GFx_Loader.h:923

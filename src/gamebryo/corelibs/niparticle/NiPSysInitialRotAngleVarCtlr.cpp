@@ -61,7 +61,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysInitialRotAngleVarCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c743e0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:82
@@ -70,7 +69,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysInitialRotAngleVarCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c743f0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:87
@@ -79,7 +77,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysInitialRotAngleVarCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c74400  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:92
@@ -88,7 +85,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysInitialRotAngleVarCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c74410  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:97
@@ -97,16 +93,15 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysInitialRotAngleVarCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c744d0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:25
 extern const char NiPSysInitialRotAngleVarCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysInitialRotAngleVarCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysInitialRotAngleVarCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysInitialRotAngleVarCtlr_vftable;
     return self;
 }
@@ -244,7 +239,6 @@ void NiPSysInitialRotAngleVarCtlr_CreateObject();
 void CreateNS_NiPSysInitialRotAngleVarCtlr_Create(void)
 {
     NiPSysInitialRotAngleVarCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c74600
@@ -253,7 +247,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysInitialRotAngleVarCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c74610

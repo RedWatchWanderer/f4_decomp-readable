@@ -20,6 +20,8 @@
 #include "types/hkTrackerTypeTreeCache.h"
 #include "types/hkTrackerLayoutHandler.h"
 
+class Dummy;
+
 // @f4 0x141abcd00  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:268
 namespace ns_hkTrackerLayoutCalculator_addHandler {
 // hkTrackerLayoutCalculator::addHandler
@@ -102,13 +104,11 @@ extern uint64_t hkTrackerLayoutCalculator_createClassLayout(uint64_t, uint64_t);
 
 int64_t hkTrackerLayoutCalculator_getLayout(int64_t self,uint64_t type)
 {
-  int64_t result;
-
-  result = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x10), (uint64_t)(type), (uint64_t)(0));
+  int64_t result = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x10), type, (uint64_t)(0));
   if (result == 0) {
-    result = hkTrackerLayoutCalculator_createClassLayout((uint64_t)(self), (uint64_t)(type));
+    result = hkTrackerLayoutCalculator_createClassLayout((uint64_t)(self), type);
     if (result != 0) {
-      hkMapBase_insert_uint64((uint64_t)(self + 0x10), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(type), (uint64_t)(result));
+      hkMapBase_insert_uint64((uint64_t)(self + 0x10), (uint64_t)(hkContainerHeapAllocator_s_alloc), type, (uint64_t)(result));
     }
   }
   return result;
@@ -773,21 +773,19 @@ extern uint64_t hkMemoryTracker_getInstance(void);
 
 uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argument2,uint64_t argument3,uint64_t argument4)
 {
-  char *value1;
-  uint64_t instance;
   int64_t value3;
   uint8_t buffer18 [16];
 
-  value1 = (char *)hkSubString_operator_eq((uint64_t)(argument3), (uint64_t)(buffer18), (uint64_t)(argument4));
+  char *value1 = (char *)hkSubString_operator_eq(argument3, (uint64_t)(buffer18), argument4);
   if (*value1 != '\0') {
     *argument2 = 1;
     return argument2;
   }
-  instance = hkMemoryTracker_getInstance();
-  for (value3 = hkMemoryTracker_findClassDefinition_hkSubString((uint64_t)(instance), (uint64_t)(argument3));
+  uint64_t instance = hkMemoryTracker_getInstance();
+  for (value3 = hkMemoryTracker_findClassDefinition_hkSubString(instance, argument3);
       (value3 != 0 && (value3 = *(int64_t *)(value3 + 0x20), value3 != 0));
-      value3 = hkMemoryTracker_findClassDefinition_char((uint64_t)(instance), (uint64_t)(value3))) {
-    value1 = (char *)hkSubString_operator_eq_char((uint64_t)(argument4), (uint64_t)(buffer18), (uint64_t)(value3));
+      value3 = hkMemoryTracker_findClassDefinition_char(instance, (uint64_t)(value3))) {
+    value1 = (char *)hkSubString_operator_eq_char(argument4, (uint64_t)(buffer18), (uint64_t)(value3));
     if (*value1 != '\0') {
       *argument2 = 1;
       return argument2;
@@ -1359,7 +1357,7 @@ void hkStorageStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_dtor(voi
 
 // @f4 0x141abf7a0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerArrayLayoutHandler.h:18
 namespace ns_hkTrackerArrayLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1389,7 +1387,7 @@ void hkTrackerArrayLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf7d0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerEnumLayoutHandler.h:23
 namespace ns_hkTrackerEnumLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1419,7 +1417,7 @@ void hkTrackerEnumLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf800  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerFlagsLayoutHandler.h:23
 namespace ns_hkTrackerFlagsLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1449,7 +1447,7 @@ void hkTrackerFlagsLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf830  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:39
 namespace ns_hkTrackerJobQueueDynamicDataLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1479,7 +1477,7 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_operator_new(unsigned long long n
 
 // @f4 0x141abf860  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.h:22
 namespace ns_hkTrackerJobQueueLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1527,7 +1525,7 @@ void* hkTrackerPadSpuLayoutHandler::operator new(size_t nbytes) {
 
 // @f4 0x141abf8c0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerPointerMapLayoutHandler.h:18
 namespace ns_hkTrackerPointerMapLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1557,7 +1555,7 @@ void hkTrackerPointerMapLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf8f0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerQueueLayoutHandler.h:18
 namespace ns_hkTrackerQueueLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1607,7 +1605,7 @@ void* hkTrackerSetLayoutHandler::operator new(size_t nbytes)
 
 // @f4 0x141abf950  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerSetLayoutHandler.h:18
 namespace ns_hkTrackerSetLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1637,7 +1635,7 @@ void hkTrackerSetLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf980  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringMapLayoutHandler.h:18
 namespace ns_hkTrackerStringMapLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1667,7 +1665,7 @@ void hkTrackerStringMapLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf9b0  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerStringPtrLayoutHandler.h:18
 namespace ns_hkTrackerStringPtrLayoutHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1697,7 +1695,7 @@ void hkTrackerStringPtrLayoutHandler_operator_new(unsigned long long nbytes)
 
 // @f4 0x141abf9e0  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.h:19
 namespace ns_hkTrackerTypeLayout_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2739,11 +2737,11 @@ const char* hkStorageStringMap_insert_hkTrackerLayoutHandler(StorageStringMap* s
 }   // namespace ns_hkStorageStringMap_insert_hkTrackerLayoutHandler
 
 // @f4 0x141ac0d70  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

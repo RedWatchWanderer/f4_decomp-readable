@@ -12,7 +12,6 @@
 
 // @f4 0x1401d6300  shared/misc/LipSynchAnim.cpp:1360
 namespace ns_LipSynchAnim_SaveToFile_BSOStream {
-
 struct BSOStream {
     uint8_t unk00[8];
     BSIOStreamTraits spStream;
@@ -104,7 +103,7 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
                         else
                         {
                             ++nIndex;
-                            ibufferSize += static_cast<uint16_t>(*(const uint16_t*)(pbuffer + nIndex));
+                            ibufferSize += *(const uint16_t*)(pbuffer + nIndex);
                             nIndex += 2;
                         }
                     }

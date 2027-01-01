@@ -8,7 +8,7 @@
 #include "types/NiPosKey.h"
 
 // @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiOldAnimationConverter::Convert
 
 void NiOldAnimationConverter_Convert()
 {
@@ -38,7 +38,7 @@ void NiStream::NiOldAnimationConverter_RecurseScene(Object* pkObject) {
 }
 
 // @f4 0x141c30b60  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:265
-class Ctl424
+class NiTimeController
 {
   public:
     enum AnimType
@@ -118,7 +118,7 @@ class Ctl424
 
 // Copies animation type, cycle type, playback direction, frequency, key times and active flag from pkSrc to pkDest.
 // @fnv 0x00a424e0
-void __cdecl NiOldAnimationConverter_SynchronizeTimeControllers(Ctl424* pkSrc, Ctl424* pkDest)
+void __cdecl NiOldAnimationConverter_SynchronizeTimeControllers(NiTimeController* pkSrc, NiTimeController* pkDest)
 {
     pkDest->SetAnimType(pkSrc->GetAnimType());
     pkDest->SetCycleType(pkSrc->GetCycleType());
@@ -163,21 +163,21 @@ void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiTransformController {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiTransformController* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, NiTransformController* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiTransformController* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -246,7 +246,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (memory != 0)
             {
@@ -345,7 +345,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg3, eType);
             }
-            Object2* memory = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+            Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
             Object2* value5;
             if (memory != 0)
             {

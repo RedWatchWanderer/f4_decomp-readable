@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141e04070  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:75
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpCompressedMeshShape_ctor(void* apThis);
 
@@ -14,7 +14,7 @@ void finishLoadedObjecthknpCompressedMeshShape(void* apThis)
 
 // @f4 0x141e04090  Havok/physics/physics/classes/reflections/hknpCompressedMeshShapeReflection.cpp:81
 namespace ns_cleanupLoadedObjecthknpCompressedMeshShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCompressedMeshShape;
 

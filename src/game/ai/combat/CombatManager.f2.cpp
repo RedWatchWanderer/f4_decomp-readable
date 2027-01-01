@@ -755,7 +755,9 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 
 uint8_t CombatManager_QCombatMusicStarted(CombatManager* self)
 {
-    if (!(-FLT_MAX == self->fCombatMusicStartedTimeStamp.fTimeStamp)) {
+    const float value1 = -FLT_MAX;
+    const float value81 = self->fCombatMusicStartedTimeStamp.fTimeStamp;
+    if (value1 != value81) {
         return 1;
     } else {
         return 0;

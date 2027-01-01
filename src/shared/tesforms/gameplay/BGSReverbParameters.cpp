@@ -167,11 +167,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -254,7 +258,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -314,7 +318,7 @@ bool BGSReverbParameters::Load(TESFile* apFile)
             case CHUNK_OBTE:
             case CHUNK_OBLT:
             case CHUNK_OBML: {
-                BGSObjectTemplate* ptemplate = GetObjectTemplate();
+                BGSMod::Template::Items* ptemplate = GetObjectTemplate();
                 if (ptemplate)
                     ptemplate->BGSMod_Template_Items_Load(apFile);
                 break;
@@ -377,10 +381,10 @@ void BGSReverbParameters_InitItemImpl(BGSReverbParameters* object)
 }   // namespace ns_BGSReverbParameters_InitItemImpl
 
 // @f4 0x1404bcae0  shared/tesforms/gameplay/BGSReverbParameters.cpp:84
-struct Arg1;
+struct BGSReverbParameters_ReverbParams;
 struct Object;
 
-struct Arg1
+struct BGSReverbParameters_ReverbParams
 {
 	unsigned short usDecayTime;
 	unsigned short usHFReference;
@@ -410,29 +414,31 @@ struct Object
 	unsigned char ucDensityPct;
 };
 
-unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1* arOther)
+unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, BGSReverbParameters_ReverbParams* arOther)
 {
-	if (apThis->usDecayTime == (unsigned short)arOther->usDecayTime)
+	if (apThis->usDecayTime == arOther->usDecayTime)
 	{
-	if (apThis->usHFReference == (unsigned short)arOther->usHFReference)
+	if (apThis->usHFReference == arOther->usHFReference)
 	{
-	if (apThis->cRoomFilter == (unsigned char)arOther->cRoomFilter)
+	if (apThis->cRoomFilter == arOther->cRoomFilter)
 	{
-	if (apThis->cRoomHFFilter == (unsigned char)arOther->cRoomHFFilter)
+	if (apThis->cRoomHFFilter == arOther->cRoomHFFilter)
 	{
-	if (apThis->cReflections == (unsigned char)arOther->cReflections)
+	if (apThis->cReflections == arOther->cReflections)
 	{
-	if (apThis->cReverb == (unsigned char)arOther->cReverb)
+	unsigned char v0 = arOther->cReverb;
+	if (apThis->cReverb == v0)
 	{
-	if (apThis->ucDecayHFRatio == (unsigned char)arOther->ucDecayHFRatio)
+	if (apThis->ucDecayHFRatio == arOther->ucDecayHFRatio)
 	{
-	if (apThis->ucReflectionDelay == (unsigned char)arOther->ucReflectionDelay)
+	if (apThis->ucReflectionDelay == arOther->ucReflectionDelay)
 	{
-	if (apThis->ucReverbDelay == (signed char)((unsigned char)arOther->cReverb))
+	if (apThis->ucReverbDelay == (signed char)(v0))
 	{
-	if (apThis->ucDiffusionPct == (unsigned char)arOther->ucDiffusionPct)
+	if (apThis->ucDiffusionPct == arOther->ucDiffusionPct)
 	{
-	if (apThis->ucDensityPct == (unsigned char)arOther->ucDensityPct)
+	unsigned char v1 = arOther->ucDensityPct;
+	if (apThis->ucDensityPct == v1)
 	{
 	return 1;
 	}
@@ -1023,13 +1029,13 @@ void atexit_sReverbClassNames();
 int atexit_atonexit(void (*callback)());
 
 // src: string sReverbClassNames; registers the game setting and its exit handler.
-int RegisterSReverbClassNames() {
+void RegisterSReverbClassNames() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sReverbClassNames);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sReverbClassNames);
+    atexit_atonexit(atexit_sReverbClassNames);
 }
 }   // namespace ns_init_sReverbClassNames
 
@@ -1065,13 +1071,13 @@ void atexit_uiReverbClassCount();
 int atexit_atonexit(void (*callback)());
 
 // src: string uiReverbClassCount; registers the game setting and its exit handler.
-int RegisteruiReverbClassCount() {
+void RegisteruiReverbClassCount() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uiReverbClassCount);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uiReverbClassCount);
+    atexit_atonexit(atexit_uiReverbClassCount);
 }
 }   // namespace ns_init_uiReverbClassCount
 

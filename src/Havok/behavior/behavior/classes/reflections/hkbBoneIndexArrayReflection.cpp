@@ -9,25 +9,24 @@
 
 // @f4 0x141de0790  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:79
 namespace ns_finishLoadedObjecthkbBoneIndexArray {
-// Same code as 0x141de4830 (matched). Original name unknown.
+// Same code as 0x141de4830 (matched).
 
 extern uint8_t hkbBoneIndexArray_vftable[];
 
 void finishLoadedObjecthkbBoneIndexArray(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     *(uint32_t *)((int64_t)p + 0x24) = 0x80000000;
     p[3] = 0;
     *(uint32_t *)(p + 4) = 0;
     *p = reinterpret_cast<uint64_t>(hkbBoneIndexArray_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkbBoneIndexArray
 
 // @f4 0x141de07c0  Havok/behavior/behavior/classes/reflections/hkbBoneIndexArrayReflection.cpp:85
 namespace ns_cleanupLoadedObjecthkbBoneIndexArray {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBoneIndexArray;
 
@@ -89,14 +88,14 @@ extern LocalObject hkContainerHeapAllocator_s_alloc;
 
 void hkbBindable_dtor(void* object);
 
-struct Object2 {
+struct hkbBoneIndexArray {
     uint8_t field00[0x30];
     void* m_boneIndices_m_data;
     uint32_t m_boneIndices_m_size;
     int32_t m_boneIndices_m_capacityAndFlags;
 };
 
-void hkbBoneIndexArray_dtor(Object2* object)
+void hkbBoneIndexArray_dtor(hkbBoneIndexArray* object)
 {
     int32_t count = object->m_boneIndices_m_capacityAndFlags;
     object->m_boneIndices_m_size = 0;

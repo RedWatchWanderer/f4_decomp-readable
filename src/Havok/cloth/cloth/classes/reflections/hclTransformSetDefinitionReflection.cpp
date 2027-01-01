@@ -9,7 +9,7 @@
 #include "havok_base.h"
 
 // @f4 0x141e03b20  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:87
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -17,7 +17,7 @@ extern unsigned char hclTransformSetDefinition_vftable[];
 
 void finishLoadedObjecthclTransformSetDefinition(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclTransformSetDefinition_vftable);
         hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -25,7 +25,7 @@ void finishLoadedObjecthclTransformSetDefinition(uint64_t p)
 
 // @f4 0x141e03b50  Havok/cloth/cloth/classes/reflections/hclTransformSetDefinitionReflection.cpp:93
 namespace ns_cleanupLoadedObjecthclTransformSetDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclTransformSetDefinition;
 
@@ -135,7 +135,6 @@ struct Result1
 
 class hkMemoryAllocator
 {
-
 public:
 	virtual void V0();
 	virtual void blockAlloc();
@@ -151,13 +150,13 @@ hclTransformSetDefinition* hclTransformSetDefinition_scalar_deleting_dtor(hclTra
 {
 	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned int v1;
-	v1 = 0x20;
-	if ((unsigned short)apThis->ua != 0xffff)
+	unsigned short v0 = apThis->ua;
+	unsigned int v1 = 0x20;
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)apThis->ua;
+	v1 = v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);

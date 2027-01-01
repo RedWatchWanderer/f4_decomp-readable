@@ -404,28 +404,20 @@ extern "C" void* bnet_impl_detail_FixedString_Append_2000_uint64(Object*, void*,
 
 void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
 {
-    void* value;
-    void* result;
-    Object3* sub;
-    void* value6;
-    Object4* sub2;
-    void* value9;
-    bnet__impl__detail_FixedString* sub3;
-    void* value12;
-    void* value13;
+    int value4;
 
     apArg1->m18 = 0;
     apArg1->m20 = 0;
     apArg1->m8 = (&apArg1->m0)[0];
-    value = (&apArg2->m0)[0];
+    void* value = (&apArg2->m0)[0];
     if (apArg2->m10 == apArg2->m0)
     {
         value = &apArg2->m20;
     }
-    result = bnet_impl_detail_FixedString_Append_2000_uint64(apArg1, value, apArg2->m18);
+    void* result = bnet_impl_detail_FixedString_Append_2000_uint64(apArg1, value, apArg2->m18);
     apArg1->m7f0 = apArg2->m7f0;
     apArg1->m7f8 = apArg2->m7f8;
-    bnet_SessionExternalAccountInfo_operator_assign(&apArg1->m800, &apArg2->m800);
+    void* result2 = bnet_SessionExternalAccountInfo_operator_assign(&apArg1->m800, &apArg2->m800);
     if (apArg1->m934 != 0)
     {
         if (apArg2->m934 != 0)
@@ -440,41 +432,42 @@ void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
         if (apArg2->m934 != 0)
         {
             (&apArg1->m930)[0] = apArg2->m930;
+            value4 = apArg2->m930;
             apArg1->m934 = 1;
         }
     }
 L_b0:
-    sub = (Object3*)&apArg1->m938;
+    Object3* sub = (Object3*)&apArg1->m938;
     sub->m18 = 0;
     sub->m20 = 0;
     sub->m8 = (&sub->m0)[0];
-    value6 = apArg2->m938;
+    void* value6 = apArg2->m938;
     if (apArg2->m948 == apArg2->m938)
     {
         value6 = &apArg2->m958;
     }
-    bnet_impl_detail_FixedString_Append_40_uint64(sub, value6, apArg2->m950);
-    sub2 = (Object4*)&apArg1->m980;
+    void* result3 = bnet_impl_detail_FixedString_Append_40_uint64(sub, value6, apArg2->m950);
+    Object4* sub2 = (Object4*)&apArg1->m980;
     sub2->m18 = 0;
     sub2->m20 = 0;
     sub2->m8 = (&sub2->m0)[0];
-    value9 = apArg2->m980;
+    void* value9 = apArg2->m980;
     if (apArg2->m990 == apArg2->m980)
     {
         value9 = &apArg2->m9a0;
     }
-    bnet_impl_detail_FixedString_Append_40_uint64(sub2, value9, apArg2->m998);
-    sub3 = (bnet__impl__detail_FixedString*)&apArg1->m9c8;
+    void* result4 = bnet_impl_detail_FixedString_Append_40_uint64(sub2, value9, apArg2->m998);
+    bnet__impl__detail_FixedString* sub3 = (bnet__impl__detail_FixedString*)&apArg1->m9c8;
     sub3->m_length = 0;
     sub3->m20 = 0;
     (&sub3->m_dynamicBuffer__Mylast)[0] = (&sub3->m0)[0];
-    value12 = apArg2->m9c8;
-    value13 = apArg2->m9e0;
+    void* value12 = apArg2->m9c8;
+    void* value13 = apArg2->m9e0;
     if (apArg2->m9d8 == value12)
     {
         value12 = &apArg2->m9e8;
     }
-    bnet_impl_detail_FixedString_Append_64_uint64(sub3, value12, value13);
+    void* result5 = bnet_impl_detail_FixedString_Append_64_uint64(sub3, value12, value13);
     return apArg1;
 }
 }   // namespace ns_bnet_SessionAuthResult_operator_assign

@@ -113,7 +113,6 @@ void NiObject_LinkObject();
 void NiUVData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c47290  gamebryo/corelibs/nianimation/NiUVData.cpp:371
@@ -122,7 +121,6 @@ void NiObject_RegisterStreamables();
 void NiUVData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c472a0  gamebryo/corelibs/nianimation/NiUVData.cpp:376
@@ -714,40 +712,51 @@ struct ObservedLayout1 {
 void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTime, float fEndTime)
 {
     uint64_t pkKeys;
-    if (!(typed1->m_uiNumUOffsetKeys == 0)) {
+    const uint32_t value61 = typed1->m_uiNumUOffsetKeys;
+    if (value61 != 0) {
+        const uint64_t value351 = typed1->m_pkUOffsetKeys;
         const uint32_t uOffsetType = typed1->m_eUOffsetType;
-        pkKeys = typed1->m_pkUOffsetKeys;
+        pkKeys = value351;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, uOffsetType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
-        typed1->m_pkUOffsetKeys = pkKeys;
+        const uint64_t value711 = pkKeys;
+        typed1->m_pkUOffsetKeys = value711;
     }
-    if (!(typed1->m_uiNumVOffsetKeys == 0)) {
+    const uint32_t value801 = typed1->m_uiNumVOffsetKeys;
+    if (value801 != 0) {
+        const uint64_t value901 = typed1->m_pkVOffsetKeys;
         const uint32_t vOffsetType = typed1->m_eVOffsetType;
-        pkKeys = typed1->m_pkVOffsetKeys;
+        pkKeys = value901;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, vOffsetType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
-        typed1->m_pkVOffsetKeys = pkKeys;
+        const uint64_t value1261 = pkKeys;
+        typed1->m_pkVOffsetKeys = value1261;
     }
-    if (!(typed1->m_uiNumUTilingKeys == 0)) {
+    const uint32_t value1351 = typed1->m_uiNumUTilingKeys;
+    if (value1351 != 0) {
+        const uint64_t value1451 = typed1->m_pkUTilingKeys;
         const uint32_t uTilingType = typed1->m_eUTilingType;
-        pkKeys = typed1->m_pkUTilingKeys;
+        pkKeys = value1451;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, uTilingType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
-        typed1->m_pkUTilingKeys = pkKeys;
+        const uint64_t value1811 = pkKeys;
+        typed1->m_pkUTilingKeys = value1811;
     }
-    if (!(typed1->m_uiNumVTilingKeys == 0)) {
+    const uint32_t value1901 = typed1->m_uiNumVTilingKeys;
+    if (value1901 != 0) {
+        const uint64_t value2001 = typed1->m_pkVTilingKeys;
         const uint32_t vTilingType = typed1->m_eVTilingType;
-        pkKeys = typed1->m_pkVTilingKeys;
+        pkKeys = value2001;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, vTilingType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
-        typed1->m_pkVTilingKeys = pkKeys;
+        const uint64_t value2361 = pkKeys;
+        typed1->m_pkVTilingKeys = value2361;
     }
 }
 
 // @f4 0x141c47c00  gamebryo/corelibs/nianimation/NiUVData.cpp:260
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiUVData::Create
 void NiUVData_CreateObject();
 
 void CreateNS_NiUVData_Create(void)
 {
     NiUVData_CreateObject();
-    return;
 }
 
 // @f4 0x141c47c10

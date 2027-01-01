@@ -316,7 +316,7 @@ namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRule
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -378,9 +378,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void* extra);
 
-Item* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(ItemSource* arSelf, ItemCallback apStub, void* p1, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(BSScript_Variable* arSelf, ItemCallback apStub, void* p1, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
@@ -791,7 +791,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRu
 
 // @f4 0x142bf6d50
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -801,7 +801,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSInstanceNamingRulesBinding
 
 // @f4 0x142bf6d60
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -810,7 +810,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBinding
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSInstanceNamingRulesBindings
 
 // @f4 0x142bf6d70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -819,7 +819,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSInstanceNamingRulesBindings()
 
 // @f4 0x142bf6d80
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);
@@ -829,7 +829,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSInstanceNamingRulesBindings(
 
 // @f4 0x142bf6d90
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSInstanceNamingRulesBindings;
 void BSFixedString_dtor(void *object);

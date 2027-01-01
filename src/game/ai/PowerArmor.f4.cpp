@@ -219,7 +219,7 @@ public:
     FormArray kArmorForms;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 (IKeywordFormBase, slot 1)
 class BGSKeywordForm
@@ -371,7 +371,7 @@ TESObjectARMO* GetPowerArmorArmorObject(Actor& arForActor, bool abIgnoreInArmor)
     else
     {
         BSScrapArray<TESObjectARMO*> framesA(5);
-        for (TESForm* pform : static_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->kArmorForms)
+        for (TESForm* pform : BSTSingletonSDMBase_pinstanceS_TESDataHandler->kArmorForms)
         {
             ArmorKeywordView* parmor = static_cast<ArmorKeywordView*>(pform);
             if (parmor && parmor->kKeywords.HasKeyword(PowerArmor_GetFrameKeyword(), 0))
@@ -2684,7 +2684,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;

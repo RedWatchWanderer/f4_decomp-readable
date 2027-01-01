@@ -39,7 +39,11 @@ class HUDPerkVaultBoySwfDisplayEvent;
 
 // @f4 0x140a764d0  game/interface/hud/HUDPerkVaultBoy.cpp:30
 namespace ns_HUDPerkVaultBoy_ctor {
-struct MenuContext;
+namespace Scaleform {
+namespace GFx {
+struct Value;
+}
+}
 struct MovieView;
 struct MenuDefinition;
 struct MovieCallback;
@@ -186,7 +190,7 @@ extern PerkDisplayEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEve
 extern PerkDisplayEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 
 MenuDefinition* nsHUDModes_QPerkVaultBoyModesA();
-void HUDComponentBase_ctor(HUDPerkVaultBoy* menu, MenuContext* context, MovieView* movie, MenuDefinition* definition);
+void HUDComponentBase_ctor(HUDPerkVaultBoy* menu, Scaleform::GFx::Value* context, MovieView* movie, MenuDefinition* definition);
 PerkDisplayEventSource* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(PerkDisplayEventSource* source, void** events);
 void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(PerkDisplayEventList* listeners, ShowingPerkVaultBoyEvent* showingEvent);
 void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(ShowingPerkVaultBoyEvent* showingEvent);
@@ -205,7 +209,7 @@ inline PerkDisplayEventSource* GetPerkDisplayEventSource()
     return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 }
 
-HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, MenuContext* arFlashObject, MovieView* apMemberName)
+HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, Scaleform::GFx::Value* arFlashObject, MovieView* apMemberName)
 {
     HUDComponentBase_ctor(menu, arFlashObject, apMemberName, nsHUDModes_QPerkVaultBoyModesA());
     menu->dispatch = HUDPerkVaultBoy_vftable_BSGFxDisplayObject;
@@ -630,11 +634,13 @@ void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aAr
     pargsA.value1 = 0;
     pargsA.value2 = 6;
     BSGFxObject_Invoke_uint(self, apMemberName, 0, reinterpret_cast<uintptr_t>(&pargsA), 1);
-    if ((static_cast<uint8_t>((pargsA.value2 >> 6)) & 1) == 0) {
+    const uint32_t value22 = pargsA.value2;
+    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
         return;
     }
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pargsA.value1, reinterpret_cast<uintptr_t>(&pargsA), pargsA.value3);
-    return;
+    const uint64_t value32 = pargsA.value3;
+    const uint64_t value12 = pargsA.value1;
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&pargsA), value32);
 }
 }   // namespace ns_BSGFxObject_InvokeT_char
 
@@ -1139,13 +1145,11 @@ BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t 
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_HUDPerkVaultBoy_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -1838,7 +1842,7 @@ AssignedOptional18* BSTOptional_HUDPerkVaultBoyData_operator_assign(AssignedOpti
 
 // @f4 0x140a788c0
 namespace ns_HUDPerkVaultBoyData_operator_assign {
-// src: reasoned name. A string followed by plain fields.
+// src: PDB 1.10.155 (name). A string followed by plain fields.
 struct HUDPerkVaultBoyData {
     void* SwfName;      // 00  string
     void* pSoundForm;     // 08
@@ -2800,14 +2804,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingPerkVaultBoyState;
 class BSTEventSource_ShowingPerkVaultBoyState;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingPerkVaultBoyState* source) = 0;
+    virtual int ProcessEvent(const ShowingPerkVaultBoyState* event, BSTEventSource_ShowingPerkVaultBoyState* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2820,12 +2824,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingPerkVaultBoyState_Notify(const ShowingPerkVaultBoyState* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingPerkVaultBoyState::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingPerkVaultBoyState::BSTEventSource_ShowingPerkVaultBoyState_Notify(const ShowingPerkVaultBoyState* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3376,7 +3380,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoy()
 // @f4 0x142bca780
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

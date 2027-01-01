@@ -11,7 +11,7 @@ void cleanupLoadedObjecthclUpdateSomeVertexFramesOperatorTriangle()
 
 // @f4 0x141e045a0  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:134
 namespace ns_cleanupLoadedObjecthclUpdateSomeVertexFramesOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclUpdateSomeVertexFramesOperator;
 

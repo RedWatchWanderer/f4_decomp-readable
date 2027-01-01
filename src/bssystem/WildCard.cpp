@@ -99,9 +99,9 @@ void WildCard::MakeString(char * apDest, char const * apSrc, unsigned __int64 au
 
     if ((aFlags & 8) != 0) {
         v2 = *a2;
-        while ((v2 != '\0' && (v2 == ' '))) {
+        while (v2 != '\0' && (v2 == ' ')) {
             w_v1.v = a2 + 1;
-            a2 = a2 + 1;
+            ++a2;
             v2 = *w_v1.v;
         }
     }
@@ -122,7 +122,6 @@ void WildCard::MakeString(char * apDest, char const * apSrc, unsigned __int64 au
     if ((aFlags & 1) == 0) {
         _strlwr_s(apDest,auiBufferLength);
     }
-    return;
 }
 }   // namespace ns_WildCard_MakeString
 

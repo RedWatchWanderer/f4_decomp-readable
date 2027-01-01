@@ -212,7 +212,6 @@ void BSThread_CallThreadProc();
 void cThreadProc(void)
 {
     BSThread_CallThreadProc();
-    return;
 }
 
 // @f4 0x141b15be0

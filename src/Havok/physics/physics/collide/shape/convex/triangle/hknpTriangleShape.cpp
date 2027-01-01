@@ -529,7 +529,6 @@ void hknpShape_dtor();
 void hknpTriangleShape_dtor(void)
 {
     hknpShape_dtor();
-    return;
 }
 
 // @f4 0x14151ec40  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.h:55

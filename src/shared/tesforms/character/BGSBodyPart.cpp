@@ -433,7 +433,7 @@ struct TESModel
     SubVtbl* m_pVtable;   // +0x00
 };
 
-// The object holding the sub-object and two pointers.  src: reasoned name
+// The object holding the sub-object and two pointers.  src: PDB 1.10.155 (name)
 struct BGSBodyPart
 {
     uint8_t pad000[0x50];
@@ -444,7 +444,7 @@ struct BGSBodyPart
     void ClearData();
 };
 
-// Calls the sub-object's slot and clears two pointers.  src: reasoned name
+// Calls the sub-object's slot and clears two pointers.  src: PDB 1.10.155 (name)
 void BGSBodyPart::ClearData()
 {
     ExplosionSpecialDebris.m_pVtable->ClearDataComponent(&ExplosionSpecialDebris);
@@ -578,7 +578,7 @@ struct ValueRef {
 // Runs the operation on the object with the value.  src: traced callee
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
-// Runs the operation when the object is present.  src: reasoned name
+// Runs the operation when the object is present.  src: PDB 1.10.155 (name)
 void BGSBodyPart::HideOnCrippleGeometry(uint32_t auIndex, NiAVObject* apObj)
 {
     if (apObj == NULL)
@@ -645,21 +645,19 @@ uint8_t * BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(uin
 
 void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriority,uint8_t *apParent)
 {
-    int64_t v1;
-    uint32_t length;
     uint8_t *animationSystemUtils;
     int64_t *v4;
     struct { uint32_t f0; uint32_t f4; uint8_t f1; } m_s18;
 
-    length = ((BSFixedString *)((uint8_t *)(self + 0x58)))->QLength();
+    uint32_t length = ((BSFixedString *)(self + 0x58))->QLength();
     if (length != 0) {
         m_s18.f0 = 1;
         m_s18.f4 = 0;
         m_s18.f1 = m_s18.f1 & 0xed | 0x2d;
         animationSystemUtils = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
-        ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)animationSystemUtils))->AddRequest((TESModel *)((uint8_t *)(self + 0x50)), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
+        ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)animationSystemUtils))->AddRequest((TESModel *)(self + 0x50), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
     }
-    v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
+    int64_t v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
     if (v1 != 0) {
         reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
@@ -683,7 +681,6 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
     if (v1 != 0) {
         reinterpret_cast<BGSPreloadable*>((uint8_t *)(v1 + 0x20))->QueueModelsImpl(reinterpret_cast<void *>(arQueued), aePriority, reinterpret_cast<QueuedFile *>(apParent), 0);
     }
-    return;
 }
 
 // @f4 0x14055d460  shared/tesforms/character/BGSBodyPart.cpp:736
@@ -768,9 +765,9 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(lambda_692286e6* self, int64_t
             return BSVisit::Continue;
         do
         {
-            if (*(uint8_t*)self->auIndex == uisegmentIndex)
+            if (*self->auIndex == uisegmentIndex)
             {
-                BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)self->auIndex, 0xff, 1);
+                BSGeometrySegmentData_DisableSegment(geometry, *self->auIndex, 0xff, 1);
             }
             ++uisegmentIndex;
             subCount = BSGeometrySegmentData_GetNumSegments(geometry);
@@ -792,42 +789,56 @@ int BSGeometrySegmentData_GetUserIndex(__int64, int, int);
 
 __int64 BGSBodyPart_lambda_85893f47_operator_call(lambda_85893f47* self, __int64 apGeometry)
 {
+    lambda_85893f47* v1007;
+    __int64 v1008;
     __int64 pseg;
+    __int64 v1022;
+    __int64 v1023;
     unsigned int uisegmentIndex;
     unsigned int numSegments;
+    __int64 v1038;
     unsigned int v1039;
+    __int64 v1040;
     unsigned int uisubSegmentCount;
     unsigned int v1054;
     unsigned int uisubSegmentIndex;
     unsigned int uiuserIndex;
+    __int64 v1089;
     unsigned int numSegments2;
-    pseg = (__int64)(__int64)((BSGeometry *)apGeometry)->GetSegmentData();
+    v1007 = self;
+    v1008 = apGeometry;
+    pseg = (__int64)((BSGeometry *)v1008)->GetSegmentData();
+    v1022 = pseg;
     if (pseg != (__int64)0) {
-        uisegmentIndex = (unsigned int)((unsigned int)0);
-        numSegments = (int)BSGeometrySegmentData_GetNumSegments((__int64)(pseg));
+        v1023 = pseg;
+        uisegmentIndex = (unsigned int)0;
+        numSegments = BSGeometrySegmentData_GetNumSegments(v1023);
         if (numSegments != (unsigned int)0) {
             do {
-                if ((int)*(int*)((char*)(self->auIndex)) == (int)(uisegmentIndex)) {
-                    v1039 = (unsigned int)(uisegmentIndex);
-                    uisubSegmentCount = (int)BSGeometrySegmentData_GetSubSegmentCount((__int64)(pseg), (int)((int)(v1039)));
-                    v1054 = (unsigned int)(uisubSegmentCount);
+                v1038 = (__int64)(v1007->auIndex);
+                if (*(int*)((char*)(v1038)) == (int)(uisegmentIndex)) {
+                    v1039 = uisegmentIndex;
+                    v1040 = v1022;
+                    uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(v1040, (int)(v1039));
+                    v1054 = uisubSegmentCount;
                     if (uisubSegmentCount != (unsigned int)0) {
-                        for (uisubSegmentIndex = (unsigned int)0; uisubSegmentIndex < v1054; uisubSegmentIndex = (unsigned int)(uisubSegmentIndex + (unsigned int)1)) {
-                            uiuserIndex = (int)BSGeometrySegmentData_GetUserIndex((__int64)(pseg), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)));
+                        for (uisubSegmentIndex = (unsigned int)0; uisubSegmentIndex < v1054; uisubSegmentIndex = uisubSegmentIndex + (unsigned int)1) {
+                            uiuserIndex = BSGeometrySegmentData_GetUserIndex(v1022, (int)(uisegmentIndex), (int)(uisubSegmentIndex));
                             if (uiuserIndex == (unsigned int)102) {
-                                BSGeometrySegmentData_DisableSegment((__int64)(pseg), (int)((int)(uisegmentIndex)), (int)((int)(uisubSegmentIndex)), 0);
+                                BSGeometrySegmentData_DisableSegment(v1022, (int)(uisegmentIndex), (int)(uisubSegmentIndex), 0);
                             }
                         }
                     }
                 }
-                uisegmentIndex = (unsigned int)(uisegmentIndex + (unsigned int)1);
-                numSegments2 = (int)BSGeometrySegmentData_GetNumSegments((__int64)(pseg));
+                v1089 = v1022;
+                uisegmentIndex = uisegmentIndex + (unsigned int)1;
+                numSegments2 = BSGeometrySegmentData_GetNumSegments(v1089);
             } while (uisegmentIndex < numSegments2);
             return (__int64)((int)(unsigned int)0);
         }
         return (__int64)((int)(unsigned int)0);
     }
-    return (__int64)(pseg);
+    return pseg;
 }
 }   // namespace ns_BGSBodyPart_lambda_85893f47_operator_call
 
@@ -1006,13 +1017,13 @@ int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, BSGeometry
 
 // @f4 0x14055d7d0  shared/tesforms/character/BGSBodyPart.cpp:905
 namespace ns_BGSBodyPart_lambda_74dd28ad_operator_call {
-struct WorkList;
+struct BSGeometrySegmentData;
 
-uint32_t BSGeometrySegmentData_GetNumSegments(WorkList* list);
-uint32_t BSGeometrySegmentData_GetSubSegmentCount(WorkList* list, uint32_t index);
-uint32_t BSGeometrySegmentData_GetUserIndex(WorkList* list, uint32_t index, uint32_t subIndex);
-void BSGeometrySegmentData_EnableSegment(WorkList* list, uint32_t index, uint32_t subIndex, bool flag);
-void BSGeometrySegmentData_DisableSegment(WorkList* list, uint32_t index, uint32_t subIndex, bool flag);
+uint32_t BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* list);
+uint32_t BSGeometrySegmentData_GetSubSegmentCount(BSGeometrySegmentData* list, uint32_t index);
+uint32_t BSGeometrySegmentData_GetUserIndex(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex);
+void BSGeometrySegmentData_EnableSegment(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex, bool flag);
+void BSGeometrySegmentData_DisableSegment(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex, bool flag);
 
 struct BSGeometry {
     virtual void unk00();
@@ -1074,7 +1085,7 @@ struct BSGeometry {
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual WorkList* GetSegmentData();
+    virtual BSGeometrySegmentData* GetSegmentData();
 };
 
 struct Context {
@@ -1086,7 +1097,7 @@ struct Context {
 
 int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGeometry)
 {
-    WorkList* pseg = apGeometry->GetSegmentData();
+    BSGeometrySegmentData* pseg = apGeometry->GetSegmentData();
     if (pseg != 0) {
         for (uint32_t uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
             uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
@@ -1538,16 +1549,18 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject,
 extern "C" void BSFixedString_ctor(void* pString);
 
 // The object holding five strings.  src: reasoned name
-struct StringOwner {
+namespace BGSBodyPartDefs {
+struct HitReactionData {
     uint64_t ChainStart;   // +0x00
     uint64_t ChainEnd;   // +0x08
     uint64_t VariableX;   // +0x10
     uint64_t VariableY;   // +0x18
     uint64_t VariableZ;   // +0x20
 };
+}
 
 // Constructs the five strings.  src: reasoned name
-StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
+BGSBodyPartDefs::HitReactionData* BGSBodyPartDefs_HitReactionData_ctor(BGSBodyPartDefs::HitReactionData* self)
 {
     BSFixedString_ctor(&self->ChainStart);
     BSFixedString_ctor(&self->ChainEnd);
@@ -1572,20 +1585,18 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSScrapList_ModelReferenceEffect_dtor(BSScrapList_ModelReferenceEffect_ptr* self)
 
 {
-  BSTListNode_ModelReferenceEffect* oldList;
   uint64_t threadScrapHeap;
 
   BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-  oldList = self->pList;
+  BSTListNode_ModelReferenceEffect* oldList = self->pList;
   if (oldList != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(oldList));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(oldList));
     self->pList = nullptr;
   }
-  return;
 }
 }   // namespace ns_BSScrapList_ModelReferenceEffect_dtor
 
@@ -1773,7 +1784,7 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(BSTList_ModelRefer
 // source flags, and only the id of that result is kept.
 
 // src: the field offsets come from the machine code; the record is not in include/ yet (Q5).
-struct DecalRecord
+struct OLD_PART_DATA
 {
     float    fDamageMult;         // 0x00
     char        unknown_04[4];
@@ -1858,7 +1869,7 @@ struct DecalForm
 
 DecalForm* ActorValue_RemapActorValueIndex(uint8_t formType);
 
-void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* arData)
+void OLD_PART_DATA_CopyTo(const OLD_PART_DATA* record, DecalState* arData)
 {
     arData->fDamageMult = record->fDamageMult;
     arData->pExplosionGenericDebris = record->pExplosionGenericDebris;
@@ -2161,10 +2172,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart {
 extern float fHk2BSScaleSC_BGSBodyPart;
 extern float fBS2HkScaleSC_BGSBodyPart;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
+void init_bhkConvert_fBS2HkScaleSC_BGSBodyPart()
 {
     fBS2HkScaleSC_BGSBodyPart = 1.0f / fHk2BSScaleSC_BGSBodyPart;
-    return 1.0f / fHk2BSScaleSC_BGSBodyPart;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSBodyPart
 
@@ -2232,7 +2242,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBodyPart()
 // @f4 0x142b6d070
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2247,7 +2257,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d100
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSBodyPart {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BGSBodyPart;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

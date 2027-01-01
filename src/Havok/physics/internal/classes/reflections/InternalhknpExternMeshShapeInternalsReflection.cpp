@@ -1297,7 +1297,7 @@ void finishLoadedObjecthknpExternMeshShapeData(MeshShapeData* p)
 
 // @f4 0x141e0e3c0  Havok/physics/internal/classes/reflections/InternalhknpExternMeshShapeInternalsReflection.cpp:97
 namespace ns_cleanupLoadedObjecthknpExternMeshShapeData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpExternMeshShapeData;
 

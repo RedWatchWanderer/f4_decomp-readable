@@ -77,7 +77,7 @@ CureEffect* CureEffect_ctor_MagicSystem(CureEffect* apThis, void*, void*, void*,
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
 	apThis->eArchetypeID = 0xffffffff;
-	apThis->eSpellType = (unsigned int)aeSpellType;
+	apThis->eSpellType = aeSpellType;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_MagicSystem
@@ -102,7 +102,7 @@ CureEffect* CureEffect_ctor_EffectArchetypes(CureEffect* apThis, void*, void*, v
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
 	apThis->eSpellType = 0;
-	apThis->eArchetypeID = (unsigned int)aeArchetype;
+	apThis->eArchetypeID = aeArchetype;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_EffectArchetypes
@@ -568,7 +568,7 @@ void init_bhkConvert_vHk2BSScaleSC_CureEffect()
 // @f4 0x142bd4c00
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -583,7 +583,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4c60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect()
 {
@@ -592,7 +592,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect(
 
 // @f4 0x142bd4c70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect()
 {
@@ -601,7 +601,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect()
 
 // @f4 0x142bd4c80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect()
 {

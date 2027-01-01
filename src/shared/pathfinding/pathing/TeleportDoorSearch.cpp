@@ -391,14 +391,13 @@ void AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator(uint64_t arArray, 
     };
     LocalHelperState1 localState1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
-    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(arArray + 0x8);
-    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= allocSize) {
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray + 0x8);
+    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= value2) {
         return;
     }
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), allocSize, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x18);
-    return;
+    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x18);
 }
 
 // @f4 0x14077d570  bscore/bstarrayalg.h:162
@@ -638,7 +637,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConst
             node->m48 = 0;
             node->m50 = 0;
             apArg5->m0->m0 = arHelper;
-            result = result + 1;
+            ++result;
         }
     }
     else
@@ -1205,7 +1204,7 @@ bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(ASt
 
     while (aThis->pLastSearchedNode != nullptr
         && (aThis->iTargetTime == 0
-            || (__int64)(BSPrecisionTimer_GetTimer() - aThis->iStartTime) <= aThis->iTargetTime))
+            || (BSPrecisionTimer_GetTimer() - aThis->iStartTime) <= aThis->iTargetTime))
     {
         if (!BuildPathStep(aThis))
             continue;
@@ -3163,7 +3162,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportDoorSearch {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

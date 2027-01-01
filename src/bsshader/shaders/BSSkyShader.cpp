@@ -628,12 +628,12 @@ namespace ns_BSSkyShader_RestoreGeometry {
 extern uint64_t volatile BSGraphics_pDefaultContext;
 extern __declspec(thread) bool BSGraphics_pCurContext[];
 
-static __forceinline void Help_1(__int64 v1001)
+static __forceinline void Help_1(__int64 shaderProperty)
 {
-    if ((unsigned int)*(int*)(200 + (char*)(v1001)) != (int)0)
+    if ((unsigned int)*(int*)(200 + (char*)(shaderProperty)) != 0)
     {
-        *(unsigned int*)((char*)(v1001)) |= (unsigned int)16;
-        *(int*)((char*)(v1001) + 200u) = (unsigned int)((unsigned int)0);
+        *(unsigned int*)((char*)(shaderProperty)) |= (unsigned int)16;
+        *(int*)((char*)(shaderProperty) + 200u) = (unsigned int)0;
     }
 }
 
@@ -642,32 +642,32 @@ static __forceinline char Cond_1(int v1002)
     return v1002 != (unsigned int)0;
 }
 
-static inline void Help_2(__int64& v1001, __int64 v1007)
+static inline void Help_2(__int64& shaderProperty, __int64 v1007)
 {
-    v1001 = (__int64)(v1007 + (__int64)7024);
+    shaderProperty = v1007 + (__int64)7024;
 }
 
 __int64 BSSkyShader_RestoreGeometry(__int64 self, __int64 apCurrentPass)
 {
     __int64 v1007;
     __int64 shaderProperty;
-    shaderProperty = ((*(__int64*)((char*)((__int64)(apCurrentPass)) + 0x10)));
+    shaderProperty = (*(__int64*)((char*)(apCurrentPass) + 0x10));
     unsigned int v1002 = (unsigned int)((*(int*)((char*)(shaderProperty) + 168)));
     if (Cond_1(v1002))
     {
-        if (v1002 != (unsigned int)0x6u)
+        if (v1002 != 0x6u)
         {
-            return (__int64)((shaderProperty));
+            return (shaderProperty);
         }
     }
-    v1007 = (__int64)(((__int64)(*(__int64*)BSGraphics_pCurContext)));
+    v1007 = (*(__int64*)BSGraphics_pCurContext);
     if (v1007 == (__int64)0)
     {
         v1007 = (__int64)BSGraphics_pDefaultContext;
     }
     Help_2(shaderProperty, v1007);
     Help_1(shaderProperty);
-    return (__int64)((shaderProperty));
+    return (shaderProperty);
 }
 }   // namespace ns_BSSkyShader_RestoreGeometry
 

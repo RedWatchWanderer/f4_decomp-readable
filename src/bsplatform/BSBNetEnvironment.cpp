@@ -40,16 +40,18 @@ layout::BSPlatform_BSBNetEnvironment* InitializeFields0And8And10And18And20And28A
 }
 
 // @f4 0x1425b1d40  bsplatform/BSBNetEnvironment.cpp:238
-struct ServiceConfiguration;
-void BSPlatform_BSBNetEnvironment_SetToProduction(ServiceConfiguration *, bool);
-void BSPlatform_BSBNetEnvironment_SetToDevelopment(ServiceConfiguration *, bool);
-void BSPlatform_BSBNetEnvironment_SetToTesting(ServiceConfiguration *, bool);
-void BSPlatform_BSBNetEnvironment_SetToIntegration(ServiceConfiguration *, bool);
-void BSPlatform_BSBNetEnvironment_SetToStaging(ServiceConfiguration *, bool);
-void BSPlatform_BSBNetEnvironment_SetToCertification(ServiceConfiguration *, bool);
-void BSPlatform_BSBNetEnvironment_ApplyINIOverrides(ServiceConfiguration *);
+namespace BSPlatform {
+struct BSBNetEnvironment;
+}
+void BSPlatform_BSBNetEnvironment_SetToProduction(BSPlatform::BSBNetEnvironment *, bool);
+void BSPlatform_BSBNetEnvironment_SetToDevelopment(BSPlatform::BSBNetEnvironment *, bool);
+void BSPlatform_BSBNetEnvironment_SetToTesting(BSPlatform::BSBNetEnvironment *, bool);
+void BSPlatform_BSBNetEnvironment_SetToIntegration(BSPlatform::BSBNetEnvironment *, bool);
+void BSPlatform_BSBNetEnvironment_SetToStaging(BSPlatform::BSBNetEnvironment *, bool);
+void BSPlatform_BSBNetEnvironment_SetToCertification(BSPlatform::BSBNetEnvironment *, bool);
+void BSPlatform_BSBNetEnvironment_ApplyINIOverrides(BSPlatform::BSBNetEnvironment *);
 
-void BSPlatform_BSBNetEnvironment_SetEnvironment(ServiceConfiguration *configuration, const char *apEnvironment,
+void BSPlatform_BSBNetEnvironment_SetEnvironment(BSPlatform::BSBNetEnvironment *configuration, const char *apEnvironment,
                    bool abAllowINIOverrides, bool abEditor, int aiIssuerId) {
   if (_stricmp(apEnvironment, "Auto") == 0)
     BSPlatform_BSBNetEnvironment_SetToProduction(configuration, abEditor);

@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/TESObjectARMA in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -38,6 +40,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x14032dd10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -334,7 +337,7 @@ public:
     virtual uint64_t ClearDataComponent() = 0;
 };
 
-uint64_t TESObjectARMA_ClearData(uint64_t self)
+void TESObjectARMA_ClearData(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x18))((self + 0x50));
@@ -342,7 +345,7 @@ uint64_t TESObjectARMA_ClearData(uint64_t self)
     reinterpret_cast<DispatchInterface_2b*>(self + 0xd0)->ClearDataComponent();
     reinterpret_cast<DispatchInterface_38*>(self + 0x110)->ClearDataComponent();
     reinterpret_cast<DispatchInterface_45*>(self + 0x150)->ClearDataComponent();
-    return reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
+    reinterpret_cast<DispatchInterface_57*>(self + 0x190)->ClearDataComponent();
 }
 }   // namespace ns_TESObjectARMA_ClearData
 
@@ -1093,7 +1096,7 @@ struct TESObjectARMA {
 // The follow-up call.  src: traced callee
 extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
 
-// Applies the element handler and then the follow-up.  src: reasoned name
+// Applies the element handler and then the follow-up.  src: PDB 1.10.155 (name)
 void TESObjectARMA::SetBipedModel(int aeSex, void* apModelName)
 {
     BGSModelMaterialSwap* pElement = &m_elements[aeSex];
@@ -1204,7 +1207,7 @@ void TESObjectARMA::UpdateBipedFacebonesModel(int aSex, bool aSearchResources)
         hasFaceBones = db->ExistsIn(BSResource::ID(pathText));
     }
 
-    if (hasFaceBones != false)
+    if (hasFaceBones)
     {
         if (!faceBonesFile[0])
             TESNPC::GetChargenModelName(faceBonesFile, 260, pmodelName, false);
@@ -1639,22 +1642,7 @@ bool TESObjectARMA_lambda_1e444ad6_helper_func_cdecl(ManagedObject* const& aHand
 }   // namespace ns_TESObjectARMA_lambda_1e444ad6_helper_func_cdecl
 
 // @f4 0x14032fec0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableBase::SetAtImpl(const BSFixedString&, const NiPoint3&, BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14032ff60  bscore/BSTArray.inl:43
 namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_ctor {
@@ -1671,51 +1659,10 @@ Obj* BSTArray_TESRace_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_TESRace_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140330020  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor {
-extern "C" void BSFixedString_ctor_2(void* self, const void* other);
-
-
-struct BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3 {
-    BSFixedString Key;
-    uint32_t Value_x;
-    uint32_t Value_y;
-    uint32_t Value_z;
-};
-
-extern "C" BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3* BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor(BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3* self, const void* aKey, const uint32_t* aValue)
-{
-    BSFixedString_ctor_2(&self->Key, aKey);
-    self->Value_x = aValue[0];
-    self->Value_y = aValue[1];
-    self->Value_z = aValue[2];
-    return self;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_NiPoint3_ctor
+template BSTScatterTableDefaultKVStorage<BSFixedString, NiPoint3>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const NiPoint3&);
 
 // @f4 0x140330060  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_NiPoint3 {
-
-// src: reasoned
-extern BSFixedString* BSFixedString_ctor_2(BSFixedString* self, const char* text);
-
-// src: reasoned
-struct BSTScatterTableEntry_BSFixedString_NiPoint3 {
-    BSFixedString name;
-    NiPoint3 Value;
-    void* pNext;
-};
-
-// src: reasoned
-BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableEntry_ctor_NiPoint3(BSTScatterTableEntry_BSFixedString_NiPoint3* self,
-                               void* apNext,
-                               const char* aKey,
-                               const NiPoint3* aValue) {
-    BSFixedString_ctor_2(&self->name, aKey);
-    self->Value = *aValue;
-    self->pNext = apNext;
-    return self;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_NiPoint3
+template BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const NiPoint3&);
 
 // @f4 0x1403300e0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectARMA_105_ctor {
@@ -1903,14 +1850,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_NiPoint3(void*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 32, 0, false);
-}
+template BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPoint3, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1403304c0  bscore/BSTArray.inl:1188
 template void BSTArray<TESRace*, BSTArrayHeapAllocator>::Clear(bool);
@@ -1979,33 +1919,7 @@ void* ConcreteFormFactory_TESObjectARMA_105_GetFormName(ConcreteFormFactory_TESO
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormName
 
 // @f4 0x1403305c0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3 {
-struct BSTScatterTableEntry_BSFixedString_NiPoint3 {
-    uint64_t Key, u8, u10;
-    BSTScatterTableEntry_BSFixedString_NiPoint3* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t u0;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3(BSTScatterTableKernel* t, BSTScatterTableEntry_BSFixedString_NiPoint3* apTable) {
-    BSTScatterTableEntry_BSFixedString_NiPoint3* presult = 0;
-    if (t->uiFree) {
-        uint32_t uimask = t->uiSize - 1;
-        do {
-            t->uiLastFree = (t->uiLastFree - 1) & uimask;
-            BSTScatterTableEntry_BSFixedString_NiPoint3* pentry = &apTable[t->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        t->uiFree--;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_NiPoint3
+template BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry* BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry*);
 
 // @f4 0x140330610  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectCategory {
@@ -2044,46 +1958,13 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjec
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectType
 
 // @f4 0x140330640  bscore/BSTScatterTable.h:217
-struct TargetStruct
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-};
-
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiPoint3(TargetStruct* self, uint64_t apTable, uint32_t auiHashValue)
-{
-    uint32_t val = self->uiSize;
-    val -= 1;
-    uint64_t result = static_cast<uint64_t>(val & auiHashValue);
-    result <<= 5;
-    result += apTable;
-
-    return result;
-}
+template BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry* BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::HashToEntry(BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry*, unsigned int);
 
 // @f4 0x140330660  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_NiPoint3(unsigned int* ring, unsigned int auiHashValue)
-{
-    return (ring[1] - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x140330670  bscore/BSTScatterTable.h:701
-struct Entry20
-{
-	void* Key;
-	void* pB;
-	void* pC;
-	void* pNext;
-};
-
-void BSTScatterTableKernel_InitializeTable_NiPoint3(char* apThis, Entry20* apTable)
-{
-	if (!apTable)
-		return;
-	for (unsigned int uisize = *reinterpret_cast<int*>(apThis + 4); uisize; --uisize, ++apTable)
-		apTable->pNext = 0;
-}
+template void BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::InitializeTable(BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry*);
 
 // @f4 0x140330690  bscore/BSTArray.inl:1478
 template void BSTArray<TESRace*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
@@ -2091,153 +1972,18 @@ template void BSTArray<TESRace*, BSTArrayHeapAllocator>::MoveItems(unsigned int,
 // @f4 0x1403306e0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiPoint3 {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 24> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_NiPoint3
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableBase::Rehash();
 
 // @f4 0x1403307f0  bscore/BSTArray.inl:1146
 template void BSTArray<TESRace*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140330860  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_BSFixedString_NiPoint3
-{
-    uint64_t Key;
-    uint64_t data[2];
-    BSTScatterTableEntry_BSFixedString_NiPoint3* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BSFixedString_NiPoint3* pTerminator;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline BSTScatterTableEntry_BSFixedString_NiPoint3* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiPoint3* entries)
-{
-    BSTScatterTableEntry_BSFixedString_NiPoint3* result = 0;
-    if (table->uiFree) {
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
-            BSTScatterTableEntry_BSFixedString_NiPoint3* entry = &entries[table->uiLastFree];
-            if (!entry->pNext) {
-                result = entry;
-            }
-        } while (!result);
-        --table->uiFree;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_NiPoint3* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_NiPoint3* apEntry)
-{
-    if (entries) {
-    BSTScatterTableEntry_BSFixedString_NiPoint3* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-    if (!phead->pNext) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-        --table->uiFree;
-        return true;
-    }
-    BSTScatterTableEntry_BSFixedString_NiPoint3* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_BSFixedString_NiPoint3* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->pNext = phead->pNext;
-        phead->pNext = freeEntry;
-    } else {
-        while (pcoll->pNext != phead) {
-            pcoll = pcoll->pNext;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->pNext = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableEntry*);
 
 // @f4 0x140330a00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPoint3_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BSFixedString_NiPoint3(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPoint3_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSFixedString, NiPoint3>::TableBase::SetAtImpl(const BSFixedString&, const NiPoint3&);
 
 // @f4 0x1429c4f00  bscore/bscoremath.h:47
 extern float DEG_1_TESObjectARMA;
@@ -2273,10 +2019,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA {
 extern float fHk2BSScaleSC_TESObjectARMA;
 extern float fBS2HkScaleSC_TESObjectARMA;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectARMA()
 {
     fBS2HkScaleSC_TESObjectARMA = 1.0f / fHk2BSScaleSC_TESObjectARMA;
-    return 1.0f / fHk2BSScaleSC_TESObjectARMA;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectARMA
 
@@ -2333,7 +2078,7 @@ extern "C" float vBS2HkScaleSC_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectARMA;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectARMA;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectARMA()
 {
     float v = fBS2HkScaleSC_TESObjectARMA;
@@ -2349,7 +2094,7 @@ extern "C" float vHk2BSScaleSC_TESObjectARMA;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectARMA;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectARMA;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectARMA()
 {
     float v = fHk2BSScaleSC_TESObjectARMA;
@@ -2369,7 +2114,7 @@ struct HandleTableEntry {
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (drops the reference of every slot in the table, last slot first)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (drops the reference of every slot in the table, last slot first)
 void ReleaseHandleTableEntries()
 {
     int count = 0x200000 - 1;

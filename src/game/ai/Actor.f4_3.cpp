@@ -239,7 +239,7 @@ private:
 extern "C" float Calendar_GetHour(const Calendar* calendar); // Elapsed game time in days.
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" BGSSaveLoadGame* pSaveLoadGame;
-extern "C" Actor* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 class ExtraDataList {
 public:
@@ -1418,7 +1418,7 @@ public:
   TESRace *pRace;
   void SetRotation(const NiPoint3 &);
 };
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern const hkVector4f xmm_000000003f8000000000000000000000, xmm_0000000000000000000000003f800000, xmm_00000000000000003f80000000000000,
     g_vectorfConstants_2_m128_f32_0;

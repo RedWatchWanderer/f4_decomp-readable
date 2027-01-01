@@ -73,6 +73,8 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "BSTArray.inl"
 
+template <class T> struct ArrayQuickSortFunctor;
+
 template <class L, class R> struct ArrayEqualFunctor;
 struct InvInterfaceStateChangeEvent;
 struct OpenContainerMenuEventData;
@@ -245,18 +247,18 @@ uint8_t QuickContainerStateData_operator_eq(QuickContainerStateData* argument1,Q
   if (((((static_cast<int>(argument1->hContainerRef.iBits) == static_cast<int>(arRHS->hContainerRef.iBits)) &&
         (static_cast<int>(argument1->hInventoryRef.iBits) == static_cast<int>(arRHS->hInventoryRef.iBits))) &&
        (argument1->AButtonText.pData == arRHS->AButtonText.pData)) &&
-      (((argument1->ContainerName.pData == arRHS->ContainerName.pData &&
+      ((argument1->ContainerName.pData == arRHS->ContainerName.pData &&
         (argument1->PerkButtonText.pData == arRHS->PerkButtonText.pData)) &&
-       ((argument1->SelectedClipIndex == arRHS->SelectedClipIndex &&
-        ((argument1->eMode == arRHS->eMode &&
-         (static_cast<char>(argument1->PerkButtonEnabled) == static_cast<char>(arRHS->PerkButtonEnabled))))))))) &&
-     ((static_cast<char>(argument1->IsNewContainer) == static_cast<char>(arRHS->IsNewContainer) &&
-      (((((static_cast<char>(argument1->AddedDroppedItems) == static_cast<char>(arRHS->AddedDroppedItems) &&
+       (argument1->SelectedClipIndex == arRHS->SelectedClipIndex &&
+        (argument1->eMode == arRHS->eMode &&
+         (static_cast<char>(argument1->PerkButtonEnabled) == static_cast<char>(arRHS->PerkButtonEnabled)))))) &&
+     (static_cast<char>(argument1->IsNewContainer) == static_cast<char>(arRHS->IsNewContainer) &&
+      ((((static_cast<char>(argument1->AddedDroppedItems) == static_cast<char>(arRHS->AddedDroppedItems) &&
           (static_cast<char>(argument1->IsLocked) == static_cast<char>(arRHS->IsLocked))) &&
          (static_cast<char>(argument1->ButtonAEnabled) == static_cast<char>(arRHS->ButtonAEnabled))) &&
-        ((static_cast<char>(argument1->ButtonXEnabled) == static_cast<char>(arRHS->ButtonXEnabled) &&
-         (static_cast<char>(argument1->RefreshContainerSize) == static_cast<char>(arRHS->RefreshContainerSize))))) &&
-       (static_cast<char>(argument1->ContainerActivated) == static_cast<char>(arRHS->ContainerActivated))))))) {
+        (static_cast<char>(argument1->ButtonXEnabled) == static_cast<char>(arRHS->ButtonXEnabled) &&
+         (static_cast<char>(argument1->RefreshContainerSize) == static_cast<char>(arRHS->RefreshContainerSize)))) &&
+       (static_cast<char>(argument1->ContainerActivated) == static_cast<char>(arRHS->ContainerActivated))))) {
     inventoryItemDisplayData = (char)(UIUtils_ArraysEqual_InventoryItemDisplayData());
     if (inventoryItemDisplayData != '\0') {
       return static_cast<uint8_t>(1);
@@ -268,14 +270,14 @@ uint8_t QuickContainerStateData_operator_eq(QuickContainerStateData* argument1,Q
 
 // @f4 0x140a8fcb0  game/interface/hud/HUDQuickContainerDataModel.cpp:177
 namespace ns_QuickContainerStateData_IsStealingMode {
-// src: reasoned name. An object with a 32-bit kind at +0xac.
+// src: PDB 1.10.155 (name). An object with a 32-bit kind at +0xac.
 struct QuickContainerStateData {
     char unk00[0xac];
     uint32_t eMode;  // ac
     bool IsStealingMode() const;
 };
 
-// src: reasoned name (one instance of a test template). Whether the kind is 6 or 7.
+// src: PDB 1.10.155 (name) (one instance of a test template). Whether the kind is 6 or 7.
 bool QuickContainerStateData::IsStealingMode() const
 {
     return eMode - 6 <= 1;
@@ -316,14 +318,14 @@ bool QuickContainerStateData::QuickContainerStateData_CanNavigateList()
 
 // @f4 0x140a8fcf0  game/interface/hud/HUDQuickContainerDataModel.cpp:187
 namespace ns_QuickContainerStateData_IsBasicContainer {
-// src: reasoned name. The fields this function touches.
+// src: PDB 1.10.155 (name). The fields this function touches.
 struct QuickContainerStateData {
     char unk0[0xac];
     uint32_t eMode;  // ac
     bool IsBasicContainer() const;
 };
 
-// src: reasoned name. Whether the kind is 6 or 0.
+// src: PDB 1.10.155 (name). Whether the kind is 6 or 0.
 bool QuickContainerStateData::IsBasicContainer() const
 {
     uint32_t kind = eMode;
@@ -336,14 +338,14 @@ bool QuickContainerStateData::IsBasicContainer() const
 
 // @f4 0x140a8fd10  game/interface/hud/HUDQuickContainerDataModel.cpp:192
 namespace ns_QuickContainerStateData_ShouldHideItemList {
-// src: reasoned name. An object with a 32-bit kind at +0xac.
+// src: PDB 1.10.155 (name). An object with a 32-bit kind at +0xac.
 struct QuickContainerStateData {
     char unk00[0xac];
     uint32_t eMode;  // ac
     bool ShouldHideItemList() const;
 };
 
-// src: reasoned name (one instance of a test template). Whether the kind is 4 or 5.
+// src: PDB 1.10.155 (name) (one instance of a test template). Whether the kind is 4 or 5.
 bool QuickContainerStateData::ShouldHideItemList() const
 {
     return eMode - 4 <= 1;
@@ -1250,7 +1252,7 @@ struct HUDQuickContainerDataModel {
     bool GetRolloverSuppressed();
 };
 
-// src: reasoned name (one instance of a template). Reads the flag under the lock.
+// src: PDB 1.10.155 (name) (one instance of a template). Reads the flag under the lock.
 bool HUDQuickContainerDataModel::GetRolloverSuppressed()
 {
     BSAutoSpinLock locker(&RolloverSuppressed_DataLock);
@@ -1416,15 +1418,14 @@ unsigned __int64 BGSOpenCloseForm_SetOpenState(TESObjectREFR*, unsigned char, un
 unsigned __int64 OpenContainer(TESObjectREFR* apThis)
 {
 	Local8 kLocal8;
-	unsigned __int64 v2;
-	v2 = (unsigned __int64)apThis->data_pObjectReference;
+	unsigned __int64 v2 = (unsigned __int64)apThis->data_pObjectReference;
 	if (apThis->data_pObjectReference->cFormType == 0x1f)
 	{
 	unsigned int currentOpenState = BGSOpenCloseForm_GetOpenState();
-	unsigned int v0 = (unsigned int)currentOpenState - 3;
-	if ((v0))
+	unsigned int v0 = currentOpenState - 3;
+	if (v0)
 	{
-	if ((v0 - 1))
+	if (v0 - 1)
 	{
 	return v0 - 1;
 	}
@@ -1755,7 +1756,7 @@ bool HUDQuickContainerDataModel_lambda_7c8da3a7_operator_call(Object* apArg1)
         Object3* value4 = apArg1->rolloverSuppressed;
         if (value4->hasValue == 0)
         {
-            (&value4->AlignedBuffer)[0] = *(uint8_t*)((uint8_t*)value4->Functor + 0x118);
+            (&value4->AlignedBuffer)[0] = *((uint8_t*)value4->Functor + 0x118);
             value4->hasValue = 1;
         }
         if (value4->AlignedBuffer == 0)
@@ -2063,7 +2064,7 @@ bool HUDQuickContainerDataModel_lambda_b0e581fc_operator_call(Object* apArg1)
 
 // @f4 0x140a93c60  game/interface/hud/HUDQuickContainerDataModel.cpp:484
 namespace ns_HUDQuickContainerDataModel_lambda_0caff04b_operator_call {
-// The cached type descriptor of the lazily initialised value.  src: reasoned name
+// The cached type descriptor of the lazily initialised value.  src: PDB 1.10.155 (name)
 struct QuickContainerStateData {
     uint8_t m_pad00[0x88];
     uint32_t hContainerRef;  // +0x88
@@ -2158,7 +2159,7 @@ unsigned char HUDQuickContainerDataModel_lambda_0bc2ddee_operator_call(Object* a
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDQuickContainerDataModel_lambda_af2669b5_operator_call(&v0->Functor);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -2168,7 +2169,7 @@ unsigned char HUDQuickContainerDataModel_lambda_0bc2ddee_operator_call(Object* a
 	{
 	QuickContainerStateData* r1 = BSTCachedCalculation_lambda_b5a70c2f_operator_call(apThis->currentState);
 	unsigned int ka02 = BSFixedStringCS_QLength(&r1->PerkButtonText);
-	if ((unsigned int)ka02)
+	if (ka02)
 	{
 	return 1;
 	}
@@ -2787,7 +2788,7 @@ bool HUDQuickContainerDataModel_lambda_9be08046_operator_call(Owner* self)
 namespace ns_HUDQuickContainerDataModel_lambda_b56a7b69_operator_call {
 class ByteLookupKey;
 
-// src: reasoned name. The record the lookup returns; the test reads its byte at +0xb2.
+// src: PDB 1.10.155 (name). The record the lookup returns; the test reads its byte at +0xb2.
 struct QuickContainerStateData {
     char unk00[0xb2];
     bool AddedDroppedItems;  // b2
@@ -3268,7 +3269,7 @@ int HUDQuickContainerDataModel_lambda_7fcb73db_operator_call(Handle* handle)
 
         if (state->AlignedBuffer != 0)
         {
-            int* counters = (int*)((Owner*)handle)->counters;
+            int* counters = ((Owner*)handle)->counters;
             return counters[0x274 / 4] - counters[0x270 / 4];
         }
     }
@@ -3287,13 +3288,13 @@ struct LazyFlag {
     char Functor;     // +0x08
 };
 
-// The state block cleared at the end.  src: reasoned name
+// The state block cleared at the end.  src: PDB 1.10.155 (name)
 struct HUDQuickContainerDataModel {
     char pad00[0x282];
     uint8_t NextContainerActivated;  // +0x282
 };
 
-// The object evaluated here.  src: reasoned name
+// The object evaluated here.  src: PDB 1.10.155 (name)
 struct QuickContainerStateData {
     char pad00[0xb7];
     uint8_t ContainerActivated;     // +0xb7
@@ -3432,7 +3433,7 @@ unsigned char HUDQuickContainerDataModel_lambda_54702566_operator_call(Object* a
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDQuickContainerDataModel_lambda_e3098e7f_operator_call(&apThis->containerSizeGrew->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -3474,7 +3475,7 @@ bool HUDQuickContainerDataModel_lambda_2f38d4d2_operator_call(TestedSourceHolder
 namespace ns_HUDQuickContainerDataModel_lambda_c8b619b8_operator_call {
 class CheckedForm;
 
-// src: reasoned name. What is checked: a form pointer first.
+// src: PDB 1.10.155 (name). What is checked: a form pointer first.
 struct BGSInventoryItem {
     CheckedForm* pObject;  // 00
 };
@@ -3518,19 +3519,18 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t self, uint64_t arEntry)
 {
     uint64_t l18[2];
-    bool validHandle;
     uint64_t t1;
     uint32_t t2;
     uint32_t addUninitialized;
-    validHandle = BGSInventoryInterface_IsValidHandle((uint8_t*)arEntry);
-    if (((uint8_t)validHandle != (uint8_t)0x0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
-        t2 = *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
-        *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    bool validHandle = BGSInventoryInterface_IsValidHandle((uint8_t*)arEntry);
+    if ((uint8_t)validHandle != (uint8_t)0x0) {
+        t1 = *(uint64_t*)((uint8_t*)self);
+        t2 = *(uint32_t*)((uint8_t*)t1 + 0x10);
+        *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
-        if (((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
+        if ((*(uint64_t*)((uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
+            *(uint64_t*)((uint8_t*)(*(uint64_t*)((uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
             return BSContainer::Continue;
         } else {
             return BSContainer::Continue;
@@ -3583,7 +3583,7 @@ unsigned int HUDQuickContainerDataModel_lambda_bba0e22e_operator_call(Object* ap
 {
 	Localm18 newItem;
 	unsigned char isPlayableDroppedWeapon = ExtraDataList_GetIsPlayableDroppedWeapon(arRef);
-	if ((unsigned char)isPlayableDroppedWeapon)
+	if (isPlayableDroppedWeapon)
 	{
 	unsigned int u102 = arRef->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))
@@ -3810,23 +3810,22 @@ uint64_t TESFurniture_IsWorkbench(uint64_t, uint64_t);
 uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *self)
 
 {
-  char *destination1;
   int64_t value2;
   uint64_t *value3;
   int64_t *value4;
   char value5;
 
-  destination1 = (char *)*self;
+  char *destination1 = (char *)*self;
   if (destination1[1] == '\0') {
-    value3 = (uint64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)(destination1 + 8)));
-    value5 = (char)(TESObjectREFR_IsFurniture((uint64_t)(*value3)));
+    value3 = (uint64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call(*(uint64_t *)(destination1 + 8));
+    value5 = (char)(TESObjectREFR_IsFurniture(*value3));
     *destination1 = value5;
     if (destination1[1] == '\0') {
       destination1[1] = '\x01';
     }
   }
   if (*destination1 != '\0') {
-    value4 = (int64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)self[1]));
+    value4 = (int64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call(*(uint64_t *)self[1]);
     value2 = *(int64_t *)(*value4 + 0xe0);
     value5 = (char)(TESFurniture_IsWorkbench((uint64_t)(value2),(uint64_t)(0)));
     if ((value5 != '\0') && (*(char *)(value2 + 0x178) == '\b')) {
@@ -3875,13 +3874,13 @@ unsigned char HUDQuickContainerDataModel_lambda_5a6b4f60_operator_call(Object* a
 {
 	Result0* r0 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->sppickRef);
 	unsigned char r1 = TESObjectREFR_IsActivationBlocked(r0->u0);
-	if ((unsigned char)r1)
+	if (r1)
 	{
 	Type2_8* v0 = apThis->isPowerArmorWorkbench;
 	if (!v0->hasValue)
 	{
 	unsigned char r2 = HUDQuickContainerDataModel_lambda_d6589927_operator_call(&apThis->isPowerArmorWorkbench->k8);
-	v0->AlignedBuffer = (unsigned char)r2;
+	v0->AlignedBuffer = r2;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -3925,7 +3924,7 @@ namespace ns_HUDQuickContainerDataModel_lambda_95a50307_operator_call {
 class LookupKey;
 class LinkedObject;
 
-// src: reasoned name. A record that points at a linked object at +0x100.
+// src: PDB 1.10.155 (name). A record that points at a linked object at +0x100.
 struct TESObjectREFR {
     char unk000[0x100];
     LinkedObject* spExtraList;  // 100
@@ -4103,11 +4102,12 @@ unsigned char UIMessageQueue_HasMessage_BSTArray(void*, void*, int);
 
 bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
 {
-    Object2* value4;
     Object2* value;
-    void* value51;
+    unsigned int value2;
+    bool value3;
     Object4* value7;
     Object4* value5;
+    bool value6;
     void* value50;
     Object5* value13;
     Object5* value8;
@@ -4123,6 +4123,8 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     void* value47;
     Object8* value20;
     Object8* value17;
+    void* value18;
+    int value19;
     void* value44;
     void* value45;
     Object10* result5;
@@ -4131,6 +4133,8 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     Object11* value26;
     Object11* value22;
     BSPointerHandleSmartPointer* result6;
+    void* value24;
+    unsigned int value25;
     void* value40;
     void* value41;
     Object13* value30;
@@ -4146,15 +4150,17 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     Object15* value36;
     Object15* value34;
     unsigned char result10;
-    value4 = apArg1->inIronSights;
+    Object2* value4 = apArg1->inIronSights;
     if (apArg1->inIronSights->hasValue == 0)
     {
         value = apArg1->inIronSights;
+        value2 = (((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6;
         apArg1->inIronSights->AlignedBuffer = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
+        value3 = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
         value->hasValue = 1;
         value4 = value;
     }
-    value51 = apArg1;
+    void* value51 = apArg1;
     if (value4->AlignedBuffer == 0)
     {
         value7 = apArg1->playerIsGrabbing;
@@ -4162,6 +4168,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
         {
             value5 = apArg1->playerIsGrabbing;
             apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer->eGrabType == 1);
+            value6 = (pPlayer->eGrabType == 1);
             value5->hasValue = 1;
             value7 = value5;
         }
@@ -4220,7 +4227,9 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                     if (apArg1->rolloverSuppressed->hasValue == 0)
                     {
                         value17 = apArg1->rolloverSuppressed;
+                        value18 = apArg1->rolloverSuppressed->Functor;
                         apArg1->rolloverSuppressed->AlignedBuffer = apArg1->rolloverSuppressed->Functor->RolloverSuppressed_OptionalValue_AlignedBuffer;
+                        value19 = apArg1->rolloverSuppressed->Functor->RolloverSuppressed_OptionalValue_AlignedBuffer;
                         value17->hasValue = 1;
                         value20 = value17;
                     }
@@ -4228,7 +4237,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                     value45 = value16;
                     if (value20->AlignedBuffer == 0)
                     {
-                        result5 = (Object10*)(BSTCachedCalculation_lambda_5a6b4f60_operator_call(apArg1->isActivationBlocked, value20));
+                        result5 = BSTCachedCalculation_lambda_5a6b4f60_operator_call(apArg1->isActivationBlocked, value20);
                         value42 = apArg1;
                         value43 = value16;
                         if (result5->m0 == 0)
@@ -4238,9 +4247,11 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                             {
                                 value22 = apArg1->isDestroyed;
                                 result6 = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->isDestroyed->Functor);
+                                value24 = result6->m_pObject;
                                 value22->AlignedBuffer = ((unsigned int)result6->m_pObject->iFormFlags >> 0x17) & 1;
                                 if (value22->hasValue == 0)
                                 {
+                                    value25 = ((unsigned int)result6->m_pObject->iFormFlags >> 0x17) & 1;
                                     value22->hasValue = 1;
                                 }
                                 value26 = value22;
@@ -4548,7 +4559,7 @@ bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
 
 // @f4 0x140a95920  game/interface/hud/HUDQuickContainerDataModel.cpp:1030
 namespace ns_HUDQuickContainerDataModel_lambda_edeabe2b_operator_call {
-// The accepting filter at +0x50 and the value at +0x100.  src: reasoned name
+// The accepting filter at +0x50 and the value at +0x100.  src: PDB 1.10.155 (name)
 struct Actor
 {
     uint8_t pad000[0x50];
@@ -6274,7 +6285,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -6409,7 +6420,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -8176,12 +8187,12 @@ unsigned int SortedFind<unsigned short, BSTSmallArrayHeapAllocator<8> >(
 namespace ns_SortedInsert_ushort {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry, const ArrayQuickSortFunctor<unsigned short>&);
 extern void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SortedArray* entries, uint32_t index, const uint16_t& entry);
 
-int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue)
+int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue, const ArrayQuickSortFunctor<unsigned short>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(arArray, index, arValue);
     return index;
@@ -8246,13 +8257,15 @@ template unsigned SortedInsert(BSTArray<unsigned short, BSTSmallArrayHeapAllocat
 // @f4 0x140a99dc0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_InventoryUserUIUtils {
 class SortedArray;
-struct ArrayEntry;
-class EntryOrder;
+struct InventoryUserUIInterfaceEntry;
+namespace InventoryUserUIUtils {
+class ItemSorter;
+}
 
-extern int32_t FindFirstGreaterEqualSorted_InventoryUserUIUtils(const SortedArray* entries, const ArrayEntry& entry, const EntryOrder& compare);
-extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_InventoryUserUIUtils(const SortedArray* entries, const InventoryUserUIInterfaceEntry& entry, const InventoryUserUIUtils::ItemSorter& compare);
+extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const InventoryUserUIInterfaceEntry& entry);
 
-int32_t SortedInsert_InventoryUserUIUtils(SortedArray* arArray, const ArrayEntry& arValue, const EntryOrder& arFunctor)
+int32_t SortedInsert_InventoryUserUIUtils(SortedArray* arArray, const InventoryUserUIInterfaceEntry& arValue, const InventoryUserUIUtils::ItemSorter& arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_InventoryUserUIUtils(arArray, arValue, arFunctor);
     if (index != -1)
@@ -9098,13 +9111,14 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional,
+    const QuickContainerStateData& arValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -9243,13 +9257,13 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData& arEventValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -9715,13 +9729,13 @@ struct QuickContainerStateEvent {
     bool OptionalValue_hasValue;       // b8
 };
 
-void QuickContainerStateData_ctor(QuickContainerStateEvent* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional)
+QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -11724,20 +11738,8 @@ extern "C" MultiActivateManager_ButtonInfo* MultiActivateManager_ButtonInfo_oper
 
 // @f4 0x140a9dd50
 namespace ns_InventoryItemDisplayData_operator_assign {
-struct Arg1;
 struct InventoryItemDisplayData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int ItemCount;
-	unsigned int EquipState;
-	unsigned int FilterFlag;
-	unsigned char IsLegendary;
-	unsigned char IsFavorite;
-	unsigned char IsTaggedForSearch;
-	unsigned char IsBetterThanEquippedItem;
-};
 
 struct InventoryItemDisplayData
 {
@@ -11753,16 +11755,16 @@ struct InventoryItemDisplayData
 
 void BSFixedStringCS_operator_assign();
 
-InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItemDisplayData* apThis, Arg1* apArg1)
+InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItemDisplayData* apThis, InventoryItemDisplayData* apArg1)
 {
 	BSFixedStringCS_operator_assign();
 	apThis->ItemCount = apArg1->ItemCount;
 	apThis->EquipState = apArg1->EquipState;
 	apThis->FilterFlag = apArg1->FilterFlag;
-	apThis->IsLegendary = (unsigned char)apArg1->IsLegendary;
-	apThis->IsFavorite = (unsigned char)apArg1->IsFavorite;
-	apThis->IsTaggedForSearch = (unsigned char)apArg1->IsTaggedForSearch;
-	apThis->IsBetterThanEquippedItem = (unsigned char)apArg1->IsBetterThanEquippedItem;
+	apThis->IsLegendary = apArg1->IsLegendary;
+	apThis->IsFavorite = apArg1->IsFavorite;
+	apThis->IsTaggedForSearch = apArg1->IsTaggedForSearch;
+	apThis->IsBetterThanEquippedItem = apArg1->IsBetterThanEquippedItem;
 	return apThis;
 }
 }   // namespace ns_InventoryItemDisplayData_operator_assign
@@ -11774,7 +11776,7 @@ uint64_t BSTCachedCalculation_lambda_511d3e05_operator_call(uint64_t, uint64_t, 
 uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t callResult1 = BSTCachedCalculation_lambda_511d3e05_operator_call(value2, arg2, arg3, arg4);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x4);
@@ -11782,7 +11784,7 @@ uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t self, uint6
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0xe0);
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6 + 0x1a);
         *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(value7);
-        if (!(value4 != 0)) {
+        if (value4 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
             return self;
         }
@@ -11933,7 +11935,7 @@ NiPointer& RefCalc::BSTCachedCalculation_lambda_0caff04b_operator_call()
 namespace ns_BSTCachedCalculation_lambda_148fcaf6_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x8c.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x8c.
 struct QuickContainerStateData {
     char unk00[0x8c];
     uint32_t hInventoryRef;  // 8c
@@ -12137,13 +12139,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(BSTCachedCalculation* self)
 {
-    if (!(self->hasValue != 0)) {
+    const uint8_t value61 = self->hasValue;
+    if (value61 == 0) {
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
         const uint8_t oldHasValue = self->hasValue;
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult381);
-        if (!(oldHasValue != 0)) {
+        if (oldHasValue == 0) {
             self->hasValue = true;
         }
     }
@@ -12538,7 +12541,7 @@ Object* BSTCachedCalculation_lambda_511d3e05_operator_call(Object* apArg1)
         value = apArg1->m10;
         tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value, &tmp);
-        result = (void*)0;
+        result = nullptr;
         if (apArg1->m8 != 0)
         {
             if (apArg1->m0 != (void*)tmp)
@@ -13328,7 +13331,7 @@ CachedName* CachedName::BSTCachedCalculation_lambda_b11b1b1d_operator_call()
 
 // @f4 0x140a9f000  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_b56a7b69_operator_call {
-// src: reasoned name. The record the lookup returns; its byte at +0xb2 is cached.
+// src: PDB 1.10.155 (name). The record the lookup returns; its byte at +0xb2 is cached.
 struct QuickContainerStateData {
     char unk00[0xb2];
     uint8_t AddedDroppedItems;   // b2
@@ -13516,7 +13519,7 @@ LazySlotBit* BSTCachedCalculation_lambda_d010c338_operator_call(LazySlotBit* cac
 namespace ns_BSTCachedCalculation_lambda_d5b6c110_operator_call {
 class CacheSource;
 
-// src: reasoned name. What the lookup returns; the cached value is its field at +0x88.
+// src: PDB 1.10.155 (name). What the lookup returns; the cached value is its field at +0x88.
 struct QuickContainerStateData {
     char unk00[0x88];
     uint32_t hContainerRef;  // 88
@@ -13637,7 +13640,7 @@ Object* BSTCachedCalculation_lambda_db61711d_operator_call(Object* apThis)
 	{
 	Result0* u102 = BSTCachedCalculation_lambda_170b21ea_operator_call(p102->u10);
 	unsigned int r1 = HUDQuickContainerDataModel_CalculateMode(p102->u8, u102->u0);
-	p102->u0 = (unsigned int)r1;
+	p102->u0 = r1;
 	if (!p102->u4)
 	{
 	p102->u4 = 1;
@@ -14315,30 +14318,39 @@ extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 
 uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollector* arg1, layout::BGSInventoryItem_Stack* arStack)
 {
-    TESBoundObject* currItem = arg1->pCurrItem->pObject;
+    const BGSInventoryItem* value101 = arg1->pCurrItem;
+    TESBoundObject* currItem = value101->pObject;
     const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(currItem);
-    if (!(static_cast<uint8_t>(callResult231) == 0)) {
-        const float fcurHealth = ExtraDataList_GetHealthPerc(arStack->spExtra.pPtr);
+    if (static_cast<uint8_t>(callResult231) != 0) {
+        ExtraDataList* value321 = arStack->spExtra.pPtr;
+        const float fcurHealth = ExtraDataList_GetHealthPerc(value321);
         if (fcurHealth >= _mm_cvtss_f32(_mm_setzero_ps())) {
-            if (!(!(fcurHealth > arg1->fBestHealth))) {
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
+            const float value571 = arg1->fBestHealth;
+            if (!(!(fcurHealth > value571))) {
+                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
+                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
                 const uint32_t value701 = arg1->uiStackID;
                 arg1->fBestHealth = fcurHealth;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         } else {
-            if (!(!(PowerArmor_fNewBatteryCapacity_uValue_str > arg1->fBestHealth))) {
-                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
+            const float value491 = PowerArmor_fNewBatteryCapacity_uValue_str;
+            const float value571 = arg1->fBestHealth;
+            if (!(!(value491 > value571))) {
+                const uint64_t value631 = reinterpret_cast<uint64_t>(arg1->pCurrItem);
+                const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value631);
                 const uint32_t value701 = arg1->uiStackID;
-                arg1->fBestHealth = PowerArmor_fNewBatteryCapacity_uValue_str;
+                arg1->fBestHealth = value491;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }
         }
     }
     arg1->uiStackID = (arg1->uiStackID + 1);
-    return static_cast<uint8_t>(PowerArmor_fNewBatteryCapacity_uValue_str > arg1->fBestHealth);
+    const float value871 = PowerArmor_fNewBatteryCapacity_uValue_str;
+    const float value971 = arg1->fBestHealth;
+    return static_cast<uint8_t>(value871 > value971);
 }
 }   // namespace ns_HealthiestBatteryCollector_operator_call_Stack
 

@@ -281,7 +281,7 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
-    if (!((static_cast<uint8_t>((value61 >> 1)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value61 >> 1)) & 1) != 0) {
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
         const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
         const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
@@ -305,7 +305,6 @@ void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         return;
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
-    return;
 }
 
 // @f4 0x140169d50  shared/formcomponents/TESValueForm.cpp:120
@@ -519,7 +518,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm(void) {
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm
 
 // @f4 0x142b584d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueForm()
 {
@@ -527,7 +526,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESValueFor
 
 // @f4 0x142b584e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESValueForm()
 {

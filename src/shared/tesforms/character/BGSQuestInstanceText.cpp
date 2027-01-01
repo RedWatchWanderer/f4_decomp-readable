@@ -933,13 +933,13 @@ class TESGlobal : public TESForm
 {
 };
 
-struct ScriptReader;
+struct BGSLoadGameBuffer;
 
-bool BGSLoadGameBuffer_LoadFormID(ScriptReader* a_reader, unsigned int* a_formID);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* a_reader, unsigned int* a_formID);
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 // Reads a form ID and looks the form up as a global variable; returns whether the read succeeded.
-bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(ScriptReader* a_reader, TESGlobal** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(BGSLoadGameBuffer* a_reader, TESGlobal** arpForm)
 {
 	unsigned int iformID = 0;
 	bool bresult = BGSLoadGameBuffer_LoadFormID(a_reader, &iformID);
@@ -1129,29 +1129,18 @@ Obj* BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_ctor(Obj* se
 uint64_t TESQuest_GetInstanceData_2(uint64_t, uint64_t);
 
 int64_t * InstanceDataParserFunc_ctor(int64_t *self,int64_t apQuest,uint32_t auiInstanceID)
-
 {
-
   int64_t instanceData;
 
   *self = apQuest;
-
   self[1] = 0;
-
   self[2] = 0;
-
   *(uint32_t *)(self + 3) = 0;
-
   if (*self != 0) {
-
     instanceData = TESQuest_GetInstanceData_2((uint64_t)(*self),(uint64_t)(auiInstanceID));
-
     self[1] = instanceData;
-
   }
-
   return self;
-
 }
 
 // @f4 0x140575fe0  bscore/BSTArray.inl:155
@@ -1279,8 +1268,11 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1, StringData* arData)
 {
-    if (!(arData->uiAliasID != arg1->uiAliasID)) {
-        const uint64_t callResult1 = TESForm_GetFormByNumericID(arData->uiFullNameFormID);
+    const uint32_t value1 = arg1->uiAliasID;
+    const uint32_t value2 = arData->uiAliasID;
+    if (value2 == value1) {
+        const uint32_t value3 = arData->uiFullNameFormID;
+        const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
         arg1->pForm = reinterpret_cast<TESForm*>(callResult1);
         return BSContainer::Stop;
     }
@@ -1825,7 +1817,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSQuestInstanceText()
 // @f4 0x142b6d7b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1840,7 +1832,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6d810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText()
 {
@@ -1848,7 +1840,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestIns
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSQuestInstanceText
 
 // @f4 0x142b6d820
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInstanceText()
 {
@@ -1856,7 +1848,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSQuestInst
 
 // @f4 0x142b6d830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceText()
 {
@@ -1865,7 +1857,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSQuestInstanceT
 
 // @f4 0x142b6d840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText()
 {
@@ -1874,7 +1866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSQuestInstanceText
 
 // @f4 0x142b6d850
 namespace ns_atexit_AliasTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AliasTag'
 
 extern char AliasTag;
 void BSFixedString_dtor(void *object);
@@ -1883,7 +1875,7 @@ void atexit_AliasTag() { BSFixedString_dtor(&AliasTag); }
 }   // namespace ns_atexit_AliasTag
 
 // @f4 0x142b6d860
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CurrentNameSubTag'
 
 extern char CurrentNameSubTag;
 void BSFixedString_dtor(void *object);
@@ -1892,7 +1884,7 @@ void atexit_CurrentNameSubTag() { BSFixedString_dtor(&CurrentNameSubTag); }
 
 // @f4 0x142b6d870
 namespace ns_atexit_GlobalTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GlobalTag'
 
 extern char GlobalTag;
 void BSFixedString_dtor(void *object);
@@ -1902,7 +1894,7 @@ void atexit_GlobalTag() { BSFixedString_dtor(&GlobalTag); }
 
 // @f4 0x142b6d880
 namespace ns_atexit_PlayerLabel {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerLabel'
 
 extern char PlayerLabel;
 void BSFixedString_dtor(void *object);
@@ -1912,7 +1904,7 @@ void atexit_PlayerLabel() { BSFixedString_dtor(&PlayerLabel); }
 
 // @f4 0x142b6d890
 namespace ns_atexit_RelationshipTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RelationshipTag'
 
 extern char RelationshipTag;
 void BSFixedString_dtor(void *object);

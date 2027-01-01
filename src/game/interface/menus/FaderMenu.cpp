@@ -71,21 +71,28 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_BSInputEventUser);
     BSTValueEventSource_FaderMenuDisplayState_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
-    if (!(typed1->m_FadeCallback == 0)) {
-        reinterpret_cast<IFadeDoneCallback*>(typed1->m_FadeCallback)->OnFadeComplete();
+    const uint64_t value491 = typed1->m_FadeCallback;
+    if (value491 != 0) {
+        const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
+        reinterpret_cast<IFadeDoneCallback*>(value491)->OnFadeComplete();
     }
     const uint64_t oldFadeCallback = typed1->m_FadeCallback;
-    if (!(oldFadeCallback == 0)) {
+    if (oldFadeCallback != 0) {
         const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFadeCallback)->value));
-        if (!(atomicValue791 != 0)) {
+        if (atomicValue791 == 0) {
+            const uint64_t value851 = *reinterpret_cast<const uint64_t*>(oldFadeCallback);
             delete reinterpret_cast<DispatchInterface_5d*>(oldFadeCallback);
         }
     }
-    if (!(typed1->LoadingIcon == 0)) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(typed1->LoadingIcon);
+    const uint64_t value951 = typed1->LoadingIcon;
+    if (value951 != 0) {
+        const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(value951);
     }
-    if (!(typed1->FadeRect_mc == 0)) {
-        delete reinterpret_cast<DispatchInterface_89*>(typed1->FadeRect_mc);
+    const uint64_t value1171 = typed1->FadeRect_mc;
+    if (value1171 != 0) {
+        const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
+        delete reinterpret_cast<DispatchInterface_89*>(value1171);
     }
     return GameMenuBase_dtor(reinterpret_cast<uintptr_t>(typed1));
 }
@@ -819,7 +826,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct FaderMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: FaderMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *FaderMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1158,7 +1165,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 // @f4 0x142ac88a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1222,7 +1229,7 @@ void init_g_FaderMenuFactory()
 // @f4 0x142bf1790
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1237,7 +1244,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf17f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu()
 {
@@ -1246,7 +1253,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FaderMenu()
 
 // @f4 0x142bf1800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FaderMenu()
 {

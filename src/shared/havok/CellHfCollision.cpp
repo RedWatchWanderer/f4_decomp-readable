@@ -368,19 +368,21 @@ public:
 uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t pcolObj)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value151 == 0)) {
+        if (value151 != 0) {
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue381 != 0)) {
+            if (atomicValue381 == 0) {
+                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
         const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(value501 == 0)) {
+        if (value501 != 0) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
-            if (!(value621 == value61)) {
+            if (value621 != value61) {
+                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
                 reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);
             }
         }
@@ -444,19 +446,21 @@ public:
 uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
-    if (!(value61 == 0)) {
+    if (value61 != 0) {
         const uint64_t oldCollisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(oldCollisionObject == 0)) {
+        if (oldCollisionObject != 0) {
             *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldCollisionObject + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue381 != 0)) {
+            if (atomicValue381 == 0) {
+                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(oldCollisionObject);
                 reinterpret_cast<NiRefObject*>(oldCollisionObject)->DeleteThis();
             }
         }
         const uint64_t collisionObject = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
-        if (!(collisionObject == 0)) {
+        if (collisionObject != 0) {
             const uint64_t value621 = *reinterpret_cast<const uint64_t*>(collisionObject + 0x10);
-            if (!(value621 == value61)) {
+            if (value621 != value61) {
+                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(collisionObject);
                 reinterpret_cast<NiCollisionObject*>(collisionObject)->SetSceneGraphObject(value61);
             }
         }
@@ -1372,8 +1376,8 @@ void hkObjectResource_stealContents_hknpShape(uint64_t self)
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hknpShape_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
-    reinterpret_cast<HelperCallback_4e>(*reinterpret_cast<const uint64_t*>(value4 + 0x48))(self, callResult3, callResult1);
-    return;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
+    reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
 }
 }   // namespace ns_hkObjectResource_stealContents_hknpShape
 
@@ -2808,7 +2812,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hkReferencedObject const >::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -3466,7 +3470,7 @@ hknpMaterial* hkArrayBase_hknpMaterial_expandOne(hkArrayBase_hknpMaterial* array
         hknpMaterial_ctor(slot);
 
     hknpMaterial* result = array->m_data + array->m_size;
-    array->m_size = array->m_size + 1;
+    ++array->m_size;
     return result;
 }
 }   // namespace ns_hkArrayBase_hknpMaterial_expandOne
@@ -4354,7 +4358,7 @@ extern "C" float vBS2HkScaleSC_CellHfCollision;
 extern "C" float vBS2HkScaleSC_m128_f32_1_CellHfCollision;
 extern "C" float vBS2HkScaleSC_m128_f32_2_CellHfCollision;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_CellHfCollision()
 {
     float v = fBS2HkScaleSC_CellHfCollision;
@@ -4371,7 +4375,7 @@ extern "C" float vHk2BSScaleSC_CellHfCollision;
 extern "C" float vHk2BSScaleSC_m128_f32_1_CellHfCollision;
 extern "C" float vHk2BSScaleSC_m128_f32_2_CellHfCollision;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_CellHfCollision()
 {
     float v = fHk2BSScaleSC_CellHfCollision;

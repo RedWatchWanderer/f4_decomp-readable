@@ -13,7 +13,6 @@ extern void (*NiFile_ms_pfnFileCreateFunc)(void);
 void NiFile_GetFile(void)
 {
     NiFile_ms_pfnFileCreateFunc();
-    return;
 }
 }   // namespace ns_NiFile_GetFile
 
@@ -40,7 +39,6 @@ extern void (*NiFile_ms_pfnFileAccessFunc)(void);
 void NiFile_Access(void)
 {
     NiFile_ms_pfnFileAccessFunc();
-    return;
 }
 }   // namespace ns_NiFile_Access
 
@@ -63,7 +61,6 @@ extern void (*NiFile_ms_pfnCreateDirFunc)(void);
 void NiFile_CreateDirectoryA(void)
 {
     NiFile_ms_pfnCreateDirFunc();
-    return;
 }
 }   // namespace ns_NiFile_CreateDirectoryA
 
@@ -74,7 +71,6 @@ extern void (*NiFile_ms_pfnDirExistsFunc)(void);
 void NiFile_DirectoryExists(void)
 {
     NiFile_ms_pfnDirExistsFunc();
-    return;
 }
 }   // namespace ns_NiFile_DirectoryExists
 

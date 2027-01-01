@@ -31,15 +31,17 @@ extern uint16_t Workshop_uiCurrentRow;
 
 bool Workshop_GetSelectedItemHasVariants()
 {
-    uint32_t uicolumn;
     bool bretVal;
     const uint16_t currentRow = Workshop_uiCurrentRow;
-    uicolumn = 0;
+    uint32_t uicolumn = 0;
     layout::Workshop_WorkshopMenuNode* pnode = Workshop_GetSelectedWorkshopMenuNode(static_cast<uint32_t>(currentRow), reinterpret_cast<uintptr_t>(&uicolumn));
-    if (!(pnode == 0)) {
-        if (!(pnode->pRecipe == 0)) {
-            if (!(pnode->pRecipe->pCreatedItem->cFormType != 0x5e)) {
-                const uint64_t callResult531 = BGSListForm_QSizeOfArray(reinterpret_cast<uint64_t>(pnode->pRecipe->pCreatedItem));
+    if (pnode != 0) {
+        BGSConstructibleObject* value341 = pnode->pRecipe;
+        if (value341 != 0) {
+            TESForm* value431 = value341->pCreatedItem;
+            const uint8_t value471 = value431->cFormType;
+            if (value471 == 0x5e) {
+                const uint64_t callResult531 = BGSListForm_QSizeOfArray(reinterpret_cast<uint64_t>(value431));
                 bretVal = static_cast<uint32_t>(callResult531) != 0;
             } else {
                 bretVal = static_cast<bool>(0);
@@ -105,28 +107,28 @@ int Workshop_lambda_8038b3df_operator_call(Target** slot)
 }
 
 // @f4 0x1401f93a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::notImplementedClosestPoints
 
 void notImplementedClosestPoints_Workshop()
 {
 }
 
 // @f4 0x1401f93b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::nopClosestPoints
 
 void nopClosestPoints_Workshop()
 {
 }
 
 // @f4 0x1401f93c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::notImplementedShapeCast
 
 void notImplementedShapeCast_Workshop()
 {
 }
 
 // @f4 0x1401f93d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: (anonymous namespace)::nopShapeCast
 
 void nopShapeCast_Workshop()
 {
@@ -509,7 +511,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 } // namespace anon
 
 // @f4 0x1401f9d40  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:467
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -519,7 +521,7 @@ void hknpClosestPointFuncs_convexVsCompressedMesh_Workshop(void* queryContext, v
 }
 
 // @f4 0x1401f9d60  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:482
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsExternMesh
 
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -529,7 +531,7 @@ void hknpClosestPointFuncs_convexVsExternMesh_Workshop(void* queryContext, void*
 }
 
 // @f4 0x1401f9d80  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:497
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsHeightField
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -539,7 +541,7 @@ void hknpClosestPointFuncs_convexVsHeightField_Workshop(void* queryContext, void
 }
 
 // @f4 0x1401f9da0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:512
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsStaticCompound
 
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -549,7 +551,7 @@ void hknpClosestPointFuncs_convexVsStaticCompound_Workshop(void* queryContext, v
 }
 
 // @f4 0x1401f9dc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:527
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsDynamicCompound
 
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -559,7 +561,7 @@ void hknpClosestPointFuncs_convexVsDynamicCompound_Workshop(void* queryContext, 
 }
 
 // @f4 0x1401f9de0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:542
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::compressedMeshVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -569,7 +571,7 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_Workshop(void* queryCo
 }
 
 // @f4 0x1401f9e00  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:557
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::heightFieldVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -579,7 +581,7 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_Workshop(void* queryConte
 }
 
 // @f4 0x1401f9e20  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:572
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::heightFieldVsHeightfield
 
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 

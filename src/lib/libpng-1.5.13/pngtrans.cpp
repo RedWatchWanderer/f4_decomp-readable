@@ -22,7 +22,7 @@ struct FlaggedObject {
     uint8_t kind;      // +0x270
 };
 
-// Raises the flag when the object is of the expected kind.  src: reasoned name
+// Raises the flag when the object is of the expected kind.  src: PDB 1.10.155 (name)
 void png_set_swap(FlaggedObject* self)
 {
     if (self != NULL && self->kind == 0x10)
@@ -65,13 +65,12 @@ void png_set_packswap(uint64_t arg1)
         return;
     }
     *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 0x10000);
-    return;
 }
 
 // @f4 0x14247e460
 void png_set_shift(uint64_t arg1, uint64_t arg2)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 8);
         *reinterpret_cast<uint32_t*>(arg1 + 0x2f5) = *reinterpret_cast<const uint32_t*>(arg2);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x4);
@@ -82,9 +81,9 @@ void png_set_shift(uint64_t arg1, uint64_t arg2)
 // @f4 0x14247e480
 uint32_t png_set_interlace_handling(uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x26c);
-        if (!(value1 == 0)) {
+        if (value1 != 0) {
             *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 2);
             return 7;
         }
@@ -299,7 +298,7 @@ void png_set_invert_mono(void* self)
 // @f4 0x14247ebb0
 void png_set_user_transform_info(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x148) = arg2;
         *reinterpret_cast<uint8_t*>(arg1 + 0x150) = static_cast<uint8_t>(arg3);
         *reinterpret_cast<uint8_t*>(arg1 + 0x151) = static_cast<uint8_t>(arg4);
@@ -352,7 +351,7 @@ unsigned char png_get_current_pass_number(Object* apThis)
 {
 	if (apThis)
 	{
-	return (unsigned char)apThis->u26d;
+	return apThis->u26d;
 	}
 	return 8;
 }

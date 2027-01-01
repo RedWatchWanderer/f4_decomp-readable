@@ -171,7 +171,7 @@ void* MovementPostUpdateArbiter_GetPipelineStage()
 {
     if ((S4_MovementPostUpdateArbiter & 1) == 0)
     {
-        S4_MovementPostUpdateArbiter = S4_MovementPostUpdateArbiter | 1;
+        S4_MovementPostUpdateArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPostUpdateArbiter, "Post Update Arbiter");
         atexit_atonexit(atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString);
     }
@@ -191,7 +191,7 @@ void* MovementPostUpdateArbiter_GetArbiterType()
 {
     if ((S4_MovementPostUpdateArbiter & 1) == 0)
     {
-        S4_MovementPostUpdateArbiter = S4_MovementPostUpdateArbiter | 1;
+        S4_MovementPostUpdateArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPostUpdateArbiter, "Post Update Arbiter");
         atexit_atonexit(atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString);
     }
@@ -211,7 +211,7 @@ void* MovementPostUpdateArbiter_QClassArbiterType()
 {
     if ((S4_MovementPostUpdateArbiter & 1) == 0)
     {
-        S4_MovementPostUpdateArbiter = S4_MovementPostUpdateArbiter | 1;
+        S4_MovementPostUpdateArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPostUpdateArbiter, "Post Update Arbiter");
         atexit_atonexit(atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString);
     }
@@ -464,7 +464,6 @@ struct MovementPostUpdateArbiter
 
 class BSPathingStreamWrite
 {
-
 public:
 	virtual void V0();
 	virtual unsigned __int64 DoWrite(float);
@@ -496,8 +495,7 @@ void MovementPostUpdateArbiter_SaveGame(const MovementPostUpdateArbiter* apThis,
 	arStream.DoWrite(apThis->State_LastOrientation_z);
 	arStream.DoWrite(apThis->State_fLastFrameDelta);
 	unsigned __int64 u9c2 = arStream.V10(apThis->bLastDeltaRequestedStored);
-	unsigned __int64 v0;
-	v0 = u9c2;
+	unsigned __int64 v0 = u9c2;
 	if (apThis->bLastDeltaRequestedStored)
 	{
 	arStream.DoWrite(apThis->LastDeltaRequested_x);
@@ -562,12 +560,12 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
 }   // namespace ns_MovementPostUpdateArbiter_LoadGame
 
 // @f4 0x142539950  bspathfinding/MovementPostUpdateArbiter.cpp:223
-struct Obj {
+struct MovementPostUpdateArbiter {
     char m_pad[0x38];
     float m_value;
 };
 
-float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_value; }
+float MovementPostUpdateArbiter_GetMovementSpeed(MovementPostUpdateArbiter* self) { return self->m_value; }
 
 // @f4 0x142539960  bspathfinding/MovementPostUpdateArbiter.cpp:231
 namespace ns_MovementPostUpdateArbiter_GetMovementDirection {
@@ -1325,7 +1323,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter()
 
 // @f4 0x142c03250
 namespace ns_atexit_IMovementDeltaStore_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementDeltaStore::TypeString'
 
 extern char IMovementDeltaStore_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1334,7 +1332,7 @@ void atexit_IMovementDeltaStore_TypeString() { BSFixedString_dtor(&IMovementDelt
 }   // namespace ns_atexit_IMovementDeltaStore_TypeString
 
 // @f4 0x142c03260
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryDeltas::TypeString'
 
 extern char IMovementQueryDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1343,7 +1341,7 @@ void atexit_IMovementQueryDeltas_TypeString() { BSFixedString_dtor(&IMovementQue
 
 // @f4 0x142c03270
 namespace ns_atexit_autoRegisterMovementPostUpdateArbiter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPostUpdateArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementPostUpdateArbiter;
@@ -1356,7 +1354,7 @@ void atexit_autoRegisterMovementPostUpdateArbiter()
 
 // @f4 0x142c03280
 namespace ns_atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPostUpdateArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPostUpdateArbiter;
 void BSFixedString_dtor(void *object);

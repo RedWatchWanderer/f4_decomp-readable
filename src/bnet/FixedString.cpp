@@ -403,7 +403,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*
 void* bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(apArg1, rdx, r8);
@@ -436,7 +436,7 @@ void bnet_impl_detail_FixedString_Append_37_0(void*, void*, void*);
 void* bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_37_0(apArg1, rdx, r8);
@@ -696,7 +696,7 @@ void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void*, void*, void*);
 void* bnet_impl_FixedString_operator_assign_512_0(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_512_0_uint64(apArg1, rdx, r8);
@@ -2072,7 +2072,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*
 void* bnet_impl_FixedString_operator_assign_256_0_1(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(apArg1, rdx, r8);
@@ -2233,7 +2233,7 @@ void bnet_impl_detail_FixedString_Append_4_0(void*, void*, void*);
 void* bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    *((uint8_t*)apArg1 + 0x10) = 0;
     void* r8 = *(void**)((uint8_t*)apArg2 + 8);
     void* rdx = (uint8_t*)apArg2 + 0x10;
     bnet_impl_detail_FixedString_Append_4_0(apArg1, rdx, r8);
@@ -2802,7 +2802,7 @@ void bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
     uint64_t* field_18 = (uint64_t*)((uint8_t*)rcx + 0x18);
     *field_18 = 0;
 
-    uint8_t* field_20 = (uint8_t*)((uint8_t*)rcx + 0x20);
+    uint8_t* field_20 = (uint8_t*)rcx + 0x20;
     *field_20 = 0;
 
     void* vtable = *(void**)rcx;
@@ -2819,7 +2819,7 @@ void bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
     uint64_t* field_18 = (uint64_t*)((uint8_t*)rcx + 0x18);
     *field_18 = 0;
 
-    uint8_t* field_20 = (uint8_t*)((uint8_t*)rcx + 0x20);
+    uint8_t* field_20 = (uint8_t*)rcx + 0x20;
     *field_20 = 0;
 
     void* vtable = *(void**)rcx;

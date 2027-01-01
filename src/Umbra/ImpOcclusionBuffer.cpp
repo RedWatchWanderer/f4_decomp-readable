@@ -49,9 +49,8 @@ Scene* Umbra_ImpOcclusionBuffer_ctor(Scene* scene)
     UmbraMatrix4x4SetIdentity(scene->matrixA);
     Umbra_Matrix4x4_ident(scene->matrixB);
 
-    uint64_t* cursor;
     int count = 21;
-    cursor = &scene->elements[0].second;
+    uint64_t* cursor = &scene->elements[0].second;
     for (; count >= 0; --count)
     {
         cursor[-1] = 0;
@@ -128,7 +127,6 @@ void Umbra_Transformer_operator_assign();
 void Umbra_ImpOcclusionBuffer_setTransformer(void)
 {
     Umbra_Transformer_operator_assign();
-    return;
 }
 
 // @f4 0x1428ffaa0

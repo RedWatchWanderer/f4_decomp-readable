@@ -384,9 +384,8 @@ extern "C" void* imp_InitializeCriticalSection;
 
 extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllocator* self)
 {
-    uint8_t* rbx;
     int edi = 0xff;
-    rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
+    uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
     do {
         *reinterpret_cast<void**>(rbx - 0x10) = nullptr;
         *(rbx - 8) = 0;
@@ -434,7 +433,7 @@ void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 
 
 // @f4 0x141b419a0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:475
 namespace ns_NiSmallObjectAllocator_Deallocate {
-// NiSmallObjectAllocator_Deallocate: 90 bytes.
+// NiSmallObjectAllocator::Deallocate: 90 bytes.
 // Real name (PC_PDB_2019): NiSmallObjectAllocator::Deallocate
 // Declaration: void NiSmallObjectAllocator::Deallocate(void* p, unsigned __int64 stNumBytes)
 // Decorated: ?Deallocate@NiSmallObjectAllocator@@QEAAXPEAX_K@Z

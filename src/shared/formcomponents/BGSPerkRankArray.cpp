@@ -220,7 +220,7 @@ struct VisitEntry
     void* value;
 };
 
-struct EntryVisitor
+struct PerkRankVisitor
 {
     virtual int Visit(VisitEntry& entry);
 };
@@ -231,10 +231,10 @@ struct EntryCollection
     VisitEntry* entries;
     uint32_t uiPerkCount;
 
-    void BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor);
+    void BGSPerkRankArray_ForEachPerk(PerkRankVisitor& arVisitor);
 };
 
-void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor)
+void EntryCollection::BGSPerkRankArray_ForEachPerk(PerkRankVisitor& arVisitor)
 {
     if (entries)
     {
@@ -306,12 +306,12 @@ unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis,
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	}
 	}
 	return iindex;
@@ -328,13 +328,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
-    uint32_t outputValue1;
     if (arg2 == 0) {
         return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     if (value1 == 0) {
         return BSContainer::Continue;
     }
@@ -402,7 +401,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray(void) {
 
 // @f4 0x142b57580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSPerkRankArray()
 {

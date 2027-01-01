@@ -6,7 +6,7 @@
 
 // @f4 0x1419c8170  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:349
 namespace ns_finishLoadedObjecthknpCharacterProxyCinfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpCharacterProxyCinfo_vftable;
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthknpCharacterProxyCinfo(void* p)
 
 // @f4 0x1419c8190  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:355
 namespace ns_cleanupLoadedObjecthknpCharacterProxyCinfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpCharacterProxyCinfo;
 
@@ -60,7 +60,7 @@ public:
 };
 
 hkRangeInt32Attribute::hkRangeInt32Attribute(int absmin, int absmax, int softmin, int softmax)
-    : m_absmin((int)absmin), m_absmax((int)absmax), m_softmin((int)softmin), m_softmax((int)softmax)
+    : m_absmin(absmin), m_absmax(absmax), m_softmin(softmin), m_softmax(softmax)
 {
 }
 

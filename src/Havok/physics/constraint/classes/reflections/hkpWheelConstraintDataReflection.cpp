@@ -23,17 +23,16 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpWheelConstraintData(uint64_t *p)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpWheelConstraintData_vftable);
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkpWheelConstraintData
 
 // @f4 0x141dedb00  Havok/physics/constraint/classes/reflections/hkpWheelConstraintDataReflection.cpp:157
 namespace ns_cleanupLoadedObjecthkpWheelConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpWheelConstraintData;
 

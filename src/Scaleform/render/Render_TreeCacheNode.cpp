@@ -31,7 +31,6 @@ void free_2();
 void j_free(void)
 {
     free_2();
-    return;
 }
 
 // @f4 0x14235ee20  Scaleform/kernel/sf_simd_sse.h:109
@@ -136,11 +135,15 @@ public:
     virtual void AddRef(void* argument);
 };
 
-struct CallbackRef
+namespace Scaleform {
+namespace Render {
+struct SortKey
 {
     Callback* pImpl;
     void* Data;
 };
+}
+}
 
 struct Task
 {
@@ -154,7 +157,7 @@ struct Task
     void* pSourceNode;                    // 0x38
 };
 
-Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const CallbackRef* ref)
+Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const Scaleform::Render::SortKey* ref)
 {
     self->pNextPattern = 0;
     self->pChain = 0;
@@ -772,23 +775,27 @@ void TreeCacheRoot::AddToDepthUpdate(TreeCacheNode* pnode, unsigned int flags)
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_AddToDepthUpdate
 
 // @f4 0x14235f9a0  Scaleform/render/Render_TreeCacheNode.cpp:1709
-struct DirtyNode
+namespace Scaleform {
+namespace Render {
+struct TreeCacheNode
 {
     uint8_t unk00[0x4c];
     uint32_t UpdateFlags;
-    DirtyNode* pNextUpdate;
+    TreeCacheNode* pNextUpdate;
 };
+}
+}
 
 struct DirtyList
 {
     uint8_t unk00[0xb8];
-    DirtyNode* pUpdateList;
+    Scaleform::Render::TreeCacheNode* pUpdateList;
 
-    void Scaleform_Render_TreeCacheRoot_AddToUpdate(DirtyNode* node, uint32_t changes);
+    void Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* node, uint32_t changes);
 };
 
 // Marks the node with the given change bits; the first time, it is also linked into the dirty list.
-void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(DirtyNode* node, uint32_t changes)
+void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* node, uint32_t changes)
 {
     if (!(node->UpdateFlags & 0x80000000)) {
         changes |= 0x80000000;
@@ -924,57 +931,29 @@ void Scaleform::Render::TreeCacheNode::CalcCxform(Scaleform::Render::Cxform& des
 void Scaleform_Render_Matrix2x4_float_Append(uint64_t, uint64_t);
 
 void Scaleform_Render_TreeCacheNode_CalcViewMatrix(layout::Render_TreeCacheNode* self,uint32_t *pviewMatrix)
-
 {
-
-  layout::Render_TreeCacheNode* value1;
-
-  uint64_t value2;
-
-  value1 = self->pParent;
-
-  value2 = reinterpret_cast<uint64_t>(self->pNode) & 0xfffffffffffff000;
+  layout::Render_TreeCacheNode* value1 = self->pParent;
+  uint64_t value2 = reinterpret_cast<uint64_t>(self->pNode) & 0xfffffffffffff000;
 
   value2 = *(uint64_t *)
-
            (*(int64_t *)(value2 + 0x28) + 0x28 +
-
-           ((int64_t)((reinterpret_cast<uint64_t>(self->pNode) - value2) + -0x38) / 0x38 & 0xffffffffU) * 8)
-
+           ((int64_t)((reinterpret_cast<uint64_t>(self->pNode) - value2) - 0x38) / 0x38 & 0xffffffffU) * 8)
           & 0xfffffffffffffffe;
-
   *pviewMatrix = *(uint32_t *)(value2 + 0x10);
-
   pviewMatrix[1] = *(uint32_t *)(value2 + 0x14);
-
   pviewMatrix[2] = *(uint32_t *)(value2 + 0x18);
-
   pviewMatrix[3] = *(uint32_t *)(value2 + 0x1c);
-
   pviewMatrix[4] = *(uint32_t *)(value2 + 0x20);
-
   pviewMatrix[5] = *(uint32_t *)(value2 + 0x24);
-
   pviewMatrix[6] = *(uint32_t *)(value2 + 0x28);
-
   pviewMatrix[7] = *(uint32_t *)(value2 + 0x2c);
-
   for (; value1 != 0; value1 = value1->pParent) {
-
     value2 = reinterpret_cast<uint64_t>(value1->pNode) & 0xfffffffffffff000;
-
-    Scaleform_Render_Matrix2x4_float_Append((uint64_t)(pviewMatrix),(uint64_t)((*(uint64_t *)
-
+    Scaleform_Render_Matrix2x4_float_Append((uint64_t)(pviewMatrix),(*(uint64_t *)
                             (*(int64_t *)(value2 + 0x28) + 0x28 +
-
-                            ((int64_t)((reinterpret_cast<uint64_t>(value1->pNode) - value2) + -0x38) / 0x38 &
-
-                            0xffffffffU) * 8) & 0xfffffffffffffffe) + 0x10));
-
+                            ((int64_t)((reinterpret_cast<uint64_t>(value1->pNode) - value2) - 0x38) / 0x38 &
+                            0xffffffffU) * 8) & 0xfffffffffffffffe) + 0x10);
   }
-
-  return;
-
 }
 
 // @f4 0x142360920  Scaleform/render/Render_TreeCacheNode.cpp:1693
@@ -1073,37 +1052,32 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
         __int64 first;
         __int64 second;
     } locals;
-    unsigned int value;
-    __int64 node;
-    __int64 ptr;
-    __int64 ptr2;
-    __int64 ptr3;
     unsigned int value3;
+    __int64 ptr4;
     __int64 value4;
     int value5;
-    __int64 renderer2D;
-    __int64 value7;
-    __int64 hal;
-    value = *(unsigned short*)(obj + 0x4a);
+    unsigned int value = *(unsigned short*)(obj + 0x4a);
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }
-    node = *(__int64*)(obj + 0x20);
-    ptr = node & -4096;
-    ptr2 = *(__int64*)((char*)*(__int64*)(ptr + 0x28) + (__int64)(unsigned int)((node - ptr - 56) / 56) * 8 + 40) & -2;
-    ptr3 = ptr2 + 160;
+    __int64 node = *(__int64*)(obj + 0x20);
+    __int64 ptr = node & -4096;
+    __int64 ptr2 = *(__int64*)((char*)*(__int64*)(ptr + 0x28) + (__int64)(unsigned int)((node - ptr - 56) / 56) * 8 + 40) & -2;
+    __int64 ptr3 = ptr2 + 160;
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             value3 = *(int*)(ptr2 + 0xcc);
+            ptr4 = *(__int64*)(obj + 0x28);
             value4 = (__int64)&value5;
             value5 = value3;
-            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(*(__int64*)(obj + 0x28) + 0x50), value4, ptr3);
+            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(ptr4 + 0x50), value4, ptr3);
         }
     }
-    renderer2D = *(__int64*)(obj + 0x28);
-    value7 = (__int64)&locals;
-    hal = *(__int64*)(renderer2D + 0x50);
-    locals.first = *(__int64*)(obj + 0x80);
+    __int64 value6 = *(__int64*)(obj + 0x80);
+    __int64 renderer2D = *(__int64*)(obj + 0x28);
+    __int64 value7 = (__int64)&locals;
+    __int64 hal = *(__int64*)(renderer2D + 0x50);
+    locals.first = value6;
     locals.second = *(__int64*)(obj + 0x88);
     *(__int64*)hal;
     ((VObject*)hal)->DrawBundleEntries(value7, renderer2D);
@@ -1112,7 +1086,6 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
             Scaleform_Render_HAL_EndDisplay(*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x50));
         }
     }
-    return;
 }
 
 // @f4 0x142360de0  Scaleform/render/Render_TreeCacheNode.cpp:76
@@ -1169,7 +1142,7 @@ unsigned int Scaleform_Render_BundleEntryRange_GetLength(Unk142360E20* obj) {
 
 // @f4 0x142360e30  Scaleform/render/Render_TreeCacheNode.h:278
 // Object holding a pointer-sized entry at 0x40.
-struct Holder40 {
+struct Scaleform_Render_TreeCacheNode {
     uint64_t unk00;  // 0x00
     uint64_t unk08;  // 0x08
     uint64_t unk10;  // 0x10
@@ -1181,7 +1154,7 @@ struct Holder40 {
     void*    pMask;  // 0x40
 };
 
-void* Scaleform_Render_TreeCacheNode_GetMask(Holder40* object)
+void* Scaleform_Render_TreeCacheNode_GetMask(Scaleform_Render_TreeCacheNode* object)
 {
     return object->pMask;
 }
@@ -1253,15 +1226,19 @@ void* TreeCacheNode::GetMatrixPool()
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetMatrixPool
 
 // @f4 0x142360fb0  Scaleform/render/Render_TreeCacheNode.h:447
-struct Getter {
+namespace Scaleform {
+namespace Render {
+struct TreeCacheContainer {
     void* f00;
     void* f08;
     void* f10;
     void* pRoot;
     void* pNode;
 };
+}
+}
 
-void* Scaleform_Render_TreeCacheContainer_GetNode(Getter* self) {
+void* Scaleform_Render_TreeCacheContainer_GetNode(Scaleform::Render::TreeCacheContainer* self) {
     return self->pNode;
 }
 
@@ -1464,12 +1441,16 @@ namespace Scaleform
     }
 }
 
-struct StreamResult
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRange
 {
     void* begin;
     void* end;
     uint32_t Length;
 };
+}
+}
 
 struct Stream
 {
@@ -1510,10 +1491,10 @@ struct Stream
 };
 
 void Scaleform_Render_CacheEffectChain_UpdateEffects(void* self, Stream* stream, uint32_t flags);
-void Scaleform_Render_TreeCacheNode_updateEffectChain(Stream* stream, StreamResult* result);
-void Scaleform_Render_BundleEntryRange_StripChainsByDepth(StreamResult* result, uint16_t value);
+void Scaleform_Render_TreeCacheNode_updateEffectChain(Stream* stream, Scaleform::Render::BundleEntryRange* result);
+void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* result, uint16_t value);
 
-bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamResult* result)
+bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scaleform::Render::BundleEntryRange* result)
 {
     uint16_t flags = stream->Flags;
     if ((flags & 3) != 1 && (flags & 0x40) == 0)
@@ -2034,7 +2015,8 @@ public:
 uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
 {
     const uint64_t effect = *reinterpret_cast<const uint64_t*>(self);
-    if (!(effect == 0)) {
+    if (effect != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(effect);
         reinterpret_cast<DispatchInterface_f*>(effect)->GetRange();
         return 1;
     }
@@ -2047,7 +2029,6 @@ namespace ns_Scaleform_Render_TreeCacheContainer_HandleChanges {
 // src: PC_PDB_2019 0x142361670
 
 namespace Scaleform { namespace Render {
-
 typedef size_t UPInt;
 typedef unsigned short UInt16;
 
@@ -2085,8 +2066,8 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
     ListNode<B> Root;
-    ValueType* GetFirst() { return (ValueType*)Root.pNext; }
-    bool IsNull(const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    ValueType* GetFirst() { return Root.pNext; }
+    bool IsNull(const ValueType* p) const { return p == (const B*)&Root; }
 };
 
 class TreeCacheNode;
@@ -2337,7 +2318,6 @@ void TreeCacheContainer::HandleChanges(unsigned changeBits)
         pRoot->AddToUpdate(this, Update_Pattern);
     }
 }
-
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_HandleChanges
 
@@ -2460,8 +2440,10 @@ public:
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(layout::Render_TreeCacheNode* self)
 {
     self->pRoot = nullptr;
-    if (!(self->pMask == 0)) {
-        reinterpret_cast<DispatchInterface_14*>(self->pMask)->HandleRemoveNode();
+    layout::Render_TreeCacheNode* value81 = self->pMask;
+    if (value81 != 0) {
+        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
+        reinterpret_cast<DispatchInterface_14*>(value81)->HandleRemoveNode();
     }
 }
 
@@ -2958,7 +2940,7 @@ void Scaleform_Render_TransformArgs_SetViewProj(TransformArgs* self, layout::Tre
     layout::TreeNode_NodeData* v6;
     uint8_t* state;
     uint8_t* state2;
-    if (((uint64_t)t != (uint64_t)0)) {
+    if ((uint64_t)t != (uint64_t)0) {
         self->viewState = t->viewState;
         self->projState = t->projState;
         self->bRecomputeViewProj = (uint8_t)t->bRecomputeViewProj;
@@ -2979,31 +2961,31 @@ void Scaleform_Render_TransformArgs_SetViewProj(TransformArgs* self, layout::Tre
         *reinterpret_cast<uint32_t*>(&self->ViewProj.M[3][2]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[3][2]);
         *reinterpret_cast<uint32_t*>(&self->ViewProj.M[3][3]) = *reinterpret_cast<uint32_t*>(&t->ViewProj.M[3][3]);
     }
-    if (((uint64_t)data != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xb) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            state = Scaleform_Render_StateBag_GetState((reinterpret_cast<uint8_t*>(&data->States)), (int32_t)(0 + 5));
+    if ((uint64_t)data != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(uint16_t)(data->Flags >> (uint8_t)0xb) & (uint8_t)0x1) != (uint8_t)0x0) {
+            state = Scaleform_Render_StateBag_GetState((reinterpret_cast<uint8_t*>(&data->States)), 0 + 5);
             v0 = state;
             v1 = state;
         } else {
-            v0 = (uint8_t*)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xb);
+            v0 = (uint8_t*)(uint16_t)(data->Flags >> (uint8_t)0xb);
             v1 = 0;
         }
-        if (((uint8_t)((uint8_t)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xc) & (uint8_t)0x1) != (uint8_t)0x0)) {
+        if ((uint8_t)((uint8_t)(uint16_t)(data->Flags >> (uint8_t)0xc) & (uint8_t)0x1) != (uint8_t)0x0) {
             state2 = Scaleform_Render_StateBag_GetState((reinterpret_cast<uint8_t*>(&data->States)), Scaleform::Render::State_ProjectionMatrix3D);
             v2 = state2;
             v3 = state2;
         } else {
-            v2 = (uint8_t*)(uint16_t)((uint16_t)data->Flags >> (uint8_t)0xc);
+            v2 = (uint8_t*)(uint16_t)(data->Flags >> (uint8_t)0xc);
             v3 = 0;
         }
-        if (((uint64_t)v1 != (uint64_t)0)) {
+        if ((uint64_t)v1 != (uint64_t)0) {
             self->viewState = reinterpret_cast<const ViewMatrix3DState*>(v1);
             self->bRecomputeViewProj = true;
             v4 = v1;
         } else {
             v4 = 0;
         }
-        if (((uint64_t)v3 != (uint64_t)0)) {
+        if ((uint64_t)v3 != (uint64_t)0) {
             self->projState = reinterpret_cast<const ProjectionMatrix3DState*>(v3);
             self->bRecomputeViewProj = true;
             v5 = v3;
@@ -3276,29 +3258,24 @@ void Scaleform::Render::TreeCacheContainer::UpdateChildSubtree(Scaleform::Render
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)pdata;
     uint64_t v1;
-    uint64_t _Var2;
     uint8_t *v3;
-    uint64_t v4;
     int64_t *v5;
-    uint8_t *this_00;
-    uint64_t index;
 
     ((Scaleform::Render::TreeCacheNode *)(self))->Scaleform::Render::TreeCacheNode::UpdateChildSubtree((Scaleform::Render::TreeNode::NodeData const *)(a1), depth);
-    this_00 = (uint8_t *)(a1 + 0x90);
-    v4 = *(uint64_t *)(*(int64_t *)(self + 0x78) + 8);
-    index = 0;
-    _Var2 = ((Scaleform::Render::TreeNodeArray *)(this_00))->GetSize();
+    uint8_t *this_00 = a1 + 0x90;
+    uint64_t v4 = *(uint64_t *)(*(int64_t *)(self + 0x78) + 8);
+    uint64_t index = 0;
+    uint64_t _Var2 = ((Scaleform::Render::TreeNodeArray *)(this_00))->GetSize();
     if (_Var2 != 0) {
         do {
             v3 = this_00;
-            v1 = *(uint64_t *)((((uint8_t)*this_00 & 1) != 0 ? (uint8_t *)((*(uint64_t *)this_00 & 0xfffffffffffffffe) + 0x10) : v3) + index * 8);
-            v5 = (int64_t *)(*(uint64_t *)(*(int64_t *)((v1 & 0xfffffffffffff000) + 0x28) + 0x28 + ((int64_t)((v1 - (v1 & 0xfffffffffffff000)) + -0x38) / 0x38 & 0xffffffffU) * 8) & 0xfffffffffffffffe);
+            v1 = *(uint64_t *)(((*this_00 & 1) != 0 ? (uint8_t *)((*(uint64_t *)this_00 & 0xfffffffffffffffe) + 0x10) : v3) + index * 8);
+            v5 = (int64_t *)(*(uint64_t *)(*(int64_t *)((v1 & 0xfffffffffffff000) + 0x28) + 0x28 + ((int64_t)((v1 - (v1 & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8) & 0xfffffffffffffffe);
             v4 = (*(uint64_t (**)(int64_t *, uint8_t *, uint64_t, uint64_t, uint16_t))(*v5 + 0x30))(v5,self,v4,v1,depth);
-            index = index + 1;
+            ++index;
             _Var2 = ((Scaleform::Render::TreeNodeArray *)(this_00))->GetSize();
         } while (index < _Var2);
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_UpdateChildSubtree
 
@@ -3937,8 +3914,8 @@ template<class T, class B = T> class List
 {
 public:
     typedef T ValueType;
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
-    bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+          ValueType* GetFirst()       { return Root.pNext; }
+    bool IsNull (const ValueType* p) const { return p == (const B*)&Root; }
 private:
     ListNode<B> Root;
 };
@@ -4813,12 +4790,11 @@ public:
     static T* GetNext(const T* p) { return p->pNext; }
 
 private:
-    static T* toElement(const ListNode<B>* p) { return static_cast<T*>(static_cast<B*>(const_cast<ListNode<B>*>(p))); }
+    static T* toElement(const ListNode<B>* p) { return static_cast<B*>(const_cast<ListNode<B>*>(p)); }
     ListNode<B> Root;
 };
 
 namespace Render {
-
     enum StateType {
         State_Scale9 = 2
     };
@@ -4913,7 +4889,6 @@ namespace Render {
             }
         }
     }
-
 }  // namespace Render
 }  // namespace Scaleform
 }   // namespace ns_Scaleform_Render_TreeCacheContainer_propagateScale9Flag
@@ -5294,7 +5269,7 @@ void TreeCacheNode::Scaleform_Render_TreeCacheNode_updateMaskTransform(Transform
 // @f4 0x142b31730  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

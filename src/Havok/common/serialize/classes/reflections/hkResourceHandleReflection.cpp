@@ -174,7 +174,7 @@ void cleanupLoadedObjecthkMemoryResourceHandleExternalLink(Object* p)
 
 // @f4 0x141de90c0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:198
 namespace ns_finishLoadedObjecthkMemoryResourceHandle {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkMemoryResourceHandle_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -187,7 +187,7 @@ void finishLoadedObjecthkMemoryResourceHandle(void* p)
 
 // @f4 0x141de90e0  Havok/common/serialize/classes/reflections/hkResourceHandleReflection.cpp:204
 namespace ns_cleanupLoadedObjecthkMemoryResourceHandle {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkMemoryResourceHandle;
 

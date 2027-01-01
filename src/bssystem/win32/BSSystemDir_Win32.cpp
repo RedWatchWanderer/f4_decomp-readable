@@ -1233,7 +1233,6 @@ unsigned syncsearch_2 (unsigned FAR *have, unsigned char FAR *buf,
 
 local void fixedtables(struct inflate_state FAR *state)
 {
-
     extern const code fixedtables_lenfix[512];
 
     extern const code fixedtables_distfix[32];
@@ -1287,7 +1286,6 @@ int ZEXPORT inflate(z_streamp strm, int flush)
     code here;
     code last;
     unsigned len;
-    int ret;
 #ifdef GUNZIP
     unsigned char hbuf[4];
 #endif
@@ -1302,7 +1300,7 @@ int ZEXPORT inflate(z_streamp strm, int flush)
     LOAD();
     in = have;
     out = left;
-    ret = Z_OK;
+    int ret = Z_OK;
     for (;;)
         switch (state->mode) {
         case HEAD:
@@ -1472,7 +1470,7 @@ int ZEXPORT inflate(z_streamp strm, int flush)
                 INITBITS();
             }
             if (state->head != Z_NULL) {
-                state->head->hcrc = (int)((state->flags >> 9) & 1);
+                state->head->hcrc = (state->flags >> 9) & 1;
                 state->head->done = 1;
             }
             strm->adler = state->check = crc32_2(0L, Z_NULL, 0);

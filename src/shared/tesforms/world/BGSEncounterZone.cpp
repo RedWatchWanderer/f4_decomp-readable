@@ -381,7 +381,6 @@ class BGSEncounterZone;
 
 class BGSEncounterZone
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -405,7 +404,7 @@ public:
 
 void BGSEncounterZone::SetDetachTime(unsigned int aiVal)
 {
-	GameData_iDetachTime = (unsigned int)aiVal;
+	GameData_iDetachTime = aiVal;
 	AddChange(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetDetachTime
@@ -511,11 +510,13 @@ uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
 bool BGSEncounterZone_ShouldCellRecalc(BGSEncounterZone* self, uint64_t apCell)
 {
-    if (!(self->GameData.iResetTime != 0)) {
+    const uint32_t value1 = self->GameData.iResetTime;
+    if (value1 == 0) {
         return static_cast<bool>(0);
     }
     const uint64_t callResult1 = TESObjectCELL_GetDetachTime(apCell);
-    return static_cast<uint32_t>(callResult1) < self->GameData.iResetTime;
+    const uint32_t value3 = self->GameData.iResetTime;
+    return static_cast<uint32_t>(callResult1) < value3;
 }
 
 // @f4 0x140372d50  shared/tesforms/world/BGSEncounterZone.cpp:196
@@ -524,7 +525,6 @@ class BGSEncounterZone;
 
 class BGSEncounterZone
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -548,7 +548,7 @@ public:
 
 void BGSEncounterZone::SetZoneLevel(unsigned short aiVal)
 {
-	GameData_sZoneLevel = (unsigned short)aiVal;
+	GameData_sZoneLevel = aiVal;
 	AddChange(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetZoneLevel
@@ -678,7 +678,7 @@ public:
         uint32_t uiNewPos = uiPosition + sizeof(T);
         if (uiNewPos > uiSize)
             ExpandBuffer(uiNewPos);
-        *reinterpret_cast<T*>(pBuffer + uiPosition) = aValue;
+        *(pBuffer + uiPosition) = aValue;
         uiPosition = uiNewPos;
     }
 
@@ -1456,7 +1456,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1465,7 +1465,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEnc
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone
 
@@ -1633,7 +1633,7 @@ extern "C" float vBS2HkScaleSC_BGSEncounterZone;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSEncounterZone;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSEncounterZone;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone()
 {
     float v = fBS2HkScaleSC_BGSEncounterZone;
@@ -1650,7 +1650,7 @@ extern "C" float vHk2BSScaleSC_BGSEncounterZone;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSEncounterZone;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSEncounterZone;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSEncounterZone()
 {
     float v = fHk2BSScaleSC_BGSEncounterZone;
@@ -1703,7 +1703,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b67f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone()
 {
@@ -1712,7 +1712,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounte
 
 // @f4 0x142b67f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone()
 {
@@ -1721,7 +1721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEn
 
 // @f4 0x142b67f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone()
 {
@@ -1729,7 +1729,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounter
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone
 
 // @f4 0x142b67f70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone()
 {
@@ -1737,7 +1737,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZo
 
 // @f4 0x142b67f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone()
 {

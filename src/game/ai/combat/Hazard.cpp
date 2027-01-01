@@ -417,7 +417,7 @@ struct TagScope {
 };
 
 // Erases the element at the given index, compacting the tail.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Manager::RemoveAtChecked(uint32_t auiIndex)
 {
     TagScope scope;
@@ -705,14 +705,14 @@ void Hazard_Kill(uint64_t self)
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x148) = (flags | 8);
-    TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, self);
-    return;
+    const uint64_t value3 = TaskQueueInterface_pInstance;
+    TaskQueueInterface_QueueKillHazard(value3, self);
 }
 
 // @f4 0x140fbb8d0  game/ai/combat/Hazard.cpp:669
 namespace ns_Hazard_Release3DRelatedData {
 class ProcessLists;
-class HazardCell;
+class BSPortalGraph;
 
 // src: reasoned layout from this function: the hazard's 3D node (slot 4 gives its controller)
 class NiAVObject {
@@ -879,8 +879,8 @@ bool TESObjectREFR_HasAddonFlags(void* controller);                        // wh
 void TESObjectREFR_RemoveMasterParticleAddonNodes(void* controller);                        // stops the controller
 void TaskQueueInterface_QueueDetachHazardLight(ProcessLists* lists, Hazard* hazard); // removes the hazard from the lists
 void BSSoundHandle_Stop(void* sound);                             // releases the sound handle (declared as in this unit)
-HazardCell* TESObjectCELL_GetPortalGraph(void* data);                       // the hazard's cell
-void BSPortalGraph_DetachAlwaysRenderChild(HazardCell* cell, NiAVObject* node);      // detaches the node from the cell
+BSPortalGraph* TESObjectCELL_GetPortalGraph(void* data);                       // the hazard's cell
+void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* cell, NiAVObject* node);      // detaches the node from the cell
 
 // src: RTTI (slot 135 of Hazard's vtable). Runs the base step; with a 3D node,
 // stops its active controller, removes the hazard from the process lists, releases its sound and detaches the node
@@ -897,7 +897,7 @@ void Hazard_Release3DRelatedData(Hazard* hazard)
         TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, hazard);
         BSSoundHandle_Stop(hazard->hSound);
         if (hazard->pParentCell) {
-            HazardCell* pgraph = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
+            BSPortalGraph* pgraph = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
             if (pgraph) {
                 BSPortalGraph_DetachAlwaysRenderChild(pgraph, p3d);
             }
@@ -1155,16 +1155,16 @@ class BGSHazard : public TESForm
 {
 };
 
-struct LoadSource;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
-bool BGSLoadGameBuffer_LoadFormID(LoadSource* a_source, unsigned int* a_formID);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* a_source, unsigned int* a_formID);
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(LoadSource* a_source, void* a_data);
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* a_source, void* a_data);
 
 // Reads a form ID and looks the form up as the wanted type.
 template <class T>
-inline void LoadFormPointer(LoadSource* a_source, T** a_form)
+inline void LoadFormPointer(BGSLoadFormBuffer* a_source, T** a_form)
 {
 	unsigned int formID = 0;
 	BGSLoadGameBuffer_LoadFormID(a_source, &formID);
@@ -1173,7 +1173,7 @@ inline void LoadFormPointer(LoadSource* a_source, T** a_form)
 
 struct Hazard;
 
-void TESObjectREFR_LoadGame(Hazard* a_record, LoadSource* a_source);
+void TESObjectREFR_LoadGame(Hazard* a_record, BGSLoadFormBuffer* a_source);
 
 // The base part (loaded by TESObjectREFR_LoadGame) to +0x118, then a part loaded last, six values and the hazard form.
 struct Hazard
@@ -1194,10 +1194,10 @@ struct Hazard
 	uint64_t   hSound;      // 140
 	uint32_t   uiFlags;  // 148
 
-	void Hazard_LoadGame(LoadSource* a_source);
+	void Hazard_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void Hazard::Hazard_LoadGame(LoadSource* apLoadGameBuffer)
+void Hazard::Hazard_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	TESObjectREFR_LoadGame(this, apLoadGameBuffer);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fAge, 4, 4);
@@ -3592,7 +3592,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Haz
 
 // @f4 0x142be88f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 {
@@ -3601,7 +3601,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 
 // @f4 0x142be8900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard()
 {
@@ -3610,7 +3610,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazar
 
 // @f4 0x142be8910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 {
@@ -3618,7 +3618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
 // @f4 0x142be8920
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 {
@@ -3626,7 +3626,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 
 // @f4 0x142be8930
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 {
@@ -3635,7 +3635,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 
 // @f4 0x142be8940
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard()
 {

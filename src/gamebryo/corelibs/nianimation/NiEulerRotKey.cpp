@@ -654,40 +654,19 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint8_t NiAnimationKey_ms_fillderived[];
 
 void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
-
 {
-
-  int64_t *value1;
-
-
-  int64_t index;
-
-  uint32_t *value4;
-
-  index = 0;
-
-  value4 = (uint32_t *)(pkKeys + 0x14);
-
-  value1 = (int64_t *)(pkKeys + 0x30);
-
+  int64_t index = 0;
+  uint32_t *value4 = (uint32_t *)(pkKeys + 0x14);
+  int64_t *value1 = (int64_t *)(pkKeys + 0x30);
 
   for (int64_t value2 = 3; value2 != 0; --value2) {
-
     if (*value1 != 0) {
-
       (*reinterpret_cast<const StoredCallback1*>(((int64_t)(int)value4[3] * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_fillderived))))((uint64_t)(*value1), (uint64_t)(*value4), (uint64_t)(*(uint8_t *)(index + 0x2c + pkKeys)));
-
     }
-
-    index = index + 1;
-
-    value1 = value1 + 1;
-
-    value4 = value4 + 1;
+    ++index;
+    ++value1;
+    ++value4;
   }
-
-  return;
-
 }
 }   // namespace ns_NiEulerRotKey_FillDerivedVals
 

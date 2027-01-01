@@ -232,17 +232,19 @@ struct InterlockedWord4At28 {
 
 HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layout::NiPointer_TESObjectREFR* aspRef, layout::NiPointer_TESObjectREFR* aspTapeRef, uint64_t apChatter, float afNumericData, uint64_t auiTapeBaseID, uint64_t ausTapeUniqueID)
 {
-    self->spRef.m_pObject = aspRef->m_pObject;
+    TESObjectREFR* value101 = aspRef->m_pObject;
+    self->spRef.m_pObject = value101;
     TESObjectREFR* value221 = aspRef->m_pObject;
-    if (!(value221 == 0)) {
+    if (value221 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value221)->value);
     }
     self->spRef.m_pObject = value221;
     BSFixedString_ctor_char((reinterpret_cast<uint64_t>(&self->strChatter)), apChatter);
     self->fNumericData = afNumericData;
-    self->spTapeRef.m_pObject = aspTapeRef->m_pObject;
+    TESObjectREFR* value601 = aspTapeRef->m_pObject;
+    self->spTapeRef.m_pObject = value601;
     TESObjectREFR* tapeRef = aspTapeRef->m_pObject;
-    if (!(tapeRef == 0)) {
+    if (tapeRef != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(tapeRef)->value);
     }
     self->spTapeRef.m_pObject = tapeRef;
@@ -260,11 +262,9 @@ int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint3
                       uint32_t auiProjectileFormID,uint64_t arMaterial)
 
 {
-  int64_t value1;
-
   HitData_ctor();
   *(int64_t *)&((fields::TESHitEvent *)self)->spTarget_m_pObject = *aspTarget;
-  value1 = *aspTarget;
+  int64_t value1 = *aspTarget;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
@@ -275,7 +275,7 @@ int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint3
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
   *(int64_t *)&((fields::TESHitEvent *)self)->spCause_m_pObject = value1;
-  BSFixedString_ctor_2((uint64_t)(self + 0xf0),(uint64_t)(arMaterial));
+  BSFixedString_ctor_2((uint64_t)(self + 0xf0),arMaterial);
   ((fields::TESHitEvent *)self)->uiProjectileFormID = auiProjectileFormID;
   ((fields::TESHitEvent *)self)->uiSourceFormID = auiSourceFormID;
   *(uint8_t *)&((fields::TESHitEvent *)self)->bUsesHitData = 0;

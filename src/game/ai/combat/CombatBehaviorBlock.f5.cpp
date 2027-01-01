@@ -431,7 +431,7 @@ struct OBJ_REFR
 {
     uint64_t uiUnknown00;               // meaning unknown
     uint64_t uiUnknown08;               // meaning unknown
-    NiPoint3A Location;                 // +10 name guessed
+    NiPoint3A Location;                 // +10 src: PDB 1.10.155 (name)
     TESBoundObject* pObjectReference;         // meaning unknown
 };
 
@@ -723,9 +723,9 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;        // name inferred
-    unsigned uiBufferSize;  // name inferred
-    unsigned uiSize;      // name inferred
+    char* pBuffer;        // src: PDB 1.10.155 (name)
+    unsigned uiBufferSize;  // src: PDB 1.10.155 (name)
+    unsigned uiSize;      // src: PDB 1.10.155 (name)
 };
 
 template <class T, class U>
@@ -746,8 +746,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;

@@ -34,6 +34,7 @@
 #include "types/ExtraDataList.h"
 #include "types/LOADED_REF_DATA.h"
 #include "NiAVObject.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1406409a0  shared/havok/TESTrapListener.cpp:114
 namespace ns_TrapTargetEntry_DataSetupFinished {
@@ -1398,35 +1399,6 @@ uint32_t Find(const BSTArray<TArrayItem, TArrayAllocator>& array, const TItem& i
 
 
 
-template <class TArenaItem, class TArenaAllocator, uint32_t ArenaChunks>
-class BSTObjectArena : public TArenaAllocator
-{
-public:
-    BSTObjectArena()
-        : pHead(0), ppTail(&pHead), pCurr(0), pCurrHeadPos(0), Size(0)
-    {
-        unknown020.lanes = _mm_setzero_si128();
-    }
-
-
-    ~BSTObjectArena();
-
-    struct ChunkRange
-    {
-        __m128i lanes;
-    };
-
-
-    uint64_t pHead;
-    void* ppTail;
-    uint64_t pCurr;
-    ChunkRange unknown020;
-    uint64_t pCurrHeadPos;
-    uint32_t Size;
-    uint32_t unknown03c;
-};
-
-
 template <class THandleObject, class THandleManagerType>
 class BSPointerHandleManagerInterface
 {
@@ -1597,7 +1569,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                     {
                         BodyArena bodyA;
                         bhkUtilFunctions_GatherBodies(actor->Get3D(false), bodyA);
-                        if (bodyA.Size != 0)
+                        if (bodyA.QSize() != 0)
                         {
                             hknpBSSpecificBodiesCollector collector(&bodyA);
                             BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(arspTriggerRef->GetFullyLoaded3D(), SpecificBodiesVisitor(&collector, actor));

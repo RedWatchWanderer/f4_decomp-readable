@@ -191,10 +191,9 @@ struct RefIDSet : BSTObjectArenaScrapAlloc {
     root = page;
   }
 };
-extern void BSTBTreePolicy_dtor_uint_BSTScrapSet(RefIDSet *);
 extern bool BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(RefIDSet *, const unsigned &, const unsigned &);
 struct IDSet : RefIDSet {
-  ~IDSet() { BSTBTreePolicy_dtor_uint_BSTScrapSet(this); }
+  ~IDSet();
 };
 
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];

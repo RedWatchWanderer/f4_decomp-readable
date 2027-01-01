@@ -62,7 +62,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysEmitterInitialRadiusCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c70ad0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:81
@@ -71,7 +70,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysEmitterInitialRadiusCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c70ae0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:86
@@ -80,7 +78,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysEmitterInitialRadiusCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c70af0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:91
@@ -89,7 +86,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c70b00  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:96
@@ -98,16 +94,15 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c70bc0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:25
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysEmitterInitialRadiusCtlr_vftable;
     return self;
 }
@@ -249,7 +244,6 @@ void NiPSysEmitterInitialRadiusCtlr_CreateObject();
 void CreateNS_NiPSysEmitterInitialRadiusCtlr_Create(void)
 {
     NiPSysEmitterInitialRadiusCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c70cf0
@@ -258,7 +252,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysEmitterInitialRadiusCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c70d00

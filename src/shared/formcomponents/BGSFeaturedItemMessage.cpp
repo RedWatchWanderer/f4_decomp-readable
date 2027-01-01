@@ -80,11 +80,10 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSFeaturedItemMessage_InitComponent(uint64_t self, uint64_t apOwner)
 {
-    uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    outputValue1 = value61;
-    if (!(value61 == 0)) {
-        if (!(apOwner == 0)) {
+    uint32_t outputValue1 = value61;
+    if (value61 != 0) {
+        if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);

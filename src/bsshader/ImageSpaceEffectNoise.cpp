@@ -154,14 +154,12 @@ struct Type1_30
 
 class Type2_0
 {
-
 public:
 	virtual ~Type2_0();
 };
 
 class Type3_8
 {
-
 public:
 	virtual void V0(unsigned int);
 };
@@ -185,7 +183,7 @@ void ImageSpaceEffectNoise_dtor(ImageSpaceEffectNoise* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p0)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p0 = 0;
@@ -202,7 +200,7 @@ void ImageSpaceEffectNoise_dtor(ImageSpaceEffectNoise* apThis)
 	{
 	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
+	apThis->pEffectParamList_m_usESize += 0xffff;
 	}
 	}
 	apThis->pEffectParamList_m_pBase->p8 = 0;

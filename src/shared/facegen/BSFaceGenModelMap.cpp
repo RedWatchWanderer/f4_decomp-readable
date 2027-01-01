@@ -531,11 +531,9 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext,uint64_t aKey,int64_t *aValue)
 
 {
-  int64_t value1;
-
-  BSFixedString_ctor_2((uint64_t)(self),(uint64_t)(aKey));
+  BSFixedString_ctor_2((uint64_t)(self),aKey);
   *(int64_t *)(self + 8) = *aValue;
-  value1 = *aValue;
+  int64_t value1 = *aValue;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
@@ -665,7 +663,7 @@ uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t self)
     if (value2 == 0) {
         return BSFixedString_dtor(self);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return BSFixedString_dtor(self);
     }
@@ -1143,10 +1141,10 @@ uint32_t BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(BSTScatterTableBase* obj, void* table, uint32_t hash, void* key, void** value);
 }
 
-void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
+bool BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap
 

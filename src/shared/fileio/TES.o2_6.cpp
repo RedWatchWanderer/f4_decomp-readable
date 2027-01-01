@@ -173,13 +173,13 @@ void TES_GetLandMaterialType(void)
 // src: PDB 1.10.155 name TES::GetLandFrictionValue.
 struct ValueProvider;
 struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
+extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner, const NiPoint3&);
 extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
 
 // description (ours): reads the available provider or returns the shared default value.
-float TES_GetLandFrictionValue(ValueProviderOwner* owner)
+float TES_GetLandFrictionValue(ValueProviderOwner* owner, const NiPoint3& aCoord)
 {
-    ValueProvider* ptex = TES_GetLandTexture(owner);
+    ValueProvider* ptex = TES_GetLandTexture(owner, aCoord);
     if (ptex)
         return TESLandTexture_GetHavokFrictionValue(ptex);
     return 0.3f;
@@ -189,13 +189,13 @@ float TES_GetLandFrictionValue(ValueProviderOwner* owner)
 // src: PDB 1.10.155 name TES::GetLandRestitutionValue.
 struct ValueProvider;
 struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
+extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner, const NiPoint3&);
 extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
 
 // description (ours): reads the available provider or returns the shared default value.
-float TES_GetLandRestitutionValue(ValueProviderOwner* owner)
+float TES_GetLandRestitutionValue(ValueProviderOwner* owner, const NiPoint3& aCoord)
 {
-    ValueProvider* ptex = TES_GetLandTexture(owner);
+    ValueProvider* ptex = TES_GetLandTexture(owner, aCoord);
     if (ptex)
         return TESLandTexture_GetHavokRestitutionValue(ptex);
     return 0.3f;

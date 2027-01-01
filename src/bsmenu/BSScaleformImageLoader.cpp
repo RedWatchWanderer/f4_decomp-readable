@@ -1368,8 +1368,7 @@ void BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader(uint64_t self,
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x28), (uint64_t)(0), (uint64_t)(0));
-  return;
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)auiCount * 0x28, (uint64_t)(0), (uint64_t)(0));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader
 
@@ -1530,8 +1529,7 @@ void BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader(int64_t self,uint32_t 
   uint32_t buffer8 [2];
 
   BSCRC32_GenerateCRC_2((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_BSScaleformImageLoader((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
-  return;
+  BSTScatterTableKernel_GetAt_BSScaleformImageLoader((uint64_t)(self), *(uint64_t *)(self + 0x20), (uint64_t)(buffer8[0]), (uint64_t)(aKey), aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader
 

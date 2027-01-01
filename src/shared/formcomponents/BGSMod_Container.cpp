@@ -1163,25 +1163,24 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* 
     uint64_t l28[4];
     uint64_t v0;
     uint32_t v1;
-    uint64_t t0;
     uint64_t t1;
     uint32_t saveSize;
-    t0 = *(uint64_t*)(arMod);
-    *(uint64_t*)(l28) = (uint64_t)0;
+    uint64_t t0 = *(uint64_t*)(arMod);
+    *l28 = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l28 + 0x18) = 0x2b;
-    *(uint8_t*)((uint8_t*)l28 + 0x1c) = (uint8_t)0x0;
-    if ((t0 != (uint64_t)0)) {
-        *(uint8_t*)((uint8_t*)l28 + 0x1b) = (uint8_t)((uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0xc6) & (uint8_t)0x1);
-        *(uint8_t*)((uint8_t*)l28 + 0x1c) = (uint8_t)((uint8_t)((uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3e) >> (uint8_t)0x1) & (uint8_t)0x1);
-        *(uint8_t*)((uint8_t*)l28 + 0x18) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3a);
-        *(uint8_t*)((uint8_t*)l28 + 0x19) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
-        *(uint8_t*)((uint8_t*)l28 + 0x1a) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
+    *((uint8_t*)l28 + 0x1c) = (uint8_t)0x0;
+    if (t0 != (uint64_t)0) {
+        *((uint8_t*)l28 + 0x1b) = (uint8_t)(*((uint8_t*)t0 + 0xc6) & (uint8_t)0x1);
+        *((uint8_t*)l28 + 0x1c) = (uint8_t)((uint8_t)(*((uint8_t*)(t0 + (uint64_t)0x88) + 0x3e) >> (uint8_t)0x1) & (uint8_t)0x1);
+        *((uint8_t*)l28 + 0x18) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3a);
+        *((uint8_t*)l28 + 0x19) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
+        *((uint8_t*)l28 + 0x1a) = *((uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
         BGSMod_Container_GetData((uint8_t*)(t0 + (uint64_t)0x88), ((uint8_t*)l28));
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+        t1 = *(uint64_t*)((uint8_t*)self);
         saveSize = BGSMod_Attachment_Mod_Data_GetSaveSize(((uint8_t*)l28));
-        *(uint32_t*)((uint8_t*)(uint8_t*)t1) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1) + saveSize);
+        *(uint32_t*)((uint8_t*)t1) = (*(uint32_t*)((uint8_t*)t1) + saveSize);
         v0 = t1;
         v1 = saveSize;
     } else {
@@ -3016,13 +3015,13 @@ template BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_c
 
 // @f4 0x14004db00  bsmain/bsdatabuffer.h:97
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor {
-extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*);
+extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*, unsigned int);
 struct S { char* pBuffer; uint32_t uiSize; };
-S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self)
+S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self, unsigned int auiSize)
 {
     self->pBuffer = 0;
     self->uiSize = 0;
-    BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
+    BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self, auiSize);
     return self;
 }
 }   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor
@@ -3735,13 +3734,13 @@ void* PoolAlloc(BSTObjectArena* pool)
 }   // namespace ns_BSTObjectArena_Reserve_Instance
 
 // @f4 0x14004ea50  bsmain/bsdatabuffer.h:128
-extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a);
+extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a, unsigned int);
 
-bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
+bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self, unsigned int auiSize)
 {
     bool bret = (*(uint32_t*)((char*)self + 8) == 0);
     if (bret)
-        BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
+        BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self, auiSize);
     return bret;
 }
 
@@ -3919,21 +3918,21 @@ void RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
 }   // namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow
 
 // @f4 0x142b527c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
 {
 }
 
 // @f4 0x142b527d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
 {
 }
 
 // @f4 0x142b527e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {

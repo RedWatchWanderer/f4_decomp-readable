@@ -189,7 +189,7 @@ struct Main {
     void* pPageCache;
 };
 extern Main* appMain;
-extern void* hInst;
+extern HINSTANCE__* hInst;
 extern int uESMPageCacheMaxPageCount_uValue_str;
 extern char BSGraphics_gRenderer;
 extern float fActorAlphaFadeSeconds_uValue_str;
@@ -1129,7 +1129,6 @@ extern BSSceneGraph* Main_spWorldRoot;
 
 struct IOManager
 {
-
     uint8_t unk00[0x1430];
     volatile long uiQueuedCount;             // +0x1430
 };
@@ -1617,7 +1616,7 @@ void Main::OnIdle()
     if (bnotMenu)
     {
         AITimer_fLastTime = AITimer_fTimer;
-        AITimer_fTimer = AITimer_fTimer + appTimer_fDelta;
+        AITimer_fTimer += appTimer_fDelta;
         JobListManager_StartThreads();
     }
 
@@ -1831,8 +1830,6 @@ extern "C" void Main_LaunchVisibilityQueries() {
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
         BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
     }
-
-    return;
 }
 
 // @f4 0x140d3c1f0  game/misc/Main.cpp:8441
@@ -1955,7 +1952,6 @@ void InitGameDataThread_Start();
 void Main_StartLoadGameData(void)
 {
     InitGameDataThread_Start();
-    return;
 }
 
 // @f4 0x140d3c330  game/misc/Main.cpp:9257

@@ -162,10 +162,10 @@ void BSTArray_CopyTo_BGSKeyword_uint(void*, void*);
 INSTANCE_FILTER* INSTANCE_FILTER_operator_assign(INSTANCE_FILTER* apThis, Arg1* arSource)
 {
 	apThis->uiLevelOverride = arSource->uiLevelOverride;
-	apThis->cTierStartLevel = (unsigned char)arSource->cTierStartLevel;
-	apThis->cAltLevelsPerTier = (unsigned char)arSource->cAltLevelsPerTier;
+	apThis->cTierStartLevel = arSource->cTierStartLevel;
+	apThis->cAltLevelsPerTier = arSource->cAltLevelsPerTier;
 	BSTArray_CopyTo_BGSKeyword_uint(&arSource->k8, &apThis->k8);
-	apThis->bEpic = (unsigned char)arSource->bEpic;
+	apThis->bEpic = arSource->bEpic;
 	return apThis;
 }
 }   // namespace ns_INSTANCE_FILTER_operator_assign
@@ -392,10 +392,10 @@ CALCED_OBJECT* CALCED_OBJECT_operator_assign(CALCED_OBJECT* apThis, Arg1* aC)
 	apThis->iCount = aC->iCount;
 	ContainerItemExtra_Copy(&apThis->ItemExtra, &aC->ItemExtra);
 	apThis->InstanceFilter_uiLevelOverride = aC->InstanceFilter_uiLevelOverride;
-	apThis->InstanceFilter_cTierStartLevel = (unsigned char)aC->InstanceFilter_cTierStartLevel;
-	apThis->InstanceFilter_cAltLevelsPerTier = (unsigned char)aC->InstanceFilter_cAltLevelsPerTier;
+	apThis->InstanceFilter_cTierStartLevel = aC->InstanceFilter_cTierStartLevel;
+	apThis->InstanceFilter_cAltLevelsPerTier = aC->InstanceFilter_cAltLevelsPerTier;
 	BSTArray_CopyTo_BGSKeyword_uint(&aC->k38, &apThis->k38);
-	apThis->InstanceFilter_bEpic = (unsigned char)aC->InstanceFilter_bEpic;
+	apThis->InstanceFilter_bEpic = aC->InstanceFilter_bEpic;
 	return apThis;
 }
 }   // namespace ns_CALCED_OBJECT_operator_assign
@@ -990,8 +990,7 @@ uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
 void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
 {
-    uint64_t outputValue1;
-    outputValue1 = arFilter;
+    uint64_t outputValue1 = arFilter;
     const uint64_t keywordChance = *reinterpret_cast<const uint64_t*>(self + 0x10);
     BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), keywordChance);
 }
@@ -2429,9 +2428,9 @@ void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLev
 INSTANCE_FILTER* INSTANCE_FILTER_ctor(INSTANCE_FILTER* apThis, Arg1* apArg1)
 {
 	apThis->uiLevelOverride = apArg1->uiLevelOverride;
-	apThis->cTierStartLevel = (unsigned char)apArg1->cTierStartLevel;
-	apThis->cAltLevelsPerTier = (unsigned char)apArg1->cAltLevelsPerTier;
-	apThis->bEpic = (unsigned char)apArg1->bEpic;
+	apThis->cTierStartLevel = apArg1->cTierStartLevel;
+	apThis->cAltLevelsPerTier = apArg1->cAltLevelsPerTier;
+	apThis->bEpic = apArg1->bEpic;
 	BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList(&apThis->k8, &apArg1->k8);
 	return apThis;
 }
@@ -2876,22 +2875,24 @@ void BSTScatterTableKernel_NoOpFunctor_TESLeveledList()
 }
 
 // @f4 0x14015f650  shared/tesforms/objects/TESObjectWEAP.h:999
-struct TESObjectWEAP_QAddAmmoList_Item
+struct TESObjectWEAP {
+struct InstanceData
 {
     uint8_t unk00[0x60];
     void*    pNPCAddAmmoList; // 0x60
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x1f8) without an item.
 struct TESObjectWEAP_QAddAmmoList_Owner
 {
-    void* TESObjectWEAP_QAddAmmoList(const TESObjectWEAP_QAddAmmoList_Item* item) const;
+    void* TESObjectWEAP_QAddAmmoList(const TESObjectWEAP::InstanceData* item) const;
 
     uint8_t unk000[0x1f8];
     void*    WeaponData_pNPCAddAmmoList; // 0x1f8
 };
 
-void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObjectWEAP_QAddAmmoList_Item* item) const
+void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObjectWEAP::InstanceData* item) const
 {
     if (item)
         return item->pNPCAddAmmoList;
@@ -3477,7 +3478,7 @@ extern "C" float vBS2HkScaleSC_TESLeveledList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLeveledList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLeveledList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLeveledList()
 {
     float v = fBS2HkScaleSC_TESLeveledList;
@@ -3493,7 +3494,7 @@ extern "C" float vHk2BSScaleSC_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLeveledList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLeveledList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLeveledList()
 {
     float v = fHk2BSScaleSC_TESLeveledList;
@@ -3542,7 +3543,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b57df0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList()
 {
@@ -3550,7 +3551,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledL
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLeveledList
 
 // @f4 0x142b57e00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledList()
 {
@@ -3558,7 +3559,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLeveledLi
 
 // @f4 0x142b57e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 {
@@ -3566,7 +3567,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLeveledList
 
 // @f4 0x142b57e20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AllSpecialChanceGlobalsMap'
 
 extern char AllSpecialChanceGlobalsMap_at_8;
 void BSTScatterTableBase_dtor_TESLeveledList(void *object);
@@ -3575,7 +3576,7 @@ void atexit_AllSpecialChanceGlobalsMap() { BSTScatterTableBase_dtor_TESLeveledLi
 
 // @f4 0x142b57e30
 namespace ns_atexit_EpicLootEpicKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'EpicLootEpicKeyword'
 
 extern char EpicLootEpicKeyword;
 void BGSDefaultObject_dtor(void *object);

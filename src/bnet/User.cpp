@@ -168,8 +168,8 @@ const char* bnet_User_GetLoginToken(const StringAccess::StringOwnerHandle& handl
 
 uint64_t bnet_User_GetMasterAccountId(uint8_t* a0)
 {
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x68) - *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x58) != 0) {
-        return *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x58);
+    if (*(uint64_t*)((uint8_t*)*(uint64_t*)(a0) + 0x68) - *(uint64_t*)((uint8_t*)*(uint64_t*)(a0) + 0x58) != 0) {
+        return *(uint64_t*)((uint8_t*)*(uint64_t*)(a0) + 0x58);
     } else {
         return (*(uint64_t*)(a0) + (uint64_t)0x78);
     }

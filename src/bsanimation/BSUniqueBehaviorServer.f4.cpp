@@ -12,6 +12,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IGCQueue.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141717890  bsanimation/BSUniqueBehaviorServer.cpp:166
 namespace ns_UniqueBehaviorServer_KillSDM {
@@ -199,72 +200,6 @@ class ObjMultiProdCons : public ObjQueueBase<PtrMultiProdCons<T, Capacity * 2, F
 }
 
 
-// src: PDB 1.10.155 (base, members, Page with its members, PageEnd, RemoveHeadPage, QEmpty, QFront, ClearFront and
-// their parameters, the destructor); a private stand-in until include/ has it
-template <class T, class Allocation, unsigned int PageCapacity>
-class BSTObjectArena : protected Allocation
-{
-public:
-    struct Page
-    {
-        char cBuffer[sizeof(T) * PageCapacity];
-        Page* pNext;
-    };
-
-    ~BSTObjectArena();
-
-    static const char* PageEnd(const Page* apPage) { return reinterpret_cast<const char*>(&apPage->pNext); }
-
-    void RemoveHeadPage(bool abFree)
-    {
-        Page* pOldHead = pHead;
-        Page* pNewHead = pHead->pNext;
-        if (pOldHead == pCurr)
-        {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        }
-        else
-        {
-            pCurrHeadPos = pNewHead->cBuffer;
-        }
-
-        if (abFree)
-        {
-            this->Deallocate(pOldHead);
-            pHead = pNewHead;
-        }
-        else
-        {
-            pOldHead->pNext = pAvail;
-            pAvail = pHead;
-            pHead = pNewHead;
-        }
-    }
-
-    unsigned int QSize() const { return Size; }
-    bool QEmpty() const { return Size == 0; }
-    T& QFront() { return *reinterpret_cast<T*>(pCurrHeadPos); }
-
-    void ClearFront(bool abFree)
-    {
-        reinterpret_cast<T*>(pCurrHeadPos)->~T();
-        pCurrHeadPos += sizeof(T);
-        if (pCurrHeadPos >= PageEnd(pHead))
-            RemoveHeadPage(abFree);
-        --Size;
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
 
 // src: PDB 1.10.155 (members, Pop and its parameter); a private stand-in until include/ has it
 template <class T, int Capacity>

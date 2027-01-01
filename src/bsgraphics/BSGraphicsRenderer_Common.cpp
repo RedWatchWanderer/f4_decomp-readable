@@ -16,13 +16,15 @@
 void BSGraphics_Renderer_IncRef_VertexBuffer(void* owner, void* ptr);
 void BSGraphics_Renderer_DecRef_VertexBuffer(void* owner, void* ptr);
 
-struct RefCountedHolder
+namespace BSGraphics {
+struct TriShape
 {
     void* uiVertexDesc;
     void* pVB;
 };
+}
 
-void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* apTriShape, void* apVB)
+void BSGraphics_Renderer_SetVertexBuffer(void* owner, BSGraphics::TriShape* apTriShape, void* apVB)
 {
     if (apVB == apTriShape->pVB)
         return;
@@ -233,13 +235,9 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
 uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
-
-  bool bresult;
-
-  bresult = false;
+  bool bresult = false;
 
   switch(auiFormat) {
-
   case 0x1d:
 
   case 0x48:
@@ -255,11 +253,9 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
   case 99:
 
     bresult = true;
-
   }
 
   return bresult;
-
 }
 
 // @f4 0x142af6f30  bsgraphics/BSGraphicsRenderer_Common.cpp:25
@@ -315,7 +311,7 @@ void init_BSGraphics_iUseDXDeviceDebug()
 
 // @f4 0x142bff860
 namespace ns_atexit_BSGraphics_Timer_FrameDurationC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Timer_FrameDurationC'
 
 extern char Timer_FrameDurationC;
 void BSFixedString_dtor(void *object);

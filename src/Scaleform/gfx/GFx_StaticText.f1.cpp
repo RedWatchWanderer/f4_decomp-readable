@@ -129,7 +129,7 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
     uint64_t filterCount;
     uint8_t* filter;
     uint64_t filterCount2;
-    if (((uint64_t)filters != (uint64_t)0)) {
+    if ((uint64_t)filters != (uint64_t)0) {
         t0 = 1.0f;
         *(uint32_t*)(l68 + 0x8) = 1;
         *(uint64_t*)(l68) = (uint64_t)Scaleform_Render_Text_TextFilter_vftable;
@@ -140,19 +140,19 @@ void Scaleform_GFx_StaticTextCharacter_SetFilters(uint8_t* self, uint8_t* filter
         *(float*)(l68 + 0x34) = t0;
         *(uint32_t*)(l68 + 0x30) = 0;
         *(uint32_t*)(l68 + 0x39) = 0xff0000;
-        *(uint8_t*)(l68 + 0x38) = (uint8_t)0x0;
+        *(l68 + 0x38) = (uint8_t)0x0;
         *(uint16_t*)(l68 + 0x3d) = (uint16_t)0x0;
-        *(uint8_t*)(l68 + 0x3f) = (uint8_t)0x0;
+        *(l68 + 0x3f) = (uint8_t)0x0;
         Scaleform_Render_Text_TextFilter_SetDefaultShadow((l68));
         filterCount = Scaleform_Render_FilterSet_GetFilterCount(filters);
-        if (((uint32_t)filterCount != 0)) {
+        if ((uint32_t)filterCount != 0) {
             v0 = 0;
             do {
                 filter = Scaleform_Render_FilterSet_GetFilter(filters, (uint64_t)v0);
                 Scaleform_Render_Text_TextFilter_LoadFilterDesc((l68), filter);
                 filterCount2 = Scaleform_Render_FilterSet_GetFilterCount(filters);
                 v0 = (v0 + 1);
-            } while ((v0 < (uint32_t)filterCount2));
+            } while (v0 < (uint32_t)filterCount2);
             v1 = v0;
             v2 = filterCount2;
         } else {

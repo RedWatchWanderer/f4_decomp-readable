@@ -157,7 +157,6 @@ void hclConvexPlanesShape_createTransformedShape();
 void hclConvexPlanesShape_createTransformedShapeVirtual(void)
 {
     hclConvexPlanesShape_createTransformedShape();
-    return;
 }
 
 // @f4 0x141dfb360  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.inl:12
@@ -265,7 +264,6 @@ void hclConvexPlanesShape_getClosestPoint();
 void hclConvexPlanesShape_getClosestPointVirtual(void)
 {
     hclConvexPlanesShape_getClosestPoint();
-    return;
 }
 }   // namespace ns_hclConvexPlanesShape_getClosestPointVirtual
 

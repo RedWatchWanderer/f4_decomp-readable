@@ -490,7 +490,7 @@ extern "C" {
 
 uint8_t BGSSaveLoadInitialData_GetInitialDataTypeDataSize(int32_t aeType) {
     int64_t offset = static_cast<int64_t>(aeType);
-    offset = offset + (offset * 2);
+    offset += (offset * 2);
     return BGSSaveLoadInitialData_iInitialDataTypeData[offset];
 }
 
@@ -616,14 +616,13 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_char(uint64_t, uint32_t, u
 uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t apLoadGameBuffer,int aeType,uint64_t apInitialDataBuffer)
 
 {
-  uint64_t value1;
   uint8_t pbuffer [128];
 
   if (aeType == INITIAL_DATA_NONE) {
     return 0;
   }
-  BGSLoadGameBuffer_LoadDataEndian((uint64_t)(apLoadGameBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
+  BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer,(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
+  uint64_t value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),apInitialDataBuffer);
   return value1;
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer
@@ -636,14 +635,13 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_char(uint64_t, uint32_t, u
 uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint64_t arUnloadedFormBuffer,int aeType,uint64_t apInitialDataBuffer)
 
 {
-  uint64_t value1;
   uint8_t pbuffer [128];
 
   if (aeType == 0) {
     return 0;
   }
-  BGSUnloadedFormBuffer_CopyData((uint64_t)(arUnloadedFormBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
+  BGSUnloadedFormBuffer_CopyData(arUnloadedFormBuffer,(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
+  uint64_t value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),apInitialDataBuffer);
   return value1;
 }
 
@@ -1486,7 +1484,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSaveLoadInitialData()
 // @f4 0x142bd8320
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

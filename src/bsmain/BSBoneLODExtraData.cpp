@@ -110,13 +110,13 @@ struct EntryList {
     BSTArrayBase base;
 };
 
-extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target);
+extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target, NiCloningProcess&);
 extern void BSBoneLODExtraData_AddBoneLODData(EntryList* target, uint32_t id, BSFixedString* name) throw();
 
 // src: reasoned name (copies the base data, then adds every entry to the target)
-void EntryList_CopyTo(EntryList* list, EntryList* pDest)
+void EntryList_CopyTo(EntryList* list, EntryList* pDest, NiCloningProcess& arCloneData)
 {
-    NiExtraData_CopyMembers(list, pDest);
+    NiExtraData_CopyMembers(list, pDest, arCloneData);
     for (uint32_t ui = 0; ui < list->base.size; ++ui) {
         BSBoneLODTuple boneLODData = static_cast<BSBoneLODTuple*>(list->allocator.data)[ui];
         BSBoneLODExtraData_AddBoneLODData(pDest, boneLODData.uiDistance, &boneLODData.BoneName);
@@ -130,7 +130,6 @@ void NiExtraData_LinkObject();
 void BSBoneLODExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cf8e50  bsmain/BSBoneLODExtraData.cpp:119
@@ -224,7 +223,6 @@ void NiExtraData_IsEqual();
 void BSBoneLODExtraData_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cf9070  bsmain/BSBoneLODExtraData.cpp:31
@@ -305,13 +303,12 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace ns_BSBoneLODExtraData_dtor
 
 // @f4 0x141cf9230  bsmain/BSBoneLODExtraData.cpp:174
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBoneLODExtraData::Create
 void BSBoneLODExtraData_CreateObject();
 
 void CreateNS_BSBoneLODExtraData_Create(void)
 {
     BSBoneLODExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141cf9240  bscore/BSTArray.inl:1352
@@ -1022,7 +1019,7 @@ void init_BSBoneLODExtraData_ms_RTTI()
 
 // @f4 0x142bfebe0
 namespace ns_atexit_BSBoneLODExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneLODExtraData::TagS'
 
 extern char BSBoneLODExtraData_TagS;
 void BSFixedString_dtor(void *object);

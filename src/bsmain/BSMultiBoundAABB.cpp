@@ -22,7 +22,7 @@
 // @f4 0x141cab970  bsmain/BSMultiBoundAABB.cpp:51
 namespace ns_BSMultiBoundAABB_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Clone;struct Transform {unsigned x,y,z,w;};
+struct NiCloningProcess;struct Transform {unsigned x,y,z,w;};
 struct BSMultiBoundAABB {
 virtual void slot0();
 virtual void DeleteThis();
@@ -72,8 +72,8 @@ virtual void WithinFrustum();
 virtual void CompletelyWithinFrustum();
 virtual void GetNiBound();
 virtual void GetPointWithin();
-virtual void SetTransform(const Transform*);void* field8;void* field10;void* field18;Transform transform;unsigned HalfExtents_x,HalfExtents_y,HalfExtents_z;BSMultiBoundAABB* BSMultiBoundAABB_ctor();void BSMultiBoundShape_CopyMembers(BSMultiBoundAABB*,Clone*);BSMultiBoundAABB* BSMultiBoundAABB_CreateClone(Clone*);};
-BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetTransform(&transform);result->HalfExtents_x=HalfExtents_x;result->HalfExtents_y=HalfExtents_y;result->HalfExtents_z=HalfExtents_z;return result;}
+virtual void SetTransform(const Transform*);void* field8;void* field10;void* field18;Transform transform;unsigned HalfExtents_x,HalfExtents_y,HalfExtents_z;BSMultiBoundAABB* BSMultiBoundAABB_ctor();void BSMultiBoundShape_CopyMembers(BSMultiBoundAABB*,NiCloningProcess*);BSMultiBoundAABB* BSMultiBoundAABB_CreateClone(NiCloningProcess*);};
+BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(NiCloningProcess* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetTransform(&transform);result->HalfExtents_x=HalfExtents_x;result->HalfExtents_y=HalfExtents_y;result->HalfExtents_z=HalfExtents_z;return result;}
 }   // namespace ns_BSMultiBoundAABB_CreateClone
 
 // @f4 0x141caba20  bsmain/BSMultiBoundAABB.cpp:63
@@ -147,7 +147,6 @@ void BSMultiBoundShape_LinkObject();
 void BSMultiBoundAABB_LinkObject(void)
 {
     BSMultiBoundShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cabac0  bsmain/BSMultiBoundAABB.cpp:103

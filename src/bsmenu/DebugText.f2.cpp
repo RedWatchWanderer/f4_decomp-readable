@@ -110,25 +110,21 @@ extern unsigned char DebugText_GetDebugText_data[];
 
 __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
 {
-    unsigned int xPrintData_iSize2;
-    unsigned int index;
-    unsigned int iprintItemCt;
     __int64 ptr;
     __int64 cursor;
     __int64 ptr2;
-    __int64 cursor2;
     __int64 value3;
     __int64 value4;
     __int64 value5;
-    xPrintData_iSize2 = *(int *)&((fields::DebugText *)obj)->xPrintData_iSize;
-    index = 0;
-    iprintItemCt = index;
+    unsigned int xPrintData_iSize2 = *(int *)&((fields::DebugText *)obj)->xPrintData_iSize;
+    unsigned int index = 0;
+    unsigned int iprintItemCt = index;
     if (xPrintData_iSize2 != 0) {
         ptr = *(__int64 *)&((fields::DebugText *)obj)->xPrintData_pBuffer;
         cursor = ptr;
         do {
             ptr2 = *(__int64*)*(__int64*)cursor;
-            if (!(x != *(float*)ptr2) && !(afY != *(float*)(ptr2 + 4)) && *(int*)(ptr2 + 8) == (int)(unsigned int)value) {
+            if (x == *(float*)ptr2 && afY == *(float*)(ptr2 + 4) && *(int*)(ptr2 + 8) == (int)(unsigned int)value) {
                 value3 = *(__int64*)((char*)*(__int64*)*(__int64*)(ptr + (__int64)iprintItemCt * 8) + 0x18);
                 return value3 != 0 ? value3 : (__int64)"";
             }
@@ -136,9 +132,9 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
             cursor += 8;
         } while (iprintItemCt < xPrintData_iSize2);
     }
-    cursor2 = (__int64)pDebugTextList_0_fY;
+    __int64 cursor2 = (__int64)pDebugTextList_0_fY;
     do {
-        if (!(x != *(float*)(cursor2 - 4)) && !(afY != *(float*)cursor2) && *(int*)(cursor2 + 4) == (int)(unsigned int)value) {
+        if (x == *(float*)(cursor2 - 4) && afY == *(float*)cursor2 && *(int*)(cursor2 + 4) == (int)(unsigned int)value) {
             value4 = (int)index;
             value5 = *(__int64*)((char*)(__int64)pDebugTextList_at_18 + (value4 + (value4 << 3)) * 8);
             return value5 != 0 ? value5 : (__int64)"";

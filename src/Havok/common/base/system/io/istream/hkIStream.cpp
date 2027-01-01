@@ -375,10 +375,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_short(layout::hkIstream* argument1,short *argument2)
 {
-  short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  short value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -391,10 +390,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_ushort(layout::hkIstream* argument1,short *argument2)
 {
-  short value1;
   char buffer8 [8];
 
-  value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  short value1 = (short)readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -520,10 +518,9 @@ extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
 
 layout::hkIstream* hkIstream_operator_shr_uint64(layout::hkIstream* argument1,int64_t *argument2)
 {
-  int64_t value1;
   char buffer8 [8];
 
-  value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
+  int64_t value1 = readInteger64_hkIStream((uint64_t)(argument1->m_streamReader.m_pntr), (uint64_t)(buffer8));
   if (buffer8[0] != '\0') {
     value1 = -value1;
   }
@@ -898,7 +895,7 @@ template class hkRefPtr<hkStreamReader>;
 
 // @f4 0x1417ca340  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.h:17
 namespace ns_hkMemoryStreamReader_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -928,7 +925,7 @@ void hkMemoryStreamReader_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417ca370  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.h:141
 namespace ns_hkMemoryTrackStreamReader_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

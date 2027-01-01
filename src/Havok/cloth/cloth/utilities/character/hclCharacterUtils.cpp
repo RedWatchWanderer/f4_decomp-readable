@@ -14,7 +14,7 @@
 
 // @f4 0x141dddfa0  Havok/cloth/cloth/utilities/character/hclCharacterUtils.cpp:23
 namespace ns_hclCharacterUtils_constructInstanceToDataCollidableMap {
-// hclCharacterUtils_constructInstanceToDataCollidableMap: 199 bytes.
+// hclCharacterUtils::constructInstanceToDataCollidableMap: 199 bytes.
 // Real name (PC_PDB_2019): hclCharacterUtils::constructInstanceToDataCollidableMap
 // Declaration: static void hclCharacterUtils::constructInstanceToDataCollidableMap(hclClothInstance const* clothInstance, hkPointerMap<hclCollidable const*,hclCollidable const*,hkContainerHeapAllocator>& mapOut)
 // Decorated: ?constructInstanceToDataCollidableMap@hclCharacterUtils@@SAXPEBVhclClothInstance@@AEAV?$hkPointerMap@PEBVhclCollidable@@PEBV1@UhkContainerHeapAllocator@@@@@Z

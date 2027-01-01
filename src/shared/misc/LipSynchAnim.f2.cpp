@@ -126,7 +126,7 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
                 float fnextFrame[LIP_OLD_MODIFIER_COUNT];
                 memcpy_s(fnextFrame, sizeof(fnextFrame), ppModifiers[uiframe + 1], sizeof(fnextFrame));
                 for (unsigned int i = 0; i < LIP_OLD_MODIFIER_COUNT; ++i) {
-                    fmodifierValueForCurrentTime[i] = fmodifierValueForCurrentTime[i] + (fnextFrame[i] - fmodifierValueForCurrentTime[i]) * fblend;
+                    fmodifierValueForCurrentTime[i] += (fnextFrame[i] - fmodifierValueForCurrentTime[i]) * fblend;
                 }
             }
             LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(fmodifierValueForCurrentTime, apDest, uitargetCount, aeSex);

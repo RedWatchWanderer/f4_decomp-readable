@@ -10,7 +10,6 @@
 
 // @f4 0x141c77e40  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:29
 // The sentinel value marking an unset timer.  src: reasoned name
-
 // Checks the controller state for the current time.  src: traced callee
 extern "C" bool NiTimeController_DontDoUpdate(void* self, float time);
 
@@ -20,7 +19,7 @@ struct ResetTarget {
     uint8_t reset;         // 0x19c
 };
 
-// The controller being updated.  src: reasoned name
+// The controller being updated.  src: PDB 1.10.155 (name)
 struct NiPSysResetOnLoopCtlr {
     uint8_t pad00[0x10];  // 0x010
     uint16_t m_uFlags;       // 0x010
@@ -36,19 +35,14 @@ struct NiPSysResetOnLoopCtlr {
 void NiPSysResetOnLoopCtlr_Update(NiPSysResetOnLoopCtlr* self, NiUpdateData* UpdateData)
 {
     self->m_uFlags &= 0xfff9;
-
     if (self->m_pkTarget == NULL)
         return;
-
     if (NiTimeController_DontDoUpdate(self, UpdateData->fTime))
         return;
-
     if (-FLT_MAX == self->m_fLastScaledTime)
         self->m_fLastScaledTime = self->m_fScaledTime;
-
     if (self->m_fLastScaledTime > self->m_fScaledTime)
         self->m_pkTarget->reset = 1;
-
     self->m_fLastScaledTime = self->m_fScaledTime;
 }
 

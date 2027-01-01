@@ -16,11 +16,9 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
-#include "shared/ArenaPage.h"
 #include "shared/CountedList.h"
 #include "shared/ManagedObject.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/Point3.h"
 #include "shared/PointerEntry.h"
 #include "shared/PolymorphicObject.h"
@@ -30,7 +28,6 @@
 #include "NiObjectNET.h"
 #include "shared/BSTPointDefaultOps.h"
 #include "shared/BSTPoint2.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/InputEvent.h"
 #include "types/NiCamera.h"
 #include "types/NiExtraDataContainer.h"
@@ -58,6 +55,7 @@
 #include "layout/TESWorldSpace.h"
 #include "NiPointer.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x1401dc720  bsmain/BSModelDB.h:365
 namespace ns_LocalMap_lambda_3763db3e_ctor {
@@ -153,7 +151,7 @@ bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x1401dcb10  shared/misc/LocalMap.cpp:273
 namespace ns_LocalMapCamera_Reset {
-// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
+// LocalMapCamera_Reset: calls Begin of the object held at +0x28.
 // src: reasoned (name unknown)
 class TESCameraState {
 public:
@@ -1429,35 +1427,7 @@ void QuickSort_TESObjectCELL(CountedList* arArray, void* arFunctor) {
 template BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1401df3e0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1401df450  shared/misc/LocalMap.cpp:328
 namespace ns_AccumulateSceneFunctor_ctor {
@@ -1470,11 +1440,9 @@ layout::TESWorldSpace* TES_GetWorldSpace(uint64_t);
 uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arRenderer)
 
 {
-  layout::TESWorldSpace* worldSpace;
-
   self->Renderer = reinterpret_cast<LocalMapRenderer*>(arRenderer);
   self->bAccumulateLand = true;
-  worldSpace = TES_GetWorldSpace((uint64_t)(tes));
+  layout::TESWorldSpace* worldSpace = TES_GetWorldSpace((uint64_t)(tes));
   if (worldSpace != 0) {
     worldSpace = TES_GetWorldSpace((uint64_t)(tes));
     if ((worldSpace->cFlags & 0x40) != 0) {
@@ -1560,52 +1528,7 @@ TargetObject* ScopedCull_ctor(TargetObject* object, SourceObject* source, uint8_
 }
 
 // @f4 0x1401df5e0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1401df780  shared/misc/LocalMap.cpp:65
 namespace ns_ScopedCull_dtor {
@@ -1634,17 +1557,19 @@ void ScopedCull_dtor(ScopedCull* self)
     const uint8_t originalState = self->bOriginalState;
     (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(reinterpret_cast<uint64_t>(value131), static_cast<uint32_t>(originalState));
     NiAVObject* value291 = self->spObject.m_pObject;
-    if (!(value291 == 0)) {
+    if (value291 != 0) {
         self->spObject.m_pObject = nullptr;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
-        if (!(atomicValue461 != 0)) {
+        if (atomicValue461 == 0) {
+            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
     NiAVObject* value581 = self->spObject.m_pObject;
-    if (!(value581 == 0)) {
+    if (value581 != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
-        if (!(atomicValue671 != 0)) {
+        if (atomicValue671 == 0) {
+            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
             reinterpret_cast<DispatchInterface_4c*>(value581)->DeleteThis();
         }
     }
@@ -2149,74 +2074,7 @@ void TESCameraState_Begin()
 }
 
 // @f4 0x1401e0380  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_Page {
-    void* cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_TESObjectCELL_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1401e04d0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2507,7 +2365,7 @@ uint64_t BSGraphics_GetRendererShadowState()
 }   // namespace ns_BSGraphics_GetRendererShadowState
 
 // @f4 0x1401e06c0  shared/camera/TESCameraState.h:40
-struct CameraRotation {
+struct NiQuaternion {
     uint32_t m_fW;
     uint32_t m_fX;
     uint32_t m_fY;
@@ -2519,7 +2377,7 @@ extern uint32_t NiQuaternion_ZERO_m_fX;
 extern uint32_t NiQuaternion_ZERO_m_fY;
 extern uint32_t NiQuaternion_ZERO_m_fZ;
 
-void TESCameraState_GetRotation(const void*, CameraRotation* arRotation)
+void TESCameraState_GetRotation(const void*, NiQuaternion* arRotation)
 {
     arRotation->m_fW = NiQuaternion_ZERO;
     arRotation->m_fX = NiQuaternion_ZERO_m_fX;
@@ -2915,39 +2773,7 @@ EffectManager* BSDistantObjectInstanceRenderer_QInstance()
 }   // namespace ns_BSDistantObjectInstanceRenderer_QInstance
 
 // @f4 0x1401e0c00  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1401e0e00  shared/camera/TESCameraState.h:45
 // Does nothing (an empty override or callback).
@@ -3643,7 +3469,7 @@ extern "C" float vBS2HkScaleSC_LocalMap;
 extern "C" float vBS2HkScaleSC_m128_f32_1_LocalMap;
 extern "C" float vBS2HkScaleSC_m128_f32_2_LocalMap;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_LocalMap()
 {
     float v = fBS2HkScaleSC_LocalMap;
@@ -3660,7 +3486,7 @@ extern "C" float vHk2BSScaleSC_LocalMap;
 extern "C" float vHk2BSScaleSC_m128_f32_1_LocalMap;
 extern "C" float vHk2BSScaleSC_m128_f32_2_LocalMap;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_LocalMap()
 {
     float v = fHk2BSScaleSC_LocalMap;
@@ -3688,7 +3514,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

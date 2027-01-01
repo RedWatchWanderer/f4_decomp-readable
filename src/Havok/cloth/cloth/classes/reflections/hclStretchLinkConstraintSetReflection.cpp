@@ -15,7 +15,7 @@ void cleanupLoadedObjecthclStretchLinkConstraintSetLink()
 
 // @f4 0x141e02ee0  Havok/cloth/cloth/classes/reflections/hclStretchLinkConstraintSetReflection.cpp:124
 namespace ns_cleanupLoadedObjecthclStretchLinkConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclStretchLinkConstraintSet;
 
@@ -92,7 +92,7 @@ void hkArray_hclStretchLinkConstraintSet_Link_hkContainerHeapAllocator_dtor(hkAr
     int capacity = array->m_capacityAndFlags;
     array->m_size = 0;
     if (capacity >= 0) {
-        ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree((void *)array->m_data, 12u * (capacity & 0x3FFFFFFF));
+        ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(array->m_data, 12u * (capacity & 0x3FFFFFFF));
         array->m_data = nullptr;
         array->m_capacityAndFlags = (int)0x80000000;
     } else {

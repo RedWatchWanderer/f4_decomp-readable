@@ -170,13 +170,19 @@ __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntryStep)
 {
     struct { __int64 q[2]; } lframe;
+    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     int v_lh0;
+    unsigned int v1006;
     __int64 file;
+    __int64 v1020;
+    __int64 v1021;
+    unsigned int v1035;
     __int64 formByNumericID;
     __int64 v1049;
     __int64 v1050;
+    unsigned int v1051;
     __int64 v1052;
 
     __int64 v1066;
@@ -184,54 +190,62 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntrySt
     __int64 v1068;
     unsigned int v1069;
     __int64 v1070;
+    unsigned int v1071;
     unsigned int addUninitialized;
     __int64 v1085;
     __int64 v1086;
     __int64 v1087;
     unsigned int v1088;
     __int64 t19;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
-    v1005 = (__int64)((__int64)(apEntryStep));
+    v1003 = self;
+    v1004 = *(__int64*)((char*)(self) + 8);
+    v1005 = apEntryStep;
     v_lh0 = (int)((unsigned int)(apEntryStep));
     __int64 v1057;
     if ((unsigned int)(apEntryStep) != (unsigned int)0) {
         if (v1004 != (__int64)0) {
-            file = (__int64)TESForm_GetFile((__int64)(v1004), (int)((int)(-1)));
-            TESForm_AddCompileIndex((__int64)(&v_lh0), (__int64)(file));
-            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v_lh0)));
-            v1049 = (__int64)((__int64)BGSFootstep_RTTI_Type_Descriptor);
-            v1050 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
-            v1052 = (__int64)(formByNumericID);
-            v1057 = (__int64)RTDynamicCast((__int64)(v1052), (int)((int)(0)), (__int64)(v1050), (__int64)(v1049), (int)((int)0));
-            v1005 = (__int64)(v1057);
+            v1006 = (unsigned int)(-1);
+            file = TESForm_GetFile(v1004, (int)(v1006));
+            v1020 = (__int64)&v_lh0;
+            v1021 = file;
+            TESForm_AddCompileIndex(v1020, v1021);
+            v1035 = (unsigned int)(v_lh0);
+            formByNumericID = TESForm_GetFormByNumericID((int)(v1035));
+            v1049 = (__int64)BGSFootstep_RTTI_Type_Descriptor;
+            v1050 = (__int64)TESForm_RTTI_Type_Descriptor;
+            v1051 = (unsigned int)0;
+            v1052 = formByNumericID;
+            v1057 = RTDynamicCast(v1052, (int)(v1051), v1050, v1049, 0);
+            v1005 = v1057;
             if (v1057 == (__int64)0) goto LocalL;
         }
     }
-    v1066 = (__int64)(*(__int64*)((char*)(self)));
-    v1067 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    v1068 = (__int64)((__int64)&lframe);
+    v1066 = *(__int64*)((char*)(v1003));
+    v1067 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    v1068 = (__int64)&lframe;
     v1069 = (unsigned int)(*(int*)((char*)(v1066) + 8));
-    v1070 = (__int64)(v1066 + (__int64)16);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1067);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1066);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1070), (__int64)(v1068), (int)((int)(v1069)), (int)((int)(8)));
+    v1070 = v1066 + (__int64)16;
+    v1071 = (unsigned int)(8);
+    *(__int64*)((char*)((__int64)&lframe)) = v1067;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1066;
+    addUninitialized = BSTArrayBase_AddUninitialized(v1070, v1068, (int)(v1069), (int)(v1071));
     if (addUninitialized != (unsigned int)(-1)) {
-        v1085 = (unsigned int)(addUninitialized);
-        v1086 = (__int64)(*(__int64*)((char*)(v1066)));
-        t19 = (__int64)(v1085 << (int)3);
-        v1087 = (__int64)(v1086 + t19);
-        v1088 = (unsigned int)((int)1);
+        v1085 = addUninitialized;
+        v1086 = *(__int64*)((char*)(v1066));
+        t19 = v1085 << 3;
+        v1087 = v1086 + t19;
+        v1088 = (unsigned int)(1);
         if (v1087 == (__int64)0) {
           ;
-      return (int)((int)(v1088));
+      return (int)(v1088);
         }
-        *(__int64*)((char*)(v1087)) = (__int64)(v1005);
-        return (int)((int)(v1088));
+        *(__int64*)((char*)(v1087)) = v1005;
+        return (int)(v1088);
     }
     LocalL:;
-    v1088 = (unsigned int)((int)1);
+    v1088 = (unsigned int)(1);
     ;
-    return (int)((int)(v1088));
+    return (int)(v1088);
 }
 }   // namespace ns_BGSFootstepSet_lambda_37a9c433_operator_call
 
@@ -454,7 +468,7 @@ void BSTArrayHeapAllocator_dtor(Object2*);
 
 void BGSFootstepSet_dtor(Object* apArg1)
 {
-    uint8_t* cur = (uint8_t*)&apArg1->m98;
+    uint8_t* cur = &apArg1->m98;
     int cur2 = 4;
     do
     {
@@ -467,7 +481,7 @@ void BGSFootstepSet_dtor(Object* apArg1)
         }
         BSTArrayBase_dtor(&sub->m10);
         BSTArrayHeapAllocator_dtor(sub);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     TESForm_dtor(apArg1);
 }

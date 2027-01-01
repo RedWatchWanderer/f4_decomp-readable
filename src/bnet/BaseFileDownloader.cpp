@@ -356,44 +356,52 @@ void bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(int, __int64, __int64);
 __int64 bnet_BaseFileDownloader_SubstractBytesRead(__int64 a0, __int64 a1)
 {
     __int64 v1002;
+    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
+    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
+    unsigned int v1010;
     __int64 v1024;
     __int64 v1025;
+    __int64 v1026;
     __int64 t12;
-    v1002 = (__int64)((__int64)(*(__int64*)bnet_BaseFileDownloader_UNKNOWN_SIZE));
-    if ((__int64)*(__int64*)((char*)((__int64)(a0)) + 928) != v1002) {
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 920));
-        if ((unsigned __int64)(v1004) < (unsigned __int64)((__int64)(a1))) {
-            if ((__int64)(*(__int64*)bnet_Logger_s_logFct) != (__int64)0) {
-                if ((int)(*(int*)bnet_Logger_s_minSeverity) <= (int)2) {
-                    if ((int)(*(int*)bnet_Logger_s_maxDetail) >= (int)1) {
-                        auto t2 = *(__int64*)((char*)((__int64)(a0)) + 360);
-                        v1005 = (__int64)(t2);
-                        auto t1 = *(__int64*)((char*)((__int64)(a0)) + 376);
-                        v1007 = (__int64)((__int64)(t1) - v1005);
-                        v1008 = (__int64)(v1007 >> (__int64)1);
+    v1002 = *(__int64*)bnet_BaseFileDownloader_UNKNOWN_SIZE;
+    v1003 = a0;
+    if (*(__int64*)((char*)(a0) + 928) != v1002) {
+        v1004 = *(__int64*)((char*)(a0) + 920);
+        if ((unsigned __int64)(v1004) < (unsigned __int64)(a1)) {
+            if (*(__int64*)bnet_Logger_s_logFct != (__int64)0) {
+                if (*(int*)bnet_Logger_s_minSeverity <= 2) {
+                    if (*(int*)bnet_Logger_s_maxDetail >= 1) {
+                        auto t2 = *(__int64*)((char*)(a0) + 360);
+                        v1005 = t2;
+                        auto t1 = *(__int64*)((char*)(a0) + 376);
+                        v1006 = t1;
+                        v1007 = v1006 - v1005;
+                        v1008 = v1007 >> (__int64)1;
                         if (v1008 <= 0 && v1008 >= 0) {
-                            v1005 = (__int64)((__int64)(a0) + (__int64)392);
+                            v1005 = a0 + (__int64)392;
                         }
                         v1009 = (__int64)((__int64)L"The file was bigger than the size returned by the server: %ls");
-                        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t((int)((int)(2)), (__int64)(v1009), (__int64)(v1005));
+                        v1010 = (unsigned int)(2);
+                        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t((int)(v1010), v1009, v1005);
                     }
                 }
             }
-            v1024 = (__int64)(*(__int64*)((char*)(a0)));
-            v1025 = (__int64)((__int64)562949953421313);
-            t12 = (__int64)((__int64 (*)(__int64, __int64))(*(__int64*)((char*)(v1024) + 32)))((__int64)(a0), (__int64)(v1025));
-            return (__int64)(t12);
+            v1024 = *(__int64*)((char*)(v1003));
+            v1025 = 562949953421313;
+            v1026 = v1003;
+            t12 = ((__int64 (*)(__int64, __int64))(*(__int64*)((char*)(v1024) + 32)))(v1026, v1025);
+            return t12;
         } else {
-          v1002 = (__int64)(v1004 - (__int64)(a1));
-          *(__int64*)((char*)((__int64)(a0)) + 920) = (__int64)(v1002);
+          v1002 = v1004 - a1;
+          *(__int64*)((char*)(a0) + 920) = v1002;
         }
     }
-    return (__int64)(v1002);
+    return v1002;
 }
 
 // @f4 0x14269e8d0

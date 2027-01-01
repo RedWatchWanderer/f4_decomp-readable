@@ -19,6 +19,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/FixedString.h"
 #include "shared/RefPtr.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1401596e0  shared/formcomponents/TESFullName.cpp:42
 namespace ns_TESFullName_InitializeDataComponent {
@@ -158,7 +159,7 @@ bool TESFullName_CompareComponent(LocalTESFullName* self, void* apCompareFC)
 
 // @f4 0x140159870  shared/formcomponents/TESFullName.cpp:105
 // Stand-in for the owner: only the field at offset 8 is handed on.
-struct RecordOwner
+struct TESFullName
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -169,7 +170,7 @@ int32_t TESFile_GetTESChunk(void* arg);
 void BGSLocalizedString_LoadChunk(void* field, void* arg);
 
 // Accepts the argument when it is tagged 'FULL' and the owner exists.
-void TESFullName_LoadFullNameChunk(RecordOwner* apFullName, void* apFile)
+void TESFullName_LoadFullNameChunk(TESFullName* apFullName, void* apFile)
 {
     if (apFile == 0)
         return;
@@ -1062,13 +1063,7 @@ BSTScatterTableEntry_TESForm_ptr_BGSLocalizedString* BSTScatterTableKernel::BSTS
 
 // @f4 0x14015a720  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash_TESFullName(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<TESForm const*>::Hash(const TESForm* const&) const;
 
 // @f4 0x14015a7b0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSLocalizedString {
@@ -1315,7 +1310,7 @@ void init_SparseFullNameMap(void) {
 
 // @f4 0x142b57d70
 namespace ns_atexit_SparseFullNameMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SparseFullNameMap'
 
 extern char SparseFullNameMap_at_8;
 void BSTScatterTableBase_dtor_TESForm_BGSLocalizedString(void *object);

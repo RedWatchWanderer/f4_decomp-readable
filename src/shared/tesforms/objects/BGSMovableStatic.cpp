@@ -168,10 +168,10 @@ void BGSMovableStatic_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t uitempint;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x118);
         uitempint = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&uitempint), callResult361);
             const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(uitempint);
@@ -596,7 +596,7 @@ void init_sMovableStaticFactory()
 
 // @f4 0x142b62d50
 namespace ns_atexit_ExplodableCar_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ExplodableCar_DO'
 
 extern char ExplodableCar_DO;
 void BGSDefaultObject_dtor(void *object);

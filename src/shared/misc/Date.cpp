@@ -67,14 +67,8 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
 
 // @f4 0x1401ce380  shared/misc/Date.cpp:77
 namespace ns_Date_ctor_2 {
-struct Arg1;
 struct Date;
 
-struct Arg1
-{
-	unsigned short sDate;
-	unsigned short sYear;
-};
 
 struct Date
 {
@@ -82,10 +76,10 @@ struct Date
 	unsigned short sYear;
 };
 
-Date* Date_ctor_2(Date* apThis, Arg1* aDate)
+Date* Date_ctor_2(Date* apThis, Date* aDate)
 {
-	apThis->sDate = (unsigned short)aDate->sDate;
-	apThis->sYear = (unsigned short)aDate->sYear;
+	apThis->sDate = aDate->sDate;
+	apThis->sYear = aDate->sYear;
 	return apThis;
 }
 }   // namespace ns_Date_ctor_2
@@ -238,14 +232,8 @@ HOLIDAY Date::IsHoliday() const
 
 // @f4 0x1401ce610  shared/misc/Date.cpp:222
 namespace ns_Date_operator_assign {
-struct Arg1;
 struct Date;
 
-struct Arg1
-{
-	unsigned short sDate;
-	unsigned short sYear;
-};
 
 struct Date
 {
@@ -253,10 +241,10 @@ struct Date
 	unsigned short sYear;
 };
 
-Date* Date_operator_assign(Date* apThis, Arg1* aDate)
+Date* Date_operator_assign(Date* apThis, Date* aDate)
 {
-	apThis->sDate = (unsigned short)aDate->sDate;
-	apThis->sYear = (unsigned short)aDate->sYear;
+	apThis->sDate = aDate->sDate;
+	apThis->sYear = aDate->sYear;
 	return apThis;
 }
 }   // namespace ns_Date_operator_assign
@@ -535,7 +523,7 @@ int Date_CalculateDate_FullDate(uint64_t aFullDate)
 
 // @f4 0x1401ce920  shared/misc/Date.cpp:443
 namespace ns_Date_CalculateFullDate {
-// Field names: src: reasoned name
+// Field names: src: PDB 1.10.155 (name)
 struct FullDate
 {
     uint32_t month;

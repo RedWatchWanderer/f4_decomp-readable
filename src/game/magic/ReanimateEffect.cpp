@@ -373,7 +373,7 @@ Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool abPermane
 	CommandEffect_ctor();
 	apThis->pVtable = ReanimateEffect_vftable;
 	apThis->bGettingUp = 1;
-	apThis->bPermanent = (unsigned char)((unsigned char)abPermanent);
+	apThis->bPermanent = (unsigned char)abPermanent;
 	return apThis;
 }
 
@@ -423,11 +423,11 @@ unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* arArgs)
 	if (ptargetActor)
 	{
 	unsigned char canBeReanimated = MagicUtilities_CanBeReanimated(ptargetActor);
-	if ((unsigned char)canBeReanimated)
+	if (canBeReanimated)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}
@@ -997,7 +997,7 @@ void init_bhkConvert_vHk2BSScaleSC_ReanimateEffect()
 // @f4 0x142bd5c40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

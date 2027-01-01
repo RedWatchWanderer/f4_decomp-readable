@@ -307,8 +307,7 @@ bool GameVM_QueuePostRenderCall(void* gameVM, const BSTSmartPointer_GameScript_D
 
 bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsigned int auiStackID, TESObjectREFR* self, float arg1, float arg2, float arg3, float arg4)
 {
-    bool failed;
-    failed = true;
+    bool failed = true;
     bool result = true;
     if (self->Get3D()) {
         if (arg1 == NiPoint3_ZERO.x && arg2 == NiPoint3_ZERO.y && arg3 == NiPoint3_ZERO.z) {
@@ -481,8 +480,8 @@ extern "C" float mem_ObjectReference_GetHeadingAngle(
 
         float angle = NiPoint3_GetZAngleFromVector(&kheadingToTarget.direction);
         float halfTurn = 180.0f;
-        angle = angle - self->data_Angle_z;
-        angle = angle * RAD_TO_DEG_BGSTESObjectREFRBindings;
+        angle -= self->data_Angle_z;
+        angle *= RAD_TO_DEG_BGSTESObjectREFRBindings;
         if (angle > halfTurn)
             return fmodf_2(angle - -180.0f, 360.0f) - halfTurn;
         if (angle < -180.0f)
@@ -638,10 +637,10 @@ template<class T, class A> class BSTArray {
 public:
     template<class U> unsigned int Add(U);
 };
-struct Arg {};
+struct ActorValueInfo {};
 class Cond { void* vptr; public:
     float get() { return ((float(*)(Cond*))(*(void***)this)[3])(this); }
-    float check(Arg* a) { return ((float(*)(Cond*, Arg*))(*(void***)this)[1])(this, a); }
+    float check(ActorValueInfo* a) { return ((float(*)(Cond*, ActorValueInfo*))(*(void***)this)[1])(this, a); }
 };
 class TESObjectREFR {
 public:
@@ -663,7 +662,7 @@ public:
 struct WC { int* p; };
 
 // src: PC_PDB_2019 0x141407cc0
-int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, Arg* arInfo)
+int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, ActorValueInfo* arInfo)
 {
     Holder* holder = self->spitem;
     WC c1w = { self->uinonzeroResourceCount };

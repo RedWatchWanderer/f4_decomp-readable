@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalVirtualMachine in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -34,6 +35,12 @@
 #include "layout/BSTScatterTableEntry_BSFixedString_Variable.h"
 #include "layout/BSTSmartPointer_Object.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTScrapHashMap.h"
+#include "BSTSet.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14275a040  bsscript/BSScriptInternalVirtualMachine.h:126
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -606,17 +613,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_dtor_ScriptNode(BSTArray* self)
 
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
-        value1 = value1 + 1;
-        value2 = value2 - 1;
+        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(*value1);
+        ++value1;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -624,7 +630,6 @@ void BSTArray_dtor_ScriptNode(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_dtor_ScriptNode
 
@@ -928,67 +933,7 @@ extern "C" void BSTPointerAndFlags_dtor(BSTPointerAndFlags* self)
 }   // namespace ns_BSTPointerAndFlags_dtor
 
 // @f4 0x14275b6a0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint64_BSTScatterTableHeapAllocator {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-// Returns a block to the global memory pool.
-inline void PoolFree(void* block)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
-}
-
-// One 24-byte slot of the scatter table.
-struct ScatterTableSlot {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableSlot* next;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint64_BSTScatterTableHeapAllocator(ScatterTableSlot* slot, uint64_t* value);
-
-struct ScatterTable {
-    void Clear();
-
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint64_t unk10;
-    uint64_t sentinel;
-    ScatterTableSlot* entries;
-};
-
-// src: reasoned name (destroys every occupied slot, frees the slot block and resets the table)
-void ScatterTable::Clear()
-{
-    if (entries) {
-        ScatterTableSlot* slot = entries;
-        uint32_t remaining = capacity;
-        while (remaining) {
-            --remaining;
-            if (slot->next) {
-                BSTScatterTableKernel_NoOpFunctor_uint64_BSTScatterTableHeapAllocator(slot, &slot->value);
-                slot->next = 0;
-            }
-            ++slot;
-        }
-        PoolFree(entries);
-        capacity = 0;
-        free = 0;
-        entries = 0;
-        lastFree = 0;
-    } else {
-        capacity = 0;
-        free = 0;
-        lastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint64_BSTScatterTableHeapAllocator
+template BSTDefaultScatterTable<unsigned __int64, unsigned __int64>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14275b760
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_Stack {
@@ -1057,9 +1002,9 @@ void BSTScatterTableDefaultKVStorage_dtor_ScriptNode(BlockHolder* holder)
             BSScript_Internal_ScriptNode_dtor(object);
 
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, false);
         }
     }
 
@@ -2773,13 +2718,14 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
         if (apArg1->kArgs_iSize != 0)
         {
             void* value = apArg1->kArgs_pBuffer;
+            int value2 = apArg1->kArgs_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)apArg1->kArgs_iSize;
+            unsigned __int64 cur2 = (unsigned int)value2;
             do
             {
                 BSScript_Variable_Cleanup(cur);
                 cur = (uint8_t*)cur + 0x10;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -2794,9 +2740,10 @@ void* BSScript_Internal_RawFuncCallQuery_dtor(RawFuncCallQuery* apArg1)
     ObjectTypeInfo* hoist0 = apArg1->pObjType;
     if (hoist0 != 0)
     {
+        ObjectTypeInfo* value13 = hoist0;
         if (_InterlockedDecrement((long*)&apArg1->pObjType->uiRefCount) == 0)
         {
-            delete hoist0;
+            delete value13;
         }
     }
     apArg1->m0 = BSScript_Internal_IFuncCallQuery_vftable;
@@ -2963,7 +2910,7 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 Object* BSTPointerAndFlags_operator_assign(Object* apThis, BSTPointerAndFlags* arOther)
 {
 	unsigned __int64 uiotherValue = arOther->uiPtrAndFlagsStorage;
-	apThis->u0 = apThis->u0 & 0xfffffffffffffffe;
+	apThis->u0 &= 0xfffffffffffffffe;
 	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, uiotherValue & 0xfffffffffffffffe);
 	apThis->u0 = uiotherValue;
 	return apThis;
@@ -3478,7 +3425,7 @@ void BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(Object*, unsig
 Object* BSScript_Internal_AttachedScript_operator_assign(Object* apThis, BSScript_Internal_AttachedScript* apArg1)
 {
 	unsigned __int64 ptrAndFlagsStorage = apArg1->uiPtrAndFlagsStorage;
-	apThis->u0 = apThis->u0 & 0xfffffffffffffffe;
+	apThis->u0 &= 0xfffffffffffffffe;
 	BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(apThis, ptrAndFlagsStorage & 0xfffffffffffffffe);
 	apThis->u0 = ptrAndFlagsStorage;
 	return apThis;
@@ -3982,17 +3929,18 @@ uint64_t BSScript_Stack_DumpDebugInfo_BSTSmartPointer(uint64_t, uint64_t, uint64
 
 uint32_t BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack(uint64_t arg1, uint64_t arg2)
 {
-    uint32_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x58);
     if (value2 != 0) {
         return BSContainer::Continue;
     }
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    outputValue1 = *reinterpret_cast<const uint32_t*>(value1 + 0x80);
+    uint32_t outputValue1 = value3;
     BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(value4, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, *reinterpret_cast<const uint64_t*>(arg1 + 0x8));
+    BSScript_Stack_DumpDebugInfo_BSTSmartPointer(value8, arg2 + 0x8, value7);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_DumpEmptyWaitingCallsFunctor_operator_call_SuspendedStack
@@ -4135,7 +4083,8 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage(uint64_t
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Internal_IFuncCallQuery_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSScript_Internal_IFuncCallQuery_PreSave(value1, value2);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_FunctionMessage
@@ -4169,7 +4118,8 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uin
     if (value2 == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Array_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSScript_Array_PreSave(value2, value3);
     return BSContainer::Continue;
 }
 
@@ -4182,10 +4132,12 @@ uint64_t BSScript_Object_PreSave(layout::BSScript_Object*, IVMSaveLoadInterface*
 
 uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Object(PreSaveFunctor* arg1, layout::BSTSmartPointer_Object* apObj)
 {
-    if (apObj->pPtr == 0) {
+    layout::BSScript_Object* value1 = apObj->pPtr;
+    if (value1 == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Object_PreSave(apObj->pPtr, arg1->rSaveLoadInterface);
+    IVMSaveLoadInterface* value2 = arg1->rSaveLoadInterface;
+    BSScript_Object_PreSave(value1, value2);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_Object
@@ -4200,7 +4152,8 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, ui
     if (value2 == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Struct_PreSave(value2, *reinterpret_cast<const uint64_t*>(arg1));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSScript_Struct_PreSave(value2, value3);
     return BSContainer::Continue;
 }
 
@@ -4215,7 +4168,8 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript(uint64_t 
     if ((value2 & 0xfffffffffffffffeULL) == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Object_PreSave((value2 & 0xfffffffffffffffeULL), *reinterpret_cast<const uint64_t*>(arg1));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSScript_Object_PreSave((value2 & 0xfffffffffffffffeULL), value3);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_Internal_PreSaveFunctor_operator_call_AttachedScript
@@ -4336,7 +4290,8 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, ui
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    BSScript_Internal_EventRelay_PreSave(value1, *reinterpret_cast<const uint64_t*>(arg1));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSScript_Internal_EventRelay_PreSave(value1, value2);
     return BSContainer::Continue;
 }
 
@@ -4713,7 +4668,6 @@ unsigned char BSScript_Internal_EventRelay_Save(void*, void*, void*);
 unsigned int BSScript_Internal_WriteEventRelayFunctor_operator_call(Object* apArg1, void* ahCObj, BSTSmartPointer_BSScript_Internal_EventRelay* akRelay)
 {
     int value;
-    int value2;
     if (apArg1->bSuccess != 0 && (apArg1->kHandleReaderWriter->WriteHandle(apArg1->rkStorage, ahCObj)) != 0)
     {
         value = 0 + 1;
@@ -4723,7 +4677,7 @@ unsigned int BSScript_Internal_WriteEventRelayFunctor_operator_call(Object* apAr
         value = 0;
     }
     apArg1->bSuccess = value;
-    value2 = 0 + 1;
+    int value2 = 0 + 1;
     if ((uint8_t)value == 0 || (BSScript_Internal_EventRelay_Save(akRelay->pPtr, apArg1->rkStorage, apArg1->kSaveLoadInterface)) == 0)
     {
         value2 = 0;
@@ -4963,8 +4917,10 @@ uint64_t BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(WriteSingl
 
 bool BSScript_Internal_WriteSingleObjectFunctor_operator_call_AttachedScript(WriteSingleObjectFunctor* arg1, AttachedScript* akObj)
 {
-    BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arg1, (akObj->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL));
-    return arg1->bSuccess != static_cast<uint8_t>(0);
+    const uint64_t value1 = akObj->uiPtrAndFlagsStorage;
+    BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arg1, (value1 & 0xfffffffffffffffeULL));
+    const uint8_t value3 = arg1->bSuccess;
+    return value3 != static_cast<uint8_t>(0);
 }
 }   // namespace ns_BSScript_Internal_WriteSingleObjectFunctor_operator_call_AttachedScript
 
@@ -5248,7 +5204,7 @@ void BSScript_Stack_dtor(BSScript_Stack* storage);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-// src: reasoned name from dropping shared script storage and optionally freeing its owner.
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDe.... src: reasoned name from dropping shared script storage and optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     BSScript_Stack* storage = owner->Value;
@@ -5623,7 +5579,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BSScript::ObjectTypeInfo,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_scalar_deleting_dtor_ObjectTypeInfo(BSTSmartPointer_BSScript_ObjectTypeInfo* holder, uint32_t flags)
@@ -7523,8 +7479,8 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	BSScript_Internal_FunctionMessage* ploc = (BSScript_Internal_FunctionMessage*)&((BSScript_Internal_FunctionMessage*)apThis->k0.data)[(unsigned __int64)(v1)];
+	unsigned int v1 = iindex;
+	BSScript_Internal_FunctionMessage* ploc = &((BSScript_Internal_FunctionMessage*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (ploc)
 	{
 	ploc->eType = amValue->eType;
@@ -7633,17 +7589,19 @@ unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, QueuedUnbindRefs* amV
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->u0 = amValue->pObj;
-	if (amValue->pObj)
+	unsigned __int64 v3 = amValue->pObj;
+	if (v3)
 	{
-	BSScript_Object_IncRef(amValue->pObj);
+	BSScript_Object_IncRef(v3);
 	}
 	ploc->u8 = amValue->uiRefCount;
 	}
-	return (unsigned int)r0;
+	return v2;
 }
 }   // namespace ns_BSTArray_Add_QueuedUnbindRefs
 
@@ -7689,9 +7647,10 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->pStack;
@@ -7708,7 +7667,7 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	}
 	}
 	}
-	return (unsigned int)iindex;
+	return v1;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 
@@ -7754,7 +7713,8 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	BSScript_Internal_SuspendedStack* ploc = (BSScript_Internal_SuspendedStack*)&((BSScript_Internal_SuspendedStack*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	BSScript_Internal_SuspendedStack* ploc = &((BSScript_Internal_SuspendedStack*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->pStack = amValue->pStack;
@@ -7770,7 +7730,7 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	_InterlockedIncrement(&v4->uiRefCount);
 	}
 	}
-	return (unsigned int)r0;
+	return v2;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
@@ -8059,19 +8019,7 @@ uint32_t BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add(Obj* self, void* a
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
 // @f4 0x142761e40  bscore/BSTObjectArena.h:185
-void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
-
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc* apArg1, void* amValue)
-{
-    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, amValue);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)amValue;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
+template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Add(unsigned int&&);
 
 // @f4 0x142761e70  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_FunctionMessage {
@@ -8439,46 +8387,12 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSScript(BSTBTreePolicy_EntryAccum
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSScript
 
 // @f4 0x142762410  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_Stack {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSScript_Stack(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_Stack
+namespace BSScript { class Stack; }
+template BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142762460  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ObjectTypeInfo {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_ObjectTypeInfo(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ObjectTypeInfo
+namespace BSScript { class ObjectTypeInfo; }
+template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1427624b0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ScriptNode {
@@ -8565,67 +8479,15 @@ void* BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay(ArrayAllocator*,
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Internal_EventRelay
 
 // @f4 0x1427625f0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSScript_Object {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_uint64_BSScript_Object(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSScript_Object
+namespace BSScript { class Object; }
+template BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142762640  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_Struct {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_Struct(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Struct
+namespace BSScript { class Struct; }
+template BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142762690  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptInternalVirtualMachine
+template BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1427627c0  bscore/BSTObjectArena.h:554
 // src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
@@ -8854,8 +8716,9 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(BSTAr
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
+            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
+            unsigned __int64 cur2 = (unsigned int)value2;
             void* value11;
             do
             {
@@ -8883,7 +8746,7 @@ void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Clear(BSTAr
                     value11 = value7;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x10);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -8987,50 +8850,28 @@ void BSTArray_Clear_ObjectTypeInfo(RefCountedArray* array, bool abFreeMemory)
 // @f4 0x142763000  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_ScriptNode {
 struct BSTArray { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
-
 void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
 void BSTArray_Clear_ScriptNode(BSTArray* self,char abFreeMemory)
-
 {
-
-  uint64_t *value1;
-
   uint64_t value2;
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
 
-  value1 = (uint64_t *)self->pBuffer;
-
-  if (value1 != (uint64_t *)0x0) {
-
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
-
       value2 = (uint64_t)self->iSize;
-
       do {
-
-        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
-
-        value1 = value1 + 1;
-
-        value2 = value2 - 1;
-
+        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(*value1);
+        ++value1;
+        --value2;
       } while (value2 != 0);
-
     }
-
     if (abFreeMemory != '\0') {
-
       BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-
     }
-
     self->iSize = 0;
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_Clear_ScriptNode
 
@@ -9532,42 +9373,12 @@ void BSTFreeList_BSScript_Internal_FunctionMessage_Deallocate(BSTFreeList_BSScri
 }   // namespace ns_BSTFreeList_BSScript_Internal_FunctionMessage_Deallocate
 
 // @f4 0x142763a00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_Stack {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSScript_Stack(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_Stack
+namespace BSScript { class Stack; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763a40  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ObjectTypeInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ObjectTypeInfo(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ObjectTypeInfo
+namespace BSScript { class ObjectTypeInfo; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763a80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ScriptNode {
@@ -9589,42 +9400,12 @@ void BSTScatterTableHeapAllocator_Deallocate_ScriptNode(void*, void* apBlock)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ScriptNode
 
 // @f4 0x142763ac0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_StructTypeInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_StructTypeInfo(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StructTypeInfo
+namespace BSScript { class StructTypeInfo; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763b00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TargetList {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_TargetList(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TargetList
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TargetList { class TargetList; }   // BSScript::Internal::EventRelay::TargetList
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Deallocate_TargetList::TargetList, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Deallocate_TargetList::TargetList, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763b40  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_VirtualMachine {
@@ -9684,61 +9465,15 @@ void BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay(void*, void* ap
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Internal_EventRelay
 
 // @f4 0x142763c00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSScript_Object {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint64_BSScript_Object(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSScript_Object
+namespace BSScript { class Object; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763c40  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_Struct {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_Struct(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Struct
+namespace BSScript { class Struct; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763c80  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint64_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint64_BSTScatterTableDefaultKVStorage
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142763cf0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSScript {
@@ -10430,36 +10165,12 @@ Holder* BSTFreeListElem_BSScript_Internal_FunctionMessage_Elem(Holder* self)
 }   // namespace ns_BSTFreeListElem_BSScript_Internal_FunctionMessage_Elem
 
 // @f4 0x142764580  bscore/bsthashmap.h:361
-void** BSTHashMapBase_End_Stack_BSTSmartPointerIntrusiveRefCount(char* apThis, void** apOut)
-{
-	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
-	if (pBase)
-	{
-		char* pEnd = pBase + *reinterpret_cast<unsigned int*>(apThis + 0xc) * 24ull;
-		apOut[0] = pEnd;
-		apOut[1] = pEnd;
-		return apOut;
-	}
-	apOut[0] = 0;
-	apOut[1] = 0;
-	return apOut;
-}
+namespace BSScript { class Stack; }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::Iterator BSTHashMap<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::MapBase::End();
 
 // @f4 0x1427645b0  bscore/bsthashmap.h:361
-void** BSTHashMapBase_End_BSTDefaultScrapScatterTable(char* apThis, void** apOut)
-{
-	char* pBase = *reinterpret_cast<char**>(apThis + 0x28);
-	if (pBase)
-	{
-		char* pEnd = pBase + *reinterpret_cast<unsigned int*>(apThis + 0xc) * 24ull;
-		apOut[0] = pEnd;
-		apOut[1] = pEnd;
-		return apOut;
-	}
-	apOut[0] = 0;
-	apOut[1] = 0;
-	return apOut;
-}
+namespace BSScript { class Stack; }
+template BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::Iterator BSTScrapHashMap<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::MapBase::End();
 
 // @f4 0x1427645e0  bscore/bsthashmap.h:361
 namespace ns_BSTHashMapBase_End_uint64 {
@@ -10508,195 +10219,27 @@ uintptr_t* BSTObjectArena_FunctionMessage_BSTObjectArenaScrapAlloc_End(const uin
 }
 
 // @f4 0x142764650  bscore/BSTScatterTable.h:1354
-namespace ns_BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine
+namespace BSScript { class Stack; }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::Iterator BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl();
 
 // @f4 0x142764680  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2 {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2
+namespace BSScript { class Stack; }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::ConstIterator BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl() const;
 
 // @f4 0x1427646b0  bscore/BSTScatterTable.h:1354
-namespace ns_BSTScatterTableBase_EndImpl_Stack_BSTScatterTableScrapAllocator {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_Stack_BSTScatterTableScrapAllocator(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_Stack_BSTScatterTableScrapAllocator
+namespace BSScript { class Stack; }
+template BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::Iterator BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl();
 
 // @f4 0x1427646e0  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_BSFixedString_BSTSetKeyValuePolicy {
-struct Iter {
-    void* cur;
-    void* last;
-    Iter(void* a, void* b) : cur(a), last(b) {}
-    Iter(const Iter& o) : cur(o.cur), last(o.last) {}
-};
-
-struct BSTScatterTableBase {
-    uint32_t pad0;
-    uint32_t uiSize;
-    char pad1[0x18];
-    char* pTable;
-
-    Iter BSTScatterTableBase_EndImpl_BSFixedString_BSTSetKeyValuePolicy();
-};
-
-Iter BSTScatterTableBase::BSTScatterTableBase_EndImpl_BSFixedString_BSTSetKeyValuePolicy() {
-        if (pTable) {
-            char* e = pTable + ((uint64_t)uiSize << 4);
-            return Iter(e, e);
-        }
-        return Iter(0, 0);
-    }
-}   // namespace ns_BSTScatterTableBase_EndImpl_BSFixedString_BSTSetKeyValuePolicy
+template BSTSet<BSFixedString>::TableBase::ConstIterator BSTSet<BSFixedString>::TableBase::EndImpl() const;
 
 // @f4 0x142764710  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_ObjectTypeInfo {
-struct TargetObject {
-    uint32_t unk_field_1;
-    uint32_t field_0x04;
-    uint64_t unk_field_2;
-    void* field_0x10;
-    uint64_t unk_field_3;
-    void* field_0x20;
-};
-
-extern "C" void* BSTScatterTableBase_EndImpl_ObjectTypeInfo(TargetObject* this_ptr, void** out_ptr_pair) {
-    void* base_ptr = this_ptr->field_0x20;
-
-    if (base_ptr != nullptr) {
-        uint32_t index = this_ptr->field_0x04;
-
-
-        void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
-
-        out_ptr_pair[0] = calculated_ptr;
-        out_ptr_pair[1] = calculated_ptr;
-        return out_ptr_pair;
-    }
-
-    out_ptr_pair[0] = nullptr;
-    out_ptr_pair[1] = nullptr;
-    return out_ptr_pair;
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_ObjectTypeInfo
+namespace BSScript { class ObjectTypeInfo; }
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::ConstIterator BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl() const;
 
 // @f4 0x142764740  bscore/BSTScatterTable.h:1340
-namespace ns_BSTScatterTableBase_EndImpl_StructTypeInfo {
-// One 0x18-byte entry.
-struct Entry
-{
-    uint64_t unk00[3];
-};
-
-// An iterator: the current entry and the end.
-struct Iterator
-{
-    Iterator(Entry* entry, Entry* last) : entry(entry), last(last) {}
-
-    Entry* entry; // 0x00
-    Entry* last;  // 0x08
-};
-
-// src: modding community (BSTScatterTable)
-struct BSTScatterTableBase
-{
-    Iterator BSTScatterTableBase_EndImpl_StructTypeInfo();
-
-    uint32_t         unk00;
-    uint32_t         uiSize; // 0x04
-    uint8_t          unk08[0x18];
-    Entry* pTable;  // 0x20
-};
-
-// end(): an iterator past the last entry.
-Iterator BSTScatterTableBase::BSTScatterTableBase_EndImpl_StructTypeInfo()
-{
-    if (pTable)
-    {
-        Entry* last = pTable + uiSize;
-        return Iterator(last, last);
-    }
-    return Iterator(NULL, NULL);
-}
-}   // namespace ns_BSTScatterTableBase_EndImpl_StructTypeInfo
+namespace BSScript { class StructTypeInfo; }
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::ConstIterator BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::EndImpl() const;
 
 // @f4 0x142764770  bscore/BSTScatterTable.h:1354
 // A 32-byte element stored in the container's array.
@@ -10904,70 +10447,12 @@ ScatterIterator BSTScatterTableBase::BSTScatterTableBase_FindImpl(const uint64_t
 }   // namespace ns_BSTScatterTableBase_FindImpl
 
 // @f4 0x142764960  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_ObjectTypeInfo {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_ObjectTypeInfo(TableOwner* owner, void* const& aKey, void*& aValue)
-{
-    return owner->table.Lookup(aKey, aValue);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_ObjectTypeInfo
+namespace BSScript { class ObjectTypeInfo; }
+template bool BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::MapBase::GetAt(const BSFixedString&, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x1427649d0  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_StructTypeInfo {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_3(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_3(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_StructTypeInfo(TableOwner* owner, void* const& aKey, void*& aValue)
-{
-    return owner->table.Lookup(aKey, aValue);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_StructTypeInfo
+namespace BSScript { class StructTypeInfo; }
+template bool BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::MapBase::GetAt(const BSFixedString&, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x142764a30  bscore/bsthashmap.h:388
 namespace ns_BSTHashMapBase_GetAt_Variable {
@@ -11020,71 +10505,12 @@ bool BSTHashMapBase_GetAt_VirtualMachine(TableOwner* owner, void* const& aKey, v
 }   // namespace ns_BSTHashMapBase_GetAt_VirtualMachine
 
 // @f4 0x142764b40  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2 {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry* pTerminator;
-
-    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_2
+namespace BSScript { class Stack; }
+template const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x142764ba0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_5
+namespace BSScript { class ObjectTypeInfo; }
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x142764c00  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_6 {
@@ -11117,34 +10543,8 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachin
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_6
 
 // @f4 0x142764c60  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_7
+namespace BSScript { class StructTypeInfo; }
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x142764db0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4 {
@@ -11177,97 +10577,15 @@ TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTr
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4
 
 // @f4 0x142764e10  bscore/BSTScatterTable.h:301
-struct ScatterTableEntry64 {
-    uint64_t Key;
-    uint64_t Value;
-    ScatterTableEntry64* pNext;
-};
-
-struct ScatterTable64 {
-    uint32_t unknown00;
-    uint32_t uiSize;
-    uint64_t unknown08;
-    ScatterTableEntry64* pTerminator;
-};
-
-// src: reasoned name (scatter-table lookup of a 64-bit key in the given bucket array)
-ScatterTableEntry64* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t& key)
-{
-    ScatterTableEntry64* presult = nullptr;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == key) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
+namespace BSScript { class Object; }
+template const BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x142764e70  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6
+namespace BSScript { class Struct; }
+template const BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x142764ed0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_8
+template const BSTDefaultScatterTable<unsigned __int64, unsigned __int64>::TableEntry* BSTDefaultScatterTable<unsigned __int64, unsigned __int64>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, unsigned __int64>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x142764f30  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_Stack {
@@ -11319,32 +10637,8 @@ bool BSTScatterTableBase_GetAtImpl_Stack(BSTScatterTableBase* table, const uint3
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_Stack
 
 // @f4 0x142764ff0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_ObjectTypeInfo {
-// BSTScatterTableBase_GetAtImpl_ObjectTypeInfo: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_ObjectTypeInfo(void* const& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_GetAtImpl_ObjectTypeInfo(void* const& aKey, void* aValue)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	t->BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine(t->entries, hash, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_ObjectTypeInfo
+namespace BSScript { class ObjectTypeInfo; }
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::GetAtImpl(const BSFixedString&, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x142765050  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_ScriptNode {
@@ -11388,32 +10682,8 @@ bool BSTScatterTableBase_GetAtImpl_ScriptNode(HashTable* table, BSFixedString* a
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_ScriptNode
 
 // @f4 0x1427650f0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_StructTypeInfo {
-// BSTScatterTableBase_GetAtImpl_StructTypeInfo: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_3(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_StructTypeInfo(void* const& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_GetAtImpl_StructTypeInfo(void* const& aKey, void* aValue)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	t->BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine_3(t->entries, hash, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_StructTypeInfo
+namespace BSScript { class StructTypeInfo; }
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::GetAtImpl(const BSFixedString&, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x142765150  bscore/BSTScatterTable.h:1406
 namespace ns_BSTScatterTableBase_GetAtImpl_Variable {
@@ -11636,57 +10906,7 @@ bool BSTScatterTableBase_GetAtImpl_Struct(BSTScatterTableBase* table, uint64_t* 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_Struct
 
 // @f4 0x142765490  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_unsigned___int64_unsigned___int64 {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_unsigned___int64_unsigned___int64 *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_unsigned___int64_unsigned___int64 *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_unsigned___int64_unsigned___int64 *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_uint64_BSTScatterTableHeapAllocator(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_unsigned___int64_unsigned___int64 *found = 0;
-    BSTScatterTableEntry_unsigned___int64_unsigned___int64 *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_unsigned___int64_unsigned___int64 *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned __int64, unsigned __int64>::TableBase::GetAtImpl(const unsigned __int64&, unsigned __int64&) const;
 
 // @f4 0x142765530  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_GetErrorMsg {
@@ -11910,7 +11130,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_1bea699f_GetErrorMsg(Messag
 
 // @f4 0x1427658e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_305d2cc5_GetErrorMsg {
-// The interned string this unit builds and returns.  src: reasoned name (BSFixedString)
+// The interned string this unit builds and returns.  src: PDB 1.10.155 (name) (BSFixedString)
 struct BSFixedString {
     const char* pData;  // +0x00
 };
@@ -12297,7 +11517,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -12669,7 +11889,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg(Object
     if (!((*&BSFixedString_QEmptyString_local_static_guard) & 1))
     {
         (*&BSFixedString_QEmptyString_local_static_guard) |= 1;
-        BSFixedString_ctor_char((LocalObject*)(&BSFixedString_QEmptyString_empty), text);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, text);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
@@ -12991,7 +12211,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -13260,113 +12480,13 @@ extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(RawFuncCa
 }   // namespace ns_BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo
 
 // @f4 0x142766e70  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTSmartPointerIntrusiveRefCount {
-// BSTScatterTableEntry<uint, BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTSmartPointerIntrusiveRefCount
+namespace BSScript { class Stack; }
+template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x142766ed0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator {
-// BSTScatterTableEntry<uint, BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BSTSmartPointer<BSScript::Stack,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator
+namespace BSScript { class Stack; }
+template BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<unsigned int, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x142766f30  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry {
-    void* Key;
-    void* Value;
-    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<BSScript::ObjectTypeInfo,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* apTable)
-{
-    BSFixedStringBSTSmartPointerBSScript_ObjectTypeInfoBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t uimask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uimask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+namespace BSScript { class ObjectTypeInfo; }
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);

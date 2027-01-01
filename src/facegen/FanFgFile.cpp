@@ -463,12 +463,11 @@ inline void FanFgResidualS::EhVecCopy(unsigned char* dst, const unsigned char* s
         const_cast<unsigned char*>(src),
         0x20,
         4,
-        reinterpret_cast<EhVecCopyCtor>(&FR2MatrixVTC_float_ctor_BSFaceGenUtils),
-        reinterpret_cast<EhVecDtor>(&FR2MatrixVTC_float_dtor));
+        &FR2MatrixVTC_float_ctor_BSFaceGenUtils,
+        &FR2MatrixVTC_float_dtor);
 }
 
 namespace std {
-
 template <class T>
 class allocator
 {
@@ -485,7 +484,6 @@ public:
         ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
-
 }
 
 // src: PC_PDB_2019 0x142932a70
@@ -537,12 +535,11 @@ inline void FanFgResidualS::EhVecCopy(unsigned char* dst, const unsigned char* s
         const_cast<unsigned char*>(src),
         0x20,
         4,
-        reinterpret_cast<EhVecCopyCtor>(&FR2MatrixVTC_float_ctor_BSFaceGenUtils),
-        reinterpret_cast<EhVecDtor>(&FR2MatrixVTC_float_dtor));
+        &FR2MatrixVTC_float_ctor_BSFaceGenUtils,
+        &FR2MatrixVTC_float_dtor);
 }
 
 namespace std {
-
 template <class T>
 class allocator
 {
@@ -554,7 +551,6 @@ public:
         ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
-
 }
 
 // src: PC_PDB_2019 0x142932ad0
@@ -606,12 +602,11 @@ inline void FanFgResidualS::EhVecCopy(unsigned char* dst, const unsigned char* s
         const_cast<unsigned char*>(src),
         0x20,
         4,
-        reinterpret_cast<EhVecCopyCtor>(&FR2MatrixVTC_float_ctor_BSFaceGenUtils),
-        reinterpret_cast<EhVecDtor>(&FR2MatrixVTC_float_dtor));
+        &FR2MatrixVTC_float_ctor_BSFaceGenUtils,
+        &FR2MatrixVTC_float_dtor);
 }
 
 namespace std {
-
 template <class T>
 class allocator
 {
@@ -628,7 +623,6 @@ struct allocator_traits
         ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
-
 }
 
 // src: PC_PDB_2019 0x142932b30
@@ -1232,7 +1226,7 @@ short* std_allocator_short_allocate(void*, unsigned __int64 _Count)
 {
 	short* pResult = 0;
 	if (_Count != 0) {
-		if (_Count <= (unsigned __int64)(size_t(-1) / sizeof(short))) {
+		if (_Count <= (size_t(-1) / sizeof(short))) {
 			if (MemoryManager_Instance_uiinitFence != 2) {
 				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 			}
@@ -1802,7 +1796,7 @@ void init_DEG_90_FanFgFile()
 }
 
 // @f4 0x142c0beb0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -1813,7 +1807,7 @@ void atexit_std_Error_objects_int_Generic_object_FanFgFile()
 }
 
 // @f4 0x142c0bec0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -1824,7 +1818,7 @@ void atexit_std_Error_objects_int_Iostream_object_FanFgFile()
 }
 
 // @f4 0x142c0bed0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

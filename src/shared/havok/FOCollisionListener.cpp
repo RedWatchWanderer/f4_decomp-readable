@@ -365,7 +365,7 @@ void FOCollisionListener::DealObjectDamage() throw()
                 TESObjectREFRPtr refr(found);
                 refr.p->SetActorCause(it->spCause);
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(refr.p, it->fDamage, 0, false);
-                if (((uint8_t)(refr.p->flags >> 23) & 1)) {
+                if ((uint8_t)(refr.p->flags >> 23) & 1) {
                     if (it->spCause && it->spCause->hActor == hPlayer)
                         pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, refr.p);
                 }
@@ -735,7 +735,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         if (value2 == 0) {
             return;
         }
-        const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue3 != 0) {
             return;
         }
@@ -747,12 +747,11 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
     if (value3 == 0) {
         return;
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
     reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
-    return;
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
@@ -930,7 +929,7 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
                     }
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -1196,15 +1195,17 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
 {
     const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(contactSolverType != 1)) {
+    if (contactSolverType == 1) {
         const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
         const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x10);
         return value4;
     }
-    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(*reinterpret_cast<const uint64_t*>(self + 0x10));
+    const uint64_t manifoldIndex = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(manifoldIndex);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    return *reinterpret_cast<const uint32_t*>(jm);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm);
+    return value5;
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyA
 
@@ -1216,15 +1217,17 @@ uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
 {
     const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (!(contactSolverType != 1)) {
+    if (contactSolverType == 1) {
         const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
         const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x14);
         return value4;
     }
-    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(*reinterpret_cast<const uint64_t*>(self + 0x10));
+    const uint64_t manifoldIndex = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(manifoldIndex);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    return *reinterpret_cast<const uint32_t*>(jm + 0x4);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm + 0x4);
+    return value5;
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyB
 
@@ -1414,7 +1417,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOC
 
 // @f4 0x142b70120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollisionListener()
 {
@@ -1423,7 +1426,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOCollision
 
 // @f4 0x142b70130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionListener()
 {
@@ -1432,7 +1435,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOCollisionL
 
 // @f4 0x142b70140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOCollisionListener()
 {

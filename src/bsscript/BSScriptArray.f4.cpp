@@ -552,7 +552,7 @@ void Array::DumpToLogIfObjIs(void* arLogger, void* aPredicate, void* aNameGenera
     BSAutoLock<BSSpinLock> autoLock(ElementsLock);
     for (; curVar < ElementsA_iSize; ++curVar)
     {
-        lambda.vtable = (void**)&std_Func_impl_vftable_lambda_2f5407eb;
+        lambda.vtable = &std_Func_impl_vftable_lambda_2f5407eb;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);

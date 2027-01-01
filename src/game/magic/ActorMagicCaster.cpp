@@ -1297,9 +1297,9 @@ void ActorMagicCaster_AttachCastingArt(uint8_t* self)
 {
     uint8_t* v0;
     uint8_t* getbhkWorld;
-    if (((uint8_t)((uint8_t)(((fields::ActorMagicCaster *)self)->uiFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if ((*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8) != (uint64_t)0)) {
+    if ((uint8_t)((uint8_t)(((fields::ActorMagicCaster *)self)->uiFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if (*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8) != (uint64_t)0) {
                 getbhkWorld = TESObjectCELL_GetbhkWorld((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8));
                 v0 = getbhkWorld;
             } else {
@@ -1308,7 +1308,7 @@ void ActorMagicCaster_AttachCastingArt(uint8_t* self)
             *(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld = (uint64_t)v0;
             BGSAttachTechniques_AttachItem((self + 0x68));
             ActorMagicCaster_AttachLight(self);
-            if ((*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld != (uint64_t)0)) {
+            if (*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld != (uint64_t)0) {
                 bhkWorld_EnableCollision((uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject, true, true, false);
             }
             ActorMagicCaster_AttachEnchantmentVisuals(self);
@@ -1349,7 +1349,6 @@ struct ActorMagicCaster
 
 class BGSArtObjectCloneTask
 {
-
 public:
 	virtual ~BGSArtObjectCloneTask();
 	char pad08[0x28];
@@ -1366,11 +1365,11 @@ void IOManager_TryCancelTask(unsigned __int64, BGSArtObjectCloneTask*, unsigned 
 
 void ActorMagicCaster::DetachCastingArt(bool abClearData)
 {
-	if (((unsigned char)(uiFlags >> 3) & 1))
+	if ((unsigned char)(uiFlags >> 3) & 1)
 	{
 	ActorMagicCaster_DetachLight();
 	BGSAttachTechniques_DetachItem(&CastingArtData);
-	uiFlags = uiFlags & 0xfffffff7;
+	uiFlags &= 0xfffffff7;
 	}
 	if ((unsigned char)((unsigned char)abClearData))
 	{
@@ -3163,7 +3162,7 @@ NiAVObject* ActorMagicCaster::GetThirdPersonMagicNode()
 
 // @f4 0x140c547c0  game/magic/ActorMagicCaster.cpp:1433
 namespace ns_ActorMagicCaster_PostChangeAnimationManager {
-// A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: reasoned name
+// A reference-counted object: the deleting call is vtable slot 0, the count 0x08.  src: PDB 1.10.155 (name)
 class BSAnimationGraphManager
 {
 public:
@@ -3200,7 +3199,7 @@ struct SourceHolder
 };
 
 // The object this method belongs to.  src: reasoned name
-struct MethodOwner
+struct ActorMagicCaster
 {
     uint8_t m_uiUnk000[0x70];
     SourceHolder* m_pHolder;  // 0x70
@@ -3217,7 +3216,7 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
 }
 
 // Looks the result up through the holder and passes it to both blocks.  src: reasoned name
-void ApplyResultToBlocks(MethodOwner* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
+void ApplyResultToBlocks(ActorMagicCaster* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
 {
     BSAnimationGraphManager* pResult = NULL;
     SourceHolder* pHolder = pThis->m_pHolder;
@@ -3485,16 +3484,15 @@ struct SoundHandle {
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEventC, uint8_t *a2)
 {
     uint32_t length;
-    uint8_t *v2;
     uint8_t *v3;
     uint8_t *instance;
     char *v5;
     float fdistance;
 
-    v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (length = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), length != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
-        if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
+        if (!((v3 == nullptr) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
             instance = (uint8_t *)BSAudioManager_QInstance();
             fdistance = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v3 + 0xa0)));
         }
@@ -5639,7 +5637,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142a94500  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5836,7 +5834,7 @@ extern float vBS2HkScaleSC_ActorMagicCaster;
 extern float vBS2HkScaleSC_m128_f32_1_ActorMagicCaster;
 extern float vBS2HkScaleSC_m128_f32_2_ActorMagicCaster;
 
-// src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
 void InitUniformVector()
 {
     vBS2HkScaleSC_ActorMagicCaster = fBS2HkScaleSC_ActorMagicCaster;
@@ -5884,7 +5882,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142bd48b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicCaster()
 {
@@ -5893,7 +5891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMagicC
 
 // @f4 0x142bd48c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorMagicCaster()
 {
@@ -5902,7 +5900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 
 // @f4 0x142bd48d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCaster()
 {
@@ -5911,7 +5909,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMagicCa
 
 // @f4 0x142bd48e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster()
 {
@@ -5920,7 +5918,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMagicCaster(
 
 // @f4 0x142bd48f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCaster()
 {
@@ -5929,7 +5927,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorMagicCast
 
 // @f4 0x142bd4900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster()
 {
@@ -5938,7 +5936,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMagicCaster()
 
 // @f4 0x142bd4910
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ActorMagicCaster {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ActorMagicCaster;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

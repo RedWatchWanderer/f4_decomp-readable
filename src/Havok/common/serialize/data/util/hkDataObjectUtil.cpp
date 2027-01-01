@@ -50,15 +50,10 @@ extern void hkDataObjectUtil_toObjectWithRegistry(uint64_t, uint64_t, uint64_t, 
 
 void hkDataObjectUtil_toObject(uint64_t src,uint32_t destroyOnCopy)
 {
-  int64_t *value1;
-  uint64_t typeInfoRegistry;
-  uint64_t classNameRegistry;
-
-  value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-  typeInfoRegistry = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
-  classNameRegistry = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
-  hkDataObjectUtil_toObjectWithRegistry((uint64_t)(src), (uint64_t)(classNameRegistry), (uint64_t)(typeInfoRegistry), (uint64_t)(destroyOnCopy));
-  return;
+  int64_t *value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
+  uint64_t typeInfoRegistry = (uint64_t)((hkBuiltinTypeRegistry *)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getTypeInfoRegistry();
+  uint64_t classNameRegistry = (uint64_t)((hkBuiltinTypeRegistry *)value1)->getClassNameRegistry();
+  hkDataObjectUtil_toObjectWithRegistry(src, classNameRegistry, typeInfoRegistry, (uint64_t)(destroyOnCopy));
 }
 }   // namespace ns_hkDataObjectUtil_toObject
 
@@ -803,7 +798,7 @@ void* hkMapBase_operator_new_hkDataObject_Handle_hkMapOperations()
 
 // @f4 0x1417dcae0  Havok/common/serialize/resource/hkObjectResource.h:20
 namespace ns_hkObjectResource_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -833,7 +828,7 @@ void hkObjectResource_operator_new(unsigned long long nbytes)
 
 // @f4 0x1417dcb10  Havok/common/serialize/packfile/hkPackfileData.h:21
 namespace ns_hkPackfileData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1222,16 +1217,13 @@ void hkPackfileData::addChunk(void* p, int n, HK_MEMORY_CLASS c) {
 
 // @f4 0x1417dd160  Havok/common/serialize/data/hkDataObject.inl:215
 namespace ns_hkDataObject_Value_asArray {
-
 int64_t * hkDataObject_Value_asArray(hkDataObject_Value* argument1,int64_t *argument2)
 {
-  int64_t value1;
-
-  value1 = (uint64_t)((hkDataObjectImpl *)argument1->m_impl)->asArray((const _hkDataObject_MemberHandle *)argument1->m_handle);
+  int64_t value1 = (uint64_t)(argument1->m_impl)->asArray(argument1->m_handle);
   *argument2 = value1;
   if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
-    *(int *)(value1 + 0xc) = *(int *)(value1 + 0xc) + 1;
+    ++*(short *)(value1 + 8);
+    ++*(int *)(value1 + 0xc);
   }
   return argument2;
 }
@@ -1244,22 +1236,19 @@ struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the memb
 
 void hkMapBase_clear_int(hkMapBase* self)
 {
-  int value1;
   int64_t index;
-  int64_t value3;
 
-  value1 = self->m_hashMod + 1;
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      value3 = value3 + -1;
-      index = index + 0x18;
+      --value3;
+      index += 0x18;
     } while (value3 != 0);
   }
-  self->m_numElems = self->m_numElems & 0x80000000;
-  return;
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_int
 
@@ -1270,22 +1259,19 @@ struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the memb
 
 void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(hkMapBase* self)
 {
-  int value1;
   int64_t index;
-  int64_t value3;
 
-  value1 = self->m_hashMod + 1;
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      value3 = value3 + -1;
-      index = index + 0x20;
+      --value3;
+      index += 0x20;
     } while (value3 != 0);
   }
-  self->m_numElems = self->m_numElems & 0x80000000;
-  return;
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations
 
@@ -1296,22 +1282,19 @@ struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the memb
 
 void hkMapBase_clear_Copier(hkMapBase* self)
 {
-  int value1;
   int64_t index;
-  int64_t value3;
 
-  value1 = self->m_hashMod + 1;
-  value3 = (int64_t)value1;
+  int value1 = self->m_hashMod + 1;
+  int64_t value3 = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      value3 = value3 + -1;
-      index = index + 0x28;
+      --value3;
+      index += 0x28;
     } while (value3 != 0);
   }
-  self->m_numElems = self->m_numElems & 0x80000000;
-  return;
+  self->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_Copier
 
@@ -2898,13 +2881,12 @@ extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
 
 uint64_t Copier_isReferencedObject(uint64_t self,uint64_t klass)
 {
-  char *value1;
   uint8_t buffer18 [8];
   uint8_t buffer20 [8];
 
-  value1 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer18));
+  char *value1 = (char *)hkClass_hasVtable(klass, (uint64_t)(buffer18));
   if (*value1 != '\0') {
-    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), (uint64_t)(klass));
+    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), klass);
     if (*value1 != '\0') {
       return 1;
     }
@@ -2921,19 +2903,17 @@ void Copier_postFinishObjects(int64_t self)
 {
   uint64_t value1;
   uint64_t *attribute;
-  uint64_t *value3;
 
-  value3 = *(uint64_t * *)&((fields::Copier *)self)->m_postFinishObjects_m_data;
+  uint64_t *value3 = *(uint64_t * *)&((fields::Copier *)self)->m_postFinishObjects_m_data;
   if (value3 < value3 + (int64_t)((fields::Copier *)self)->m_postFinishObjects_m_size * 2) {
     do {
       value1 = *value3;
-      attribute = (uint64_t *)hkClass_getAttribute((uint64_t)(value3[1]), (uint64_t)("hk.PostFinish"));
-      ((Callback1V)(*(uint64_t *)*attribute))((uint64_t)(value1));
-      value3 = value3 + 2;
+      attribute = (uint64_t *)hkClass_getAttribute(value3[1], (uint64_t)("hk.PostFinish"));
+      ((Callback1V)(*(uint64_t *)*attribute))(value1);
+      value3 += 2;
     } while (value3 < (uint64_t *)
                       ((int64_t)((fields::Copier *)self)->m_postFinishObjects_m_size * 0x10 + *(int64_t *)&((fields::Copier *)self)->m_postFinishObjects_m_data));
   }
-  return;
 }
 }   // namespace ns_Copier_postFinishObjects
 

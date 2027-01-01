@@ -55,7 +55,7 @@ void BSMasterParticleSystem::CopyMembers(Arg1* apDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u17a2 = usMaxEmitterObj;
-	apDest->usMaxEmitterObj = (unsigned short)u17a2;
+	apDest->usMaxEmitterObj = u17a2;
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 
@@ -380,7 +380,6 @@ void NiObjectNET_PostLinkObject();
 void BSMasterParticleSystem_PostLinkObject(void)
 {
     NiObjectNET_PostLinkObject();
-    return;
 }
 
 // @f4 0x141cfa3e0  bsmain/BSMasterParticleSystem.cpp:61
@@ -504,7 +503,7 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -1053,13 +1052,12 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
 }   // namespace ns_BSMasterParticleSystem_ChildHasActiveParticles
 
 // @f4 0x141cfab10  bsmain/BSMasterParticleSystem.cpp:451
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSMasterParticleSystem::Create
 void BSMasterParticleSystem_CreateObject();
 
 void CreateNS_BSMasterParticleSystem_Create(void)
 {
     BSMasterParticleSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141cfab20  bscore/bstarrayalg.inl:49
@@ -1440,7 +1438,7 @@ uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
 
 // @f4 0x141cfb390  bsmain/BSPSysMultiTargetEmitterCtlr.h:52
 // BSPSysMultiTargetEmitterCtlr_QMaxEmitters: returns the 16-bit value at +0x88.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSPSysMultiTargetEmitterCtlr {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

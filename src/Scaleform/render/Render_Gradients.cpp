@@ -251,8 +251,10 @@ uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 {
     const uint64_t oldRecords = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
-    if (!(oldRecords == 0)) {
-        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldRecords);
+    if (oldRecords != 0) {
+        const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
+        const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
+        reinterpret_cast<MemoryHeap*>(value281)->Free(oldRecords);
     }
     return Scaleform_RefCountImplCore_dtor(self);
 }
@@ -353,15 +355,19 @@ bool Scaleform_Render_GradientRecord_operator_eq(const Scaleform_Render_Gradient
 }   // namespace ns_Scaleform_Render_GradientRecord_operator_eq
 
 // @f4 0x1423670d0  Scaleform/render/Render_Gradients.h:55
-struct ActionKey {
-    bool operator==(const ActionKey& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
-    bool operator!=(const ActionKey& other) const;
+namespace Scaleform {
+namespace Render {
+struct GradientRecord {
+    bool operator==(const GradientRecord& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
+    bool operator!=(const GradientRecord& other) const;
 
     uint8_t Ratio;
     uint32_t ColorV;
 };
+}
+}
 
-bool ActionKey::operator!=(const ActionKey& other) const {
+bool Scaleform::Render::GradientRecord::operator!=(const Scaleform::Render::GradientRecord& other) const {
     return !(*this == other);
 }
 
@@ -494,7 +500,6 @@ struct GradientImage
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -531,7 +536,7 @@ GradientImage* Scaleform_Render_GradientImage_scalar_deleting_dtor(GradientImage
 	Scaleform_RefCountImpl_Release(u302);
 	}
 	Scaleform_Render_Image_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -688,12 +693,16 @@ void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 }
 
 // @f4 0x142367d00  Scaleform/render/Render_Gradients.h:89
-struct Obj {
+namespace Scaleform {
+namespace Render {
+struct GradientData {
     char m_pad[0x20];
     float FocalRatio;
 };
+}
+}
 
-float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->FocalRatio; }
+float Scaleform_Render_GradientData_GetFocalRatio(Scaleform::Render::GradientData* self) { return self->FocalRatio; }
 
 // @f4 0x142367d10  Scaleform/render/Render_Gradients.h:160
 // Returns the fixed value 0x1; what the value means is not known yet.
@@ -1838,8 +1847,7 @@ struct ColorType { unsigned short r; unsigned short g; unsigned short b; unsigne
 void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* c2,int ratio,uint32_t maxRatio)
 
 {
-
-  maxRatio = maxRatio | maxRatio << 8;
+  maxRatio |= maxRatio << 8;
 
   *c = (char)((int)(((uint32_t)c2->r - (uint32_t)c1->r) * ratio) / (int)maxRatio) +
 
@@ -1856,16 +1864,13 @@ void Scaleform_Render_GradientRamp_blendColors(char *c,ColorType* c1,ColorType* 
   c[3] = (char)((int)(((uint32_t)c2->a - (uint32_t)c1->a) * ratio) / (int)maxRatio) +
 
                (char)c1->a;
-
-  return;
-
 }
 }   // namespace ns_Scaleform_Render_GradientRamp_blendColors
 
 // @f4 0x142b317c0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

@@ -12,7 +12,6 @@ void NiObjectNET_LoadBinary();
 void NiSequenceStreamHelper_LoadBinary(void)
 {
     NiObjectNET_LoadBinary();
-    return;
 }
 
 // @f4 0x141c46240  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:33
@@ -21,7 +20,6 @@ void NiObjectNET_LinkObject();
 void NiSequenceStreamHelper_LinkObject(void)
 {
     NiObjectNET_LinkObject();
-    return;
 }
 
 // @f4 0x141c46250  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:38
@@ -30,7 +28,6 @@ void NiObjectNET_RegisterStreamables();
 void NiSequenceStreamHelper_RegisterStreamables(void)
 {
     NiObjectNET_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c46260  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:43
@@ -39,7 +36,6 @@ void NiObjectNET_SaveBinary();
 void NiSequenceStreamHelper_SaveBinary(void)
 {
     NiObjectNET_SaveBinary();
-    return;
 }
 
 // @f4 0x141c46270  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:48
@@ -48,7 +44,6 @@ void NiObjectNET_IsEqual();
 void NiSequenceStreamHelper_IsEqual(void)
 {
     NiObjectNET_IsEqual();
-    return;
 }
 
 // @f4 0x141c46280  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:25
@@ -99,13 +94,12 @@ void* Create_NiSequenceStreamHelper()
 }   // namespace ns_NiSequenceStreamHelper_CreateObject
 
 // @f4 0x141c46330  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.cpp:25
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiSequenceStreamHelper::Create
 void NiSequenceStreamHelper_CreateObject();
 
 void CreateNS_NiSequenceStreamHelper_Create(void)
 {
     NiSequenceStreamHelper_CreateObject();
-    return;
 }
 
 // @f4 0x141c46340  gamebryo/corelibs/nianimation/NiSequenceStreamHelper.h:30

@@ -433,7 +433,7 @@ void BSSystemMonitorMessageMemoryCaptureContainer::DoEndianConvert()
 // @f4 0x14292aea0  bssystemmonitor/BSSystemMonitorMessage.cpp:439
 namespace ns_BSSystemMonitorMessageMemoryCaptureModule_DoEndianConvert {
 // Byte-swapped file header: three dwords at the start and one at +0x10c.  src: reasoned layout (swap offsets)
-struct SwappedHeader {
+struct BSSystemMonitorMessageMemoryCaptureModule {
     uint8_t uiEndianFlag[4];
     uint8_t uiMsgSize[4];
     uint8_t eType[4];
@@ -455,7 +455,7 @@ inline void SwapDword(uint8_t* bytes)
 }
 
 // src: reasoned name (reverses the byte order of the header's four dword fields in place)
-void SwappedHeader_SwapByteOrder(SwappedHeader* header)
+void SwappedHeader_SwapByteOrder(BSSystemMonitorMessageMemoryCaptureModule* header)
 {
     SwapDword(header->uiEndianFlag);
     SwapDword(header->uiMsgSize);
@@ -467,7 +467,7 @@ void SwappedHeader_SwapByteOrder(SwappedHeader* header)
 // @f4 0x14292af50  bssystemmonitor/BSSystemMonitorMessage.cpp:448
 namespace ns_BSSystemMonitorMessageMemoryCaptureMisc_DoEndianConvert {
 // Byte-swapped file header: three dwords at the start and one at +0x10c.  src: reasoned layout (swap offsets)
-struct SwappedHeader {
+struct BSSystemMonitorMessageMemoryCaptureMisc {
     uint8_t uiEndianFlag[4];
     uint8_t uiMsgSize[4];
     uint8_t eType[4];
@@ -489,7 +489,7 @@ inline void SwapDword(uint8_t* bytes)
 }
 
 // src: reasoned name (reverses the byte order of the header's four dword fields in place)
-void SwappedHeader_SwapByteOrder(SwappedHeader* header)
+void SwappedHeader_SwapByteOrder(BSSystemMonitorMessageMemoryCaptureMisc* header)
 {
     SwapDword(header->uiEndianFlag);
     SwapDword(header->uiMsgSize);

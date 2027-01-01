@@ -39,6 +39,8 @@
 #include "BSTArray.inl"
 #include "NiMatrix3.h"
 
+class NiVisibleArray;
+
 // @f4 0x140694e90  shared/speedtree/BSTreeManager.cpp:98
 namespace ns_BSTreeManager_ctor {
 // plain data here: this function runs the constructors or destructors itself
@@ -810,12 +812,12 @@ template BSTArray<NiMatrix3, BSTArrayHeapAllocator>::BSTArray();
 namespace ns_BSFadeNodeCuller_ctor {
 extern char BSFadeNodeCuller_vftable;
 
-void NiCullingProcess_ctor(VtableObject* object);
+void NiCullingProcess_ctor(VtableObject* object, NiVisibleArray*);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* BSFadeNodeCuller_ctor(VtableObject* object)
+VtableObject* BSFadeNodeCuller_ctor(VtableObject* object, NiVisibleArray* apVisSet)
 {
-    NiCullingProcess_ctor(object);
+    NiCullingProcess_ctor(object, apVisSet);
     object->vtable = &BSFadeNodeCuller_vftable;
     return object;
 }
@@ -963,20 +965,20 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* ap
     uint64_t UpdateData[4];
     uint64_t v0;
     uint64_t t0;
-    if (((uint64_t)apTreeNode != (uint64_t)0)) {
+    if ((uint64_t)apTreeNode != (uint64_t)0) {
             v0 = (*(uint64_t*)(apTreeNode + 0x110) != (uint64_t)0) ? ((const Acce0_uint64_t*)(*(uint64_t*)(apTreeNode + 0x110)))->Get() : (uint64_t)0;
-        if ((v0 != (uint64_t)0)) {
-            t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x108);
-            if ((t0 != (uint64_t)0)) {
+        if (v0 != (uint64_t)0) {
+            t0 = *(uint64_t*)((uint8_t*)v0 + 0x108);
+            if (t0 != (uint64_t)0) {
                 *(float*)(apTreeNode + 0x1cc) = (*(float*)(apTreeNode + 0x1cc) + *(float*)(self));
-                UpdateBranchAnimations_Impl(apTreeNode, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20), *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
+                UpdateBranchAnimations_Impl(apTreeNode, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)t0 + 0x20), *(float*)((uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
                 *(uint64_t*)(apTreeNode + 0x108) = (*(uint64_t*)(apTreeNode + 0x108) | (uint64_t)0x10);
                 *(float*)(UpdateData) = 0.0f;
                 *(uint64_t*)((uint8_t*)UpdateData + 0x8) = (uint64_t)0;
                 *(uint64_t*)((uint8_t*)UpdateData + 0x14) = (uint64_t)0;
                 *(uint32_t*)((uint8_t*)UpdateData + 0x10) = 0x200;
                 NiAVObject_UpdateSelected(apTreeNode, ((uint8_t*)UpdateData));
-                *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8)) + 1);
+                *(uint32_t*)((uint8_t*)*(uint64_t*)(self + 0x8)) = (*(uint32_t*)((uint8_t*)*(uint64_t*)(self + 0x8)) + 1);
             }
         }
     }
@@ -1097,7 +1099,6 @@ extern void (*imp_DebugBreak)(void);
 void NiCullingProcess_AppendVirtual(void)
 {
     imp_DebugBreak();
-    return;
 }
 
 // @f4 0x140698430  bscore/BSTArray.inl:1188
@@ -1177,19 +1178,19 @@ int TESObjectTREE::GetTreeType() { return eType; }
 
 // @f4 0x1406986b0  shared/speedtree/bstreemanager_win32.cxx:230
 // src: Havok hkVector4
-struct LocalHkVector4
+struct UpdateTreeAnimationsFunctor
 {
     __m128 quad;
 };
 
 // Reasoned: an object with four floats at 0xa0 (not 16-byte aligned).
-struct UpdateTreeAnimationsFunctor_InitCamV_Object
+struct NiCamera
 {
     uint8_t unk00[0xa0];
     float   values[4]; // 0xa0
 };
 
-void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeAnimationsFunctor_InitCamV_Object& apCamera)
+void UpdateTreeAnimationsFunctor_InitCamV(UpdateTreeAnimationsFunctor& out, const NiCamera& apCamera)
 {
     out.quad = _mm_loadu_ps(apCamera.values);
 }
@@ -1515,8 +1516,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTre
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager
 
@@ -1524,8 +1525,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManage
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager);
 }
 
 // @f4 0x142a54720  shared/speedtree/BSTreeManager.cpp:48
@@ -1635,7 +1636,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSTreeManager()
 
 // @f4 0x142bb77b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManager()
 {
@@ -1644,7 +1645,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTreeManag
 
 // @f4 0x142bb77c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTreeManager()
 {

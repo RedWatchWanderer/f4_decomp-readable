@@ -274,7 +274,7 @@ void* MovementTweenerAgentFixedDelta_GetAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -293,7 +293,7 @@ void* MovementTweenerAgentFixedDelta_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentFixedDelta & 1) == 0)
     {
-        S4_MovementTweenerAgentFixedDelta = S4_MovementTweenerAgentFixedDelta | 1;
+        S4_MovementTweenerAgentFixedDelta |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentFixedDelta, "Fixed Delta");
         atexit_atonexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
     }
@@ -317,7 +317,7 @@ unsigned char MovementTweenerAgentFixedDelta_QClassAgentSaveType()
 
 // @f4 0x1424f86c0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:394
 struct Object;
-class Arg1;
+class BSPathingStreamWrite;
 
 struct Object
 {
@@ -349,7 +349,7 @@ struct Object
 	float fClipTime;
 };
 
-class Arg1
+class BSPathingStreamWrite
 {
 
 public:
@@ -357,7 +357,7 @@ public:
 	virtual bool DoWrite(float);
 };
 
-void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, Arg1* arStream)
+void MovementTweenerAgentFixedDelta_SaveGame(Object* apThis, BSPathingStreamWrite* arStream)
 {
 	arStream->DoWrite(apThis->NormalizedTranslation_x);
 	arStream->DoWrite(apThis->NormalizedTranslation_y);
@@ -1037,7 +1037,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta
 
 // @f4 0x142c02640
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryTweenerState::TypeString'
 
 extern char IMovementQueryTweenerState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1046,7 +1046,7 @@ void atexit_IMovementQueryTweenerState_TypeString() { BSFixedString_dtor(&IMovem
 
 // @f4 0x142c02650
 namespace ns_atexit_IMovementSetCorrectionData_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetCorrectionData::TypeString'
 
 extern char IMovementSetCorrectionData_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1055,7 +1055,7 @@ void atexit_IMovementSetCorrectionData_TypeString() { BSFixedString_dtor(&IMovem
 }   // namespace ns_atexit_IMovementSetCorrectionData_TypeString
 
 // @f4 0x142c02660
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerAgentFixedDelta'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementTweenerAgentFixedDelta;
@@ -1067,7 +1067,7 @@ void atexit_autoRegisterMovementTweenerAgentFixedDelta()
 
 // @f4 0x142c026b0
 namespace ns_atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerAgentFixedDelta::QClassAgentType::typeString'
 
 extern char typeString_MovementTweenerAgentFixedDelta;
 void BSFixedString_dtor(void *object);

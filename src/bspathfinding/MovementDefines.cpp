@@ -78,37 +78,18 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
 }
 
 // @f4 0x14255acb0  bspathfinding/MovementDefines.cpp:163
-
 void Movement_TypeData_Read(layout::Movement_TypeData* self,int64_t *arStream)
-
 {
-
-  int64_t value1;
-
-
-
   reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<BSFixedString*>(self));
-
-  value1 = reinterpret_cast<int64_t>(&self->DefaultData);
-
-
+  int64_t value1 = reinterpret_cast<int64_t>(&self->DefaultData);
   for (int64_t value2 = 7; value2 != 0; --value2) {
-
-
     for (int64_t value3 = 4; value3 != 0; --value3) {
-
       reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(*reinterpret_cast<float*>(value1));
-
-      value1 = value1 + 4;
+      value1 += 4;
     }
   }
-
   reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self->fFloatHeight);
-
   reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self->fFlightAngleGain);
-
-  return;
-
 }
 
 // @f4 0x14255ad60  bspathfinding/MovementDefines.cpp:131

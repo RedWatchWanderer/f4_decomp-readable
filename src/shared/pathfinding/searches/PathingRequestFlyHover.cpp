@@ -76,14 +76,14 @@ PathingRequestFlyHover* PathingRequestFlyHover_ctor_2(PathingRequestFlyHover* ap
 }   // namespace ns_PathingRequestFlyHover_ctor_2
 
 // @f4 0x140793d90  shared/pathfinding/searches/PathingRequestFlyHover.cpp:38
-struct Virtual3
+struct PathingRequestFlyHover
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyHover_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyHover_operator_assign(void* apOut, PathingRequestFlyHover* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;
@@ -546,9 +546,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(Fact
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyHover;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -1393,7 +1392,7 @@ void init_autoRegisterPathingRequestFlyHover()
 }   // namespace ns_init_autoRegisterPathingRequestFlyHover
 
 // @f4 0x142bbe4d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyHover'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyHover;

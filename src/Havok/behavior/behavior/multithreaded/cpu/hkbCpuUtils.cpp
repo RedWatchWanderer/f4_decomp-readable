@@ -241,7 +241,7 @@ int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(layout::hkaSkeleton* anim
 // @f4 0x142020e30  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:1148
 namespace ns_hkbCpuUtils_flattenModifiers {
 struct hkbModifier;
-struct BehaviorGraph;
+struct hkbBehaviorGraph;
 
 struct hkArray_hkbModifier_ptr
 {
@@ -273,7 +273,7 @@ struct hkbModifier
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, hkArray_hkbModifier_ptr*, int);
 
-void hkbCpuUtils_flattenModifiers(hkbModifier* __restrict rootModifierClone, BehaviorGraph& rootBehavior, hkArray_hkbModifier_ptr* modifiersLeafFirst)
+void hkbCpuUtils_flattenModifiers(hkbModifier* __restrict rootModifierClone, hkbBehaviorGraph& rootBehavior, hkArray_hkbModifier_ptr* modifiersLeafFirst)
 {
     hkbNodeInfo* behaviorData = rootModifierClone->m_nodeInfo;
     int count = behaviorData->m_activeChildren_m_size;
@@ -306,17 +306,15 @@ void hkbCpuUtils_flattenModifiers(hkbModifier* __restrict rootModifierClone, Beh
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, modifiersLeafFirst, 8);
         }
         *(hkbModifier**)((uint8_t*)modifiersLeafFirst->m_data + (int64_t)modifiersLeafFirst->m_size * 8) = rootModifierClone;
-        modifiersLeafFirst->m_size = modifiersLeafFirst->m_size + 1;
+        ++modifiersLeafFirst->m_size;
     }
     int64_t remaining = count;
     if (remaining > 0)
     {
-        int64_t offset;
-        offset = 0;
+        int64_t offset = 0;
         do
         {
-            hkbModifier* child;
-            child = *(hkbModifier**)((uint8_t*)behaviorData->m_activeChildren_m_data + offset + 8);
+            hkbModifier* child = *(hkbModifier**)((uint8_t*)behaviorData->m_activeChildren_m_data + offset + 8);
             hkbCpuUtils_flattenModifiers(child, rootBehavior, modifiersLeafFirst);
             offset += 0x18;
         } while (--remaining != 0);
@@ -435,7 +433,7 @@ public:
 };
 
 // Name and fields are guesses: a mapper plus three bone index arrays.
-class hkbMapperData : public hkReferencedObject
+class hkaDefaultAnimationControlMapperData : public hkReferencedObject
 {
 public:
     const hkaSkeletonMapper* m_mapper;
@@ -447,16 +445,16 @@ public:
 class hkbCpuUtils
 {
 public:
-    static int computeMapperDataSizeForSpu(const hkbMapperData& mapperData, bool isClipAdditive);
+    static int computeMapperDataSizeForSpu(const hkaDefaultAnimationControlMapperData& mapperData, bool isClipAdditive);
 };
 
 // src: PC_PDB_2019 0x142020fe0
-int hkbCpuUtils::computeMapperDataSizeForSpu(const hkbMapperData& mapperData, bool isClipAdditive)
+int hkbCpuUtils::computeMapperDataSizeForSpu(const hkaDefaultAnimationControlMapperData& mapperData, bool isClipAdditive)
 {
     const hkaSkeletonMapper* mapper = mapperData.m_mapper;
     const hkaSkeletonMapperData& mapping = mapper->m_mapping;
 
-    int size = HK_NEXT_MULTIPLE_OF(128, sizeof(hkbMapperData));
+    int size = HK_NEXT_MULTIPLE_OF(128, sizeof(hkaDefaultAnimationControlMapperData));
     size += HK_NEXT_MULTIPLE_OF(128, mapperData.m_boneIndicesA.getSize() * sizeof(hkInt16));
     size += HK_NEXT_MULTIPLE_OF(128, mapperData.m_boneIndicesB.getSize() * sizeof(hkInt16));
     size += HK_NEXT_MULTIPLE_OF(128, mapperData.m_boneIndicesC.getSize() * sizeof(hkInt16));

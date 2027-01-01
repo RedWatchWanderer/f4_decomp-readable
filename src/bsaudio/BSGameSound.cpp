@@ -240,23 +240,19 @@ __int64 FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(__int64, _
 
 int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int value4, __int64 obj, const char* apDebugID)
 {
-    unsigned int uiprevCue;
-    unsigned int size;
-    unsigned int value7;
-    unsigned int result;
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
-    uiprevCue = value3;
-    size = *(int*)(obj + 0x10);
-    value7 = value;
-    result = value4;
+    unsigned int uiprevCue = value3;
+    unsigned int size = *(int*)(obj + 0x10);
+    unsigned int value7 = value;
+    unsigned int result = value4;
     if (size != 0) {
         bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
         if ((unsigned int)bSTArrayHeapAllocator == -1) {
-            value9 = size + -1;
+            value9 = size - 1;
         } else {
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
-            value9 = (unsigned int)bSTArrayHeapAllocator + -1;
+            value9 = (unsigned int)bSTArrayHeapAllocator - 1;
         }
         uiprevCue = *(int*)((char*)*(__int64*)obj + value9 * 4);
         done:
@@ -732,7 +728,6 @@ void BSGameSound_Pause(BSGameSound* self, uint64_t abFromCategory)
         return;
     }
     reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
-    return;
 }
 
 // @f4 0x141aef480  bsaudio/BSGameSound.cpp:141
@@ -773,29 +768,35 @@ public:
 
 void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
 {
-    if (!(static_cast<uint8_t>(abFromCategory) != 0)) {
+    if (static_cast<uint8_t>(abFromCategory) == 0) {
         self->uiStateFlags = (self->uiStateFlags & 0xfff7ffffu);
     }
     const uint32_t stateFlags = self->uiStateFlags;
-    if (!((static_cast<uint8_t>((stateFlags >> 9)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((stateFlags >> 9)) & 1) != 0) {
         if (static_cast<uint8_t>(abFromCategory) == 0) {
             const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
+                const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                 reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
             } else {
+                const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                 const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
-                if (!(static_cast<uint8_t>(callResult621) != 0)) {
+                if (static_cast<uint8_t>(callResult621) == 0) {
+                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 }
             }
         } else {
-            if (!((static_cast<uint8_t>((stateFlags >> 0x13)) & 1) != 0)) {
+            if ((static_cast<uint8_t>((stateFlags >> 0x13)) & 1) == 0) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
+                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 } else {
+                    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                     const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
-                    if (!(static_cast<uint8_t>(callResult621) != 0)) {
+                    if (static_cast<uint8_t>(callResult621) == 0) {
+                        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                         reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                     }
                 }
@@ -835,7 +836,7 @@ public:
     void Stop();
 };
 
-// src: reasoned; clears flag 0x2000 and calls vtable slot 20. Name unknown.
+// src: reasoned; clears flag 0x2000 and calls vtable slot 20.
 void BSGameSound::Stop()
 {
     uiStateFlags &= ~0x2000u;
@@ -1073,7 +1074,7 @@ public:
     void SetEmitterPosition(const NiPoint3& position);
 };
 
-// src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
+// src: reasoned; stores the position and calls vtable slot 27 to apply it.
 void BSGameSound::SetEmitterPosition(const NiPoint3& arPosition)
 {
     BackupPosition = arPosition;
@@ -1625,11 +1626,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
+bool BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetAttenuatesWithDistance();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetAttenuatesWithDistance();
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
 
@@ -1655,9 +1655,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetEffectChain(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetEffectChain();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetEffectChain();
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
 
@@ -1705,11 +1704,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
+unsigned short BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetStaticAttenuation();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetStaticAttenuation();
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
 
@@ -1721,11 +1719,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetUsesHRTF(__int64 self)
+bool BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUsesHRTF();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetUsesHRTF();
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF
 

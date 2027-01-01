@@ -21,7 +21,7 @@ extern void* PipboyCommandResult_vftable[];
 
 PipboyCommandResult* PipboyCommandResult_ctor(PipboyCommandResult* apThis, unsigned int auiCommandId, bool abSucceeded, bool abShouldReply)
 {
-	apThis->uiCommandId = (unsigned int)auiCommandId;
+	apThis->uiCommandId = auiCommandId;
 	apThis->bSucceeded = (unsigned char)abSucceeded;
 	apThis->pVtable = PipboyCommandResult_vftable;
 	apThis->bShouldReply = (unsigned char)abShouldReply;
@@ -93,7 +93,7 @@ void init_PipboyCommandResult_CommandSuccessKeySC()
 
 // @f4 0x142bc74e0
 namespace ns_atexit_PipboyCommandResult_CommandIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCommandResult::CommandIdKeySC'
 
 extern char PipboyCommandResult_CommandIdKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -102,7 +102,7 @@ void atexit_PipboyCommandResult_CommandIdKeySC() { BSFixedStringCS_dtor(&PipboyC
 }   // namespace ns_atexit_PipboyCommandResult_CommandIdKeySC
 
 // @f4 0x142bc74f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCommandResult::CommandSuccessKeySC'
 
 extern char PipboyCommandResult_CommandSuccessKeySC;
 void BSFixedStringCS_dtor(void *object);

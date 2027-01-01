@@ -58,7 +58,7 @@ void BSReadWriteLock::LockForRead()
         _InterlockedIncrement(&uiLock);
         return;
     }
-    long expected = static_cast<long>(uiLock & 0xfffffff);
+    long expected = uiLock & 0xfffffff;
     SpinCount spins = { 0 };
     for (;;)
     {
@@ -293,7 +293,7 @@ struct BSReadWriteLock {
     bool IsWritingThread() const;
 };
 
-// src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock. Name unknown.
+// src: Windows import (GetCurrentThreadId); true when the calling thread owns the lock.
 bool BSReadWriteLock::IsWritingThread() const
 {
     return GetCurrentThreadId() == uiWriterThread;
@@ -324,7 +324,7 @@ BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apTh
 	apThis->rLock = arLock;
 	unsigned int r0 = (unsigned int)GetCurrentThreadId();
 	BSReadWriteLock* v0 = apThis->rLock;
-	if ((unsigned int)r0 == arLock->uiWriterThread)
+	if (r0 == arLock->uiWriterThread)
 	{
 	BSReadWriteLock_LockForWrite(v0);
 	return apThis;
@@ -336,12 +336,12 @@ BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apTh
 
 // @f4 0x141b10ca0  bscore/BSReadWriteLock.cpp:289
 // Holds a spin lock for its lifetime.  src: modding community (BSAutoLock)
-struct SpinLockGuard {
+struct BSAutoReadAndWriteLock {
     BSSpinLock* lock;
 };
 
 // Releases the guard's lock: the owning thread clears ownership on its last release, other releases just count down.
-void BSAutoReadAndWriteLock_dtor(SpinLockGuard* guard) {
+void BSAutoReadAndWriteLock_dtor(BSAutoReadAndWriteLock* guard) {
     BSSpinLock* lock = guard->lock;
     if (GetCurrentThreadId() == lock->owningThread) {
         lock = guard->lock;

@@ -480,11 +480,11 @@ bool Scaleform::String::HasExtension(const char* path)
 }   // namespace ns_Scaleform_String_HasExtension
 
 // @f4 0x1421262f0  Scaleform/kernel/SF_String_PathUtil.cpp:139
-void* Scaleform_ScanPathProtocol();
+void* Scaleform_ScanPathProtocol(const char*);
 
-bool Scaleform_String_HasProtocol()
+bool Scaleform_String_HasProtocol(const char* path)
 {
-    return (Scaleform_ScanPathProtocol() != 0);
+    return (Scaleform_ScanPathProtocol(path) != 0);
 }
 
 // @f4 0x142126310  Scaleform/kernel/SF_String_PathUtil.cpp:27

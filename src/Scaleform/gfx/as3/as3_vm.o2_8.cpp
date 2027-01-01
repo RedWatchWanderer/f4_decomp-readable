@@ -1148,7 +1148,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_AS3_All(void* apAr
 {
     if ((S9_AS3_All & 1) == 0)
     {
-        S9_AS3_All = S9_AS3_All | 1;
+        S9_AS3_All |= 1;
         v_AS3_All = 0;
         v_Bonus_pWeakProxy_AS3_All = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v, apArg2);
@@ -1264,7 +1264,7 @@ void Scaleform_HashSetBase_setRawCapacity_Function(HashTable** table, void* phea
                 Scaleform_HashSetBase_add_HashNode_ulong_GFx_AS3_All(&newHash.pTable, pheapAddr, entry, hash);
                 if (entry->Second) {
                     if (entry->Second & 1) {
-                        entry->Second = entry->Second - 1;
+                        --entry->Second;
                     } else {
                         RefCountedNode* held = reinterpret_cast<RefCountedNode*>(entry->Second);
                         uint32_t count = held->RefCount;
@@ -1288,14 +1288,12 @@ namespace ns_Scaleform_HashSetBase_setRawCapacity_int64 {
 // src: PC_PDB_2019 0x1420eea00
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 
 template <class T, int SID>
 struct AllocatorLH {};
 
 namespace GFx {
-
 struct ASStringNode {
     const char* pData;
     void* pManager;
@@ -1306,7 +1304,6 @@ struct ASStringNode {
 };
 
 namespace AS3 {
-
 class ASStringNodeHashFunc {
 public:
     UPInt operator()(GFx::ASStringNode* const& ps) const
@@ -1314,7 +1311,6 @@ public:
         return (UPInt)ps->HashFlags;
     }
 };
-
 } // namespace AS3
 } // namespace GFx
 
@@ -1369,7 +1365,6 @@ private:
 };
 
 extern "C" void* const Scaleform_Memory_pGlobalHeap;
-
 } // namespace Scaleform
 
 typedef Scaleform::GFx::ASStringNode NodeKey;
@@ -1422,7 +1417,7 @@ void HashSet::setRawCapacity(void* pheapAddr, UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             Entry* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 Scaleform_HashSetBase_add_HashNode_GFx_ASStringNode_AS3_All(&newHash, pheapAddr, &e->Value, NodeHashF()(e->Value.First));
                 e->NextInChain = -2;
@@ -1480,14 +1475,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -1650,7 +1643,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -1702,7 +1694,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -1762,14 +1754,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -1932,7 +1922,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -2014,7 +2003,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -2074,14 +2063,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -2270,7 +2257,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -2475,7 +2461,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -2782,7 +2768,7 @@ void Scaleform_HashSetBase_setRawCapacity_Abc(HashTable** table, void* pheapAddr
                 Scaleform_HashSetBase_add_HashNode_GFx_AS3_AS3_All_5(&newHash.pTable, pheapAddr, entry, hash);
                 if (entry->Second) {
                     if (entry->Second & 1) {
-                        entry->Second = entry->Second - 1;
+                        --entry->Second;
                     } else {
                         RefCountedNode* held = reinterpret_cast<RefCountedNode*>(entry->Second);
                         uint32_t count = held->RefCount;
@@ -2846,14 +2832,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -3042,7 +3026,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -3144,7 +3127,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -3252,7 +3235,7 @@ void Scaleform_HashSetBase_setRawCapacity_SPtr_GASRefCountBase(HashTable** table
                 Scaleform_HashSetBase_add_SPtr_GASRefCountBase(&newHash.pTable, pheapAddr, &node->value, hash);
                 if (node->value) {
                     if (node->value & 1) {
-                        node->value = node->value - 1;
+                        --node->value;
                     } else {
                         Scaleform_GFx_AS3_RefCountBaseGC_328* held = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(node->value);
                         uint32_t count = held->RefCount;
@@ -3364,7 +3347,7 @@ void Scaleform_HashSetBase_setRawCapacity_GlobalObjectScript(HashTable** table, 
                 Scaleform_HashSetBase_add_GlobalObjectScript(&newHash.pTable, pheapAddr, &node->value, hash);
                 if (node->value) {
                     if (node->value & 1) {
-                        node->value = node->value - 1;
+                        --node->value;
                     } else {
                         Scaleform_GFx_AS3_RefCountBaseGC_328* held = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(node->value);
                         uint32_t count = held->RefCount;
@@ -3428,14 +3411,12 @@ public:
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
     virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
 };
-
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
 namespace Scaleform
 {
-
 template <class T, int SID>
 struct AllocatorLH
 {
@@ -3624,7 +3605,6 @@ private:
 
     TableType* pTable;
 };
-
 }
 
 
@@ -3720,7 +3700,7 @@ void HashSetType::setRawCapacity(void* pheapAddr, Scaleform::UPInt newSize)
         for (i = 0, n = pTable->SizeMask; i <= n; i++)
         {
             EntryType* e = &E(i);
-            if (e->IsEmpty() == false)
+            if (!e->IsEmpty())
             {
                 newHash.Add(pheapAddr, e->Value);
                 e->Clear();
@@ -3866,45 +3846,53 @@ extern unsigned char v_value_VNumber_AS3_All_2[];
 extern unsigned char v_value_VS_2_VObj_AS3_All_2[];
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
 int Scaleform_GFx_AS3_Value_ReleaseInternal(__int64);
-static inline void Help_1(__int64& v1007, __int64 v1006, __int64 v1005)
+static inline void Help_1(__int64& v1007, __int64 globalHeap, __int64 v1005)
 {
-    v1007 = (__int64)(*(__int64*)((char*)(v1006)));
-    ((MemoryHeap*)(v1006))->Free((__int64)(v1005));
+    v1007 = (__int64)(*(__int64*)((char*)(globalHeap)));
+    ((MemoryHeap*)(globalHeap))->Free((__int64)(v1005));
 }
 
 int atexit_Scaleform_GFx_AS3_Value_GetNull_v(void)
 {
     unsigned int v1001;
+    unsigned int v1002;
     unsigned int v1003;
+    unsigned int v1004;
     __int64 v1005;
-    __int64 oldGlobalHeap;
+    __int64 globalHeap;
     __int64 v1021;
+    __int64 v1007;
 
+    __int64 v1022;
     unsigned char t2;
     int t8;
-    v1001 = (unsigned int)((int)(*(int*)v_AS3_All_2));
-    v1003 = (unsigned int)((unsigned int)(v1001) & (unsigned int)31);
+    v1001 = (unsigned int)(*(int*)v_AS3_All_2);
+    v1002 = v1001;
+    v1003 = v1002 & (unsigned int)31;
     if ((signed char)((unsigned char)(v1003)) > (signed char)9) {
-        t2 = (unsigned char)((unsigned char)(v1001 >> (unsigned char)9) & (unsigned char)1);
+        v1004 = v1001 >> (unsigned char)9;
+        t2 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
-            v1005 = (__int64)((__int64)(*(__int64*)v_Bonus_pWeakProxy_AS3_All_2));
-            *(int*)((char*)(v1005)) -= (int)1;
-            if ((int)*(int*)((char*)(v1005)) == (int)0) {
-                oldGlobalHeap = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                ((MemoryHeap*)(oldGlobalHeap))->Free((__int64)(v1005));
+            v1005 = *(__int64*)v_Bonus_pWeakProxy_AS3_All_2;
+            *(int*)((char*)(v1005)) -= 1;
+            if (*(int*)((char*)(v1005)) == 0) {
+                globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
+                v1007 = *(__int64*)((char*)(globalHeap));
+                ((MemoryHeap*)(globalHeap))->Free(v1005);
             }
-            v1021 = (unsigned int)((unsigned int)0);
-            *(__int64*)v_Bonus_pWeakProxy_AS3_All_2 = (__int64)(v1021);
-            *(int*)v_AS3_All_2 = (int)((int)(*(int*)v_AS3_All_2) & (int)(-544));
+            v1021 = (unsigned int)0;
+            *(__int64*)v_Bonus_pWeakProxy_AS3_All_2 = v1021;
+            *(int*)v_AS3_All_2 = *(int*)v_AS3_All_2 & -544;
 
-            *(__int64*)v_value_VNumber_AS3_All_2 = (__int64)(v1021);
-            *(__int64*)v_value_VS_2_VObj_AS3_All_2 = (__int64)(v1021);
-            return (int)((int)(v1021));
+            *(__int64*)v_value_VNumber_AS3_All_2 = v1021;
+            *(__int64*)v_value_VS_2_VObj_AS3_All_2 = v1021;
+            return (int)(v1021);
         }
-        t8 = (int)Scaleform_GFx_AS3_Value_ReleaseInternal((__int64)(v_AS3_All_2));
-        return (int)(t8);
+        v1022 = (__int64)v_AS3_All_2;
+        t8 = Scaleform_GFx_AS3_Value_ReleaseInternal(v1022);
+        return t8;
     }
-    return (int)((int)(v1003));
+    return (int)(v1003);
 }
 }   // namespace ns_atexit_Scaleform_GFx_AS3_Value_GetNull_v
 
@@ -3936,35 +3924,43 @@ int Scaleform_GFx_AS3_Value_ReleaseInternal(__int64);
 int atexit_Scaleform_GFx_AS3_Value_GetUndefined_v(void)
 {
     unsigned int v1001;
+    unsigned int v1002;
     unsigned int v1003;
     __int64 v1005;
+    unsigned int v1004;
 
-    __int64 oldGlobalHeap;
+    __int64 globalHeap;
+    __int64 v1007;
     __int64 v1021;
+    __int64 v1022;
     unsigned char t2;
     int t8;
-    v1001 = (unsigned int)((int)(*(int*)v_AS3_All));
-    v1003 = (unsigned int)((unsigned int)(v1001) & (unsigned int)31);
+    v1001 = (unsigned int)(*(int*)v_AS3_All);
+    v1002 = v1001;
+    v1003 = v1002 & (unsigned int)31;
     if ((signed char)((unsigned char)(v1003)) > (signed char)9) {
-        t2 = (unsigned char)((unsigned char)(v1001 >> (unsigned char)9) & (unsigned char)1);
+        v1004 = v1001 >> (unsigned char)9;
+        t2 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
-            v1005 = (__int64)((__int64)(*(__int64*)v_Bonus_pWeakProxy_AS3_All));
-            *(int*)((char*)(v1005)) -= (int)1;
-            if ((int)*(int*)((char*)(v1005)) == (int)0) {
-                oldGlobalHeap = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                ((MemoryHeap*)(oldGlobalHeap))->Free((__int64)(v1005));
+            v1005 = *(__int64*)v_Bonus_pWeakProxy_AS3_All;
+            *(int*)((char*)(v1005)) -= 1;
+            if (*(int*)((char*)(v1005)) == 0) {
+                globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
+                v1007 = *(__int64*)((char*)(globalHeap));
+                ((MemoryHeap*)(globalHeap))->Free(v1005);
             }
-            v1021 = (unsigned int)((unsigned int)0);
-            *(__int64*)v_Bonus_pWeakProxy_AS3_All = (__int64)(v1021);
-            *(int*)v_AS3_All = (int)((int)(*(int*)v_AS3_All) & (int)(-544));
+            v1021 = (unsigned int)0;
+            *(__int64*)v_Bonus_pWeakProxy_AS3_All = v1021;
+            *(int*)v_AS3_All = *(int*)v_AS3_All & -544;
 
-            *(__int64*)v_value_VNumber_AS3_All = (__int64)(v1021);
-            *(__int64*)v_value_VS_2_VObj_AS3_All = (__int64)(v1021);
-            return (int)((int)(v1021));
+            *(__int64*)v_value_VNumber_AS3_All = v1021;
+            *(__int64*)v_value_VS_2_VObj_AS3_All = v1021;
+            return (int)(v1021);
         }
-        t8 = (int)Scaleform_GFx_AS3_Value_ReleaseInternal((__int64)(v_AS3_All));
-        return (int)(t8);
+        v1022 = (__int64)v_AS3_All;
+        t8 = Scaleform_GFx_AS3_Value_ReleaseInternal(v1022);
+        return t8;
     }
-    return (int)((int)(v1003));
+    return (int)(v1003);
 }
 }   // namespace ns_atexit_Scaleform_GFx_AS3_Value_GetUndefined_v

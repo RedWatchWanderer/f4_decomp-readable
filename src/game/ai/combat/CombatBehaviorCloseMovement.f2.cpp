@@ -383,8 +383,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
     };
     enum STATUS : int;
@@ -892,7 +892,7 @@ public:
         return x == o.x && y == o.y && z == o.z;
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
+        return *this != o;
     }
 };
 
@@ -1042,7 +1042,7 @@ public:
         return x == o.x && y == o.y && z == o.z;
     }
     __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
+        return *this != o;
     }
 };
 

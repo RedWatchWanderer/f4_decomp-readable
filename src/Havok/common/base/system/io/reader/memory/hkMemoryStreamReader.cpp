@@ -47,16 +47,13 @@ extern void hkString_memCpy(uint64_t, uint64_t, uint32_t);
 
 int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
 {
-  int bufCurrent;
-  int result;
-
-  bufCurrent = ((fields::hkMemoryStreamReader *)self)->m_bufSize - ((fields::hkMemoryStreamReader *)self)->m_bufCurrent;
-  result = nbytes;
+  int bufCurrent = ((fields::hkMemoryStreamReader *)self)->m_bufSize - ((fields::hkMemoryStreamReader *)self)->m_bufCurrent;
+  int result = nbytes;
   if (bufCurrent < nbytes) {
     result = bufCurrent;
   }
-  hkString_memCpy((uint64_t)(buf), (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(result));
-  ((fields::hkMemoryStreamReader *)self)->m_bufCurrent = ((fields::hkMemoryStreamReader *)self)->m_bufCurrent + result;
+  hkString_memCpy(buf, (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(result));
+  ((fields::hkMemoryStreamReader *)self)->m_bufCurrent += result;
   if ((result == 0) && (nbytes != 0)) {
     *(uint8_t *)&((fields::hkMemoryStreamReader *)self)->m_hitEof_m_bool = 1;
   }

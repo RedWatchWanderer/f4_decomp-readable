@@ -284,7 +284,8 @@ void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
 // @f4 0x141c1e4d0  gamebryo/corelibs/nianimation/NiInterpolator.inl:22
 uint8_t NiInterpolator_TimeHasChanged(NiInterpolator* self, float fTime)
 {
-    if (!(fTime == self->m_fLastTime)) {
+    const float value1 = self->m_fLastTime;
+    if (fTime != value1) {
         return 1;
     } else {
         return 0;

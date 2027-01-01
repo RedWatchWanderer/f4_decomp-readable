@@ -254,7 +254,7 @@ void BSGeometryConstructor::AddRoundedCone(float afAngle, float afHeight,
 
 // @f4 0x141ce2520  bsmain/BSGeometryConstructor.cpp:144
 namespace ns_BSGeometryConstructor_AddCapsule_NiMatrix3 {
-struct ShapeMesh;
+struct BSGeometryConstructor;
 struct ShapeTransform;
 struct ShapeColor;
 struct ShapeMaterial;
@@ -268,11 +268,11 @@ struct BSCapsuleConstructor
 };
 
 extern const void* BSCapsuleConstructor_vftable[];
-void BSGeometryConstructor_AddShape(ShapeMesh* mesh, BSCapsuleConstructor* builder,
+void BSGeometryConstructor_AddShape(BSGeometryConstructor* mesh, BSCapsuleConstructor* builder,
     const ShapeTransform* transform, const ShapeColor* color, const ShapeMaterial* material);
 void BSShapeConstructor_dtor(BSCapsuleConstructor* builder);
 
-void BSGeometryConstructor_AddCapsule(ShapeMesh* mesh, float afRadius, float afHeight,
+void BSGeometryConstructor_AddCapsule(BSGeometryConstructor* mesh, float afRadius, float afHeight,
     const ShapeTransform* arCenter, const ShapeColor* arColor, const ShapeMaterial* arOrientation)
 {
     BSCapsuleConstructor capsuleConstructor;
@@ -639,11 +639,10 @@ extern NiMatrix3 NiMatrix3_IDENTITY;
 // src: PC_PDB_2019 0x141ce32a0
 void BSGeometryConstructor::AddWireTriangle(const NiPoint3* apVerts, const NiColorA& arColor)
 {
-    unsigned int boolArray;
     NiPoint3 vertexArray[4];
     NiColorA colorArray[4];
 
-    boolArray = 0x10101;
+    unsigned int boolArray = 0x10101;
 
     vertexArray[0].x = apVerts[0].x;
     vertexArray[0].y = apVerts[0].y;
@@ -889,21 +888,20 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
   uint64_t value2;
   int64_t index;
 
-  BSTArray_NiColorA_BSScrapArrayAllocator_SetSize((uint64_t)(arColorArray),(uint32_t)(auiColorCount));
+  BSTArray_NiColorA_BSScrapArrayAllocator_SetSize((uint64_t)(arColorArray),auiColorCount);
   if (auiColorCount != 0) {
     index = 0;
     value2 = (uint64_t)auiColorCount;
     do {
       destination1 = (uint32_t *)(*(int64_t *)(arColorArray + 8) + index);
-      index = index + 0x10;
+      index += 0x10;
       *destination1 = *arColor;
       destination1[1] = arColor[1];
       destination1[2] = arColor[2];
       destination1[3] = arColor[3];
-      value2 = value2 - 1;
+      --value2;
     } while (value2 != 0);
   }
-  return;
 }
 
 // @f4 0x141ce45e0  bscore/BSScrapArray.inl:23

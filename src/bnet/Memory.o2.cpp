@@ -2008,12 +2008,9 @@ static __forceinline void Help_3(uint64_t *& pu1)
 
 uint64_t * bnet_impl_Memory_New_bnet_AccountInfoResult(void)
 {
-
-  uint64_t *pu1;
-
-  pu1 = (uint64_t *)(*bnet_impl_Memory_s_allocator)(0x130);
+  uint64_t *pu1 = (uint64_t *)(*bnet_impl_Memory_s_allocator)(0x130);
   uint64_t * ret_p2;
-  if (pu1 != (uint64_t *)0x0) {
+  if (pu1 != nullptr) {
     *pu1 = 0;
     pu1[1] = 0;
     {
@@ -2043,7 +2040,7 @@ uint64_t * bnet_impl_Memory_New_bnet_AccountInfoResult(void)
     pu1[0x16] = pu1[0x15];
     { ret_p2 = pu1; goto exit_p2; }
   }
-  ret_p2 = (uint64_t *)0x0;
+  ret_p2 = nullptr;
   exit_p2:
   return ret_p2;
 }
@@ -3924,7 +3921,6 @@ void bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item();
 void bnet_impl_Memory_Deleter_bnet_impl_Vector_bnet_Entitlements_Item(void)
 {
     bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item();
-    return;
 }
 
 // @f4 0x14266fee0
@@ -4079,8 +4075,7 @@ extern uint8_t* bnet_impl_Memory_s_allocator;
 
 uint64_t bnet_impl_Memory_New_bnet_VCCS_Wallet_Balance()
 {
-    uint64_t r0;
-    r0 = ((uint64_t (*)(uint32_t))bnet_impl_Memory_s_allocator)(0x80);
+    uint64_t r0 = ((uint64_t (*)(uint32_t))bnet_impl_Memory_s_allocator)(0x80);
     if (r0) {
         *(uint64_t*)(r0 + 0x8) = 0;
         ((uint64_t*)(r0 + 0x10))[0] = 0;
@@ -4858,7 +4853,6 @@ void bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_VCCS_Catalog_Item();
 void bnet_impl_Memory_Deleter_bnet_impl_Vector_bnet_VCCS_Catalog_Item(void)
 {
     bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_VCCS_Catalog_Item();
-    return;
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_impl_Vector_bnet_VCCS_Catalog_Item
 
@@ -6808,12 +6802,9 @@ static __forceinline void Help_3(uint64_t *& pu1)
 
 uint64_t * bnet_impl_Memory_New_bnet_TwitchAccountInfoResult(void)
 {
-
-  uint64_t *pu1;
-
-  pu1 = (uint64_t *)(*bnet_impl_Memory_s_allocator)(0x130);
+  uint64_t *pu1 = (uint64_t *)(*bnet_impl_Memory_s_allocator)(0x130);
   uint64_t * ret_p2;
-  if (pu1 != (uint64_t *)0x0) {
+  if (pu1 != nullptr) {
     *pu1 = 0;
     pu1[1] = 0;
     {
@@ -6843,7 +6834,7 @@ uint64_t * bnet_impl_Memory_New_bnet_TwitchAccountInfoResult(void)
     pu1[0x16] = pu1[0x15];
     { ret_p2 = pu1; goto exit_p2; }
   }
-  ret_p2 = (uint64_t *)0x0;
+  ret_p2 = nullptr;
   exit_p2:
   return ret_p2;
 }

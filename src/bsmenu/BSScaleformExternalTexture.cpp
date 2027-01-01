@@ -57,8 +57,11 @@ void* BSScaleformImageLoader_RemoveTexture(void*, BSScaleformExternalTexture*);
 void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
 {
     int result;
+    void* result2;
     NiTexture* value3;
+    void* result3;
     NiTexture* oldGamebryoTexture;
+    void* result6;
     if (apArg1->spGamebryoTexture == 0)
     {
         result = BSFixedString_QLength(&apArg1->TexturePath);
@@ -67,7 +70,7 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
             goto L_38;
         }
     }
-    BSScaleformImageLoader_RemoveTexture(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m28, apArg1);
+    result2 = BSScaleformImageLoader_RemoveTexture(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->m28, apArg1);
     L_38: ;
     if (apArg1->spGamebryoTexture != 0)
     {
@@ -76,17 +79,17 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
         long count0 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            result3 = value3->DeleteThis();
         }
     }
-    BSFixedString_operator_shl(&apArg1->TexturePath, 0);
-    BSFixedString_dtor(&apArg1->TexturePath);
+    void* result4 = BSFixedString_operator_shl(&apArg1->TexturePath, 0);
+    void* result5 = BSFixedString_dtor(&apArg1->TexturePath);
     if (apArg1->spGamebryoTexture != 0)
     {
         oldGamebryoTexture = apArg1->spGamebryoTexture;
         if (_InterlockedDecrement((long*)&apArg1->spGamebryoTexture->m_uiRefCount) == 0)
         {
-            oldGamebryoTexture->DeleteThis();
+            result6 = oldGamebryoTexture->DeleteThis();
         }
     }
 }
@@ -214,8 +217,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apNewTexture)
             (&spGamebryoTexture)[0] = (NiTexture*)apNewTexture;
             if (0 != value8)
             {
-                long count0;
-                count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
+                long count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
                 if (count0 == 0)
                 {
                     value8->DeleteThis();
@@ -354,5 +356,5 @@ extern "C" void BSScaleformExternalTexture_GetTextureName(void* rcx)
 
 void* BSScaleformManager_QImageLoader(void* self, void* a2)
 {
-    return *(void* *)&((fields::BSScaleformManager *)self)->spImageLoader_pObject;
+    return *&((fields::BSScaleformManager *)self)->spImageLoader_pObject;
 }

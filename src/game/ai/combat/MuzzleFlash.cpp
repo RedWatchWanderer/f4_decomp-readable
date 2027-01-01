@@ -415,7 +415,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     {
         value11 = afDelta / BSTimer_fGlobalTimeMultiplier;
     }
-    fEnableTimer = fEnableTimer - value11;
+    fEnableTimer -= value11;
     if (bEnabled != 0)
     {
         float value13 = fDurationTimer - value11;
@@ -451,7 +451,7 @@ void MuzzleFlash_Enable(MuzzleFlash* self)
 
 // @f4 0x140fc7950  game/ai/combat/MuzzleFlash.cpp:308
 namespace ns_MuzzleFlash_AttachLight {
-struct SpawnContext;
+struct TESObjectLIGH;
 struct SpawnParent;
 struct SpawnTemplate;
 
@@ -490,7 +490,7 @@ struct SpawnedObjectPtr {
 
 struct BGSProjectile {
     unsigned char sourceState[0xd8];
-    SpawnContext* Data_pMuzzleFlashLight;
+    TESObjectLIGH* Data_pMuzzleFlashLight;
 };
 
 struct MuzzleFlash {
@@ -506,7 +506,7 @@ struct MuzzleFlash {
 extern float appTimer_fDelta;
 extern float fHitEffectThresholdMod_uValue_str;
 
-BSLight* TESObjectLIGH_GenDynamic(SpawnContext* context, SpawnParent* owner, SpawnTemplate* objectTemplate,
+BSLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* context, SpawnParent* owner, SpawnTemplate* objectTemplate,
     bool createEnabled, bool persistent, bool deferred, SpawnedObjectPtr* secondary,
     float placementOffset, bool canDuplicate);
 
@@ -519,7 +519,7 @@ void MuzzleFlash::MuzzleFlash_AttachLight(SpawnParent*)
     if (!form)
         return;
 
-    SpawnContext* context = pProjectile->Data_pMuzzleFlashLight;
+    TESObjectLIGH* context = pProjectile->Data_pMuzzleFlashLight;
     if (!context)
         return;
 
@@ -614,12 +614,11 @@ void MuzzleFlash_DetachLight(MuzzleFlash* self)
         return;
     }
     self->spLight.m_pObject = nullptr;
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value4->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(&value4->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }
     reinterpret_cast<NiRefObject*>(value4)->DeleteThis();
-    return;
 }
 }   // namespace ns_MuzzleFlash_DetachLight
 
@@ -1058,7 +1057,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Muz
 
 // @f4 0x142be8b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash()
 {
@@ -1067,7 +1066,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MuzzleFlash
 
 // @f4 0x142be8b60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash()
 {
@@ -1075,7 +1074,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Muzzl
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MuzzleFlash
 
 // @f4 0x142be8b70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash()
 {
@@ -1083,7 +1082,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MuzzleFlash(
 
 // @f4 0x142be8b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash()
 {
@@ -1092,7 +1091,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MuzzleFlash()
 
 // @f4 0x142be8b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash()
 {
@@ -1101,7 +1100,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MuzzleFlash()
 
 // @f4 0x142be8ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MuzzleFlash {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MuzzleFlash()
 {

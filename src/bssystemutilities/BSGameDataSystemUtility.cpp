@@ -109,7 +109,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
             {
                 BSFixedString_dtor(cur2);
                 cur2 = (uint8_t*)cur2 + 0x8;
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur2;
         }
@@ -132,7 +132,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
             {
                 BSFixedString_dtor(cur4);
                 cur4 = (uint8_t*)cur4 + 0x8;
-                cur5 = cur5 - 1;
+                --cur5;
             } while ((cur5) != 0);
             value22 = cur4;
         }
@@ -155,7 +155,7 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
             {
                 BSFixedString_dtor(cur6);
                 cur6 = (uint8_t*)cur6 + 0x8;
-                cur7 = cur7 - 1;
+                --cur7;
             } while ((cur7) != 0);
             value33 = cur6;
         }
@@ -268,7 +268,6 @@ void BSGameDataSystemUtility_DataInit(uint64_t self)
     *reinterpret_cast<uint8_t*>(self + 0x9) = 1;
     reinterpret_cast<DispatchInterface_16*>(self)->DoDataInit();
     *reinterpret_cast<uint8_t*>(self + 0x9) = 0;
-    return;
 }
 
 // @f4 0x14292ba90  bssystemutilities/BSGameDataSystemUtility.cpp:196
@@ -290,9 +289,6 @@ void BSFixedString_dtor(__int64, __int64, __int64);
 
 int BSGameDataSystemUtility_IsCCFile(__int64 apFilename)
 {
-    unsigned char found;
-    __int64 arg;
-    __int64 target;
     __int64 array;
     __int64 count;
     __int64 zero;
@@ -301,36 +297,36 @@ int BSGameDataSystemUtility_IsCCFile(__int64 apFilename)
     __int64 key;
     __int64 search;
     __int64 shift;
-    found = (unsigned char)((unsigned char)0);
-    arg = (__int64)(apFilename);
-    target = (__int64)&search;
+    unsigned char found = (unsigned char)0;
+    __int64 arg = apFilename;
+    __int64 target = (__int64)&search;
     if (arg != (__int64)0) {
         if (*(unsigned char*)arg != found) {
             BSFixedString_ctor_char(target, arg);
-            array = (__int64)((__int64)(*(__int64*)CCFileNamesA));
-            count = (unsigned int)((int)(*(int*)CCFileNamesA_iSize));
-            zero = (unsigned int)((unsigned int)0);
-            begin = (__int64)(((unsigned int)(count) == (unsigned int)0) ? zero : array);
+            array = *(__int64*)CCFileNamesA;
+            count = (unsigned int)(*(int*)CCFileNamesA_iSize);
+            zero = (unsigned int)0;
+            begin = ((unsigned int)(count) == (unsigned int)0) ? zero : array;
             end = zero;
             if ((unsigned int)(count) != (unsigned int)0) {
-                shift = (__int64)(count << (int)3);
-                end = (__int64)(array + shift);
+                shift = count << 3;
+                end = array + shift;
             }
             if (begin != end) {
-                key = (__int64)(search);
+                key = search;
                 do {
-                    if ((__int64)*(__int64*)((char*)(begin)) == key) {
-                        found = (unsigned char)((unsigned char)1);
+                    if (*(__int64*)((char*)(begin)) == key) {
+                        found = (unsigned char)1;
                         break;
                     }
-                    begin = (__int64)(begin + (__int64)8);
+                    begin += (__int64)8;
                 } while (begin != end);
             }
             target = (__int64)&search;
             BSFixedString_dtor(target, end, array);
         }
     }
-    return (int)((int)((unsigned int)(found)));
+    return (int)((unsigned int)(found));
 }
 }   // namespace ns_BSGameDataSystemUtility_IsCCFile
 
@@ -352,10 +348,9 @@ unsigned int BSFixedString_QString(unsigned __int64);
 unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int aIndex)
 #endif
 {
-	if ((unsigned int)aIndex < CCFileNamesA_iSize)
+	if (aIndex < CCFileNamesA_iSize)
 	{
-	return BSFixedString_QString(CCFileNamesA + ((unsigned __int64)((unsigned int)aIndex) * 8));
-
+	return BSFixedString_QString(CCFileNamesA + ((unsigned __int64)(aIndex) * 8));
 	}
 	return 0;
 }
@@ -399,37 +394,22 @@ extern uint8_t BSGameDataSystemUtility_RTTI_Type_Descriptor[];
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
 
 uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *apArchiveFileName)
-
 {
-
   int64_t bGSModelMaterialSwap;
-
   uint64_t *value2;
 
-  if ((apArchiveFileName != (char *)0x0) && (*apArchiveFileName != '\0')) {
-
+  if ((apArchiveFileName != nullptr) && (*apArchiveFileName != '\0')) {
     value2 = (uint64_t *)reinterpret_cast<uintptr_t>(pInitialArchiveA);
-
     do {
-
-      bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((uint64_t)(apArchiveFileName),(uint64_t)(*value2));
-
+      bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((uint64_t)(apArchiveFileName),*value2);
       if (bGSModelMaterialSwap != 0) {
-
         return 1;
-
       }
-
-      value2 = value2 + 1;
-
+      ++value2;
     } while (value2 != (uint64_t *)reinterpret_cast<uintptr_t>(BSGameDataSystemUtility_RTTI_Type_Descriptor));
-
     return 0;
-
   }
-
   return 0;
-
 }
 
 // @f4 0x14292bca0  bssystemutilities/BSGameDataSystemUtility.cpp:258
@@ -629,11 +609,10 @@ void ReadInCCList()
             uint32_t uiTotalSize = spstream.pPtr->uiTotalSize;
             if (uiTotalSize != 0)
             {
-                uint64_t bytesread;
                 unsigned sizePlusOne = uiTotalSize + 1;
                 AutoScrapBuffer buff;
                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buff, sizePlusOne, 8);
-                bytesread = 0;
+                uint64_t bytesread = 0;
                 char* pbuff = (char*)buff.pPtr;
                 if ((spstream.pPtr->uiFlags & 1) == 0 &&
                     spstream.pPtr->DoRead(pbuff, uiTotalSize, &bytesread) == 0 && bytesread == uiTotalSize)

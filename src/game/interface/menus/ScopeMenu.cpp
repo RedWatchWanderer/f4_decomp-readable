@@ -552,15 +552,17 @@ void ScopeMenu::OnEnteringFade()
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
-    void* result;
+    void* result2;
+    void* result5;
     void* result6;
-    result = IMenu_SetMenuCanBeVisible(this, true);
+    void* result7;
+    void* result = IMenu_SetMenuCanBeVisible(this, true);
     if (0 != bWasIn3rdPerson)
     {
-        PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
+        result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
-    TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+    void* result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
+    void* result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -578,7 +580,7 @@ void ScopeMenu::OnEnteringFade()
 L_82:
     if ((spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
-        ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
+        result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, 1.0f, 0);
         if (spImageSpaceMod_m_pObject != result6)
         {
@@ -595,7 +597,7 @@ L_82:
                 long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    value10->DeleteThis();
+                    result7 = value10->DeleteThis();
                 }
             }
         }
@@ -630,8 +632,6 @@ void IMenu_SetMenuCanBeVisible(uint8_t*, bool);
 
 void ScopeMenu_OnExitingFade(uint8_t* self)
 {
-    uint64_t t0;
-    bool cameraEquals;
     uint64_t t2;
     uint8_t* vATSMenu;
     bool bSFixedString;
@@ -639,17 +639,17 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     uint64_t r7;
     uint64_t t8;
     IMenu_SetMenuCanBeVisible(self, false);
-    t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
-    if (((uint8_t)cameraEquals == (uint8_t)0x0)) {
+    uint64_t t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+    bool cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
+    if ((uint8_t)cameraEquals == (uint8_t)0x0) {
         t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         vATSMenu = InterfaceStrings_QVATSMenu();
         bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
-        if (((uint8_t)bSFixedString == (uint8_t)0x0)) {
+        if ((uint8_t)bSFixedString == (uint8_t)0x0) {
             t5 = pPlayer;
             r7 = ((PlayerCharacter *)t5)->IsDead(false);
-            if (((uint8_t)r7 == (uint8_t)0x0)) {
-                if ((*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0)) {
+            if ((uint8_t)r7 == (uint8_t)0x0) {
+                if (*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0) {
                     PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 } else {
                     TaskQueueInterface_QueueCullPlayerGeometry((uint8_t*)TaskQueueInterface_pInstance, true, false);
@@ -657,15 +657,15 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             }
         }
     }
-    if ((*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0) {
         ImageSpaceModifierInstance_Stop((uint8_t*)*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject);
         t8 = *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject;
-        if ((t8 != (uint64_t)0)) {
+        if (t8 != (uint64_t)0) {
             *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject = (uint64_t)0;
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
+    *((uint8_t*)pPlayer + 0xe01) = (uint8_t)(*((uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
 }
 }   // namespace ns_ScopeMenu_OnExitingFade
 
@@ -1042,7 +1042,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ScopeMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ScopeMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ScopeMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1073,7 +1073,7 @@ struct FadeCallback
 };
 
 // Releases the held object and clears the state.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void FadeCallback::Disable()
 {
     if (spMenu != NULL)
@@ -1148,7 +1148,7 @@ void* UserEvents_QSteady()
 {
     if ((UserEvents_QSteady_local_static_guard & 1) == 0)
     {
-        UserEvents_QSteady_local_static_guard = UserEvents_QSteady_local_static_guard | 1;
+        UserEvents_QSteady_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QSteady_SteadyStr, "Steady");
         atexit_atonexit(atexit_UserEvents_QSteady_SteadyStr);
     }
@@ -1332,7 +1332,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142a8a5b0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1505,7 +1505,7 @@ void init_bhkConvert_vHk2BSScaleSC_ScopeMenu()
 // @f4 0x142bcfe10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1519,7 +1519,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bcfe70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu()
 {
@@ -1527,7 +1527,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScopeMenu()
 
 // @f4 0x142bcfe80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu()
 {
@@ -1536,7 +1536,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ScopeMenu()
 
 // @f4 0x142bcfe90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu()
 {
@@ -1545,7 +1545,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScopeMenu()
 
 // @f4 0x142bcfea0
 namespace ns_atexit_UserEvents_QSteady_SteadyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QSteady::SteadyStr'
 
 extern char UserEvents_QSteady_SteadyStr;
 void BSFixedString_dtor(void *object);

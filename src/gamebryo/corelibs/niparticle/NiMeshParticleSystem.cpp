@@ -105,7 +105,7 @@ void NiMeshParticleSystem::CopyMembers(Arg1* pkDest)
 	NiParticleSystem_CopyMembers();
 	pkDest->m_fTime = m_fTime;
 	unsigned char u1a42 = m_bUpdateControllers;
-	pkDest->m_bUpdateControllers = (unsigned char)u1a42;
+	pkDest->m_bUpdateControllers = u1a42;
 }
 }   // namespace ns_NiMeshParticleSystem_CopyMembers
 
@@ -115,7 +115,6 @@ void NiParticleSystem_LoadBinary();
 void NiMeshParticleSystem_LoadBinary(void)
 {
     NiParticleSystem_LoadBinary();
-    return;
 }
 
 // @f4 0x141c61380  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:230
@@ -124,7 +123,6 @@ void NiParticleSystem_LinkObject();
 void NiMeshParticleSystem_LinkObject(void)
 {
     NiParticleSystem_LinkObject();
-    return;
 }
 
 // @f4 0x141c61390  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:235
@@ -133,7 +131,6 @@ void NiParticleSystem_RegisterStreamables();
 void NiMeshParticleSystem_RegisterStreamables(void)
 {
     NiParticleSystem_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c613a0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:240
@@ -142,7 +139,6 @@ void NiParticleSystem_SaveBinary();
 void NiMeshParticleSystem_SaveBinary(void)
 {
     NiParticleSystem_SaveBinary();
-    return;
 }
 
 // @f4 0x141c613b0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:245
@@ -151,7 +147,6 @@ void NiParticleSystem_IsEqual();
 void NiMeshParticleSystem_IsEqual(void)
 {
     NiParticleSystem_IsEqual();
-    return;
 }
 
 // @f4 0x141c61480  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:37
@@ -325,12 +320,13 @@ uint64_t NiParticleSystem_UpdateSelectedDownwardPass(uint64_t, uint64_t, uint64_
 void NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData* UpdateData, uint64_t uFlags)
 {
     const uint32_t oldUpdateDataFlags = UpdateData->Flags;
-    if (!((static_cast<uint8_t>((oldUpdateDataFlags >> 1)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((oldUpdateDataFlags >> 1)) & 1) != 0) {
         UpdateData->Flags = (oldUpdateDataFlags | (1u << 16));
         return;
     }
     NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, oldUpdateDataFlags);
-    *reinterpret_cast<uint32_t*>(self + 0x1a0) = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
+    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
+    *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
 }
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
@@ -643,13 +639,12 @@ void NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
 }
 
 // @f4 0x141c61980  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:222
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiMeshParticleSystem::Create
 void NiMeshParticleSystem_CreateObject();
 
 void CreateNS_NiMeshParticleSystem_Create(void)
 {
     NiMeshParticleSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141c61990

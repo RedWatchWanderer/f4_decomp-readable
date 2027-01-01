@@ -12,7 +12,7 @@
 
 // @f4 0x141de38e0  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:81
 namespace ns_finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState {
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -20,7 +20,7 @@ extern unsigned char hkbExtrapolatingTransitionEffectInternalState_vftable[];
 
 void finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState(uint64_t p)
 {
-    if (!(p == 0)) {
+    if (p != 0) {
         *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hkbExtrapolatingTransitionEffectInternalState_vftable);
         hkbGeneratorSyncInfo_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
@@ -29,7 +29,7 @@ void finishLoadedObjecthkbExtrapolatingTransitionEffectInternalState(uint64_t p)
 
 // @f4 0x141de3910  Havok/behavior/behavior/classes/reflections/hkbExtrapolatingTransitionEffectInternalStateReflection.cpp:87
 namespace ns_cleanupLoadedObjecthkbExtrapolatingTransitionEffectInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbExtrapolatingTransitionEffectInternalState;
 

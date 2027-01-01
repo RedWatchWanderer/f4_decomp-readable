@@ -17,7 +17,7 @@ int atexit_atonexit(void (*fn)());
 }
 
 // Initializes and registers an INI setting under TLS context 0x63.
-// src: reasoned name
+// Original: dynamic initializer for 'TESActorBaseData::fAlignGoodMinKarma'. src: reasoned name
 void init_TESActorBaseData_fAlignGoodMinKarma() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

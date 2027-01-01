@@ -595,20 +595,19 @@ void TESObjectBOOK_dtor(TESObjectBOOK *self)
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x148)) = (uint8_t **)(reinterpret_cast<uint64_t>(TESObjectBOOK_vftable_IKeywordFormBase));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x160)) = (uint8_t **)(reinterpret_cast<uint64_t>(TESObjectBOOK_vftable_BGSFeaturedItemMessage));
   *(uint8_t ***)&self->ItemCardDescription = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  BGSFeaturedItemMessage_dtor((BGSFeaturedItemMessage*)((BGSFeaturedItemMessage *)&(*(uint8_t *)((char *)self + 0x160))));
-  BGSKeywordForm_dtor((BGSKeywordForm*)((BGSKeywordForm *)&(*(uint8_t *)((char *)self + 0x140))));
-  BGSPickupPutdownSounds_dtor((BGSPickupPutdownSounds*)((BGSPickupPutdownSounds *)&(*(uint8_t *)((char *)self + 0x128))));
-  BGSMessageIcon_dtor((BGSMessageIcon*)((BGSMessageIcon *)&(*(uint8_t *)((char *)self + 0x110))));
-  BGSDestructibleObjectForm_dtor((BGSDestructibleObjectForm*)((BGSDestructibleObjectForm *)&(*(uint8_t *)((char *)self + 0x100))));
+  BGSFeaturedItemMessage_dtor((BGSFeaturedItemMessage *)&(*(uint8_t *)((char *)self + 0x160)));
+  BGSKeywordForm_dtor((BGSKeywordForm *)&(*(uint8_t *)((char *)self + 0x140)));
+  BGSPickupPutdownSounds_dtor((BGSPickupPutdownSounds *)&(*(uint8_t *)((char *)self + 0x128)));
+  BGSMessageIcon_dtor((BGSMessageIcon *)&(*(uint8_t *)((char *)self + 0x110)));
+  BGSDestructibleObjectForm_dtor((BGSDestructibleObjectForm *)&(*(uint8_t *)((char *)self + 0x100)));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0xe8)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  TESWeightForm_dtor((TESWeightForm*)((TESWeightForm *)&(*(uint8_t *)((char *)self + 0xd8))));
-  TESValueForm_dtor((TESValueForm*)((TESValueForm *)&(*(uint8_t *)((char *)self + 0xc8))));
-  TESTexture_dtor((TESTexture*)((TESTexture *)&(*(uint8_t *)((char *)self + 0xb8))));
-  BGSModelMaterialSwap_dtor((BGSModelMaterialSwap*)((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78))));
-  BSFixedStringCS_dtor((BSFixedStringCS*)(&(self->strFullName).StringData));
+  TESWeightForm_dtor((TESWeightForm *)&(*(uint8_t *)((char *)self + 0xd8)));
+  TESValueForm_dtor((TESValueForm *)&(*(uint8_t *)((char *)self + 0xc8)));
+  TESTexture_dtor((TESTexture *)&(*(uint8_t *)((char *)self + 0xb8)));
+  BGSModelMaterialSwap_dtor((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78)));
+  BSFixedStringCS_dtor(&(self->strFullName).StringData);
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x68)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
   TESBoundObject_dtor((TESBoundObject*)(self));
-  return;
 }
 }   // namespace ns_TESObjectBOOK_dtor
 
@@ -656,7 +655,6 @@ void TESForm_ClearData();
 void TESObjectBOOK_ClearData(void)
 {
     TESForm_ClearData();
-    return;
 }
 }   // namespace ns_TESObjectBOOK_ClearData
 
@@ -1501,13 +1499,13 @@ uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESForm_SaveGame();
-    const uint64_t callResult311 = TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
+    TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(apSaveGameBuffer + 0x1b);
     if ((value361 & 0x60) == 0) {
-        return callResult311;
+        return;
     } else {
         const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x170);
         const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
@@ -1519,7 +1517,7 @@ uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
         const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
         *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = static_cast<uint8_t>(static_cast<uint32_t>(flags));
         *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 1);
-        return buffer;
+        return;
     }
 }
 
@@ -1605,7 +1603,7 @@ enum COMPONENT_ID
     COMPONENT_ID_FEIM = 0x4d494546   // the featured item message
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a book, or null.
 BaseFormComponent* GetComponentsBOOK(TESForm* apForm, unsigned int auiType)
 {
@@ -2956,10 +2954,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK {
 extern float fHk2BSScaleSC_TESObjectBOOK;
 extern float fBS2HkScaleSC_TESObjectBOOK;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK()
 {
     fBS2HkScaleSC_TESObjectBOOK = 1.0f / fHk2BSScaleSC_TESObjectBOOK;
-    return 1.0f / fHk2BSScaleSC_TESObjectBOOK;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectBOOK
 
@@ -3019,7 +3016,7 @@ extern "C" float vBS2HkScaleSC_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectBOOK;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectBOOK()
 {
     float v = fBS2HkScaleSC_TESObjectBOOK;
@@ -3036,7 +3033,7 @@ extern "C" float vHk2BSScaleSC_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectBOOK;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectBOOK()
 {
     float v = fHk2BSScaleSC_TESObjectBOOK;
@@ -3065,7 +3062,7 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
 void ReleaseHandleTableReferences()
 {
     int i = 0x1fffff;

@@ -3,7 +3,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141df30d0  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:99
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void DynamicAnimationTaggingGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectDynamicAnimationTaggingGenerator(void* apThis)
 
 // @f4 0x141df30f0  Havok/behavior/custom/classes/reflections/DynamicAnimationTaggingGeneratorReflection.cpp:105
 namespace ns_cleanupLoadedObjectDynamicAnimationTaggingGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct DynamicAnimationTaggingGenerator;
 

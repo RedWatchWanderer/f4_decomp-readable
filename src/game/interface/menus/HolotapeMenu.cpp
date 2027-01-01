@@ -178,11 +178,10 @@ extern "C" void BSFixedString_operator_assign(void*, void*);
 
 bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, Tag)
 {
-    int value;
     Object4* value2;
     unsigned int i = 0;
     Object3* cur2;
-    value = HolotapesDataA_iSize;
+    int value = HolotapesDataA_iSize;
     if (value != 0)
     {
         value2 = HolotapesDataA_pBuffer;
@@ -194,9 +193,9 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
                 BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)i) << 4));
                 return true;
             }
-            i = i + 1;
+            ++i;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
-        } while (((unsigned int)(i)) < (unsigned int)value);
+        } while (i < (unsigned int)value);
     }
     return false;
 }
@@ -848,7 +847,7 @@ uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* apAli
 
 // @f4 0x140b83770  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -859,7 +858,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* apAlias)
+int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1584,7 +1583,7 @@ NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object
 // @f4 0x140b84280
 namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2 {
 // HolotapeSaveData_ctor_HolotapeMenu_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSFixedString {
     uint64_t pData;  // 00
 
@@ -1680,15 +1679,15 @@ struct TerminalHolotapeMenu
 extern void* TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* TerminalHolotapeMenu_vftable_BSInputEventUser[];
 extern void* TerminalHolotapeMenu_vftable[];
-void HolotapeMenu_ctor();
+void HolotapeMenu_ctor(TerminalHolotapeMenu*, const UIMessage&);
 unsigned __int64 InterfaceStrings_QTerminalMenu();
 void BSFixedString_operator_assign(void*, unsigned __int64);
 void TESAudio_ActivateCategoryDucking(unsigned int);
 void TerminalMenuUtils_PlayHolotapeMovie(unsigned __int64);
 
-TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
+TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis, const UIMessage& arMessage)
 {
-	HolotapeMenu_ctor();
+	HolotapeMenu_ctor(apThis, arMessage);
 	apThis->pVtable = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
@@ -1712,18 +1711,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(BSTArray_HolotapeSaveData* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1731,7 +1729,6 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(BSTArray_HolotapeSaveD
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor
 
@@ -1923,7 +1920,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct HolotapeMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: HolotapeMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *HolotapeMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1980,7 +1977,6 @@ struct PipboyHolotapeMenu
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -2015,7 +2011,7 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2039,7 +2035,6 @@ struct TerminalHolotapeMenu
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -2070,7 +2065,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotape
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
 	TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	HolotapeMenu_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2150,18 +2145,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(BSTArray_HolotapeSaveData* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2169,14 +2163,13 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(BSTArray_HolotapeSave
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140b848e0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu {
 struct Object;
-struct ObjectDefinition;
+struct UIMessage;
 struct Allocator;
 
 struct AllocatorDispatch
@@ -2193,7 +2186,7 @@ struct Allocator
 extern __declspec(thread) int32_t etMemContextS;
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-Object* PipboyHolotapeMenu_ctor(Object* object, const ObjectDefinition* definition);
+Object* PipboyHolotapeMenu_ctor(Object* object, const UIMessage* definition);
 
 struct AllocationContextScope
 {
@@ -2208,7 +2201,7 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const ObjectDefinition* arMessage)
+Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const UIMessage* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);
@@ -2312,7 +2305,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a86c50  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2569,7 +2562,7 @@ void init_bhkConvert_vHk2BSScaleSC_HolotapeMenu()
 // @f4 0x142bce530
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2584,7 +2577,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bce590
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMenu()
 {
@@ -2593,7 +2586,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HolotapeMen
 
 // @f4 0x142bce5a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu()
 {
@@ -2602,7 +2595,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HolotapeMenu
 
 // @f4 0x142bce5b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu()
 {
@@ -2611,7 +2604,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_HolotapeMenu()
 
 // @f4 0x142bce5c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu()
 {
@@ -2620,7 +2613,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HolotapeMenu()
 
 // @f4 0x142bce5d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu()
 {
@@ -2629,7 +2622,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_HolotapeMenu(
 
 // @f4 0x142bce5e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMenu()
 {
@@ -2638,7 +2631,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_HolotapeMe
 
 // @f4 0x142bce5f0
 namespace ns_atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HolotapeMenu::QuitMinigameMenuTitleKeySC'
 
 extern char HolotapeMenu_QuitMinigameMenuTitleKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -2648,7 +2641,7 @@ void atexit_HolotapeMenu_QuitMinigameMenuTitleKeySC() { BSFixedStringCS_dtor(&Ho
 
 // @f4 0x142bce600
 namespace ns_atexit_HolotapeMenu_strHolotapePath {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HolotapeMenu::strHolotapePath'
 
 extern char HolotapeMenu_strHolotapePath;
 void BSFixedString_dtor(void *object);

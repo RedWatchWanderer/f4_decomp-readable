@@ -213,7 +213,7 @@ void FirstPersonState_End(FirstPersonState* apThis)
 
 // @f4 0x141243ad0  game/ai/camera/FirstPersonState.cpp:305
 // src: modding community (NiQuaternion: four floats)
-struct CameraQuaternion {
+struct NiQuaternion {
     float m_fW;
     float m_fX;
     float m_fY;
@@ -229,10 +229,10 @@ struct CameraMatrix3 {
 #endif
 };
 
-extern CameraQuaternion NiQuaternion_IDENTITY;  // the identity rotation
-void NiMatrix3_ToEulerAnglesZXY(void* matrix, float* x, float* y, float* z) throw();                 // NiMatrix3::ToEulerAnglesXYZ (Gamebryo name)
-void NiMatrix3_FromEulerAnglesZXY(CameraMatrix3* matrix, float x, float y, float z) throw();           // NiMatrix3::FromEulerAnglesXYZ (Gamebryo name)
-void NiQuaternion_FromRotation(CameraQuaternion* rotation, const CameraMatrix3* matrix) throw();    // NiQuaternion::FromRotation (Gamebryo name)
+extern NiQuaternion NiQuaternion_IDENTITY;  // the identity rotation
+void NiMatrix3_ToEulerAnglesZXY(void* matrix, float* fheading, float* fpitch, float* z) throw();                 // NiMatrix3::ToEulerAnglesXYZ (Gamebryo name)
+void NiMatrix3_FromEulerAnglesZXY(CameraMatrix3* matrix, float fheading, float fpitch, float z) throw();           // NiMatrix3::FromEulerAnglesXYZ (Gamebryo name)
+void NiQuaternion_FromRotation(NiQuaternion* rotation, const CameraMatrix3* matrix) throw();    // NiQuaternion::FromRotation (Gamebryo name)
 
 // src: reasoned layout from this function: the first-person node (its rotation at +0x70)
 struct FirstPersonNode {
@@ -241,7 +241,7 @@ struct FirstPersonNode {
 };
 
 // src: RTTI (.?AVFirstPersonState@@, a TESCameraState); fields from this function
-struct FirstPersonStateRotationView {
+struct FirstPersonState {
     uint8_t unk00[0x50];
     FirstPersonNode* p1stPersonCameraObj;   // 50
     uint8_t unk58[8];
@@ -251,15 +251,12 @@ struct FirstPersonStateRotationView {
 
 // src: RTTI (slot 12 of FirstPersonState's vtable). Gives the node's rotation with
 // the state's two angle offsets added, or the identity rotation without a node.
-void FirstPersonState_GetRotation(FirstPersonStateRotationView* state, CameraQuaternion* arRotation)
+void FirstPersonState_GetRotation(FirstPersonState* state, NiQuaternion* arRotation)
 {
     if (state->p1stPersonCameraObj) {
-        float fheading;
-        float fpitch;
-        float froll;
-        fpitch = 0.0f;
-        froll = 0.0f;
-        fheading = 0.0f;
+        float fpitch = 0.0f;
+        float froll = 0.0f;
+        float fheading = 0.0f;
         NiMatrix3_ToEulerAnglesZXY(state->p1stPersonCameraObj->m_kWorld_m_Rotate, &fheading, &fpitch, &froll);
         fheading += state->fSittingRotation;
         fpitch += state->fSittingPitch;
@@ -562,7 +559,7 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
     {
         if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)
         {
-            UserEvents_QTogglePOV_local_static_guard = UserEvents_QTogglePOV_local_static_guard | 1;
+            UserEvents_QTogglePOV_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
             atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }
@@ -664,8 +661,8 @@ extern "C" void FirstPersonState_SaveGame(Src* src, Dst* apSaveGameBuffer)
 }
 
 // @f4 0x141244330  game/ai/camera/FirstPersonState.cpp:585
-class FirstPersonStateLoadBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(FirstPersonStateLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
 
 // src: RTTI (.?AVFirstPersonState@@, a camera state); fields from this function
 struct FirstPersonStateLoadView {
@@ -682,7 +679,7 @@ struct FirstPersonStateLoadView {
 
 // src: RTTI (slot 15 of FirstPersonState's vtable). Reads the 4-byte fields at
 // +0x60 to +0x6C and the bytes at +0x80, +0x81 and +0x82.
-void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, FirstPersonStateLoadBuffer* apLoadGameBuffer)
+void FirstPersonState_LoadGame(FirstPersonStateLoadView* state, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fSittingRotation, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fSittingPitch, 4, 4);
@@ -1566,7 +1563,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_F
 // @f4 0x142ac2ba0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1844,7 +1841,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fir
 
 // @f4 0x142bee6d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPersonState()
 {
@@ -1853,7 +1850,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FirstPerson
 
 // @f4 0x142bee6e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonState()
 {
@@ -1862,7 +1859,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FirstPersonS
 
 // @f4 0x142bee6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState()
 {
@@ -1871,7 +1868,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_FirstPersonState(
 
 // @f4 0x142bee700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState()
 {
@@ -1880,7 +1877,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FirstPersonState(
 
 // @f4 0x142bee710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonState()
 {
@@ -1889,7 +1886,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_FirstPersonSt
 
 // @f4 0x142bee720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_FirstPersonState()
 {
@@ -1916,7 +1913,7 @@ void DestroyINISetting_fFirstPersonSittingAngleLimit_Camera()
 
 // @f4 0x142beebb0
 namespace ns_atexit_strPitchOffset {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPitchOffset'
 
 extern char strPitchOffset;
 void BSFixedString_dtor(void *object);

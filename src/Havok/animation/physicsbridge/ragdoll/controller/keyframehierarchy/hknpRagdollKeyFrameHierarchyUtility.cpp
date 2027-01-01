@@ -66,10 +66,10 @@ void hknpRagdollKeyFrameHierarchyUtility::initialize(const hknpWorld* npWorld, h
 
     int64_t index = (int64_t)(int32_t)bodyId.m_value;
     int64_t byteOffset = index * 144;
-    int32_t rotationIndex = *(int32_t*)((uint8_t*)*(void* *)&((fields::hknpWorld *)npWorld)->m_bodyManager_m_bodies_m_data + byteOffset + 0x68);
-    __m128 rotation = *( __m128*)((uint8_t*)*(void* *)&((fields::hknpWorld *)npWorld)->m_motionManager_m_motions_m_data + (int64_t)rotationIndex * 128);
+    int32_t rotationIndex = *(int32_t*)((uint8_t*)*&((fields::hknpWorld *)npWorld)->m_bodyManager_m_bodies_m_data + byteOffset + 0x68);
+    __m128 rotation = *( __m128*)((uint8_t*)*&((fields::hknpWorld *)npWorld)->m_motionManager_m_motions_m_data + (int64_t)rotationIndex * 128);
     *( __m128*)&workElem.m_prevPosition = rotation;
-    hkQuaternionf_set(workElem.m_prevRotation, *(const hkRotationf*)((uint8_t*)*(void* *)&((fields::hknpWorld *)npWorld)->m_bodyManager_m_bodies_m_data + byteOffset));
+    hkQuaternionf_set(workElem.m_prevRotation, *(const hkRotationf*)((uint8_t*)*&((fields::hknpWorld *)npWorld)->m_bodyManager_m_bodies_m_data + byteOffset));
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld
 

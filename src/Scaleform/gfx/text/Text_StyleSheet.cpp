@@ -716,11 +716,11 @@ struct Style
 	unsigned __int64 u68;
 	unsigned int u70;
 };
-void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis);
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis, Scaleform::MemoryHeap*);
 
-Style* Scaleform_Render_Text_Style_ctor(Style* apThis)
+Style* Scaleform_Render_Text_Style_ctor(Style* apThis, Scaleform::MemoryHeap* pheap)
 {
-	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis);
+	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis, pheap);
 	apThis->mParagraphFormat_pAllocator = 0;
 	apThis->mParagraphFormat_pTabStops = 0;
 	apThis->u68 = 0;
@@ -965,18 +965,24 @@ struct StyleKey
     size_t HashValue;
 };
 
-struct CallbackEntry;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct Style;
+}
+}
+}
 
 struct CallbackInsertion
 {
     const StyleKey* pFirst;
-    CallbackEntry** pSecond;
+    Scaleform::Render::Text::Style** pSecond;
 };
 
 void Scaleform_HashSetBase_add_StyleKey(CallbackTable** table, const void* allocationContext,
     const CallbackInsertion* insertion, size_t hash);
 
-void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, CallbackEntry* pstyle)
+void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, Scaleform::Render::Text::Style* pstyle)
 {
     CallbackInsertion insertion = { key, &pstyle };
     Scaleform_HashSetBase_add_StyleKey(&registry->table, &registry->table, &insertion, key->HashValue);
@@ -2409,9 +2415,8 @@ static inline void Help_1(uint64_t& num, Scaleform_Array_Scaleform_Render_Text_S
 {
     for (; num < (&styles->Data_Size)[0]; num += 1) {
         Style* style = styles->Data_Data[num];
-        uint16_t converted;
         auto t1 = fontSize < 3276.8f ? (unsigned int)(int64_t)(fontSize * 2e+01f) : 0xffff;
-        converted = t1;
+        uint16_t converted = t1;
         style->mTextFormat_PresentMask |= 8;
         style->mTextFormat_FontSize = converted;
     }
@@ -2613,22 +2618,19 @@ int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wchar_t *, char *, uin
 
 void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t *self, Array_Style* styles,Array* value)
 {
-    Scaleform_GFx_Text_CSSToken_wchar_t* v1;
     int strCompare;
-    uint64_t v3;
     wchar_t *v4;
-    uint64_t v5;
     uint64_t _Var6;
 
-    v1 = value->Data.Data;
-    v3 = 0;
-    v5 = v3;
-    if (((v1->Type != 2) || (v5 = 1, 2 <= value->Data.Size)) && ((strCompare = reinterpret_cast<int*>(v1)[v5 * 6], strCompare == 0 || ((strCompare == 1 && (2 < *(uint64_t *)(reinterpret_cast<int*>(v1) + v5 * 6 + 4))))))) {
+    Scaleform_GFx_Text_CSSToken_wchar_t* v1 = value->Data.Data;
+    uint64_t v3 = 0;
+    uint64_t v5 = v3;
+    if (((v1->Type != 2) || (v5 = 1, 2 <= value->Data.Size)) && ((strCompare = reinterpret_cast<int*>(v1)[v5 * 6], strCompare == 0 || (strCompare == 1 && (2 < *(uint64_t *)(reinterpret_cast<int*>(v1) + v5 * 6 + 4)))))) {
         v4 = *(wchar_t **)(reinterpret_cast<int*>(v1) + v5 * 6 + 2);
         v5 = *(uint64_t *)(reinterpret_cast<int*>(v1) + v5 * 6 + 4);
         if (strCompare == 1) {
-            v4 = v4 + 1;
-            v5 = v5 - 2;
+            ++v4;
+            v5 -= 2;
         }
         _Var6 = 6;
         if (v5 < 6) {
@@ -2636,7 +2638,7 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t 
         }
         strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v4,"normal",_Var6);
         if (strCompare == 0) {
-            for (; v3 < styles->Data.Size; v3 = v3 + 1) {
+            for (; v3 < styles->Data.Size; ++v3) {
                 ((Scaleform::Render::Text::TextFormat *)(*(uint8_t **)(reinterpret_cast<int64_t>(styles->Data.Data) + v3 * 8)))->SetBold(false);
             }
         }
@@ -2647,13 +2649,12 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t 
             }
             strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v4,"bold",_Var6);
             if (strCompare == 0) {
-                for (; v3 < styles->Data.Size; v3 = v3 + 1) {
+                for (; v3 < styles->Data.Size; ++v3) {
                     ((Scaleform::Render::Text::TextFormat *)(*(uint8_t **)(reinterpret_cast<int64_t>(styles->Data.Data) + v3 * 8)))->SetBold(true);
                 }
             }
         }
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight
 
@@ -3154,23 +3155,20 @@ int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wchar_t *, char *, uin
 void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *self, Array_Style* styles,Array* value)
 {
     uint16_t *v1;
-    Scaleform_GFx_Text_CSSToken_wchar_t* v2;
     int64_t v3;
     int strCompare;
-    uint64_t index;
     wchar_t *v6;
-    uint64_t v7;
     uint64_t _Var8;
 
-    v2 = value->Data.Data;
-    index = 0;
-    v7 = index;
-    if (((v2->Type != 2) || (v7 = 1, 2 <= value->Data.Size)) && ((strCompare = reinterpret_cast<int*>(v2)[v7 * 6], strCompare == 0 || ((strCompare == 1 && (2 < *(uint64_t *)(reinterpret_cast<int*>(v2) + v7 * 6 + 4))))))) {
+    Scaleform_GFx_Text_CSSToken_wchar_t* v2 = value->Data.Data;
+    uint64_t index = 0;
+    uint64_t v7 = index;
+    if (((v2->Type != 2) || (v7 = 1, 2 <= value->Data.Size)) && ((strCompare = reinterpret_cast<int*>(v2)[v7 * 6], strCompare == 0 || (strCompare == 1 && (2 < *(uint64_t *)(reinterpret_cast<int*>(v2) + v7 * 6 + 4)))))) {
         v6 = *(wchar_t **)(reinterpret_cast<int*>(v2) + v7 * 6 + 2);
         v7 = *(uint64_t *)(reinterpret_cast<int*>(v2) + v7 * 6 + 4);
         if (strCompare == 1) {
-            v6 = v6 + 1;
-            v7 = v7 - 2;
+            ++v6;
+            v7 -= 2;
         }
         _Var8 = 4;
         if (v7 < 4) {
@@ -3180,12 +3178,12 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
         if (strCompare == 0) {
             if (index < styles->Data.Size) {
                 do {
-                    index = index + 1;
-                    v3 = *(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) + -8 + index * 8);
+                    ++index;
+                    v3 = *(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) - 8 + index * 8);
                     v1 = (uint16_t *)(v3 + 0x72);
-                    *v1 = *v1 & 63999;
+                    *v1 &= 63999;
                     v1 = (uint16_t *)(v3 + 0x72);
-                    *v1 = *v1 | 1;
+                    *v1 |= 1;
                 } while (index < styles->Data.Size);
             }
         }
@@ -3198,9 +3196,9 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
             if (strCompare == 0) {
                 if (index < styles->Data.Size) {
                     do {
-                        index = index + 1;
-                        v1 = (uint16_t *)(*(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) + -8 + index * 8) + 0x72);
-                        *v1 = *v1 | 0x601;
+                        ++index;
+                        v1 = (uint16_t *)(*(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) - 8 + index * 8) + 0x72);
+                        *v1 |= 0x601;
                     } while (index < styles->Data.Size);
                 }
             }
@@ -3213,12 +3211,12 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
                 if (strCompare == 0) {
                     if (index < styles->Data.Size) {
                         do {
-                            index = index + 1;
-                            v3 = *(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) + -8 + index * 8);
+                            ++index;
+                            v3 = *(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) - 8 + index * 8);
                             v1 = (uint16_t *)(v3 + 0x72);
-                            *v1 = *v1 & 0xfbff;
+                            *v1 &= 0xfbff;
                             v1 = (uint16_t *)(v3 + 0x72);
-                            *v1 = *v1 | 0x201;
+                            *v1 |= 0x201;
                         } while (index < styles->Data.Size);
                     }
                 }
@@ -3230,19 +3228,18 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
                     strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"justify",_Var8);
                     if ((strCompare == 0) && (index < styles->Data.Size)) {
                         do {
-                            index = index + 1;
-                            v3 = *(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) + -8 + index * 8);
+                            ++index;
+                            v3 = *(int64_t *)(reinterpret_cast<int64_t>(styles->Data.Data) - 8 + index * 8);
                             v1 = (uint16_t *)(v3 + 0x72);
-                            *v1 = *v1 & 0xfdff;
+                            *v1 &= 0xfdff;
                             v1 = (uint16_t *)(v3 + 0x72);
-                            *v1 = *v1 | 0x401;
+                            *v1 |= 0x401;
                         } while (index < styles->Data.Size);
                     }
                 }
             }
         }
     }
-    return;
 }
 }   // namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign
 
@@ -4887,7 +4884,7 @@ private:
             for (i = 0, n = pTable->SizeMask; i <= n; i++)
             {
                 Entry*  e = &E(i);
-                if (e->IsEmpty() == false)
+                if (!e->IsEmpty())
                 {
                     newHash.Add(pheapAddr, e->Value);
                     e->Clear();
@@ -5192,5 +5189,4 @@ template void Scaleform::HashSetBase<
     Scaleform::AllocatorLH<Scaleform::GFx::Text::StyleKey, Scaleform::GFx::StatMV_Text_Mem>,
     Scaleform::HashsetNodeEntry<Scaleform::GFx::Text::StyleNode, Scaleform::GFx::Text::StyleNode::NodeHashF>
 >::setRawCapacity(void*, Scaleform::UPInt);
-
 }   // namespace ns_Scaleform_HashSetBase_setRawCapacity_StyleKey

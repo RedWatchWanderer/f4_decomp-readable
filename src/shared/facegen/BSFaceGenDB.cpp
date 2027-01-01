@@ -52,6 +52,8 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "BSTArray.inl"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
@@ -159,9 +161,9 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** arspTriData)
 bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
     const uint64_t triData = *reinterpret_cast<const uint64_t*>(arspTriData);
-    if (!(triData == 0)) {
+    if (triData != 0) {
         const uint64_t morphData = *reinterpret_cast<const uint64_t*>(triData + 0x58);
-        if (!(morphData == 0)) {
+        if (morphData != 0) {
             const uint32_t refCount = *reinterpret_cast<const uint32_t*>(morphData + 0x8);
             return refCount == 1;
         }
@@ -1965,12 +1967,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -1994,12 +1996,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_CoordData;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_CoordData(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_CoordData(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_CoordData(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_CoordData(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_CoordData(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -2076,12 +2078,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x14066ccf0
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -2175,12 +2177,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -2204,12 +2206,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_TRI;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_TRI(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_TRI(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_TRI(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_TRI(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_TRI(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -2286,12 +2288,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x14066d080
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -3931,7 +3933,7 @@ Obj* CSArray_FR2Vect3TC_float_ctor(Obj* self)
 
 // @f4 0x14066ed80  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_CoordData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3941,9 +3943,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_CoordData(void* apArg1)
+void* BSResource_Entry_ctor_CoordData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3954,7 +3956,7 @@ void* BSResource_Entry_ctor_CoordData(void* apArg1)
 
 // @f4 0x14066edb0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_TRI {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3964,9 +3966,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_TRI(void* apArg1)
+void* BSResource_Entry_ctor_TRI(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -4943,9 +4945,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value3 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -4958,9 +4959,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -4968,7 +4969,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor
 
@@ -5370,13 +5370,12 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_TRI(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x20;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_f09b7d07(&sub2->m11600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_TRI = (void*)cur;
@@ -5388,7 +5387,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
         Object4* sub3 = (Object4*)cur2;
         BSFixedString_dtor(&sub3->m10);
         BSFixedString_dtor(sub3);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_TRI(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -5767,7 +5766,6 @@ void BSFixedString_dtor();
 void FffTriMorphS_dtor(void)
 {
     BSFixedString_dtor();
-    return;
 }
 }   // namespace ns_FffTriMorphS_dtor
 
@@ -5991,21 +5989,21 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(voi
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSFaceGenMorphData {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSFaceGenMorphData* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, BSFaceGenMorphData* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSFaceGenMorphData* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -6596,11 +6594,8 @@ void BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t self,int64_t apReq,uint8_t *arArgs)
 
 {
-  uint64_t oldEntry;
-  int64_t value2;
-
-  oldEntry = *(uint64_t *)(apReq + 0x38);
-  value2 = (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
+  uint64_t oldEntry = *(uint64_t *)(apReq + 0x38);
+  int64_t value2 = (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
   *arArgs = *(uint8_t *)(value2 + self);
   BSFixedString_operator_assign((uint64_t)(arArgs + 8),(uint64_t)(value2 + self + 8));
   *(uint64_t *)(apReq + 0x38) = 0;
@@ -7644,9 +7639,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
   if (value3 != 0) {
     if (argument1->iSize != 0) {
       value2 = (uint64_t)argument1->iSize;
@@ -7659,9 +7653,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -7669,7 +7663,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
     }
     argument1->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear
 
@@ -10768,7 +10761,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -10816,7 +10809,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -12305,8 +12298,8 @@ struct Owner {
     int unk00;
 };
 
-bool BSResource_EntryDBBaseUtil_WaitForEntry(Rec* rec, bool flag, int arg4, Owner* self);
-void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, Owner* self);
+bool BSResource_EntryDBBaseUtil_WaitForEntry(Rec* pentry, bool flag, int arg4, Owner* self);
+void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* pentry, Owner* self);
 
 // Settles the record behind the pointer, lets the database take it over when
 // the settling call did not, and returns 0 when the record is left in one of
@@ -12595,7 +12588,7 @@ struct ClearedListOf {
 };
 
 // The owner of the three lists.
-struct ClearedListsOwner {
+struct FffTriFileDataS {
     ClearedListOf<ClearedListEntry38> first;    // 00
     ClearedListOf<ClearedListEntry30> second;   // 18
     ClearedListOf<uint32_t> third;              // 30
@@ -12604,7 +12597,7 @@ struct ClearedListsOwner {
 // src: reasoned name (clears three lists; the real name is not known yet).
 // Clears the owner's three lists: the entries of the first two are destroyed (name and array), then every list's
 // buffer is freed and its size reset.
-void FffTriFileDataS_clearAll(ClearedListsOwner* owner)
+void FffTriFileDataS_clearAll(FffTriFileDataS* owner)
 {
     owner->first.Clear();
     owner->second.Clear();
@@ -12758,7 +12751,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB(void) {
 
 // @f4 0x142a53280  shared/facegen/BSFaceGenDB.cpp:42
 namespace ns_init_BSFaceGenDB_FgID {
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenDB::(anonymous namespace)::FgID'. src: reasoned name
 
 extern unsigned char BSFaceGenDB_FgID[];
 void* BSResource_ID_ctor_char_BSResourceID(void*, void*);
@@ -12782,7 +12775,7 @@ void init_BSFaceGenDB_TriID()
 
 // @f4 0x142bb6f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenDB()
 {
@@ -12791,7 +12784,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142bb6f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenDB()
 {
@@ -12800,7 +12793,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142bb6f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB()
 {

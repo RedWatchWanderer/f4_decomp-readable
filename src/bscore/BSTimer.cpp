@@ -31,7 +31,7 @@ void BSTimer::Update(unsigned int auiTime)
     }
     uiLastTime = uiscaleTime;
     fRealTimeDelta = fDelta;
-    fDelta = fDelta * BSTimer_fGlobalTimeMultiplier;
+    fDelta *= BSTimer_fGlobalTimeMultiplier;
     }
     else
     {
@@ -74,7 +74,7 @@ void BSTimer::BSTimer_SetGlobalTimeMultiplier(float afMult, bool abNow)
         float current = BSTimer_fGlobalTimeMultiplier;
         if (afMult != current)
         {
-            fDelta = fDelta / current;
+            fDelta /= current;
             BSTimer_fGlobalTimeMultiplier = afMult;
             fDelta = afMult * fDelta;
         }

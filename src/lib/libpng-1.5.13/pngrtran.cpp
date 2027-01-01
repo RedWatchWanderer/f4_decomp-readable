@@ -274,7 +274,7 @@ struct FlagObject
     uint32_t m_uField15c;  // 0x15c
 };
 
-// src: reasoned name — sets the line flag and clears the other.
+// src: PDB 1.10.155 (name) — sets the line flag and clears the other.
 void png_set_expand_gray_1_2_4_to_8(FlagObject* self)
 {
     if (self)
@@ -296,14 +296,14 @@ struct Object
 
 void png_set_tRNS_to_alpha(Object* apThis)
 {
-	apThis->u15c = apThis->u15c | 0x2001000;
-	apThis->u158 = apThis->u158 & 0xffffffbf;
+	apThis->u15c |= 0x2001000;
+	apThis->u158 &= 0xffffffbf;
 }
 
 // @f4 0x142460e30
 void png_set_expand_16(uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 0x2001200);
         *reinterpret_cast<uint32_t*>(arg1 + 0x158) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x158) & 0xffffffbfu);
         *reinterpret_cast<uint32_t*>(arg1 + 0x158) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x158) | 0x4000);

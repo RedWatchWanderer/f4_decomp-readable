@@ -281,8 +281,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
             return pLoadedData->QActive();
         return false;
     }
-
-
 };
 
 struct BIPOBJECT {
@@ -541,7 +539,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
         HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spOut = static_cast<TESObjectREFR *>(static_cast<BSHandleRefObject *>(rEntry.spPointer));
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (static_cast<unsigned int>(spOut->m_uiRefCount) >> 11) != iIndex) {
+            (spOut->m_uiRefCount >> 11) != iIndex) {
             spOut = 0;
         }
     } else {

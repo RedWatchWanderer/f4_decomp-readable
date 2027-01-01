@@ -2301,7 +2301,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -2310,14 +2310,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x1415261d0
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -2412,7 +2412,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -2420,12 +2420,12 @@ struct Aabb {
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB overlap tree query.
 // src: PC_PDB_2019 0x141526630
-void hkcdTreeQueries_aabbOverlaps(const void* tree, const Aabb& aabb, void* query) {
+void hkcdTreeQueries_aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = aabb;
@@ -2519,7 +2519,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -2527,12 +2527,12 @@ struct Aabb {
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB overlap tree query.
 // src: PC_PDB_2019 0x141526770
-void hkcdTreeQueries_aabbOverlaps(const void* tree, const Aabb& aabb, void* query) {
+void hkcdTreeQueries_aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = aabb;
@@ -17478,7 +17478,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -17487,13 +17487,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141535c00
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -25241,7 +25241,7 @@ SlotRecord* hkArray::append() {
 
 // @f4 0x14153d010  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:407
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls virtual function 6 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls getHits of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25431,7 +25431,7 @@ layout::hkcdDynamicTree_Codec32* hkcdDynamicTree_DynamicStorage_getNodesBuffer_h
 
 // @f4 0x14153d0d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:402
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls virtual function 5 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls getNumHits of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25655,7 +25655,7 @@ uint32_t hkIntVector_getU32(const uint32_t* values, int32_t index) {
 
 // @f4 0x14153d170  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:397
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls virtual function 4 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls hasHit of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -25763,47 +25763,33 @@ void SetRecordValuePair(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_SA
 // @f4 0x14153d1d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(scale)));
+    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(invScale));
     *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
     *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
     _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
 }
 
 // @f4 0x14153d200  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560
 void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hkArray(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t queryShapeInfo,
-
                   uint64_t targetShape,int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t shapeKeyMask;
-
-  shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[0xb] = targetShapeFilterData;
-
   self[1] = shapeKeyMask;
-
   self[8] = queryContext;
-
   self[9] = query;
-
   self[10] = queryShapeInfo;
-
   self[0xc] = targetShapeInfo;
-
   self[0xd] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
   self[2] = collector;
-
-  return;
-
 }
 
 // @f4 0x14153d240  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560
@@ -25874,33 +25860,18 @@ void hknpCompoundShapeInternals_Accessor::hknpCompoundShapeInternals_Accessor_0_
 
 // @f4 0x14153d310  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:671
 void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
-
                   int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
-
 {
-
-  uint64_t shapeKeyMask;
-
-  shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
+  uint64_t shapeKeyMask = *(uint64_t *)(targetShapeInfo + 0x28);
 
   *self = targetShape;
-
   self[3] = query;
-
   self[1] = shapeKeyMask;
-
   self[2] = queryContext;
-
   self[6] = targetShapeFilterData;
-
   self[5] = targetShapeInfo;
-
   self[7] = collector;
-
   self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
-
-  return;
-
 }
 
 // @f4 0x14153d350  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:823
@@ -26210,7 +26181,7 @@ namespace hkcdDynamicTree
 		__forceinline Index getParent() const { return (Index)m_aabb.m_min.getInt16W(); }
 		__forceinline void setParent(Index i) { m_aabb.m_min.setInt24W(i); }
 		__forceinline Index getChild(int i) const { return (reinterpret_cast<const Index*>(&m_aabb.m_max))[6 + i]; }
-		__forceinline void setChild(int i, Index c) { (reinterpret_cast<Index*>(&m_aabb.m_max))[6 + i] = c; }
+		__forceinline void setChild(int i, Index c) { reinterpret_cast<Index*>(&m_aabb.m_max)[6 + i] = c; }
 		__forceinline Index getNext() const { return *reinterpret_cast<const Index*>(this); }
 		__forceinline void setNext(Index i) { *reinterpret_cast<Index*>(this) = i; }
 		__forceinline void getAabb(hkAabb& aabbOut) const { aabbOut.m_max.setXYZ_0(m_aabb.m_max); aabbOut.m_min = m_aabb.m_min; }
@@ -27333,7 +27304,7 @@ namespace hkcdDynamicTree
 		__forceinline Index getParent() const { return (Index)m_aabb.m_min.getInt16W(); }
 		__forceinline void setParent(Index i) { m_aabb.m_min.setInt24W(i); }
 		__forceinline Index getChild(int i) const { return (reinterpret_cast<const Index*>(&m_aabb.m_max))[6 + i]; }
-		__forceinline void setChild(int i, Index c) { (reinterpret_cast<Index*>(&m_aabb.m_max))[6 + i] = c; }
+		__forceinline void setChild(int i, Index c) { reinterpret_cast<Index*>(&m_aabb.m_max)[6 + i] = c; }
 		__forceinline Index getNext() const { return *reinterpret_cast<const Index*>(this); }
 		__forceinline void setNext(Index i) { *reinterpret_cast<Index*>(this) = i; }
 		__forceinline void getAabb(hkAabb& aabbOut) const { aabbOut.m_max.setXYZ_0(m_aabb.m_max); aabbOut.m_min = m_aabb.m_min; }
@@ -27589,7 +27560,7 @@ namespace hkcdDynamicTree
 
 // @f4 0x141541b10  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:392
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals {
-// hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls virtual function 2 of the object held at +0x48.
+// hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls reset of the object held at +0x48.
 // src: reasoned (name unknown)
 class hknpCollisionQueryCollector {
 public:
@@ -27709,14 +27680,16 @@ void hknpShapeInstance::setLeafIndex(int index)
 
 // @f4 0x141541bb0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:130
 // src: reasoned layout: a packed 32-bit value at +0xc
-struct Packed {
+namespace hkcdDynamicTree {
+struct Codec32 {
     void* unk00;          // 00
     unsigned int unk08;   // 08
     unsigned int packed;  // 0c
 };
+}
 
 // src: reasoned; stores the 16-bit value with 0x3f000000 in the upper bits. Name unknown.
-void hkcdDynamicTree_Codec32_setParent(Packed* object, unsigned short parent)
+void hkcdDynamicTree_Codec32_setParent(hkcdDynamicTree::Codec32* object, unsigned short parent)
 {
     object->packed = parent | 0x3f000000;
 }
@@ -27782,43 +27755,23 @@ extern "C" void hkArray_hkcdDynamicTree_Codec32_hkContainerHeapAllocator_swap(hk
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(uint64_t, uint64_t, uint64_t);
 
 uint16_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_Codec32(layout::hkcdDynamicTree_DynamicStorage* self,layout::hkResult* res)
-
 {
-
-  uint16_t oldFirstFree;
-
   int value2;
-
   int *codec;
 
   uint8_t auStackX_8 [8];
-
   if ((short)reinterpret_cast<int64_t*>(self)[2] == 0) {
-
     codec = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(1));
-
     value2 = *codec;
-
     res->m_enum = value2;
-
     if (value2 != 0) {
-
       return 0;
-
     }
-
   }
-
   else {
-
     res->m_enum = 0;
-
   }
-
-  oldFirstFree = self->m_firstFree;
-
+  uint16_t oldFirstFree = self->m_firstFree;
   self->m_firstFree = *(uint16_t *)((uint64_t)oldFirstFree * 0x20 + reinterpret_cast<int64_t>(self->m_nodes.m_data));
-
   return oldFirstFree;
-
 }

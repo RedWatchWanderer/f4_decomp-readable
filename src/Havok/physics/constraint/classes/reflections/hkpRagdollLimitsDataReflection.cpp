@@ -19,19 +19,18 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpRagdollLimitsData(uint64_t *p,int finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpRagdollLimitsData_vftable);
     if ((finishing != 0) && (*(char *)((int64_t)p + 0xb6) != '\0')) {
       hkpRagdollLimitsData_setConeLimitStabilization((uint64_t)(p), (uint8_t)(1));
     }
   }
-  return;
 }
 
 // @f4 0x141df3000  Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection.cpp:148
 namespace ns_cleanupLoadedObjecthkpRagdollLimitsData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpRagdollLimitsData;
 

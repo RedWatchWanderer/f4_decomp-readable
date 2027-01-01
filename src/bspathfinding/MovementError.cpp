@@ -251,14 +251,12 @@ char BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(int64_t *a1,uint3
 
 void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 {
-  uint32_t u1;
-  bool b2;
   uint32_t h8 [2];
 
   (**(code_t **)(*arStream + 8))(arStream,self + 3);
   (**(code_t **)(*arStream + 0x20))(arStream,h8);
   BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(self,h8[0]);
-  u1 = 0;
+  uint32_t u1 = 0;
   for (; u1 < h8[0]; u1++)
   {
     MovementErrorFrame_Read((uint64_t)u1 * 0x34 + *self,(uint64_t)(arStream));
@@ -269,10 +267,9 @@ void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
   (**(code_t **)(*arStream + 8))(arStream,self + 5);
   (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x2c);
   *(short *)(self + 6) = (short)(int64_t)(*(float *)(self + 3) * 30.0f);
-  b2 = ((uint32_t)(int64_t)(*(float *)(self + 3) * 30.0f) & 0xffff) == *(uint32_t *)(self + 2);
+  bool b2 = ((uint32_t)(int64_t)(*(float *)(self + 3) * 30.0f) & 0xffff) == *(uint32_t *)(self + 2);
   ((fields::MovementErrorTracker *)self)->Buffering = b2;
   ((fields::MovementErrorTracker *)self)->ErrorFrameCurrentIndex = b2 ? 0 : (uint16_t)(*(uint32_t *)(self + 2) - 1);
-  return;
 }
 }   // namespace ns_MovementErrorTracker_Read
 

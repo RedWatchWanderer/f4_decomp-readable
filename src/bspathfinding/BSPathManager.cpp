@@ -511,7 +511,7 @@ void BSPathManager::GetRayCastPathToNavMesh(unsigned __int64 aspRequest, unsigne
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, aspRequest, aEdges, aGoalLocation, aRetPath, (unsigned char)((unsigned char)abStart));
+	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, aspRequest, aEdges, aGoalLocation, aRetPath, (unsigned char)abStart);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
@@ -583,12 +583,12 @@ struct InnerObject {
 };
 
 // The owner of that object.
-struct OuterObject {
+struct BSPathManager {
     InnerObject* pImpl;
 };
 
 // True when the inner object's state word equals two.
-bool BSPathManager_QPaused(OuterObject* self)
+bool BSPathManager_QPaused(BSPathManager* self)
 {
     InnerObject* inner = self->pImpl;
     return inner->eState == 2;
@@ -2884,17 +2884,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(BSTArray_PathManagerMessage* self)
 
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*value1));
-        value1 = value1 + 2;
-        value2 = value2 - 1;
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(*value1);
+        value1 += 2;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2902,7 +2901,6 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(BSTArray_PathManager
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor
 
@@ -2918,26 +2916,25 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
 
 {
   uint64_t oldTable;
-  int64_t value2;
   int value3;
 
-  value2 = *(int64_t *)(self + 0x20);
+  int64_t value2 = *(int64_t *)(self + 0x20);
   if (value2 != 0) {
     value3 = *(int *)(self + 4);
     while (value3 != 0) {
-      value3 = value3 + -1;
+      --value3;
       if (*(int64_t *)(value2 + 0x10) != 0) {
         BSTScatterTableKernel_NoOpFunctor_PathingTaskData((uint64_t)(value2),(uint64_t)(value2 + 8));
         *(uint64_t *)(value2 + 0x10) = 0;
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*(uint64_t *)(value2 + 8)));
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(*(uint64_t *)(value2 + 8));
       }
-      value2 = value2 + 0x18;
+      value2 += 0x18;
     }
     oldTable = *(uint64_t *)(self + 0x20);
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldTable),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),oldTable,(uint64_t)(0));
     *(uint64_t *)(self + 4) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0xc) = 0;
@@ -2945,7 +2942,6 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
   }
   *(uint64_t *)(self + 4) = 0;
   *(uint32_t *)(self + 0xc) = 0;
-  return;
 }
 
 // @f4 0x1424a9d70  bssystem/BSTSmartPointer.h:165

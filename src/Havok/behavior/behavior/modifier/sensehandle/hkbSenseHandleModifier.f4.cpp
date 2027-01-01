@@ -271,7 +271,7 @@ hkbSenseHandleModifier::hkbSenseHandleModifier(
   m_foundHandleOut = false;
   hkbHandle &handle = m_handle;
   handle.m_frame = 0;
-  handle.m_rigidBody = (hkReferencedObject *)0;
+  handle.m_rigidBody = nullptr;
   handle.m_character = 0;
   handle.m_animationBoneIndex = -1;
 }

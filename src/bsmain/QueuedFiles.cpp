@@ -233,7 +233,6 @@ void QueuedFile_CheckFinished();
 void QueuedFile_Finish(void)
 {
     QueuedFile_CheckFinished();
-    return;
 }
 
 // @f4 0x141ca7f00  bsmain/QueuedFiles.cpp:269
@@ -262,15 +261,14 @@ void QueuedFile_Requeue(int64_t self,uint32_t aeNewPriority)
         l4 = *(int64_t *)(0x10 + (*(int64_t *)&((fields::QueuedFile *)self)->pChildren));
       }
       pl3 = *(int64_t **)(l4 + index);
-      if (pl3 != (int64_t *)0x0) {
+      if (pl3 != nullptr) {
         (**(code_t **)(*pl3 + 0x38))(pl3,aeNewPriority);
       }
-      index = index + 8;
-      u6 = u6 - 1;
+      index += 8;
+      --u6;
     } while (u6);
   }
   IOManager_RequeueTask(pIOManager,self,aeNewPriority);
-  return;
 }
 }   // namespace ns_QueuedFile_Requeue
 
@@ -427,14 +425,13 @@ void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void*, void
 
 void QueuedFile::AddChild(Object3* apChild)
 {
-    void* tmp;
     if (pChildren == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+        Object2* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
         Object2* value5;
         if (result2 != 0)
         {
@@ -449,7 +446,7 @@ void QueuedFile::AddChild(Object3* apChild)
         }
         pChildren = (QueuedChildren*)value5;
     }
-    tmp = apChild;
+    void* tmp = apChild;
     if (apChild != 0)
     {
         _InterlockedIncrement((long*)&apChild->iRefCount);
@@ -502,7 +499,7 @@ struct QueuedFile {
 
 void QueuedFile_CheckFinished(QueuedFile* object);
 
-// src: reasoned; counts one more job, then QueuedFile_CheckFinished. Name unknown.
+// src: reasoned; counts one more job, then QueuedFile_CheckFinished.
 void QueuedFile::NotifyChildFinished()
 {
     _InterlockedIncrement(&pChildren->iNumChildrenFinished);
@@ -522,7 +519,7 @@ struct QueuedFile {
     unsigned int GetChildCountFinished() const;
 };
 
-// src: reasoned; the counter value, or 0 without a counter. Name unknown.
+// src: reasoned; the counter value, or 0 without a counter.
 unsigned int QueuedFile::GetChildCountFinished() const
 {
     QueuedChildren* counter = pChildren;

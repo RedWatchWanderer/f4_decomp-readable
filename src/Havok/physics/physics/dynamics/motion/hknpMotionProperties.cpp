@@ -6,7 +6,7 @@
 #include "hknpCollisionTypes.h"
 
 // @f4 0x1417bf060  Havok/physics/physics/dynamics/motion/hknpMotionProperties.cpp:26
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hknpMotionProperties::hknpMotionProperties
 void* hknpMotionProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;

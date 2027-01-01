@@ -1042,9 +1042,11 @@ struct FunctionStorage
     }
 };
 
-struct CallbackOwner;
+namespace BSPlatform {
+struct BSBNetAccountManager;
+}
 
-intptr_t BSPlatform_BSBNetAccountManager_LinkPS4Async(CallbackOwner* owner, FunctionStorage* aCallback)
+intptr_t BSPlatform_BSBNetAccountManager_LinkPS4Async(BSPlatform::BSBNetAccountManager* owner, FunctionStorage* aCallback)
 {
     aCallback->Clear();
     aCallback->~FunctionStorage();

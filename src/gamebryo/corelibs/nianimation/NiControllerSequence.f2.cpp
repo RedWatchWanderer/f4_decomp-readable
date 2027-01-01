@@ -193,8 +193,9 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString();
 float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
 {
     const float fTime = NiControllerSequence_GetKeyTimeAt_BSFixedString();
-    if (!(fTime != -FLT_MAX)) {
-        return -FLT_MAX;
+    const float value141 = -FLT_MAX;
+    if (fTime == value141) {
+        return value141;
     } else {
         const float value361 = *reinterpret_cast<const float*>(self + 0x44);
         return (fTime / value361);

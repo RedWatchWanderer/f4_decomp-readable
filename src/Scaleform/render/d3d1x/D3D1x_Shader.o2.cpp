@@ -5,7 +5,11 @@
 #include <string.h>
 
 // @f4 0x14233a970  Scaleform/render/d3d1x/D3D1x_Shader.cpp:293
-struct PoolOwner;
+namespace Scaleform {
+namespace Render {
+struct ProfileViews;
+}
+}
 
 extern const void* Scaleform_Render_D3D1x_ShaderManager_vftable[];
 
@@ -36,10 +40,10 @@ struct PoolHeader {
     const void* const* dispatch;
     PoolList pending;
     PoolList active;
-    PoolOwner* owner;
+    Scaleform::Render::ProfileViews* owner;
     PoolLink recycled;
 
-    PoolHeader(PoolOwner* poolOwner) : owner(poolOwner) { dispatch = Scaleform_Render_D3D1x_ShaderManager_vftable; }
+    PoolHeader(Scaleform::Render::ProfileViews* poolOwner) : owner(poolOwner) { dispatch = Scaleform_Render_D3D1x_ShaderManager_vftable; }
 };
 
 struct SlotPool : PoolHeader {
@@ -48,10 +52,10 @@ struct SlotPool : PoolHeader {
     void* pDevice;
     uint32_t ShaderModel;
 
-    SlotPool(PoolOwner* poolOwner);
+    SlotPool(Scaleform::Render::ProfileViews* poolOwner);
 };
 
-SlotPool::SlotPool(PoolOwner* prof) : PoolHeader(prof) {
+SlotPool::SlotPool(Scaleform::Render::ProfileViews* prof) : PoolHeader(prof) {
     pDevice = 0;
     ShaderModel = 0;
     memset(StaticVShaders, 0, sizeof(StaticVShaders));

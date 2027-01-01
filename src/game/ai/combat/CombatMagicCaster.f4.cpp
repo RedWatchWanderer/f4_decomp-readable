@@ -829,8 +829,6 @@ bool CombatMagicCaster::CheckTargetValid(const CombatController* apCombatControl
 
 // @f4 0x141054ae0  game/ai/combat/CombatMagicCaster.cpp:710
 namespace ns_CombatMagicCaster_FindAreaEffectTargets {
-
-
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1066,9 +1064,8 @@ bool CombatMagicCaster::FindAreaEffectTargets(const CombatController *apCombatCo
                                               const CombatInventoryItemMagic *apMagicItem,
                                               const NiPoint3 &arLocation, float afRadius,
                                               BSScrapArray<ActorHandle> &arTargetArray) {
-  bool bcheckLOS;
   CombatHandlePtr_Actor spattacker(apCombatController->Attacker());
-  bcheckLOS = apMagicItem->GetObjectInstance().pObject->cFormType == 0x19 &&
+  bool bcheckLOS = apMagicItem->GetObjectInstance().pObject->cFormType == 0x19 &&
               !(apMagicItem->GetMagicItem()->GetData()->iFlags & 0x80000);
   ForEachActor(AreaEffectTargetCheck(spattacker, arLocation, afRadius, apCombatController,
                                        apMagicItem, bcheckLOS, arTargetArray));
@@ -1881,8 +1878,8 @@ template <class T, int N> class BSTSmallArray;
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 };
 
 class CombatEventSource
@@ -4778,8 +4775,8 @@ extern float AITimer_fTimer;  // current AI time (guess)
 class AITimer
 {
 public:
-    float fStartTime;  // name inferred
-    float fTargetTime;   // name inferred
+    float fStartTime;  // src: PDB 1.10.155 (name)
+    float fTargetTime;   // src: PDB 1.10.155 (name)
 
     bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };

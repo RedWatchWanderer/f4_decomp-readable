@@ -214,10 +214,10 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexF
                 do
                 {
                     hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, ((unsigned short*)value3)[cur3], 0);
-                    cur3 = cur3 + 1;
+                    ++cur3;
                 } while (cur3 < 3);
-                cur = cur + 6;
-                index = index + 1;
+                cur += 6;
+                ++index;
             } while (index < apArg1->m_involvedTriangles_m_size);
         }
     }
@@ -248,8 +248,8 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(const hclUpdateSomeVertexF
                 hclBufferUsageTracker_flagVertexRead(tracker, apArg1->m_bufferIdx, value11, 1);
                 hclBufferUsageTracker_flagVertexWritten(tracker, apArg1->m_bufferIdx, value11, 3);
             }
-            cur4 = cur4 + 1;
-            cur5 = cur5 + 2;
+            ++cur4;
+            cur5 += 2;
         } while (cur4 < apArg1->m_selectionVertexToInvolvedVertex_m_size);
         value18 = cur4;
     }
@@ -466,7 +466,7 @@ public:
     __forceinline void* expandby(int size)
     {
         void* h = m_end;
-        m_end = m_end + size;
+        m_end += size;
         return h;
     }
 };

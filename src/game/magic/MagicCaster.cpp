@@ -1022,9 +1022,9 @@ void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apS
     uint32_t uitargetCount;
     if (apSpell != 0) {
         self->pCurrentSpell = reinterpret_cast<MagicItem*>(apSpell);
-        reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
+        self->SetCastingTimerForCharge();
         self->eState = 0;
-        reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
+        self->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
@@ -1784,12 +1784,12 @@ public:
     virtual MagicCaster_GetMagicCasterByNumericID_Target* IsReference(); // 0x198
 };
 
-MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // the current holder
+MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(unsigned int); // the current holder
 
 // Reasoned: value 4 of the current holder's target, or NULL.
-void* MagicCaster_GetMagicCasterByNumericID()
+void* MagicCaster_GetMagicCasterByNumericID(unsigned int aiFormID)
 {
-    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
+    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform)
     {
         MagicCaster_GetMagicCasterByNumericID_Target* pref = pform->IsReference();
@@ -4026,7 +4026,7 @@ extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uin
 // @f4 0x140c694d0  bscore/BSTArray.h:676
 class Item;
 
-class ItemVisitor
+class MagicCaster_FindTargetsInAreaFunctor
 {
 public:
     uint32_t MagicCaster_FindTargetsInAreaFunctor_operator_call(Item* item);
@@ -4039,7 +4039,7 @@ public:
     Item** begin() const { return empty() ? 0 : pBuffer; }
     Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
-    uint32_t BSTArray_ForEach_MagicCaster(ItemVisitor* visitor);
+    uint32_t BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor);
 
     uint8_t unknown000[0x8];
     Item** pBuffer;
@@ -4047,7 +4047,7 @@ public:
     uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
@@ -4108,7 +4108,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6aec5a6b()
 
 // @f4 0x140c695d0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -4208,7 +4208,7 @@ void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
         const uint64_t soundsHandleBuffer = *reinterpret_cast<const uint64_t*>(caster + 0x8);
         BSSoundHandle_Stop(soundsHandleBuffer + (static_cast<uint64_t>(eid) * 8), soundsHandleBuffer);
         eid = (eid + 1);
-        if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
+        if (static_cast<int32_t>(eid) <= 4) {
             continue;
         } else {
             return;

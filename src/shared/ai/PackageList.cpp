@@ -232,11 +232,11 @@ void PackageList::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt,
 
 // @f4 0x140725920  shared/ai/PackageList.cpp:224
 struct Object;
-struct Arg;
-void BSSimpleList_TESPackage_Remove(Object* object, Arg** arg, void* first, void* second);
+struct TESPackage;
+void BSSimpleList_TESPackage_Remove(Object* object, TESPackage** arg, void* first, void* second);
 
 // Forwards the argument by address with no extras.
-void PackageList_RemovePackage(Object* object, Arg* apPack)
+void PackageList_RemovePackage(Object* object, TESPackage* apPack)
 {
     BSSimpleList_TESPackage_Remove(object, &apPack, 0, 0);
 }

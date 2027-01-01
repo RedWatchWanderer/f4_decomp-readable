@@ -517,7 +517,7 @@ void NVFlex_DebrisInstanceGroupPass_Render_function(DebrisInstanceGroupPass*, vo
 void DebrisInstanceGroupPass::Render(unsigned __int64 apAccumulator, unsigned int aeAccumHint)
 {
 	std_function_void_unsigned_int kLocalm28;
-	if (m_renderPass->eAccumulationHint == (unsigned int)aeAccumHint)
+	if (m_renderPass->eAccumulationHint == aeAccumHint)
 	{
 	kLocalm28.pVtable = std_Func_impl_vftable_lambda_2e935399;
 	kLocalm28.p8 = &apAccumulator;
@@ -728,14 +728,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 int64_t std_function_ctor_NVFlex(int64_t self,uint64_t *_Func)
 {
-    uint64_t *v1;
-
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
-    if (v1 == (uint64_t *)0x0) {
-
+    uint64_t *v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
+    if (v1 == nullptr) {
         std::_Xbad_alloc();
     }
     *v1 = (uint64_t)(&std_Func_impl_vftable_lambda_2f6d6b02);
@@ -1787,20 +1784,22 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
 }
 
 // @f4 0x142838460  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject {
+namespace NVFlex {
+struct DebrisInstanceData {
     virtual void Unknown00();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
+}
 
 struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* m_pObject;
+    NVFlex::DebrisInstanceData* m_pObject;
 };
 
 // Smart pointer assignment: takes a reference on the new object, then releases the previous one.
-NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* apObject)
+NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NVFlex::DebrisInstanceData* apObject)
 {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* ptmp = pointer->m_pObject;
+    NVFlex::DebrisInstanceData* ptmp = pointer->m_pObject;
     if (ptmp != apObject) {
         if (apObject) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
@@ -1817,21 +1816,23 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointe
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisInstanceGroupPass {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisInstanceGroupPass* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceGroupPass* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisInstanceGroupPass* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -4688,7 +4689,7 @@ void init_NVFlex_DebrisInstanceGroup_ms_RTTI()
 
 // @f4 0x142c09480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_DebrisInstanceGroup()
 {

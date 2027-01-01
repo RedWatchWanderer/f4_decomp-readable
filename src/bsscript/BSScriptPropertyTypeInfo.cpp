@@ -132,7 +132,7 @@ public:
 
 // A property getter declares no parameters, so the caller's slots are filled
 // with the shared empty name and an unset value and nothing is reported.
-// src: reasoned name (the setter twin's slot reports its single argument)
+// src: PDB 1.10.155 (name) (the setter twin's slot reports its single argument)
 void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& arsParamName, TypeInfo* arkParamType) const
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
@@ -252,7 +252,7 @@ void* BSScript_Internal_AutoPropGetFunction_GetDocString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -558,7 +558,7 @@ void* BSScript_Internal_AutoPropSetFunction_GetDocString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -708,7 +708,7 @@ BSScript::Internal::AutoPropGetFunction::AutoPropGetFunction(BSFixedString const
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kRetType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
-    uiVarIndex = (unsigned int)auiVarIndex;
+    uiVarIndex = auiVarIndex;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_ctor
 
@@ -750,7 +750,7 @@ BSScript::Internal::AutoPropSetFunction::AutoPropSetFunction(BSFixedString const
     BSFixedString_ctor_2(&sObjName, asObjName);
     BSFixedString_ctor_2(&sPropName, asPropName);
     kParamType.unk00 = *(const uint64_t*)((const uint8_t*)&akType + 0x0);
-    uiVarIndex = (unsigned int)auiVarIndex;
+    uiVarIndex = auiVarIndex;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_ctor
 
@@ -994,7 +994,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeIn
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07aa0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -1003,7 +1003,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptPropertyTypeInfo() { BSF
 
 // @f4 0x142c07ab0
 namespace ns_atexit_BSScript_sDefaultAutoSetParamNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sDefaultAutoSetParamNameC'
 
 extern char sDefaultAutoSetParamNameC;
 void BSFixedString_dtor(void *object);
@@ -1012,7 +1012,7 @@ void atexit_BSScript_sDefaultAutoSetParamNameC() { BSFixedString_dtor(&sDefaultA
 }   // namespace ns_atexit_BSScript_sDefaultAutoSetParamNameC
 
 // @f4 0x142c07ac0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -1021,7 +1021,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptPropertyTypeInfo() { BSF
 
 // @f4 0x142c07ad0
 namespace ns_atexit_BSScript_sNativeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sNativeC'
 
 extern char sNativeC;
 void BSFixedString_dtor(void *object);
@@ -1030,7 +1030,7 @@ void atexit_BSScript_sNativeC() { BSFixedString_dtor(&sNativeC); }
 }   // namespace ns_atexit_BSScript_sNativeC
 
 // @f4 0x142c07ae0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -1039,7 +1039,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptPropertyTypeInfo() { BSFixe
 
 // @f4 0x142c07af0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);
@@ -1048,7 +1048,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptPropertyTypeInfo
 
 // @f4 0x142c07b00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptPropertyTypeInfo;
 void BSFixedString_dtor(void *object);

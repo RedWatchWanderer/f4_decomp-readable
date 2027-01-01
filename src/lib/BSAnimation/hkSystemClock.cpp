@@ -48,7 +48,7 @@ unsigned __int64 getTicksPerSecond()
             QueryPerformanceCounter(&qticks2);
             QueryPerformanceFrequency((__int64*)&freq_hkSystemClock);
 
-            sum = sum + (double)(after - before) / (double)(unsigned __int64)(qticks2 - qticks);
+            sum += (double)(after - before) / (double)(unsigned __int64)(qticks2 - qticks);
         }
 
         result = (unsigned __int64)(sum * 0.01 * (double)freq_hkSystemClock);

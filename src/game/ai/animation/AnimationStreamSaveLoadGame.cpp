@@ -41,12 +41,12 @@ struct AnimationStreamLoadGame {
     uint64_t unk00;  // 00
     BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
-    void AnimationStreamLoadGame_DoGetVersion();
+    unsigned char AnimationStreamLoadGame_DoGetVersion();
 };
 
-void AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
+unsigned char AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
 {
-    apLoadGameBuffer->GetVersion();
+    return apLoadGameBuffer->GetVersion();
 }
 }   // namespace ns_AnimationStreamLoadGame_DoGetVersion
 
@@ -226,7 +226,7 @@ extern "C" {
 
 int8_t AnimationStreamLoadGame_ReadImpl_hkVector4f(void* self, void* arVector, void* param_r8, uint32_t param_r9)
 {
-    void* param_rcx_8 = *(void* *)&((fields::AnimationStreamLoadGame *)self)->apLoadGameBuffer;
+    void* param_rcx_8 = *&((fields::AnimationStreamLoadGame *)self)->apLoadGameBuffer;
     uint32_t param_r8_adj = 0x10;
 
     BGSLoadGameBuffer_LoadDataEndian(param_rcx_8, arVector, param_r8_adj, 4);
@@ -241,7 +241,7 @@ extern "C" {
 
 int8_t AnimationStreamLoadGame_ReadImpl_hkQuaternionf(void* self, void* arQuaternion, void* param_r8, uint32_t param_r9)
 {
-    void* param_rcx_8 = *(void* *)&((fields::AnimationStreamLoadGame *)self)->apLoadGameBuffer;
+    void* param_rcx_8 = *&((fields::AnimationStreamLoadGame *)self)->apLoadGameBuffer;
     uint32_t param_r8_adj = 0x10;
 
     BGSLoadGameBuffer_LoadDataEndian(param_rcx_8, arQuaternion, param_r8_adj, 4);
@@ -341,7 +341,7 @@ extern "C" {
 uint8_t AnimationStreamSaveGame_WriteImpl_char(void* self, void* apString)
 {
     void* param_rdx_deref = *(void**)apString;
-    void* param_rcx_deref_1 = *(void* *)&((fields::AnimationStreamSaveGame *)self)->apSaveGameBuffer;
+    void* param_rcx_deref_1 = *&((fields::AnimationStreamSaveGame *)self)->apSaveGameBuffer;
 
     BGSSaveGameBuffer_SaveString(param_rcx_deref_1, param_rdx_deref, 0);
 
@@ -507,7 +507,7 @@ bool AnimationStreamSaveGame::WriteImpl(const uint16_t& arsInt)
 
 // @f4 0x140f8fe90  game/ai/animation/AnimationStreamSaveLoadGame.cpp:216
 namespace ns_AnimationStreamSaveGame_WriteImpl_uchar {
-// The growing byte buffer.  src: reasoned name
+// The growing byte buffer.  src: PDB 1.10.155 (name)
 struct BGSSaveGameBuffer {
     char pad00[0x08];
     uint8_t* Buffer;       // +0x08
@@ -515,7 +515,7 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;      // +0x14
 };
 
-// The owner of the buffer.  src: reasoned name
+// The owner of the buffer.  src: PDB 1.10.155 (name)
 struct AnimationStreamSaveGame {
     char pad00[0x08];
     BGSSaveGameBuffer* apSaveGameBuffer;  // +0x08
@@ -605,8 +605,8 @@ namespace BSResource
 {
     struct FileID
     {
-        unsigned int uiFile;   // name guessed: file name hash
-        unsigned int uiExt;    // name guessed: extension
+        unsigned int uiFile;   // src: PDB 1.10.155 (name): file name hash
+        unsigned int uiExt;    // src: PDB 1.10.155 (name): extension
     };
 
     struct ID : public FileID
@@ -755,8 +755,8 @@ public:
 
 uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, SubgraphIdentifier* arIdentifierC)
 {
-    uint64_t outputValue1;
-    outputValue1 = arIdentifierC->ulIdentifier;
+    const uint64_t value1 = arIdentifierC->ulIdentifier;
+    uint64_t outputValue1 = value1;
     reinterpret_cast<DispatchInterface_14*>(self)->WriteImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }
@@ -767,7 +767,7 @@ void BGSSaveGameBuffer_SaveDataEndian(unsigned __int64, unsigned __int64, unsign
 
 void BGSSaveGameBuffer_SaveData_hkQuaternionf(unsigned __int64 auiArg0, unsigned __int64 apData, unsigned __int64 auiSize, unsigned int aiUnusuedMetaDataArg)
 {
-	BGSSaveGameBuffer_SaveDataEndian(auiArg0, apData, auiSize, 4, (unsigned int)aiUnusuedMetaDataArg);
+	BGSSaveGameBuffer_SaveDataEndian(auiArg0, apData, auiSize, 4, aiUnusuedMetaDataArg);
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_hkQuaternionf
 

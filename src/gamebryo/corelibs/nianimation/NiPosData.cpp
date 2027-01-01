@@ -66,7 +66,6 @@ void NiObject_LinkObject();
 void NiPosData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c2fc80  gamebryo/corelibs/nianimation/NiPosData.cpp:140
@@ -75,7 +74,6 @@ void NiObject_RegisterStreamables();
 void NiPosData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2fc90  gamebryo/corelibs/nianimation/NiPosData.cpp:145
@@ -94,7 +92,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -102,14 +100,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -117,7 +115,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
 struct NiPosDataSaveKey;
-typedef void (*NiPosDataKeySave)(PairStream& stream, NiPosDataSaveKey* keys, unsigned int count);
+typedef void (*NiPosDataKeySave)(NiStream& stream, NiPosDataSaveKey* keys, unsigned int count);
 
 extern NiPosDataKeySave NiAnimationKey_ms_saves_6[];  // the save function for each key type
 
@@ -131,11 +129,11 @@ struct NiPosDataSaveView {
     int m_eType;              // 20
 };
 
-void NiObject_SaveBinary(NiPosDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
+void NiObject_SaveBinary(NiPosDataSaveView* data, NiStream& stream);  // NiObject::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPosData) and RTTI. Saves the key count and,
 // when there are keys, the key type and the keys themselves.
-void SaveBinary(NiPosDataSaveView* data, PairStream& stream)
+void SaveBinary(NiPosDataSaveView* data, NiStream& stream)
 {
     NiObject_SaveBinary(data, stream);
     PairSaveBinary(stream, data->m_uiNumKeys);
@@ -352,16 +350,16 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    uint64_t pkKeys;
     const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (numKeys <= 0) {
         return;
     }
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    pkKeys = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    uint64_t pkKeys = value2;
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(::NiAnimationKey::POSKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = pkKeys;
-    return;
+    const uint64_t value6 = pkKeys;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
 }
 
 // @f4 0x141c30010  gamebryo/corelibs/nianimation/NiPosData.cpp:80
@@ -473,13 +471,12 @@ void NiPosData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiPo
 }   // namespace ns_NiPosData_GetSequenceData
 
 // @f4 0x141c30140  gamebryo/corelibs/nianimation/NiPosData.cpp:104
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPosData::Create
 void NiPosData_CreateObject();
 
 void CreateNS_NiPosData_Create(void)
 {
     NiPosData_CreateObject();
-    return;
 }
 
 // @f4 0x141c30150  gamebryo/corelibs/nimain/nismartpointer.h:143

@@ -172,7 +172,7 @@ SoundManager* BSAudioManager_QInstance();
 bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, BSISoundDescriptor* descriptor,
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
+void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
     uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& weapon)
 {
     const WeaponInstance* instance = weapon.spInstanceData;
@@ -183,7 +183,7 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSS
 
     const ExtraResolutionData resData = { uiAutoWeaponSoundDefKey, &rate };
     BSISoundDescriptor* descriptor = arDescriptor ? &arDescriptor->descriptor : 0;
-    return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
 
@@ -203,13 +203,12 @@ void BGSAutoWeaponSoundDef_InitItem(int64_t self,int64_t apOwner)
   BGSSoundDescriptor_InitItem();
   if (((*(int64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor != 0) &&
       (buffer8[0] = *(int *)(self + 0x18), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor = value1;
   }
-  return;
 }
 
 // @f4 0x1402cb810  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:190
@@ -496,51 +495,27 @@ extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoun
 namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef {
 struct BSTArray_BGSAutoWeaponSoundDef_RateOfFireData { void* pBuffer; };   // the members used here
 struct RateOfFireData { unsigned int uiFireRate; layout::BSResource_ID FileID; };   // the members used here
-
 void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(BSTArray_BGSAutoWeaponSoundDef_RateOfFireData* self,uint64_t aiStartIndex,uint32_t aiCount,RateOfFireData* aP0)
-
 {
-
-  uint32_t *destination1;
-
   uint32_t *destination2;
-
   uint64_t value3;
-
-  destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
+  uint32_t *destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + reinterpret_cast<int64_t>(self->pBuffer));
 
   if (aiCount != 0) {
-
     destination2 = destination1 + 3;
-
     value3 = (uint64_t)aiCount;
-
     do {
-
-      if (destination1 != (uint32_t *)0x0) {
-
+      if (destination1 != nullptr) {
         *destination1 = aP0->uiFireRate;
-
         destination2[-2] = aP0->FileID.uiFile;
-
         destination2[-1] = aP0->FileID.uiExt;
-
         *destination2 = aP0->FileID.uiDir;
-
       }
-
-      destination1 = destination1 + 4;
-
-      destination2 = destination2 + 4;
-
-      value3 = value3 - 1;
-
+      destination1 += 4;
+      destination2 += 4;
+      --value3;
     } while (value3 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef
 
@@ -2208,7 +2183,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
+void init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
     if (uiAutoWeaponSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -2226,13 +2201,13 @@ int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
         }
     }
     registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSAutoWeaponSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef
 
 // @f4 0x142b62430
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,8,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_BGSAutoWeaponSoundDef;
 void BSTScatterTableBase_dtor_BGSSoundDescriptor(void *object);
@@ -2242,7 +2217,7 @@ void atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor() { BSTScatterTable
 
 // @f4 0x142b62440
 namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorCompound'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorCompound;

@@ -387,7 +387,7 @@ uint64_t BSScript_Variable_AsArrayReference(uint64_t self)
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self);
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) - 0xb) <= 6)) {
         if (!(value1 < 0x12)) {
-            if (!((static_cast<uint8_t>(value1) & 1) != 0)) {
+            if ((static_cast<uint8_t>(value1) & 1) == 0) {
                 return reinterpret_cast<uintptr_t>(pInvalidArrayValueC);
             }
             return self + 0x8;
@@ -558,16 +558,18 @@ public:
 };
 }
 
-struct ObjectCollection;
+namespace BSScript {
+struct ErrorLogger;
+}
 struct CollectContext;
 
 typedef std::function<bool(const BSScript::Object&)> ObjectFilter;
 
-void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(ObjectCollection* collection, CollectContext* context, uint32_t flags);
-void BSScript_Struct_DumpToLogIfObjIs(BSScript::Struct* structure, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context);
-void BSScript_Array_DumpToLogIfObjIs(BSScript::Array* array, ObjectCollection* collection, const ObjectFilter& filter, CollectContext* context);
+void BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(BSScript::ErrorLogger* collection, CollectContext* context, uint32_t flags);
+void BSScript_Struct_DumpToLogIfObjIs(BSScript::Struct* structure, BSScript::ErrorLogger* collection, const ObjectFilter& filter, CollectContext* context);
+void BSScript_Array_DumpToLogIfObjIs(BSScript::Array* array, BSScript::ErrorLogger* collection, const ObjectFilter& filter, CollectContext* context);
 
-void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, ObjectCollection* arLogger, const ObjectFilter& aPredicate, CollectContext* aNameGenerator)
+void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, BSScript::ErrorLogger* arLogger, const ObjectFilter& aPredicate, CollectContext* aNameGenerator)
 {
     uint32_t erawType = variable->BSScript_TypeInfo_GetRawType();
     if (erawType == 1) {
@@ -624,13 +626,13 @@ struct TempDescriptor {
 };
 
 // Processes the descriptor's kind and, for the six-kind case, resolves the source block
-// through a temporary descriptor.  src: reasoned name
+// through a temporary descriptor.  src: PDB 1.10.155 (name)
 void Variable::ClearRefVariables()
 {
     int32_t erawType = BSScript_TypeInfo_GetRawType(this);
     uint32_t VarType_uData_eRawType = this->VarType_uData_eRawType;
 
-    if ((uint32_t)(VarType_uData_eRawType - 0xb) <= 6)
+    if ((VarType_uData_eRawType - 0xb) <= 6)
         goto cleanup;
     if (VarType_uData_eRawType >= 0x12 && (VarType_uData_eRawType & 1) != 0)
         goto cleanup;
@@ -2694,7 +2696,7 @@ namespace BSScript
 
         static RawType GetElementType(RawType aeType)
         {
-            return (unsigned int)(aeType - ARRAY_OBJECT) <= ARRAY_STRUCT - ARRAY_OBJECT ? (RawType)(aeType - kArrayOffset) : aeType;
+            return (aeType - ARRAY_OBJECT) <= ARRAY_STRUCT - ARRAY_OBJECT ? (RawType)(aeType - kArrayOffset) : aeType;
         }
 
         RawType GetArrayRawType() const;
@@ -3168,7 +3170,7 @@ void init_BSScript_sInvalidStringValueC()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -3225,7 +3227,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable()
 
 // @f4 0x142c07210
 namespace ns_atexit_BSScript_InvalidVarValueC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::InvalidVarValueC'
 
 extern char InvalidVarValueC;
 void BSScript_Variable_Cleanup(void *object);
@@ -3268,21 +3270,23 @@ void atexit_BSScript_pInvalidArrayValueC()
 
 // @f4 0x142c07280
 namespace ns_atexit_BSScript_pInvalidObjValueC {
-struct ScriptObject;
+namespace BSScript {
+struct Object;
+}
 struct MemoryManager;
 
-extern ScriptObject* pInvalidObjValueC;
+extern BSScript::Object* pInvalidObjValueC;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-uint32_t BSScript_Object_DecRef(ScriptObject* object);
-void BSScript_Object_dtor(ScriptObject* object);
+uint32_t BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
 void atexit_BSScript_pInvalidObjValueC()
 {
-    ScriptObject* object = pInvalidObjValueC;
+    BSScript::Object* object = pInvalidObjValueC;
     if (object && BSScript_Object_DecRef(object) == 0)
     {
         BSScript_Object_dtor(object);
@@ -3320,7 +3324,7 @@ void atexit_BSScript_pInvalidStructValueC()
 }   // namespace ns_atexit_BSScript_pInvalidStructValueC
 
 // @f4 0x142c07340
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptVariable;
 void BSFixedString_dtor(void *object);
@@ -3329,7 +3333,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptVariable() { BSFixedStri
 
 // @f4 0x142c07350
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptVariable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptVariable;
 void BSFixedString_dtor(void *object);
@@ -3339,7 +3343,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptVariable() { BSFixedStri
 
 // @f4 0x142c07360
 namespace ns_atexit_BSScript_sInvalidStringValueC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sInvalidStringValueC'
 
 extern char sInvalidStringValueC;
 void BSFixedString_dtor(void *object);
@@ -3349,7 +3353,7 @@ void atexit_BSScript_sInvalidStringValueC() { BSFixedString_dtor(&sInvalidString
 
 // @f4 0x142c07370
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptVariable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptVariable;
 void BSFixedString_dtor(void *object);
@@ -3359,7 +3363,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptVariable() { BSFixedString_
 
 // @f4 0x142c07380
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptVariable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptVariable;
 void BSFixedString_dtor(void *object);
@@ -3369,7 +3373,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptVariable() { BSFixedString
 
 // @f4 0x142c07390
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptVariable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptVariable;
 void BSFixedString_dtor(void *object);

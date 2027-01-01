@@ -124,7 +124,6 @@ void Workshop_RequestExitWorkshop();
 void WorkshopMenu_CloseWorkshop(void)
 {
     Workshop_RequestExitWorkshop();
-    return;
 }
 
 // @f4 0x140befe40  game/interface/menus/WorkshopMenu.cpp:989
@@ -340,14 +339,14 @@ void WorkshopMenu::ResetOnInput()
 	Localm38 workshopContext;
 	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	unsigned char newItemMode = Workshop_QNewItemMode();
-	if ((unsigned char)newItemMode)
+	if (newItemMode)
 	{
 	Workshop_ToggleEditMode(&workshopContext);
 	}
 	else
 	{
 	unsigned char hasActiveEditItem = Workshop_HasActiveEditItem();
-	if ((unsigned char)hasActiveEditItem)
+	if (hasActiveEditItem)
 	{
 	Workshop_CancelActiveEdit(&workshopContext);
 	}
@@ -2966,9 +2965,8 @@ uint64_t WorkshopMenu_lambda_6041d409_operator_call(uint64_t *self,void *apForm)
   uint16_t u1;
   {
   int64_t l2;
-  char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
+  char c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
     u1 = *(uint16_t *)self[4];
     *(uint16_t *)self[4] = u1 + 1;
@@ -3108,9 +3106,8 @@ uint64_t WorkshopMenu_lambda_0ff4a838_operator_call(uint64_t *self,void *apForm)
   uint16_t u1;
   {
   int64_t l2;
-  char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
+  char c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
     u1 = *(uint16_t *)self[4];
     *(uint16_t *)self[4] = u1 + 1;
@@ -3961,9 +3958,9 @@ unsigned int BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float(Objec
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm48(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm48, capacity2, 0xc);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
@@ -7068,13 +7065,13 @@ void SimpleAnimationGraphManagerHolder_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void WorkshopMenuGeometry_dtor(char* self)
 {
-    char* oldDisplay3DRoot = *reinterpret_cast<char**>((self + 0x28));
-    if (oldDisplay3DRoot != 0) {
-        reinterpret_cast<NiRefObject*>(oldDisplay3DRoot)->DecRefCount();
+    char* display3DRoot = *reinterpret_cast<char**>((self + 0x28));
+    if (display3DRoot != 0) {
+        reinterpret_cast<NiRefObject*>(display3DRoot)->DecRefCount();
     }
-    char* oldSpdbGlass = *reinterpret_cast<char**>((self + 0x20));
-    if (oldSpdbGlass != 0) {
-        reinterpret_cast<NiRefObject*>(oldSpdbGlass)->DecRefCount();
+    char* spdbGlass = *reinterpret_cast<char**>((self + 0x20));
+    if (spdbGlass != 0) {
+        reinterpret_cast<NiRefObject*>(spdbGlass)->DecRefCount();
     }
     SimpleAnimationGraphManagerHolder_dtor(self);
 }
@@ -7370,7 +7367,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: WorkshopMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *WorkshopMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -7569,9 +7566,10 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int v1 = r0;
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->First;
@@ -7586,7 +7584,7 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	v2->u10 = aValue->Second_z;
 	}
 	}
-	return (unsigned int)r0;
+	return v1;
 }
 }   // namespace ns_BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask
 
@@ -7971,7 +7969,7 @@ void* UserEvents_QAlternateControlsKey()
 {
     if ((UserEvents_QAlternateControlsKey_local_static_guard & 1) == 0)
     {
-        UserEvents_QAlternateControlsKey_local_static_guard = UserEvents_QAlternateControlsKey_local_static_guard | 1;
+        UserEvents_QAlternateControlsKey_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QAlternateControlsKey_AlternateControlsKeyStr, "AlternateControlsKey");
         atexit_atonexit(atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr);
     }
@@ -7991,7 +7989,7 @@ void* UserEvents_QCloseMenu()
 {
     if ((UserEvents_QCloseMenu_local_static_guard & 1) == 0)
     {
-        UserEvents_QCloseMenu_local_static_guard = UserEvents_QCloseMenu_local_static_guard | 1;
+        UserEvents_QCloseMenu_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCloseMenu_CloseMenuStr, "CloseMenu");
         atexit_atonexit(atexit_UserEvents_QCloseMenu_CloseMenuStr);
     }
@@ -8400,7 +8398,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_W
 // @f4 0x142a8dbd0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8705,7 +8703,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Wor
 
 // @f4 0x142bd1df0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMenu()
 {
@@ -8714,7 +8712,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorkshopMen
 
 // @f4 0x142bd1e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorkshopMenu()
 {
@@ -8723,7 +8721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorkshopMenu
 
 // @f4 0x142bd1e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_WorkshopMenu()
 {
@@ -8732,7 +8730,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_WorkshopMenu()
 
 // @f4 0x142bd1e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_WorkshopMenu()
 {
@@ -8741,7 +8739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_WorkshopMenu()
 
 // @f4 0x142bd1e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_WorkshopMenu()
 {
@@ -8750,7 +8748,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_WorkshopMenu(
 
 // @f4 0x142bd1e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_WorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_WorkshopMenu()
 {
@@ -8759,7 +8757,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_WorkshopMe
 
 // @f4 0x142bd1e50
 namespace ns_atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QAlternateControlsKey::AlternateControlsKeyStr'
 
 extern char UserEvents_QAlternateControlsKey_AlternateControlsKeyStr;
 void BSFixedString_dtor(void *object);
@@ -8769,7 +8767,7 @@ void atexit_UserEvents_QAlternateControlsKey_AlternateControlsKeyStr() { BSFixed
 
 // @f4 0x142bd1e60
 namespace ns_atexit_UserEvents_QCloseMenu_CloseMenuStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QCloseMenu::CloseMenuStr'
 
 extern char UserEvents_QCloseMenu_CloseMenuStr;
 void BSFixedString_dtor(void *object);
@@ -8803,7 +8801,7 @@ void atexit_nsWorkshopMenu_spInputLayer()
 
 // @f4 0x142bd22d0
 namespace ns_atexit_nsWorkshopMenu_strItemScrapped {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strItemScrapped'
 
 extern char strItemScrapped;
 void BSFixedString_dtor(void *object);
@@ -8813,7 +8811,7 @@ void atexit_nsWorkshopMenu_strItemScrapped() { BSFixedString_dtor(&strItemScrapp
 
 // @f4 0x142bd22e0
 namespace ns_atexit_nsWorkshopMenu_strPlacementStatusChanged {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strPlacementStatusChanged'
 
 extern char strPlacementStatusChanged;
 void BSFixedString_dtor(void *object);
@@ -8823,7 +8821,7 @@ void atexit_nsWorkshopMenu_strPlacementStatusChanged() { BSFixedString_dtor(&str
 
 // @f4 0x142bd22f0
 namespace ns_atexit_nsWorkshopMenu_strUpdateButtons {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strUpdateButtons'
 
 extern char strUpdateButtons;
 void BSFixedString_dtor(void *object);
@@ -8833,7 +8831,7 @@ void atexit_nsWorkshopMenu_strUpdateButtons() { BSFixedString_dtor(&strUpdateBut
 
 // @f4 0x142bd2300
 namespace ns_atexit_nsWorkshopMenu_strWorkshopMenu3D {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsWorkshopMenu::strWorkshopMenu3D'
 
 extern char strWorkshopMenu3D;
 void BSFixedString_dtor(void *object);

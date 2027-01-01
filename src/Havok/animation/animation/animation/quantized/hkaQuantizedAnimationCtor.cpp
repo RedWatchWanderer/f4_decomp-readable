@@ -460,8 +460,7 @@ void hkaQuantizedAnimationBuilder::identifyScalarElements(hkUint16 trackElement,
 // @f4 0x141fa9ef0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:736
 void hkaQuantizedAnimationBuilder_align_uint(uint32_t *numInOut,int size)
 {
-  *numInOut = size + -1 + *numInOut & ~(size - 1U);
-  return;
+  *numInOut = size - 1 + *numInOut & ~(size - 1U);
 }
 
 // @f4 0x141fa9f10  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:742
@@ -588,11 +587,10 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_StaticScalar(uint64_t self,int64_t *data)
 {
-  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
+  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(self, (uint64_t)(2));
   for (int index = 0; index < (int)data[1]; ++index) {
-    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
+    hkaQuantizedAnimationBuilder_appendData_ushort(self, (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
   }
-  return;
 }
 
 // @f4 0x141faa1d0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:613
@@ -601,11 +599,10 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_StaticRotation(uint64_t self,int64_t *data)
 {
-  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
+  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(self, (uint64_t)(2));
   for (int index = 0; index < (int)data[1]; ++index) {
-    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
+    hkaQuantizedAnimationBuilder_appendData_ushort(self, (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
   }
-  return;
 }
 
 // @f4 0x141faa240  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:625
@@ -614,11 +611,10 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_DynamicScalar(uint64_t self,int64_t *data)
 {
-  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
+  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(self, (uint64_t)(2));
   for (int index = 0; index < (int)data[1]; ++index) {
-    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x22 + (int64_t)index * 0x30));
+    hkaQuantizedAnimationBuilder_appendData_ushort(self, (uint64_t)(*data + 0x22 + (int64_t)index * 0x30));
   }
-  return;
 }
 
 // @f4 0x141faa2b0  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:637
@@ -627,11 +623,10 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_DynamicRotation(uint64_t self,int64_t *data)
 {
-  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
+  hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor(self, (uint64_t)(2));
   for (int index = 0; index < (int)data[1]; ++index) {
-    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 2 + (int64_t)index * 4));
+    hkaQuantizedAnimationBuilder_appendData_ushort(self, (uint64_t)(*data + 2 + (int64_t)index * 4));
   }
-  return;
 }
 
 // @f4 0x141faa320  Havok/animation/animation/animation/quantized/hkaQuantizedAnimationCtor.cpp:649

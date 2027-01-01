@@ -352,7 +352,6 @@ void ThirdPersonState_SaveGame();
 void FurnitureCameraState_SaveGame(void)
 {
     ThirdPersonState_SaveGame();
-    return;
 }
 
 // @f4 0x141246ce0  game/ai/camera/FurnitureCameraState.cpp:88
@@ -361,7 +360,6 @@ void ThirdPersonState_LoadGame();
 void FurnitureCameraState_LoadGame(void)
 {
     ThirdPersonState_LoadGame();
-    return;
 }
 
 // @f4 0x141246cf0  game/ai/camera/FurnitureCameraState.cpp:94
@@ -370,7 +368,6 @@ void ThirdPersonState_Revert();
 void FurnitureCameraState_Revert(void)
 {
     ThirdPersonState_Revert();
-    return;
 }
 
 // @f4 0x141246d00  game/ai/camera/FurnitureCameraState.cpp:251
@@ -1055,7 +1052,7 @@ namespace ns_init_bhkConvert_vHk2BSScaleSC_FurnitureCameraState {
 extern float fHk2BSScaleSC_FurnitureCameraState;
 extern float vHk2BSScaleSC_FurnitureCameraState[3];
 
-// src: reasoned name (static initializer filling a global float triple from a shared constant)
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name (static initializer filling a global float triple from a shared constant)
 void InitPoint()
 {
     vHk2BSScaleSC_FurnitureCameraState[0] = fHk2BSScaleSC_FurnitureCameraState;
@@ -1105,7 +1102,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fur
 
 // @f4 0x142beeda0
 namespace ns_atexit_FurnitureCameraState_Update_camTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FurnitureCameraState::Update::camTarget'
 
 extern char camTarget_FurnitureCameraState;
 void BSFixedString_dtor(void *object);

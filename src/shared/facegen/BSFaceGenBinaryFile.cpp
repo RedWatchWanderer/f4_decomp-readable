@@ -255,7 +255,8 @@ public:
 uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
 {
     const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(stream == 0)) {
+    if (stream != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream);
         reinterpret_cast<DispatchInterface_13*>(stream)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
@@ -278,7 +279,6 @@ void BSResourceFaceGenBinaryFile_close(uint64_t self)
     }
     delete reinterpret_cast<DispatchInterface_1a*>(oldStream);
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
-    return;
 }
 
 // @f4 0x14066a390  shared/facegen/BSFaceGenBinaryFile.cpp:225
@@ -402,7 +402,6 @@ extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_co
 
 bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
 {
-  int uint;
   int64_t length;
 
   if (*_Right == '\0') {
@@ -411,7 +410,7 @@ bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
   else {
     length = strlen(_Right);
   }
-  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(length));
+  int uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), _Left->_Mysize, (uint64_t)(_Right), (uint64_t)(length));
   return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char
@@ -554,14 +553,14 @@ struct Object
 	char* _Mylast;
 	char* _Myend;
 };
-void std_vector_char_std_allocator_char_resize(Object* apThis);
+void std_vector_char_std_allocator_char_resize(Object* apThis, unsigned __int64);
 
-Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
+Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis, unsigned __int64 _Count)
 {
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
-	std_vector_char_std_allocator_char_resize(apThis);
+	std_vector_char_std_allocator_char_resize(apThis, _Count);
 	return apThis;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_ctor_uint64
@@ -1130,7 +1129,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile()
 }
 
 // @f4 0x142bb6f20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile()
 {
@@ -1138,7 +1137,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBin
 
 // @f4 0x142bb6f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile()
 {

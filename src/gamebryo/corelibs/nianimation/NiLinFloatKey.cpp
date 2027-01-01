@@ -131,18 +131,17 @@ void NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, u
 }   // namespace ns_NiLinFloatKey_Interpolate
 
 // @f4 0x141c4efb0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:46
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinFloatKey::Equal
 void NiFloatKey_Equal();
 
 void NiLinFloatKey_Equal(void)
 {
     NiFloatKey_Equal();
-    return;
 }
 
 // @f4 0x141c4efc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:40
 namespace ns_NiLinFloatKey_FillDerivedVals {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiLinFloatKey::FillDerivedVals
 
 void NiLinFloatKey_FillDerivedVals()
 {

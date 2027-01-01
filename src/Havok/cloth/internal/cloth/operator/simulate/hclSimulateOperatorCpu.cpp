@@ -469,7 +469,7 @@ uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator
         uint32_t a = (count * 3) << 4;
         uint32_t b = (count + 0xf) & 0xfffffff0;
         a = (a + 0x7f) & 0xffffff80;
-        b = b * 3;
+        b *= 3;
         return a + b;
     }
     return 0;
@@ -1050,7 +1050,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
         return 1;
     }
 
-    bool isEval = (static_cast<uint32_t>(rawVal) >> 31) & 1;
+    bool isEval = (rawVal >> 31) & 1;
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
@@ -1065,7 +1065,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     }
 
     const char* clientID = dot + 1;
-    int expiryVal = static_cast<int>((static_cast<uint32_t>(rawVal) ^ 0x16d5ce4eu) & 0x7fffffffu);
+    int expiryVal = static_cast<int>((rawVal ^ 0x16d5ce4eu) & 0x7fffffffu);
 
     if (isEval) {
         int64_t currentTime = hkGetSystemTime() >> 8;
@@ -1122,7 +1122,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
         }
         total ^= 0x16d5ce4eu;
         total &= 0x7fffffffu;
-        if (static_cast<uint32_t>(clientHash) != total) {
+        if (clientHash != total) {
             hkErrorMessage("Product:hcl Key Code is invalid or is for a different product version.\nPlease contact Havok.com\nNo simulation possible.");
             return 1;
         }

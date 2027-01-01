@@ -201,7 +201,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
     char serrorText[1024];
     uint32_t* bound = (uint32_t*)(boundBits & ~(uint64_t)1);
     bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetWritableStringTable(), &stream, &typeRef);
-    ok = ok && stream.Write((uint32_t)(flags >> 3));
+    ok = ok && stream.Write(flags >> 3);
     if (bound)
         ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == BSStorageDefs::NONE;
     if (!ok) {

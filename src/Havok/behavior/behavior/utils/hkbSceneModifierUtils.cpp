@@ -270,8 +270,8 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
                 {
                     hkbRagdollDriver_driveToPose(sub->m0->m40, timestep, sub->m10, sub->m8);
                 }
-                cur = cur + 8;
-                index = index + 1;
+                cur += 8;
+                ++index;
             } while (index < sceneCharacters.m_characterInfos_m_size);
             value7 = index;
         }
@@ -293,7 +293,7 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
                 {
                     hkbRagdollDriver_postPhysics(sub2->m0->m40, sub2->m10, 0.0f, sub2->m8);
                 }
-                cur3 = cur3 + 1;
+                ++cur3;
             } while (cur3 < sceneCharacters.m_characterInfos_m_size);
             value13 = cur3;
         }
@@ -405,7 +405,6 @@ unsigned char hkbCharacterControllerDriver_isIntegratedWithPhysics(void*);
 
 void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModifier* apArg1, hkbSceneCharacters& sceneCharacters, float timestep)
 {
-    Object* tls;
     Object2* entry;
     int count;
     int i;
@@ -414,7 +413,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
     Object5* driverData;
     Object8* postData;
 
-    tls = (Object*)TlsGetValue(hkMonitorStream_m_instance);
+    Object* tls = (Object*)TlsGetValue(hkMonitorStream_m_instance);
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
@@ -437,9 +436,9 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
                 if (hoist0 != 0)
                 {
                     hkbCharacterControllerDriver_drive(hoist0, timestep, driverData->m10, driverData->m8);
-                    integrated = integrated | hkbCharacterControllerDriver_isIntegratedWithPhysics(hoist0);
+                    integrated |= hkbCharacterControllerDriver_isIntegratedWithPhysics(hoist0);
                 }
-                i = i + 1;
+                ++i;
             } while (i < count);
         }
 
@@ -459,7 +458,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
                 {
                     hkbCharacterControllerDriver_postPhysics(postData->m0->m_characterControllerDriver, timestep, postData->m10, postData->m8);
                 }
-                j = j + 1;
+                ++j;
             } while (j < count);
         }
     }

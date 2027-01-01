@@ -46,3 +46,10 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     int Compare(const BSFixedString &) const;
 };
+
+// Equal strings share one entry of the pool, so the handles are compared. Opt-in, because many sources declare these two
+// operators themselves: #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS before the first #include.
+#if defined(BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS)
+inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }   // 0x140003240
+inline bool operator!=(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData != arRhs.pData; }
+#endif

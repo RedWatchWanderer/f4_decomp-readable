@@ -2282,7 +2282,6 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
 {
     int64_t *v2;
     int64_t v3;
-    bool v4;
     bool bsaveSucceded;
     uint32_t EVar6;
     uint16_t home_18;
@@ -2290,15 +2289,15 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
     uint8_t s28[16];
 
     MemoryContextScope ctx0(0x12);
-    v4 = ((GameVM *)(self))->IsCompletelyFrozen();
+    bool v4 = ((GameVM *)(self))->IsCompletelyFrozen();
     if (v4) {
         if (*(int64_t *)&((fields::GameVM *)self)->pSaveLoadInterface != 0) {
             v4 = *(bool *)(pSaveLoadManager + 0x3c);
             bsaveSucceded = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(arStorage), v4);
             if (!bsaveSucceded) {
-                BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",BSScript::ErrorLogger::ERR_ERROR);
+                BSScript_ErrorLogger_PostError_char_56_BGSGameVM (self + 0x130, "Errors occurred while saving the Papyrus save game data",BSScript::ErrorLogger::ERR_ERROR);
             }
-            if (v4 == false) {
+            if (!v4) {
                 (*(void (**)(int64_t *))(**(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface + 0x28))(*(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface);
                 return;
             }
@@ -2309,11 +2308,11 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
         m_s38.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s38.f1 = "Someone tried to save without freezing the Papyrus VM first. Script save will be flagged as invalid!" ;
         BSFixedString_ctor(s28);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t *)(self + 0x130),(uint8_t *)&m_s38.f0,BSScript::ErrorLogger::ERR_ERROR);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(self + 0x130,(uint8_t *)&m_s38.f0,BSScript::ErrorLogger::ERR_ERROR);
         BSFixedString_dtor(s28);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s38.f0);
         v2 = *(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface;
-        if (v2 != (int64_t *)0x0) {
+        if (v2 != nullptr) {
             ((BSScript::IVMSaveLoadInterface *)v2)->MarkSaveInvalid(*(::BSStorage *)arStorage);
             home_18 = 0xffff;
             if (!((arStorage[0x18] == (uint8_t)0x0) || (*(int64_t *)(arStorage + 0x10) == 0))) {
@@ -2322,7 +2321,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
                     v3 = *(int64_t *)(arStorage + 0x10);
                     **(uint16_t **)(v3 + 0x10) = home_18;
                     v2 = (int64_t *)(v3 + 0x10);
-                    *v2 = *v2 + 2;
+                    *v2 += 2;
                     return;
                 }
             }
@@ -2331,7 +2330,6 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
             }
         }
     }
-    return;
 }
 }   // namespace ns_GameVM_SaveGame
 

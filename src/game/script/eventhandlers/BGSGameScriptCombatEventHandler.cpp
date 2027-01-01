@@ -61,6 +61,8 @@
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
 
+class BGSProjectile;
+
 // @f4 0x1412ea370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -105,7 +107,7 @@ bool BGSGameScriptCombatEventHandler_lambda_4b841932_operator_call(void* context
 
 // @f4 0x1412ea410  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -116,7 +118,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -318,7 +320,7 @@ uint64_t GameScript_CombatEventHandler_dtor(uint64_t self)
         BSTSingletonSDMBase_pinstanceS_CombatEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESHitEvent_vftable);
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSRadiationDamageEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESMagicEffectApplyEvent_vftable);
@@ -1081,7 +1083,7 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyEffe
 
 // @f4 0x1412eb4b0  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:1843
 namespace ns_GameScript_CombatEventHandler_RegisterForRadiationDamageEvent {
-// A recursive spin lock; the release is inlined.  src: reasoned name
+// A recursive spin lock; the release is inlined.  src: PDB 1.10.155 (name)
 struct BSSpinLock {
     uint32_t OwningThread;  // +0x00
     uint32_t uiLockCount;     // +0x04
@@ -1340,48 +1342,39 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
         int item26;
         int item27;
     } locals;
-    __int64 item172;
-    __int64 value5;
-    __int64 value6;
-    __int64 third2;
-    __int64 ptr2;
-    __int64 item173;
-    __int64 twelfth2;
     unsigned int value14;
-    __int64 ptr3;
-    __int64 item174;
-    __int64 fourth2;
     unsigned int value18;
-    __int64 ptr4;
-    __int64 item175;
-    __int64 eighth2;
     unsigned int value22;
-    item172 = (__int64)&locals.item17;
+    __int64 item172 = (__int64)&locals.item17;
     locals.item25 = 0;
     locals.item26 = (unsigned int)0;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(item172, (__int64)"%s\t", apLinePrefix);
-    value5 = apLinePrefix;
-    value6 = (__int64)(&((BSScript::IVirtualMachine *)aVM)->GetErrorLogger());
-    BSScript_ICachedErrorMessage_ctor((__int64)&locals);
+    __int64 value5 = apLinePrefix;
+    __int64 value6 = (__int64)(&((BSScript::IVirtualMachine *)aVM)->GetErrorLogger());
+    __int64 value7 = (__int64)&locals;
+    __int64 value8 = value6;
+    BSScript_ICachedErrorMessage_ctor(value7);
     locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_58947988_vftable;
-    third2 = (__int64)&locals.third;
-    locals.second = (__int64)&value5;
+    __int64 value9 = (__int64)&value5;
+    __int64 third2 = (__int64)&locals.third;
+    locals.second = value9;
     BSFixedString_ctor(third2);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value8, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor((__int64)&locals.third);
     BSScript_ICachedErrorMessage_dtor((__int64)&locals);
-    ptr2 = obj + 40;
+    __int64 ptr2 = obj + 40;
     BSSpinLock_Lock(ptr2, 0);
-    item173 = (__int64)&locals.item17;
-    twelfth2 = (__int64)&locals.twelfth;
+    __int64 item173 = (__int64)&locals.item17;
+    __int64 value12 = obj + 56;
+    __int64 twelfth2 = (__int64)&locals.twelfth;
     locals.twelfth = item173;
     locals.item13 = aObject;
     locals.item14 = aScriptName;
     locals.item15 = aVM;
-    BSTScatterTableBase_ForEachImpl_lambda_3647a27c(obj + 56, twelfth2);
+    BSTScatterTableBase_ForEachImpl_lambda_3647a27c(value12, twelfth2);
     if (ptr2 != 0) {
         value14 = *(int*)(ptr2 + 4);
-        if (value14 + -1 == 0) {
+        if (value14 - 1 == 0) {
             *(int*)ptr2 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr2 + 4), (long)0, (long)(int)value14);
@@ -1389,18 +1382,19 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
             _InterlockedDecrement((long*)(ptr2 + 4));
         }
     }
-    ptr3 = obj + 96;
+    __int64 ptr3 = obj + 96;
     BSSpinLock_Lock(ptr3, 0);
-    item174 = (__int64)&locals.item17;
-    fourth2 = (__int64)&locals.fourth;
+    __int64 item174 = (__int64)&locals.item17;
+    __int64 value16 = obj + 112;
+    __int64 fourth2 = (__int64)&locals.fourth;
     locals.fourth = item174;
     locals.fifth = aObject;
     locals.sixth = aScriptName;
     locals.seventh = aVM;
-    BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(obj + 112, fourth2);
+    BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(value16, fourth2);
     if (ptr3 != 0) {
         value18 = *(int*)(ptr3 + 4);
-        if (value18 + -1 == 0) {
+        if (value18 - 1 == 0) {
             *(int*)ptr3 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr3 + 4), (long)0, (long)(int)value18);
@@ -1408,18 +1402,19 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
             _InterlockedDecrement((long*)(ptr3 + 4));
         }
     }
-    ptr4 = obj + 152;
+    __int64 ptr4 = obj + 152;
     BSSpinLock_Lock(ptr4, 0);
-    item175 = (__int64)&locals.item17;
-    eighth2 = (__int64)&locals.eighth;
+    __int64 item175 = (__int64)&locals.item17;
+    __int64 value20 = obj + 168;
+    __int64 eighth2 = (__int64)&locals.eighth;
     locals.eighth = item175;
     locals.ninth = aObject;
     locals.tenth = aScriptName;
     locals.eleventh = aVM;
-    BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(obj + 168, eighth2);
+    BSTScatterTableBase_ForEachImpl_lambda_37f4ed17(value20, eighth2);
     if (ptr4 != 0) {
         value22 = *(int*)(ptr4 + 4);
-        if (value22 + -1 == 0) {
+        if (value22 - 1 == 0) {
             *(int*)ptr4 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)(ptr4 + 4), (long)0, (long)(int)value22);
@@ -1427,7 +1422,6 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
         }
         _InterlockedDecrement((long*)(ptr4 + 4));
     }
-    return;
 }
 }   // namespace ns_GameScript_CombatEventHandler_DumpEventInformationToLog
 
@@ -3059,9 +3053,9 @@ unsigned char GameScript_MagicEffectApplyFilter_PassesFilter(unsigned __int64, u
 unsigned int BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call(Object* apThis, unsigned __int64 aFilter, Arg2* arbRemove)
 {
 	unsigned char u182 = GameScript_MagicEffectApplyFilter_PassesFilter(aFilter, apThis->aCaster, apThis->apEffect->u0, apThis->aHandlePolicy);
-	apThis->bretVal->u0 = (unsigned char)u182;
-	unsigned int v0 = (unsigned char)u182;
-	arbRemove->u0 = (unsigned char)u182;
+	apThis->bretVal->u0 = u182;
+	unsigned int v0 = u182;
+	arbRemove->u0 = u182;
 	return !(unsigned char)v0;
 }
 }   // namespace ns_BGSGameScriptCombatEventHandler_lambda_1fd12bb6_operator_call
@@ -3620,7 +3614,6 @@ void BSTArray_ConditionalRemove_lambda_20562221(void*, void*, unsigned char, voi
 void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg1, Object2* apFilterSet)
 {
     StackObj20 tmp;
-    void* tmp2;
     Object13* value = apFilterSet->pPtr;
     int value2 = apArg1->abMatchFilter->m0;
     int value3 = apArg1->aeBlockHitFilter->m0;
@@ -3647,7 +3640,7 @@ void BGSGameScriptCombatEventHandler_lambda_cdd873e4_operator_call(Object* apArg
     }
     tmp.mc = value10;
     tmp.m10 = value6;
-    tmp2 = &tmp;
+    void* tmp2 = &tmp;
     tmp.m14 = value5;
     tmp.m18 = value4;
     tmp.m1c = value3;
@@ -4934,7 +4927,7 @@ struct RadiationDamageRegistrationList
 };
 
 // Applies the six arguments.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void RadiationDamageRegistrationList::DumpEventInformationToLog(void* apLinePrefix, void* aEventTarget, void* aObjToFind, void* aScriptName, void* aVM)
 {
     Args args;
@@ -5437,10 +5430,8 @@ extern "C" void GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(uint64_t va
 void BGSGameScriptCombatEventHandler_lambda_ea9a7807_operator_call(Object* object, const uint64_t& context)
 {
     uint8_t flag = *object->abMatchFilter;
-    void* unknown0082;
-    void* unknown0102;
-    unknown0102 = *object->apEffectFilter;
-    unknown0082 = *object->ahCasterFilter;
+    void* unknown0102 = *object->apEffectFilter;
+    void* unknown0082 = *object->ahCasterFilter;
     uint64_t target = context + 8;
     void* base = object->apObject;
     ArgList args;
@@ -5473,10 +5464,8 @@ extern "C" void GameScript_GetFromMapCallAndClear_MagicEffectApplyFilterSet(uint
 void BGSGameScriptCombatEventHandler_lambda_72d6bda3_operator_call(Object* object, const uint64_t& context)
 {
     uint8_t flag = *object->abMatchFilter;
-    void* unknown0082;
-    void* unknown0102;
-    unknown0102 = *object->apEffectFilter;
-    unknown0082 = *object->ahCasterFilter;
+    void* unknown0102 = *object->apEffectFilter;
+    void* unknown0082 = *object->ahCasterFilter;
     uint64_t target = context + 8;
     void* base = object->apObject;
     ArgList args;
@@ -5784,7 +5773,7 @@ int BGSGameScriptCombatEventHandler_lambda_37f4ed17_operator_call(Object2* apArg
         BSStaticStringT_64* value2 = apArg1->indentedPrefix;
         tmp.m8 = aDamageTarget;
         void* value3 = value2->pString;
-        tmp.m0 = (value2->pString != 0 ? (void*)(value2->pString) : (void*)(""));
+        tmp.m0 = (value2->pString != 0 ? value2->pString : (void*)(""));
         tmp.m10 = apArg1->aObject;
         tmp.m18 = apArg1->aScriptName;
         tmp.m20 = apArg1->aVM;
@@ -6365,6 +6354,7 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_afa2e970_operator_call(Objec
     {
         value = 0;
     }
+    void* value2 = apArg1->bretVal;
     apArg1->bretVal->m0 = value;
     if (apValue->pPtr != 0)
     {
@@ -6532,6 +6522,7 @@ unsigned int BGSGameScriptCombatEventHandler_lambda_1de7aca9_operator_call(Objec
     {
         value = 0;
     }
+    void* value2 = apArg1->bretVal;
     apArg1->bretVal->m0 = value;
     if (apValue->pPtr != 0)
     {
@@ -11705,8 +11696,7 @@ void BSTScatterTableBase_ConditionalRemoveImpl_lambda_0435c71e(char*, uint64_t*)
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void GameScript_ForceReleaseObjectMap_HitRegistrationList(uint64_t aObject, char* aMapToClean)
 {
-    uint64_t l30;
-    l30 = aObject;
+    uint64_t l30 = aObject;
     BSTScatterTableBase_ConditionalRemoveImpl_lambda_0435c71e((aMapToClean + 0x8), &l30);
 }
 
@@ -13132,7 +13122,9 @@ bool GameScript_LoadSet_lambda_85f69012(ScriptObjectSet& aSetToLoad, const Scrip
 
 // @f4 0x1412fb240  bsscript/BSScriptErrorLogger.h:236
 namespace ns_BSScript_ErrorLogger_PostError_lambda_466dd68b {
-struct ScriptErrorLog;
+namespace BSScript {
+struct ErrorLogger;
+}
 struct ScriptErrorContext;
 struct ErrorText
 {
@@ -13145,7 +13137,7 @@ void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(ErrorText* text);
 void BSFixedString_dtor(ErrorText* text);
-void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ScriptErrorLog* log, CachedErrorMessage* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* log, CachedErrorMessage* message, uint32_t severity);
 
 struct CachedErrorMessage
 {
@@ -13168,7 +13160,7 @@ struct CachedErrorMessage
     }
 };
 
-void BSScript_ErrorLogger_PostError_lambda_466dd68b(ScriptErrorLog* log, const ScriptErrorContext* aFunctorOrString, uint32_t aSeverity)
+void BSScript_ErrorLogger_PostError_lambda_466dd68b(BSScript::ErrorLogger* log, const ScriptErrorContext* aFunctorOrString, uint32_t aSeverity)
 {
     CachedErrorMessage message(aFunctorOrString);
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(log, &message, aSeverity);
@@ -18872,22 +18864,23 @@ void BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet(ResourceCall
 
 // @f4 0x141301f70  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue {
-void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis, const BGSProjectile*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis, const BGSProjectile* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue
 
 // @f4 0x141301f90  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler {
-void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis);
+void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis)
+void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis);
+	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler

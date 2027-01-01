@@ -325,7 +325,7 @@ void* MovementTweenerAgentTargetPosAndVel_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentTargetPosAndVel & 1) == 0)
     {
-        S4_MovementTweenerAgentTargetPosAndVel = S4_MovementTweenerAgentTargetPosAndVel | 1;
+        S4_MovementTweenerAgentTargetPosAndVel |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentTargetPosAndVel, "Target Pos and Vel");
         atexit_atonexit(atexit_MovementTweenerAgentTargetPosAndVel_QClassAgentType_typeString);
     }
@@ -1224,7 +1224,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndV
 
 // @f4 0x142c03c60
 namespace ns_atexit_autoRegisterMovementTweenerAgentTargetPosAndVel {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerAgentTargetPosAndVel'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementTweenerAgentTargetPosAndVel;
@@ -1257,7 +1257,7 @@ void DestroyINISetting_bContinueTweeingAfterTweenerEnd_Pathfinding()
 
 // @f4 0x142c03cb0
 namespace ns_atexit_MovementTweenerAgentTargetPosAndVel_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerAgentTargetPosAndVel::QClassAgentType::typeString'
 
 extern char typeString_MovementTweenerAgentTargetPosAndVel;
 void BSFixedString_dtor(void *object);

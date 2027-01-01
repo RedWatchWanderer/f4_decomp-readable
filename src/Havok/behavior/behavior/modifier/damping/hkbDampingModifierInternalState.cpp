@@ -97,7 +97,7 @@ struct SourceData
     uint32_t value48;
 };
 
-struct DestData
+struct hkbDampingModifier
 {
     uint8_t unk00[0x6c];
     uint32_t m_dampedValue;
@@ -109,7 +109,7 @@ struct DestData
     uint32_t m_previousError;
 };
 
-void hkbDampingModifier_setInternalState(DestData* dest, const SourceData* src)
+void hkbDampingModifier_setInternalState(hkbDampingModifier* dest, const SourceData* src)
 {
     __m128 a = *(__m128*)src->block10;
     *(__m128*)dest->m_dampedVector = a;
@@ -144,7 +144,7 @@ hkbDampingModifierInternalState* hkbDampingModifierInternalState_ctor(hkbDamping
 
 // @f4 0x141fcb1a0  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:24
 namespace ns_hkbDampingModifierInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

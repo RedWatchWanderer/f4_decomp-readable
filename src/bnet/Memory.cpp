@@ -2283,8 +2283,9 @@ extern uint64_t (*bnet_impl_Memory_s_allocator)(uint32_t);
 uint64_t bnet_impl_Memory_New_HINSTANCE_HINSTANCE(uint64_t arg1)
 {
     const uint64_t callResult1 = bnet_impl_Memory_s_allocator(8);
-    if (!(callResult1 == 0)) {
-        *reinterpret_cast<uint64_t*>(callResult1) = *reinterpret_cast<const uint64_t*>(arg1);
+    if (callResult1 != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        *reinterpret_cast<uint64_t*>(callResult1) = value2;
         return callResult1;
     }
     return callResult1;
@@ -4220,8 +4221,7 @@ void* bnet_impl_Memory_New_GameAccountExternalLinkConflictResolveFlow_AccountRes
                     void* completion, void* callback)
 {
     void* provider = nullptr;
-    void* memory;
-    memory = (void*)bnet_impl_Memory_s_allocator(0x180);
+    void* memory = (void*)bnet_impl_Memory_s_allocator(0x180);
     return new (memory) bnet_GameAccountExternalLinkConflictResolveFlow_ctor::GameAccountExternalLinkFlow(
         globalInfo,
         *providerRef != nullptr ? (char*)*providerRef + 8 : provider,
@@ -4257,8 +4257,7 @@ void* bnet_impl_Memory_New_GameAccountExternalLinkFlow_ExternalAuthInfo(void* gl
                     void* completion, void* callback)
 {
     void* provider = nullptr;
-    void* memory;
-    memory = (void*)bnet_impl_Memory_s_allocator(0x180);
+    void* memory = (void*)bnet_impl_Memory_s_allocator(0x180);
     return new (memory) bnet_GameAccountExternalLinkFlow_ctor::GameAccountExternalLinkFlow(
         globalInfo,
         *providerRef != nullptr ? (char*)*providerRef + 8 : provider,
@@ -6878,7 +6877,7 @@ uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t bnet_impl_Memory_PlacementNew_CSha256(uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         memset_2(arg1, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x68));
         return arg1;
     }
@@ -7934,16 +7933,16 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 void bnet_impl_Memory_PlacementDelete_bnet_VCCS_AssociatedMedia(uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf0);
-        if (!(value131 == 0)) {
+        if (value131 != 0) {
             bnet_impl_detail_ToValue_ctor_helper(value131);
             *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0x100) = static_cast<uint64_t>(0);
         }
         const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        if (!(value591 == 0)) {
+        if (value591 != 0) {
             bnet_impl_detail_ToValue_ctor_helper(value591);
             *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
@@ -10096,7 +10095,6 @@ void bnet_impl_Memory_Delete_bnet_AccountLinkingResult();
 void bnet_impl_Memory_Deleter_bnet_AccountLinkingResult(void)
 {
     bnet_impl_Memory_Delete_bnet_AccountLinkingResult();
-    return;
 }
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_AccountLinkingResult
 

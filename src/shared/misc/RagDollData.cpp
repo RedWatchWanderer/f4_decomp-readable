@@ -1271,7 +1271,7 @@ extern "C" float vBS2HkScaleSC_RagDollData;
 extern "C" float vBS2HkScaleSC_m128_f32_1_RagDollData;
 extern "C" float vBS2HkScaleSC_m128_f32_2_RagDollData;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_RagDollData()
 {
     float v = fBS2HkScaleSC_RagDollData;
@@ -1288,7 +1288,7 @@ extern "C" float vHk2BSScaleSC_RagDollData;
 extern "C" float vHk2BSScaleSC_m128_f32_1_RagDollData;
 extern "C" float vHk2BSScaleSC_m128_f32_2_RagDollData;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_RagDollData()
 {
     float v = fHk2BSScaleSC_RagDollData;

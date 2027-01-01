@@ -93,7 +93,6 @@ void BSPathingRequest_Write();
 void PathingRequest_Write(void)
 {
     BSPathingRequest_Write();
-    return;
 }
 
 // @f4 0x14077b690  shared/pathfinding/pathing/PathingRequest.cpp:73
@@ -102,7 +101,6 @@ void BSPathingRequest_Read();
 void PathingRequest_Read(void)
 {
     BSPathingRequest_Read();
-    return;
 }
 
 // @f4 0x14077b6a0  bssystem/bstcreatefactory.h:124
@@ -246,9 +244,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest(Factory* fac
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequest;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -486,7 +483,7 @@ void init_autoRegisterPathingRequest()
 
 // @f4 0x142bbe230
 namespace ns_atexit_autoRegisterPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequest;

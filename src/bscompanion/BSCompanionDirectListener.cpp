@@ -81,7 +81,7 @@ unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis,
 	return 0;
 	}
 	unsigned int r3 = BSCompanionDirectConnection_ctor(r2, kLocal10.u0);
-	return (unsigned int)r3;
+	return r3;
 	}
 	if (BSSocketError_INACTIVEDISABLED == platformCode)
 	{

@@ -17,13 +17,11 @@ uint8_t bnet_JsonSubString_CopyTo_300_1(uint64_t *, int64_t);
 
 void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int64_t a4)
 {
-    char v1;
-    int v2;
     uint64_t v3;
     uint64_t home_8;
     struct { uint64_t f0; uint64_t f1; } m_s28;
 
-    v1 = bnet_BasicSubString_char_operator_eq_2(a1 + 8,"small");
+    char v1 = bnet_BasicSubString_char_operator_eq_2(a1 + 8,"small");
     if (v1 != '\0') {
         *(uint32_t *)(a2 + 0x160) = 0;
         *(uint64_t *)(a2 + 0x168) = 0x300;
@@ -51,7 +49,7 @@ void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int
     }
     m_s28.f0 = 0;
     m_s28.f1 = 0;
-    v2 = bnet_ElementNode_GetString(a1,&str_url,&m_s28.f0);
+    int v2 = bnet_ElementNode_GetString(a1,&str_url,&m_s28.f0);
     if (v2 != 0) {
         *a3 = 0x2000000000005;
         *(uint64_t *)(a4 + 8) = 0;
@@ -74,7 +72,6 @@ void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int
             *(uint64_t *)(a2 + 0x158) = home_8;
         }
     }
-    return;
 }
 
 // @f4 0x1426d6620

@@ -7,7 +7,7 @@
 extern "C" float ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier;
 
 // Sets the scale from the ratio of the reference length to the square root of the
-// squared unit length.  src: reasoned name
+// squared unit length.  Original: dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT'. src: reasoned name
 void UpdateLengthScale()
 {
     ISQRT_ADDITIVE_CONSTANT_BSPSysHavokUpdateModifier = 1.000311f / sqrtf(0.959066f);

@@ -15,7 +15,6 @@ void hkaNURBS_ApproximateCurve();
 void hkaCompression_approximateNURBSCurve(void)
 {
     hkaNURBS_ApproximateCurve();
-    return;
 }
 
 // @f4 0x141fc0830  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1776
@@ -44,13 +43,15 @@ FourDwordValue& FourDwordValue::operator=(const FourDwordValue& other)
 }   // namespace ns_hkaNURBS_Point_operator_assign
 
 // @f4 0x141fc0880  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1794
-struct Components
+struct hkaNURBS {
+struct Point
 {
     float w, x, y, z;
-    Components& hkaNURBS_Point_operator_add_assign(const Components& other);
+    Point& hkaNURBS_Point_operator_add_assign(const Point& other);
+};
 };
 
-Components& Components::hkaNURBS_Point_operator_add_assign(const Components& other)
+hkaNURBS::Point& hkaNURBS::Point::hkaNURBS_Point_operator_add_assign(const hkaNURBS::Point& other)
 {
     w = other.w + w;
     x += other.x;
@@ -438,7 +439,7 @@ float hkaNURBS_Point_Dot(const float* P, const float* Q)
     float sum = hkaNURBS_Point_operator_index(P, 1) * hkaNURBS_Point_operator_index(Q, 1);
     sum += hkaNURBS_Point_operator_index(P, 0) * hkaNURBS_Point_operator_index(Q, 0);
     sum += hkaNURBS_Point_operator_index(P, 2) * hkaNURBS_Point_operator_index(Q, 2);
-    sum = sum + hkaNURBS_Point_operator_index(P, 3) * hkaNURBS_Point_operator_index(Q, 3);
+    sum += hkaNURBS_Point_operator_index(P, 3) * hkaNURBS_Point_operator_index(Q, 3);
     return (&sum)[0];
 }
 
@@ -1644,20 +1645,18 @@ int hkaMatrix_float_Size(void*);  // hkaMatrix_float_Size (src: f4decomp symbol 
 
 void hkaCGSolver_float_CopyNegative(void* object, void* entry)
 {
-    int value;
     float* node;
-    int count;
     float amount;
 
-    value = hkaMatrix_float_Size(object);
-    count = 0;
+    int value = hkaMatrix_float_Size(object);
+    int count = 0;
     if (0 < value)
     {
         do
         {
             node = hkaMatrix_float_operator_call_hkaNURBS(object, count);
             amount = hkaMatrix_float_operator_call_hkaNURBS_3(entry, count);
-            count = count + 1;
+            ++count;
             *node = -amount;
         } while (count < value);
     }
@@ -1877,35 +1876,59 @@ float hkaMatrix_float_operator_call_hkaNURBS_3(__int64, int);
 int hkaMatrix_float_Size(__int64);
 static __forceinline void Help_1(float& v1063, float& v1062, __int64& v1012, float& v1071, __int64& v1061, unsigned int& v1060, unsigned int& v1027, float& v1077)
 {
-    v1063 = (float)(v1062 * (float)*(float*)((char*)(v1012)));
-    v1071 = (float)hkaMatrix_float_operator_call_hkaNURBS_3((__int64)(v1061), (int)((int)(v1060)));
-    v1027 = (unsigned int)(v1027 + (unsigned int)1);
-    v1077 = (float)(v1063 + v1071);
+    v1063 = v1062 * *(float*)((char*)(v1012));
+    v1071 = hkaMatrix_float_operator_call_hkaNURBS_3(v1061, (int)(v1060));
+    v1027 = v1027 + (unsigned int)1;
+    v1077 = v1063 + v1071;
 }
 
 void hkaCGSolver_float_ScaleAdd_hkaNURBS_2(__int64 c, __int64 a, __int64 u, __int64 b)
 {
+    __int64 v1009;
+    __int64 v1010;
+    __int64 v1011;
+    __int64 v1012;
+    __int64 v1013;
     unsigned int size;
     unsigned int v1027;
+    unsigned int v1028;
+    unsigned int v1029;
+    __int64 v1030;
     __int64 hkaNURBS;
+    unsigned int v1044;
+    __int64 v1045;
+    __int64 v1046;
     float hkaNURBS2;
+    unsigned int v1060;
     __int64 v1061;
     float v1062;
     float v1063;
     float v1071;
     float v1077;
-    size = (int)hkaMatrix_float_Size((__int64)(a));
+    v1009 = c;
+    v1010 = a;
+    v1011 = b;
+    v1012 = u;
+    size = hkaMatrix_float_Size(v1010);
+    v1013 = a;
 
-    v1027 = (unsigned int)((unsigned int)0);
-    if ((int)(size) > (int)0) {
+    v1027 = (unsigned int)0;
+    v1028 = size;
+    if ((int)(size) > 0) {
         do {
-            hkaNURBS = (__int64)hkaMatrix_float_operator_call_hkaNURBS((__int64)(c), (int)((int)(v1027)));
-            hkaNURBS2 = (float)hkaMatrix_float_operator_call_hkaNURBS_3((__int64)(b), (int)((int)(v1027)));
-            v1061 = (__int64)(a);
-            v1062 = (float)(hkaNURBS2);
-            Help_1(v1063, v1062, (__int64)((__int64)(u)), v1071, v1061, (unsigned int)(v1027), v1027, v1077);
-            *(float*)((char*)(hkaNURBS)) = (float)(v1077);
-        } while ((int)(v1027) < (int)(size));
+            v1029 = v1027;
+            v1030 = v1009;
+            hkaNURBS = hkaMatrix_float_operator_call_hkaNURBS(v1030, (int)(v1029));
+            v1044 = v1027;
+            v1045 = v1011;
+            v1046 = hkaNURBS;
+            hkaNURBS2 = hkaMatrix_float_operator_call_hkaNURBS_3(v1045, (int)(v1044));
+            v1060 = v1027;
+            v1061 = v1013;
+            v1062 = hkaNURBS2;
+            Help_1(v1063, v1062, v1012, v1071, v1061, v1060, v1027, v1077);
+            *(float*)((char*)(v1046)) = v1077;
+        } while ((int)(v1027) < (int)(v1028));
     }
     return;
 }
