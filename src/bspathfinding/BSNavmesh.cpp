@@ -8958,12 +8958,12 @@ void* BSTScatterTableScrapAllocator_ctor_ushort_uint(BSTScatterTableScrapAllocat
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ushort_uint
 
 // @f4 0x1424bd980  bscore/bstscraphashmap.h:83
-void BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(void*);
+void BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(void*, unsigned int);
 
-void* BSTScrapHashMap_unsigned_short_unsigned_int_ctor(void* apArg1)
+void* BSTScrapHashMap_unsigned_short_unsigned_int_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(ptr);
+    BSTScatterTableBase_ctor_ushort_uint_BSTScatterTableScrapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 

@@ -150823,7 +150823,7 @@
 },
 {
 "address":"0x1424bd980",
-"symbol":"?BSTScrapHashMap_unsigned_short_unsigned_int_ctor@@YAPEAXPEAX@Z",
+"symbol":"?BSTScrapHashMap_unsigned_short_unsigned_int_ctor@@YAPEAXPEAXI@Z",
 "size":27
 },
 {
