@@ -17946,7 +17946,7 @@ struct hknpShapeKeyPath
 
     __forceinline hknpShapeKeyPath() { reset(); }
 
-    unsigned int makeKey(unsigned int subKey, int numBits) const
+    __forceinline unsigned int makeKey(unsigned int subKey, int numBits) const
     {
         const int size = m_size + numBits;
         unsigned int shiftedSubkey = ((subKey + 1) << (sizeof(unsigned int) * 8 - (unsigned int)size)) - 1;
