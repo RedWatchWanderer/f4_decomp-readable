@@ -759,14 +759,14 @@ void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0xc, 0, 0);
+    Object2* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0xc, 0, 0);
     Object2* value6;
-    if (result5 != 0)
+    if (memory != 0)
     {
-        result5->m0 = NiColor_BLACK;
-        result5->m4 = NiColor_BLACK_g;
-        result5->m8 = NiColor_BLACK_b;
-        value6 = result5;
+        memory->m0 = NiColor_BLACK;
+        memory->m4 = NiColor_BLACK_g;
+        memory->m8 = NiColor_BLACK_b;
+        value6 = memory;
     }
     else
     {
@@ -871,9 +871,9 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             }
         }
     }
-    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (!((value941 & 0x8000) > 0)) {
-        if (!((static_cast<uint8_t>(value941) & 4) > 0)) {
+    const uint64_t flags = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (!((flags & 0x8000) > 0)) {
+        if (!((static_cast<uint8_t>(flags) & 4) > 0)) {
             *reinterpret_cast<uint32_t*>(plightMat + 0x84) = 0;
         }
     }

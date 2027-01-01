@@ -108,11 +108,11 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     void* result;
     BSTScatterTableEntry_BSFixedString_PipboyObject_ptr* cur;
     int cur2;
-    void* value10;
-    int value13;
+    void* statMapTable;
+    int statMapSize;
     int64_t count;
     Object3* cur4;
-    void* value16;
+    void* statTypeArray;
     void* result6;
     void* value22;
     void* result11;
@@ -151,18 +151,18 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     }
     else
     {
-        value10 = apThis->StatMap_pTable;
+        statMapTable = apThis->StatMap_pTable;
         apThis->StatMap_uiSize = 0;
-        value11 = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)value10;
+        value11 = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)statMapTable;
     }
-    value13 = apThis->StatMap_uiSize;
+    statMapSize = apThis->StatMap_uiSize;
     cur4 = (Object3*)&PipboyLogData_VisibleStatTypes;
     count = 5;
-    apThis->StatMap_uiFree = value13;
-    apThis->StatMap_uiLastFree = value13;
+    apThis->StatMap_uiFree = statMapSize;
+    apThis->StatMap_uiLastFree = statMapSize;
     do
     {
-        value16 = apThis->rStatTypeArray;
+        statTypeArray = apThis->rStatTypeArray;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -170,13 +170,13 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         result6 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, 0);
         if (result6 != 0)
         {
-            value22 = PipboyObject_ctor(result6, value16);
+            value22 = PipboyObject_ctor(result6, statTypeArray);
         }
         else
         {
             value22 = 0;
         }
-        PipboyArray_AddElement(value16, value22);
+        PipboyArray_AddElement(statTypeArray, value22);
         PipboyObject_CreateMember_BSFixedStringCS(value22, PipboyLogData_StatTypeNameKeySC, (void*)TESTrackedEvents_StatCategories[cur4->m0]);
         if (MemoryManager_Instance_uiinitFence != 2)
         {

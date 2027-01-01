@@ -1457,7 +1457,7 @@ void CombatThreatMap_AddThreat_Actor(CombatThreatMap* manager, Actor* apActor, B
     float calcWeaponDamage = CombatFormulas_CalcWeaponDamage(apActor, target, 1.0f, radius);
     float value20 = Actor_GetAttackReach(apActor, arWeapon) + Actor_GetForwardLength(apActor);
     float half = fCombatThreatMeleeExpireTime_uValue_str;
-    float value28 = arspAttackData->m_pObject->Data_fStrikeAngle;
+    float strikeAngle = arspAttackData->m_pObject->Data_fStrikeAngle;
 
     uint32_t flags = CombatThreatMelee_GetClassType_local_static_guard;
     uint32_t typeId;
@@ -1480,7 +1480,7 @@ void CombatThreatMap_AddThreat_Actor(CombatThreatMap* manager, Actor* apActor, B
     threatData.value18 = half;
     threatData.value1c = half;
     threatData.value20 = value20;
-    threatData.value28 = value28;
+    threatData.value28 = strikeAngle;
     threatData.type = typeId;
     threatData.actor = apActor;
     reinterpret_cast<uint64_t&>(threatData.value2c) = 0x3f800000;
@@ -2902,8 +2902,8 @@ float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, BGSExplosion
     if (!(fdamage > value2)) {
         return -1.0f;
     }
-    const float value4 = apExplosion->Data.fInnerRadius;
-    const float fradius = CombatFormulas_CalcExplosionDamageDistance(value4, apExplosion->Data.fOuterRadius, fdamage, value2);
+    const float innerRadius = apExplosion->Data.fInnerRadius;
+    const float fradius = CombatFormulas_CalcExplosionDamageDistance(innerRadius, apExplosion->Data.fOuterRadius, fdamage, value2);
     if (fradius > fCombatThreatExplosionMinimumRadius_uValue_str) {
         return fradius;
     }

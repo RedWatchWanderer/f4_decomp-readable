@@ -242,14 +242,14 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     if (static_cast<uint8_t>(callResult1) == 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value11 = pSaveLoadGame;
-    if (value11 == 0) {
+    const uint64_t saveLoadGame = pSaveLoadGame;
+    if (saveLoadGame == 0) {
         const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
         const uint64_t value13 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
         const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value13, value12);
         return MissileProjectile_dtor(self);
     }
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(value11 + 0x360);
+    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(saveLoadGame + 0x360);
     if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
         return MissileProjectile_dtor(self);
     }

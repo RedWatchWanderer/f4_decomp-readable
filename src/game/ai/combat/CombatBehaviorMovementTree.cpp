@@ -972,18 +972,18 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementTree(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 16));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 16);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 16));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 16);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), 0.25f);
-    CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(value3) + value7) + 0x8, FLT_MAX, 1);
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldSize) + buffer), 0.25f);
+    CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(oldSize) + buffer) + 0x8, FLT_MAX, 1);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementTree
@@ -3114,10 +3114,10 @@ uint64_t CombatBehaviorTrackTarget_SaveGame(uint64_t, uint64_t);
 
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = apThread->uiStackPosition;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
-    CombatBehaviorTrackTarget_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer), apSaveGameBuffer);
+    CombatBehaviorTrackTarget_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget
 

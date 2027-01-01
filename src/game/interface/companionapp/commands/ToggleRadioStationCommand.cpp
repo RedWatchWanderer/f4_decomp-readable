@@ -132,12 +132,12 @@ void* ToggleRadioStationCommand_DoValidate(const ToggleRadioStationCommand* apAr
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
-    if (result3 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    if (memory != 0)
     {
-        return PipboyCommandResult_ctor(result3, apArg1->uiId, (result != 0), 0);
+        return PipboyCommandResult_ctor(memory, apArg1->uiId, (result != 0), 0);
     }
-    return result3;
+    return memory;
 }
 }   // namespace ns_ToggleRadioStationCommand_DoValidate
 

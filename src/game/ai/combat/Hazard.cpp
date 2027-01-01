@@ -700,11 +700,11 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 void Hazard_Kill(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x148);
-    if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(self + 0x148);
+    if ((static_cast<uint8_t>((flags >> 3)) & 1) != 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x148) = (value1 | 8);
+    *reinterpret_cast<uint32_t*>(self + 0x148) = (flags | 8);
     TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, self);
     return;
 }
@@ -1016,8 +1016,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Hazard;
 void Hazard_InitItemImpl(uint64_t self)
 {
     TESObjectREFR_InitItemImpl();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
-    const uint64_t callResult2 = RTDynamicCast(value2, 0, reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSHazard_RTTI_Type_Descriptor), 0);
+    const uint64_t objectReference = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t callResult2 = RTDynamicCast(objectReference, 0, reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSHazard_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint32_t*>(self + 0x120) = 0xbf800000u;
     *reinterpret_cast<uint64_t*>(self + 0x130) = callResult2;
     *reinterpret_cast<uint32_t*>(self + 0x128) = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);

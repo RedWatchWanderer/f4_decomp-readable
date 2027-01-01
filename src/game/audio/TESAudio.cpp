@@ -3022,8 +3022,8 @@ uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t apForm)
     if (apForm == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 5)) & 1) != 0) {
         return BSContainer::Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x40);
@@ -11180,8 +11180,8 @@ void TESAudio_DuckingMgmt_AttenInstancedIni_dtor(char* self)
 {
     *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection(self);
-    char* value2 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<INISettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self + 0x8));
+    char* collection = SettingT_INISettingCollection_pCollection;
+    reinterpret_cast<INISettingCollection*>(collection)->Remove(reinterpret_cast<Setting*>(self + 0x8));
     Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_dtor
@@ -11274,8 +11274,8 @@ void TESAudio_DuckingMgmt_InstancedIni_dtor(char* self)
 {
     *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
     SettingT_INISettingCollection_InitCollection(self);
-    char* value2 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<INISettingCollection*>(value2)->Remove(reinterpret_cast<Setting*>(self + 0x8));
+    char* collection = SettingT_INISettingCollection_pCollection;
+    reinterpret_cast<INISettingCollection*>(collection)->Remove(reinterpret_cast<Setting*>(self + 0x8));
     Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_dtor

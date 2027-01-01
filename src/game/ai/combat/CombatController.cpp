@@ -2189,7 +2189,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     unsigned char result3;
     unsigned char result4;
     NiRefObject* sub2;
-    long result5;
+    long oldRefCount;
     tmp = hAttacker_iBits;
     value = spCachedAttacker_m_pObject;
     spattacker.tmp2.m10 = value;
@@ -2226,8 +2226,8 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     if (value5 != 0)
     {
         sub2 = (NiRefObject*)&value5->m20;
-        result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub2->DeleteThis();
         }
@@ -4765,18 +4765,18 @@ int CombatController_lambda_af896bd3_operator_call(Object2* apArg1, StaticAvoidN
     if ((arAvoidNode->m10 & 1) != 0)
     {
         float value = arAvoidNode->Location_x;
-        float value2 = arAvoidNode->Location_y;
-        Object3* value3 = apArg1->apRequest;
+        float locationY = arAvoidNode->Location_y;
+        Object3* request = apArg1->apRequest;
         tmp.eType = 5;
         tmp.Point1_x = value;
-        float value4 = arAvoidNode->Location_z;
-        tmp.Point1_y = value2;
-        float value5 = arAvoidNode->fRadius;
-        tmp.Point1_z = value4;
+        float locationZ = arAvoidNode->Location_z;
+        tmp.Point1_y = locationY;
+        float radius = arAvoidNode->fRadius;
+        tmp.Point1_z = locationZ;
         float value6 = fCombatPathingObstacleAvoidNodeCost_uValue_str;
-        tmp.fRadius = value5;
+        tmp.fRadius = radius;
         tmp.fCost = value6;
-        CombatPathingRequest_AddAvoidNode(value3->m0, &tmp);
+        CombatPathingRequest_AddAvoidNode(request->m0, &tmp);
     }
     return BSContainer::Continue;
 }

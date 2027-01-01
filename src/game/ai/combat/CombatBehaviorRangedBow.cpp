@@ -1120,19 +1120,19 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextBow(layout::CombatBeh
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3));
-    const uint32_t value5 = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + size));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value5) + value9) == 0) {
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatStaticBlackboard_ctor_CombatBehaviorContextBow((static_cast<uint64_t>(value5) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value5) + value9)) = 0;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value5) + value9) + 0x8) = 0xffffffffu;
+    CombatStaticBlackboard_ctor_CombatBehaviorContextBow((static_cast<uint64_t>(oldSize) + buffer));
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer)) = 0;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = 0xffffffffu;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBow
@@ -2428,9 +2428,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_LoadGame(void*, Co
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0xc;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)oldStackSize);
 	if (v2)
 	{
 	v2->u0 = 0xff7fffff;
@@ -2569,11 +2569,11 @@ uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
 void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = apThread->uiStackPosition;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
-    BGSEquipIndex_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow((static_cast<uint64_t>(stackPosition) + stackBuffer), apSaveGameBuffer);
+    BGSEquipIndex_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x8, apSaveGameBuffer);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + stackBuffer));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value5);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame

@@ -153,11 +153,11 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
                 void* tESTopic;
-                if (result5 != 0)
+                if (memory != 0)
                 {
-                    tESTopic = DialogueResponse_ctor_TESTopic(result5, apThis->pTopic, apInfo, apSpeaker, presponse, apQuest);
+                    tESTopic = DialogueResponse_ctor_TESTopic(memory, apThis->pTopic, apInfo, apSpeaker, presponse, apQuest);
                 }
                 else
                 {

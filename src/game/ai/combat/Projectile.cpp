@@ -341,18 +341,18 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
     if (!(value171 == 0xffffffffffffffffULL)) {
         bhkCollisionQuery_CancelQuery((reinterpret_cast<uintptr_t>(typed1) + 0x18));
     }
-    const uint64_t value281 = typed1->spClosestBone;
-    if (!(value281 == 0)) {
-        const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
+    const uint64_t oldClosestBone = typed1->spClosestBone;
+    if (!(oldClosestBone == 0)) {
+        const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClosestBone)->value));
         if (!(atomicValue371 != 0)) {
-            reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldClosestBone)->DeleteThis();
         }
     }
-    const uint64_t value491 = typed1->spColObj;
-    if (!(value491 == 0)) {
-        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
+    const uint64_t oldColObj = typed1->spColObj;
+    if (!(oldColObj == 0)) {
+        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColObj)->value));
         if (!(atomicValue581 != 0)) {
-            reinterpret_cast<DispatchInterface_43*>(value491)->DeleteThis();
+            reinterpret_cast<DispatchInterface_43*>(oldColObj)->DeleteThis();
         }
     }
 }
@@ -407,14 +407,14 @@ void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, this, 4 + 8, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->mc, 4 + 8, 4);
-    void* result4;
+    void* form;
     {
         int tmp;
         tmp = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp);
-        result4 = TESForm_GetFormByNumericID(tmp);
+        form = TESForm_GetFormByNumericID(tmp);
     }
-    void* result5 = RTDynamicCast(result4, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
+    void* result5 = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
     this->pMaterialType = result5;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m38, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bProcessed, 1, 1);
@@ -5675,8 +5675,8 @@ void Projectile::DropRef(Tag)
         {
             spDroppedRefr = 0;
             NiRefObject* sub = (NiRefObject*)((char*)value9 + 0x20);
-            long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result6 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -8560,11 +8560,11 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, EnchantmentItem* a
         int result = apEnch->GetCastingType();
         if (result == 1)
         {
-            int result2 = apEnch->GetDelivery();
-            if (result2 == 1)
+            int delivery = apEnch->GetDelivery();
+            if (delivery == 1)
             {
-                MagicCaster* result3 = apArg1->ptargetActor->m0->GetMagicCaster(3);
-                result3->CastSpellImmediate(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
+                MagicCaster* magicCaster = apArg1->ptargetActor->m0->GetMagicCaster(3);
+                magicCaster->CastSpellImmediate(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
             }
         }
     }
@@ -9885,7 +9885,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
 {
   int value1;
   int64_t rTDynamicCast;
-  int64_t value3;
+  int64_t enchantmentArray;
   int64_t *value4;
 
   rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
@@ -9894,8 +9894,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
   }
   if (((apData != (int64_t *)0x0) ||
       ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
-      ) && (value3 = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(arFunc));
+      ) && (enchantmentArray = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), enchantmentArray != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(enchantmentArray), (uint64_t)(arFunc));
   }
   value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == (int64_t *)0x0) {

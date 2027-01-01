@@ -797,7 +797,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
     uint64_t *v2;
     int64_t v3;
     uint32_t addUninitialized;
-    uint8_t *v5;
+    uint8_t *childThread;
     uint32_t v6;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
@@ -809,13 +809,13 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
         BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
     for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
-        v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
+        childThread = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
         if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
-            *v2 = (uint64_t)(v5);
+            *v2 = (uint64_t)(childThread);
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;

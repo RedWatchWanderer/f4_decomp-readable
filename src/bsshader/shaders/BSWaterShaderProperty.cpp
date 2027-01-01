@@ -932,8 +932,8 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             }
         }
     }
-    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(self + 0x70);
-    if (!((value521 & 0x1000) > 0)) {
+    const uint32_t waterFlags = *reinterpret_cast<const uint32_t*>(self + 0x70);
+    if (!((waterFlags & 0x1000) > 0)) {
         *reinterpret_cast<uint8_t*>(pwaterMat + 0x160) = 0;
     }
 }

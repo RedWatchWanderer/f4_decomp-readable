@@ -933,11 +933,11 @@ extern char IUIMessageData_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void FaderData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldCallback = *reinterpret_cast<char**>((self + 0x18));
+    if (oldCallback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldCallback + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<IFadeDoneCallback*>(value1);
+            delete reinterpret_cast<IFadeDoneCallback*>(oldCallback);
         }
     }
     *reinterpret_cast<char**>(self) = IUIMessageData_vftable;

@@ -161,10 +161,10 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
     void* pfilename;
     void* value;
     void* result;
-    BSSimpleList_char_ptr* value5;
+    BSSimpleList_char_ptr* oldNext;
     Object2* value6;
     void* value17;
-    void* value13;
+    void* filenameList;
     if (apFilenameList->m0 != 0)
     {
         do
@@ -183,17 +183,17 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pfilename, 0);
             if (apFilenameList->m0->m_pkNext != 0)
             {
-                value5 = apFilenameList->m0->m_pkNext;
+                oldNext = apFilenameList->m0->m_pkNext;
                 value6 = apFilenameList->m0;
                 apFilenameList->m0->m_pkNext = (BSSimpleList_char_ptr*)apFilenameList->m0->m_pkNext->m_pkNext;
-                value6->m_item = value5->m_item;
-                value5->m_pkNext = 0;
-                BSSimpleList_char_dtor_FileFinder(value5);
+                value6->m_item = oldNext->m_item;
+                oldNext->m_pkNext = 0;
+                BSSimpleList_char_dtor_FileFinder(oldNext);
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldNext, 0);
                 continue;
             }
             apFilenameList->m0->m_item = 0;
@@ -201,14 +201,14 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
         value17 = apFilenameList->m0;
         if (apFilenameList->m0 != 0)
         {
-            value13 = apFilenameList->m0;
+            filenameList = apFilenameList->m0;
             BSSimpleList_char_dtor_FileFinder(apFilenameList->m0);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 0);
-            value17 = value13;
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, filenameList, 0);
+            value17 = filenameList;
         }
     }
     apFilenameList->m0 = 0;

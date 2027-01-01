@@ -4262,21 +4262,21 @@ __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __in
 __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreamer_Streamer* self, __int64 apReq)
 {
 
-    __int64 v1006;
+    __int64 req;
 
     __int64 v1009;
     __int64 v1014;
     unsigned int uival;
     __int64 v1024;
     auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
+    req = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
     __int64 v1007;
-    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 112));
+    v1007 = (__int64)(*(__int64*)((char*)(req) + 112));
     {
       __int64 v1008;
-    v1008 = (__int64)(*(__int64*)((char*)(v1006) + 64));
+    v1008 = (__int64)(*(__int64*)((char*)(req) + 64));
     v1009 = (__int64)((__int64)(t1) + (__int64)1376768);
-    v1014 = (__int64)BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((__int64)(v1009), (__int64)(v1006));
+    v1014 = (__int64)BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((__int64)(v1009), (__int64)(req));
     if (v1007 != (__int64)0) {
         uival = (unsigned int)(*(int*)((char*)(v1007)));
         {

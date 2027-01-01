@@ -171,8 +171,8 @@ float CombatAIFormulas_CalcCoverSearchDistance()
     if (!(fbaseMult > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return 0.0f;
     } else {
-        const float value331 = fCombatCoverSearchDistanceMin_uValue_str;
-        return CombatAIFormulas_Interpolate(fbaseMult, value331, fCombatCoverSearchDistanceMax_uValue_str);
+        const float combatCoverSearchDistanceMin = fCombatCoverSearchDistanceMin_uValue_str;
+        return CombatAIFormulas_Interpolate(fbaseMult, combatCoverSearchDistanceMin, fCombatCoverSearchDistanceMax_uValue_str);
     }
 }
 

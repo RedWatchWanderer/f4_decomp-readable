@@ -2139,9 +2139,9 @@ void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiMatrix3(XMFLOAT4X4* kD3D, NiMa
 	kD3D->_31 = fNiScale * kNiRot->f8;
 	kD3D->_32 = fNiScale * kNiRot->f18;
 	kD3D->_33 = fNiScale * kNiRot->f28;
-	unsigned int v1 = kNiTrans.z;
+	unsigned int niTransZ = kNiTrans.z;
 	kD3D->_44 = 0x3f800000;
-	kD3D->_34 = v1;
+	kD3D->_34 = niTransZ;
 	kD3D->u30 = 0;
 	kD3D->_43 = 0;
 }

@@ -59,14 +59,14 @@ void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 {
 	Local8 kLocal8;
 	BSThreadStagesManager_ForEach_lambda_89f1a5d9(apThis, &kLocal8);
-	unsigned __int64 v0 = apThis->pElements;
-	if (v0)
+	unsigned __int64 oldElements = apThis->pElements;
+	if (oldElements)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;

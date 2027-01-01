@@ -465,22 +465,22 @@ void CombatBehaviorContextAvoidThreat_LoadGame(CombatBehaviorContextAvoidThreat*
     ithreatID = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&ithreatID));
     const uint64_t callResult531 = CombatThreatMap_GetThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, ithreatID);
-    CombatThreat* value581 = self->spThreat.m_pObject;
-    if (reinterpret_cast<uint64_t>(value581) == callResult531) {
+    CombatThreat* oldThreat = self->spThreat.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldThreat) == callResult531) {
         return;
     } else {
         if (!(callResult531 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult531)->value);
         }
         self->spThreat.m_pObject = reinterpret_cast<CombatThreat*>(callResult531);
-        if (value581 == 0) {
+        if (oldThreat == 0) {
             return;
         } else {
-            const uint32_t atomicValue831 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
+            const uint32_t atomicValue831 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldThreat)->value));
             if (atomicValue831 != 0) {
                 return;
             } else {
-                reinterpret_cast<NiRefObject*>(value581)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldThreat)->DeleteThis();
                 return;
             }
         }
@@ -752,16 +752,16 @@ void CombatBehaviorAvoidThreatBase_LoadGame(uint64_t self, uint64_t apLoadGameBu
 {
     uint64_t stream;
     const uint64_t callResult191 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer, apLoadGameBuffer, arg3, arg4);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value241 == callResult191)) {
+    const uint64_t oldPath = *reinterpret_cast<const uint64_t*>(self);
+    if (!(oldPath == callResult191)) {
         if (!(callResult191 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
         }
         *reinterpret_cast<uint64_t*>(self) = callResult191;
-        if (!(value241 == 0)) {
-            const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
+        if (!(oldPath == 0)) {
+            const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
             if (!(atomicValue491 != 0)) {
-                reinterpret_cast<NiRefObject*>(value241)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldPath)->DeleteThis();
             }
         }
     }
@@ -2247,18 +2247,18 @@ uint64_t CombatBehaviorEventSink_ctor_CombatNewThreatEvent(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatNewThreatEvent(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 8));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 8);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 8));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 8);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatNewThreatEvent((static_cast<uint64_t>(value3) + value7) + 0x1);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x4) = 3;
+    CombatBehaviorEventSink_ctor_CombatNewThreatEvent((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 3;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatNewThreatEvent
@@ -2380,18 +2380,18 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextAvoidThreat(layout::C
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3));
-    const uint32_t value5 = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value5) + value9) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value9) == 0) {
         return arg2;
     }
-    CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat((static_cast<uint64_t>(value5) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value5) + value9)) = 0;
+    CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat((static_cast<uint64_t>(oldSize) + value9));
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value9)) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextAvoidThreat
@@ -2627,10 +2627,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorResetResour
 {
 	unsigned int v0 = this->uiSize + 8;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 	{
 	CombatBehaviorResetResource_ctor(v2, arData1);
@@ -6778,11 +6778,11 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
+            delete reinterpret_cast<CombatPathingRequest*>(oldRequest);
         }
     }
     return CombatSharedPathT_CombatCoveredPath_dtor(self);
@@ -6998,25 +6998,25 @@ struct CombatBehaviorAvoidThreat {
 
 void CombatBehaviorAvoidThreat_dtor(const CombatBehaviorAvoidThreat* typed1)
 {
-    const uint64_t value131 = typed1->spAimController;
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldAimController = typed1->spAimController;
+    if (!(oldAimController == 0)) {
+        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (!(atomicValue221 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
-    const uint64_t value341 = typed1->spInterruptedPath;
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+    const uint64_t oldInterruptedPath = typed1->spInterruptedPath;
+    if (!(oldInterruptedPath == 0)) {
+        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterruptedPath)->value));
         if (!(atomicValue431 != 0)) {
-            delete reinterpret_cast<BSPathingRequest*>(value341);
+            delete reinterpret_cast<BSPathingRequest*>(oldInterruptedPath);
         }
     }
-    const uint64_t value591 = typed1->spPath;
-    if (!(value591 == 0)) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value591)->value));
+    const uint64_t oldPath = typed1->spPath;
+    if (!(oldPath == 0)) {
+        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (!(atomicValue671 != 0)) {
-            reinterpret_cast<DispatchInterface_4c*>(value591)->DeleteThis();
+            reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
 }
@@ -7216,25 +7216,25 @@ struct CombatBehaviorDodgeThreat {
 
 void CombatBehaviorDodgeThreat_dtor(const CombatBehaviorDodgeThreat* typed1)
 {
-    const uint64_t value131 = typed1->spAimController;
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldAimController = typed1->spAimController;
+    if (!(oldAimController == 0)) {
+        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (!(atomicValue221 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
-    const uint64_t value341 = typed1->spInterruptedPath;
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+    const uint64_t oldInterruptedPath = typed1->spInterruptedPath;
+    if (!(oldInterruptedPath == 0)) {
+        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterruptedPath)->value));
         if (!(atomicValue431 != 0)) {
-            delete reinterpret_cast<BSPathingRequest*>(value341);
+            delete reinterpret_cast<BSPathingRequest*>(oldInterruptedPath);
         }
     }
-    const uint64_t value591 = typed1->spPath;
-    if (!(value591 == 0)) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value591)->value));
+    const uint64_t oldPath = typed1->spPath;
+    if (!(oldPath == 0)) {
+        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (!(atomicValue671 != 0)) {
-            reinterpret_cast<DispatchInterface_4c*>(value591)->DeleteThis();
+            reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
 }
@@ -7270,25 +7270,25 @@ struct CombatBehaviorEvadeThreat {
 
 void CombatBehaviorEvadeThreat_dtor(const CombatBehaviorEvadeThreat* typed1)
 {
-    const uint64_t value131 = typed1->spAimController;
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldAimController = typed1->spAimController;
+    if (!(oldAimController == 0)) {
+        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (!(atomicValue221 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
-    const uint64_t value341 = typed1->spInterruptedPath;
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+    const uint64_t oldInterruptedPath = typed1->spInterruptedPath;
+    if (!(oldInterruptedPath == 0)) {
+        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterruptedPath)->value));
         if (!(atomicValue431 != 0)) {
-            delete reinterpret_cast<BSPathingRequest*>(value341);
+            delete reinterpret_cast<BSPathingRequest*>(oldInterruptedPath);
         }
     }
-    const uint64_t value591 = typed1->spPath;
-    if (!(value591 == 0)) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value591)->value));
+    const uint64_t oldPath = typed1->spPath;
+    if (!(oldPath == 0)) {
+        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (!(atomicValue671 != 0)) {
-            reinterpret_cast<DispatchInterface_4c*>(value591)->DeleteThis();
+            reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
 }
@@ -9746,18 +9746,18 @@ void* CombatBehaviorAvoidThreat_scalar_deleting_dtor(CombatBehaviorAvoidThreat* 
     }
     if (apArg1->spInterruptedPath_pPtr != 0)
     {
-        BSPathingRequest* value2 = apArg1->spInterruptedPath_pPtr;
+        BSPathingRequest* interruptedPath = apArg1->spInterruptedPath_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spInterruptedPath_pPtr->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            interruptedPath->vf0(1);
         }
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -9816,10 +9816,10 @@ void* CombatBehaviorAvoidThreatCover_scalar_deleting_dtor(CombatBehaviorAvoidThr
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -9910,18 +9910,18 @@ void* CombatBehaviorDodgeThreat_scalar_deleting_dtor(CombatBehaviorDodgeThreat* 
     }
     if (apArg1->spInterruptedPath_pPtr != 0)
     {
-        BSPathingRequest* value2 = apArg1->spInterruptedPath_pPtr;
+        BSPathingRequest* interruptedPath = apArg1->spInterruptedPath_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spInterruptedPath_pPtr->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            interruptedPath->vf0(1);
         }
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -9989,18 +9989,18 @@ void* CombatBehaviorEvadeThreat_scalar_deleting_dtor(CombatBehaviorEvadeThreat* 
     }
     if (apArg1->spInterruptedPath_pPtr != 0)
     {
-        BSPathingRequest* value2 = apArg1->spInterruptedPath_pPtr;
+        BSPathingRequest* interruptedPath = apArg1->spInterruptedPath_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spInterruptedPath_pPtr->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            interruptedPath->vf0(1);
         }
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11647,9 +11647,9 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorResetResource(CombatBehav
 {
 	unsigned int v0 = apThread->Stack_uiSize + 8;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	unsigned __int64 v2 = (unsigned __int64)v1 + apThread->Stack_pBuffer;
+	unsigned __int64 v2 = (unsigned __int64)oldStackSize + apThread->Stack_pBuffer;
 	if ((v2))
 	{
 	CombatBehaviorResetResource_ctor(v2, &apThis->k28);
@@ -12403,8 +12403,8 @@ uint64_t CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat(uint64_t);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Exit(uint64_t self, CombatBehaviorThread* apThread)
 {
-    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    CombatBehaviorAvoidThreatBase_Exit((static_cast<uint64_t>(apThread->uiStackPosition) + value2));
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    CombatBehaviorAvoidThreatBase_Exit((static_cast<uint64_t>(apThread->uiStackPosition) + stackBuffer));
     CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat(reinterpret_cast<uint64_t>(apThread));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_Exit
@@ -13017,8 +13017,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat;
 }
@@ -13049,8 +13049,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat;
 }
@@ -14305,15 +14305,15 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorImmediateFallbackSe
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x10;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)oldStackSize);
 	if (v2)
 	{
 	v2->u4 = 0xffffffff;
-	float v3 = AITimer_fTimer;
+	float timer = AITimer_fTimer;
 	v2->uc = 0;
-	v2->f8 = v3;
+	v2->f8 = timer;
 	}
 	Blob2* u1202 = (Blob2*)(apThread->Stack_pBuffer + (unsigned __int64)apThread->uiStackPosition);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &u1202->k4, 4, 4);
@@ -14475,9 +14475,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_LoadGame(vo
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)oldStackSize);
 	if (v2)
 	{
 	v2->u10 = 0xff7fffff;
@@ -16264,15 +16264,15 @@ void PathingStreamSaveGame_dtor(uint64_t);
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_SaveGame(uint64_t self,CombatBehaviorThread* apThread,uint64_t apSaveGameBuffer)
 
 {
-  uint32_t value1;
-  int64_t value2;
+  uint32_t stackPosition;
+  int64_t stackBuffer;
   int64_t alStack_18 [2];
 
-  value1 = apThread->uiStackPosition;
-  value2 = reinterpret_cast<int64_t>(apThread->Stack.pBuffer);
-  CombatObjectT_Save_CombatObject((uint64_t)(apSaveGameBuffer),(uint64_t)(*(uint64_t *)((uint64_t)value1 + value2)));
+  stackPosition = apThread->uiStackPosition;
+  stackBuffer = reinterpret_cast<int64_t>(apThread->Stack.pBuffer);
+  CombatObjectT_Save_CombatObject((uint64_t)(apSaveGameBuffer),(uint64_t)(*(uint64_t *)((uint64_t)stackPosition + stackBuffer)));
   PathingStreamSaveGame_ctor((uint64_t)(alStack_18),(uint64_t)(apSaveGameBuffer));
-  reinterpret_cast<PathingStreamSaveGame*>(alStack_18)->DoWritePathingRequest(reinterpret_cast<void*>((uint64_t *)((uint64_t)value1 + value2) + 1));
+  reinterpret_cast<PathingStreamSaveGame*>(alStack_18)->DoWritePathingRequest(reinterpret_cast<void*>((uint64_t *)((uint64_t)stackPosition + stackBuffer) + 1));
   PathingStreamSaveGame_dtor((uint64_t)(alStack_18));
   return;
 }

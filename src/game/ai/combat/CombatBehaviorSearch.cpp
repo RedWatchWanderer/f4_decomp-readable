@@ -262,16 +262,16 @@ void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuff
     BGSWorldLocation_SaveGame(self + 0x8, apSaveGameBuffer);
     AITimer_SaveGame(self + 0x20, apSaveGameBuffer);
     AITimeStamp_SaveGame(self + 0x28, apSaveGameBuffer);
-    const uint32_t value731 = *reinterpret_cast<const uint32_t*>(self + 0x2c);
-    const uint32_t value761 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value821 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
-    if (!((value761 + 4) <= value821)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value761 + 4));
+    const uint32_t currentSearchPriority = *reinterpret_cast<const uint32_t*>(self + 0x2c);
+    const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    if (!((bufferPosition + 4) <= bufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value971) + value1001) = value731;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value761 + 4);
+    const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = currentSearchPriority;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 4);
 }
 }   // namespace ns_CombatBehaviorContextSearch_SaveGame
 
@@ -3153,10 +3153,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorSearchInves
 {
 	unsigned int v0 = this->uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 		new (v2) Blob2;
 	return kResult;
@@ -5350,8 +5350,8 @@ uint64_t CombatBehaviorSearchLocation_dtor(uint64_t);
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorSearchLocation(layout::CombatBehaviorStack* self)
 {
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    CombatBehaviorSearchLocation_dtor((static_cast<uint64_t>((self->uiSize - 0x90)) + value2));
+    const uint64_t buffer = reinterpret_cast<uint64_t>(self->pBuffer);
+    CombatBehaviorSearchLocation_dtor((static_cast<uint64_t>((self->uiSize - 0x90)) + buffer));
     self->uiSize = (self->uiSize + 0xffffff70u);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchLocation
@@ -9736,12 +9736,12 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_Comba
     {
         apArg1->eState = 2;
     }
-    void* value5 = apArg1->spCoverSearch;
+    void* coverSearch = apArg1->spCoverSearch;
     (&apArg1->pSearch)[0] = (CombatNavmeshSearch *)(apArg1);
-    CombatCoverSearch_SetRequest(value5, apArg1->spRequest);
-    CombatNavmeshSearch* value7 = apArg1->pSearch;
+    CombatCoverSearch_SetRequest(coverSearch, apArg1->spRequest);
+    CombatNavmeshSearch* search = apArg1->pSearch;
     (&apArg1->GoalLocation_pSearch)[0] = apArg1;
-    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->GoalLocation_pSearch, value7->spRequest);
+    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->GoalLocation_pSearch, search->spRequest);
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
     float result6;
     auto t1 = sub->m0->spRequest;

@@ -1094,9 +1094,9 @@ void PipboyMapData_UpdateQuestAndDoorMarkers(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyMapData_ProcessEvent_TESQuestEvent(char* self, char* evt)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(evt);
-    if (value1 != 0) {
-        if (value1 == 3) {
+    uint32_t owningThread = *reinterpret_cast<uint32_t*>(evt);
+    if (owningThread != 0) {
+        if (owningThread == 3) {
             PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB0));
         }
         return Continue;
@@ -1594,7 +1594,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
 
 {
   int64_t value1;
-  uint64_t value2;
+  uint64_t fullName;
   int64_t *value3;
   int64_t *value4;
   uint8_t *pworldMapTextureName;
@@ -1603,8 +1603,8 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
 
   value1 = WorldCameraMode_DetermineMapWorld();
   if (value1 != 0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
-    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
+    fullName = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
+    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(fullName));
     value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC)));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
@@ -1626,8 +1626,8 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   }
   value1 = *(int64_t *)(pPlayer + 0xb8);
   if (value1 != 0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
-    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
+    fullName = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
+    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(fullName));
     value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC)));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
@@ -1967,8 +1967,8 @@ void PipboyMapData_UpdateMarkerPositionFromRef(void* rMarker, BSPointerHandle_TE
     if (value5 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value5->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }

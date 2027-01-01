@@ -255,11 +255,11 @@ void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
     BSByteBuffer_dtor(apArg1->SerializationBuffer);
     if (apArg1->spLocalMapTexture != 0)
     {
-        NiTexture* value5 = apArg1->spLocalMapTexture;
+        NiTexture* oldLocalMapTexture = apArg1->spLocalMapTexture;
         long count0 = _InterlockedDecrement((long*)&apArg1->spLocalMapTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value5->DeleteThis();
+            oldLocalMapTexture->DeleteThis();
         }
     }
     apArg1->m1a0 = BSTEventSink_LocalMapPostRendered_Event_vftable;

@@ -270,7 +270,7 @@ extern void AITimeStamp_LoadGame(uint64_t, uint64_t);
 
 void CombatProblematicTargets_LoadGame(int64_t *self,uint64_t apLoadGameBuffer)
 {
-  int64_t value1;
+  int64_t targetsBuffer;
   uint32_t loadVariableSizedValue;
   uint64_t value3;
   int64_t index;
@@ -281,9 +281,9 @@ void CombatProblematicTargets_LoadGame(int64_t *self,uint64_t apLoadGameBuffer)
     index = 0;
     value3 = (uint64_t)loadVariableSizedValue;
     do {
-      value1 = *self;
-      BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5((uint64_t)(apLoadGameBuffer), (uint64_t)(value1 + index));
-      AITimeStamp_LoadGame((uint64_t)(value1 + index + 4), (uint64_t)(apLoadGameBuffer));
+      targetsBuffer = *self;
+      BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5((uint64_t)(apLoadGameBuffer), (uint64_t)(targetsBuffer + index));
+      AITimeStamp_LoadGame((uint64_t)(targetsBuffer + index + 4), (uint64_t)(apLoadGameBuffer));
       index = index + 8;
       value3 = value3 - 1;
     } while (value3 != 0);
@@ -3580,19 +3580,19 @@ void CombatBehaviorChargePast::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 1)) > apSaveGameBuffer->iBufferSize)
     {
         int value3 = apSaveGameBuffer->iBufferPosition + 1;
-        int value4 = bSide;
+        int side = bSide;
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 1);
         value6 = value3;
-        value7 = value4;
+        value7 = side;
     }
     ((unsigned char*)apSaveGameBuffer->Buffer_pBuffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value7;
     apSaveGameBuffer->iBufferPosition = value6;
     int value12 = bFront;
     if (((unsigned int)(value6 + 1)) > apSaveGameBuffer->iBufferSize)
     {
-        int value10 = bFront;
+        int front = bFront;
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value6 + 1);
-        value12 = value10;
+        value12 = front;
     }
     ((unsigned char*)apSaveGameBuffer->Buffer_pBuffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value12;
     apSaveGameBuffer->iBufferPosition = value6 + 1;
@@ -7220,10 +7220,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAnimate()
 {
 	unsigned int v0 = this->uiSize + 0x28;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	new ((char*)this->pBuffer + v1) Blob2;
+	new ((char*)this->pBuffer + oldSize) Blob2;
 	return kResult;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAnimate
@@ -7530,10 +7530,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorFallback()
 {
 	unsigned int v0 = this->uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 	{
 	v2->u8 = 0xff7fffff;
@@ -7608,10 +7608,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorRepeat()
 {
 	unsigned int v0 = this->uiSize + 0x10;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 	{
 	v2->u0 = 3;
@@ -7744,21 +7744,21 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSideswipe(layout::CombatBeha
 {
     const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x38));
-    const uint32_t value3 = arg1->uiSize;
+    const uint32_t oldSize = arg1->uiSize;
     arg1->uiSize = (value1 + 0x38);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe((static_cast<uint64_t>(value3) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x30) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x30) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSideswipe
@@ -7772,17 +7772,17 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSprintAway(layout::CombatBeh
 {
     const uint32_t value1 = arg1->uiSize;
     CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x18));
-    const uint32_t value3 = arg1->uiSize;
+    const uint32_t oldSize = arg1->uiSize;
     arg1->uiSize = (value1 + 0x18);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway((static_cast<uint64_t>(value3) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x10) = static_cast<uint64_t>(0);
+    CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = static_cast<uint64_t>(0);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSprintAway
@@ -18155,17 +18155,17 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorChargingMovement(CombatPath
     const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
     self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    CombatTargetLocationSearch* value771 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    if (!(value771 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
+    CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    if (!(targetLocationSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
-    self->GoalData.spTargetLocationSearch.m_pObject = value771;
+    self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
     self->GoalData.spSearchData.m_pObject = arg2->GoalData.spSearchData.m_pObject;
-    CombatChargingSearchData* value1021 = arg2->GoalData.spSearchData.m_pObject;
-    if (!(value1021 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value);
+    CombatChargingSearchData* searchData = arg2->GoalData.spSearchData.m_pObject;
+    if (!(searchData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
     }
-    self->GoalData.spSearchData.m_pObject = value1021;
+    self->GoalData.spSearchData.m_pObject = searchData;
     CombatPathingSearchPolicyCharge_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), (reinterpret_cast<uint64_t>(&arg2->SearchData)));
     return reinterpret_cast<uint64_t>(self);
 }

@@ -1272,21 +1272,21 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
     __declspec(align(16)) NiPointer_TESObjectREFR tmp;
 
     CombatAreaReference_SaveGame(apArg1, apSaveGameBuffer);
-    int value2;
+    int holdAreaArraySize;
     if (&apArg1->me8 != 0)
     {
-        value2 = apArg1->HoldAreaArray_iSize;
+        holdAreaArraySize = apArg1->HoldAreaArray_iSize;
     }
     else
     {
-        value2 = 0;
+        holdAreaArraySize = 0;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value2);
-    if (value2 != 0)
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, holdAreaArraySize);
+    if (holdAreaArraySize != 0)
     {
         int tmp2;
         unsigned __int64 cur;
-        cur = (unsigned int)value2;
+        cur = (unsigned int)holdAreaArraySize;
 
         Object4* value13;
         __int64 cur2 = 0;
@@ -1307,8 +1307,8 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
             if (value13 != 0)
             {
                 __declspec(align(16)) NiRefObject* sub2 = (NiRefObject*)&value13->m20;
-                long result8 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-                if ((0x3ff & (result8 - 1)) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+                if ((0x3ff & (oldRefCount - 1)) == 0)
                 {
                     sub2->DeleteThis();
                 }

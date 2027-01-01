@@ -4884,9 +4884,9 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorSearch(CombatBehaviorTree
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x10;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	unsigned __int64 v2 = (unsigned __int64)v1 + apThread->Stack_pBuffer;
+	unsigned __int64 v2 = (unsigned __int64)oldStackSize + apThread->Stack_pBuffer;
 	if ((v2))
 	{
 	CombatBehaviorSearch_ctor_uint(v2, apThis->u28);
@@ -6713,8 +6713,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
 }
@@ -6745,8 +6745,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicySearch() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicySearch() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearch;
 }
@@ -6777,8 +6777,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicySearchWander() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicySearchWander() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicySearchWander;
 }
@@ -6809,8 +6809,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyInvestigateLocation;
 }
@@ -9710,25 +9710,25 @@ struct CombatBehaviorThread {
 
 void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSearchInvestigateFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value151 = typed2->Stack_uiSize;
-    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 16));
-    const uint32_t value371 = typed2->Stack_uiSize;
-    typed2->Stack_uiSize = (value151 + 16);
+    const uint32_t stackSize = typed2->Stack_uiSize;
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (stackSize + 16));
+    const uint32_t oldStackSize = typed2->Stack_uiSize;
+    typed2->Stack_uiSize = (stackSize + 16);
     const uint64_t value451 = typed2->Stack_pBuffer;
-    if (!((static_cast<uint64_t>(value371) + value451) == 0)) {
-        CombatBehaviorIdle_ctor((static_cast<uint64_t>(value371) + value451), 0.25f);
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0;
+    if (!((static_cast<uint64_t>(oldStackSize) + value451) == 0)) {
+        CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldStackSize) + value451), 0.25f);
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x8) = 0;
     }
-    const uint32_t value741 = typed2->uiStackPosition;
+    const uint32_t stackPosition = typed2->uiStackPosition;
     const uint64_t value831 = typed2->Stack_pBuffer;
-    CombatBehaviorIdle_LoadGame((static_cast<uint64_t>(value741) + value831), apLoadGameBuffer);
+    CombatBehaviorIdle_LoadGame((static_cast<uint64_t>(stackPosition) + value831), apLoadGameBuffer);
     const uint64_t callResult971 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value1021 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value741) + value831) + 0x8);
+    const uint64_t value1021 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + value831) + 0x8);
     if (!(value1021 == callResult971)) {
         if (!(callResult971 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult971)->value);
         }
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value741) + value831) + 0x8) = callResult971;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(stackPosition) + value831) + 0x8) = callResult971;
         if (!(value1021 == 0)) {
             const uint32_t atomicValue1291 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value));
             if (!(atomicValue1291 != 0)) {

@@ -1451,18 +1451,18 @@ uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameB
     const float value791 = *reinterpret_cast<const float*>(self + 0x18);
     const float value841 = *reinterpret_cast<const float*>(self + 0x1c);
     const float value891 = *reinterpret_cast<const float*>(self + 0x20);
-    const uint32_t value951 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value1011 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
-    if (!((value951 + 12) <= value1011)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value951 + 12));
+    const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    if (!((bufferPosition + 12) <= bufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 12));
     }
-    const uint32_t value1161 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value1161) + value1191)) = value791;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value1161) + value1191) + 0x4) = value841;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value1161) + value1191) + 0x8) = value891;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value951 + 12);
-    return (static_cast<uint64_t>(value1161) + value1191);
+    const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer)) = value791;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x4) = value841;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x8) = value891;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 12);
+    return (static_cast<uint64_t>(oldBufferPosition) + buffer);
 }
 }   // namespace ns_CombatBehaviorFlyingAttack_SaveGame
 
@@ -2714,10 +2714,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_WeightedRandomChildSelect
 {
 	unsigned int v0 = this->uiSize + 0xc;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 	{
 	v2->u4 = 0;
@@ -2951,13 +2951,13 @@ void* CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorHover(Comb
 {
     int value = this->uiSize + 0x20;
     CombatBehaviorStack_CheckBuffer(this, this->uiSize + 0x20);
-    int value2 = this->uiSize;
+    int oldSize = this->uiSize;
     apArg2->pStack = this;
-    apArg2->uiPosition = value2;
+    apArg2->uiPosition = oldSize;
     this->uiSize = value;
-    if (((uint8_t*)this->pBuffer + ((unsigned __int64)(unsigned int)value2)) != 0)
+    if (((uint8_t*)this->pBuffer + ((unsigned __int64)(unsigned int)oldSize)) != 0)
     {
-        Object3* value3 = (Object3*)((uint8_t*)this->pBuffer + ((unsigned __int64)(unsigned int)value2));
+        Object3* value3 = (Object3*)((uint8_t*)this->pBuffer + ((unsigned __int64)(unsigned int)oldSize));
         ++CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
         value3->m10 = 0xff7fffff;
         value3->m14 = 0xff7fffff;
@@ -3073,10 +3073,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorLand_float(
 {
 	unsigned int v0 = this->uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int v1 = this->uiSize;
-	Arg1 kResult(this, v1);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)v1);
+	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 	{
 		float v3 = arData1->f0;
@@ -7624,18 +7624,18 @@ void* CombatBehaviorFlyingAttack_scalar_deleting_dtor(CombatBehaviorFlyingAttack
     }
     if (apArg1->spTargetSelector_m_pObject != 0)
     {
-        CombatTargetSelectorFixed* targetSelector = apArg1->spTargetSelector_m_pObject;
+        CombatTargetSelectorFixed* oldTargetSelector = apArg1->spTargetSelector_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spTargetSelector_m_pObject->m_uiRefCount) == 0)
         {
-            targetSelector->DeleteThis();
+            oldTargetSelector->DeleteThis();
         }
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -7696,10 +7696,10 @@ void* CombatBehaviorGroundAttack_scalar_deleting_dtor(CombatBehaviorGroundAttack
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_uiActiveCount;
@@ -7761,10 +7761,10 @@ void* CombatBehaviorHover_scalar_deleting_dtor(CombatBehaviorHover* apArg1, int 
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
@@ -7826,10 +7826,10 @@ void* CombatBehaviorLand_scalar_deleting_dtor(CombatBehaviorLand* apArg1, int ap
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -7891,10 +7891,10 @@ void* CombatBehaviorLandNearby_scalar_deleting_dtor(CombatBehaviorLandNearby* ap
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -8015,10 +8015,10 @@ void* CombatBehaviorPerchAttack_scalar_deleting_dtor(CombatBehaviorPerchAttack* 
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

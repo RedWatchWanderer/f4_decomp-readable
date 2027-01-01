@@ -2373,12 +2373,12 @@ void VATS_DestroyVATSLight(VATS* self)
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St);
         NiLight* light = self->spVATSLight.m_pObject->spLight.m_pObject;
         (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(BSShaderManager_St, reinterpret_cast<uint64_t>(light));
-        BSLight* vatsLight = self->spVATSLight.m_pObject;
-        if (!(vatsLight == 0)) {
+        BSLight* oldVatsLight = self->spVATSLight.m_pObject;
+        if (!(oldVatsLight == 0)) {
             self->spVATSLight.m_pObject = nullptr;
-            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(vatsLight)->value));
+            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldVatsLight)->value));
             if (!(atomicValue811 != 0)) {
-                reinterpret_cast<NiRefObject*>(vatsLight)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldVatsLight)->DeleteThis();
             }
         }
     }
@@ -3096,8 +3096,8 @@ extern uint64_t pPlayer;
 bool VATS_CanPlayerStartVATS(layout::VATS* self)
 {
     bool result;
-    const uint32_t value61 = self->eMode;
-    if (!(value61 != 0)) {
+    const uint32_t mode = self->eMode;
+    if (!(mode != 0)) {
         if (!(bVATSDisable_uValue_str != 0)) {
             const uint64_t callResult311 = Actor_IsOnMount(pPlayer);
             if (!(static_cast<uint8_t>(callResult311) != 0)) {
@@ -4106,11 +4106,11 @@ void VATSUtils_ApplyPathStraightLine(NiPointer_Actor* aspVATSAttacker, NiPointer
 	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
 	if (!(unsigned char)tESObjectREFR)
 	{
-	TESObjectREFR* v0 = aspTargetRef->m_pObject;
+	TESObjectREFR* targetRef = aspTargetRef->m_pObject;
 	newPos.f0 = aspTargetRef->m_pObject->data_Location_x;
-	float fd42 = v0->data_Location_y;
+	float fd42 = targetRef->data_Location_y;
 	newPos.f4 = fd42;
-	float fd82 = v0->data_Location_z;
+	float fd82 = targetRef->data_Location_z;
 	newPos.f8 = fd82;
 	}
 	if (aspVATSAttacker->m_pObject)
@@ -8421,9 +8421,9 @@ void atexit_VATSUtils_CameraContext()
     }
     if (VATSUtils_CameraContext_spPreviousCommand_pPtr != 0)
     {
-        void* value2 = VATSUtils_CameraContext_spPreviousCommand_pPtr;
+        void* oldPreviousCommand = VATSUtils_CameraContext_spPreviousCommand_pPtr;
         VATSUtils_CameraContext_spPreviousCommand_pPtr = 0;
-        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(value2);
+        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(oldPreviousCommand);
     }
     VATSCameraContext_ClearContext(VATSUtils_CameraContext);
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSUtils_CameraContext_spPreviousCommand_pPtr);

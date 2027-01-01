@@ -50,7 +50,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     __int64 v1043;
     __int64 v1052;
     float v1053;
-    __int64 v1054;
+    __int64 player;
     bool v1055;
     bool v1056;
     unsigned int v1072;
@@ -88,11 +88,11 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             v1053 = (float)((float)0);
             if (!(v1053 != (float)*(float*)((char*)(apEvent) + 56))) {
                 if (!(v1053 > (float)*(float*)((char*)(apEvent) + 60))) {
-                    v1054 = (__int64)((__int64)(pPlayer));
+                    player = (__int64)((__int64)(pPlayer));
                     v1055 = false;
                     v1056 = false;
                     *(unsigned char*)bPlayerInputThisFrame = (unsigned char)((unsigned char)1);
-                    PlayerCharacter_StopDialogueCamera((void*)(v1054), (bool)(v1055), (bool)(v1056));
+                    PlayerCharacter_StopDialogueCamera((void*)(player), (bool)(v1055), (bool)(v1056));
                     *(unsigned char*)((char*)(self) + 302) = (unsigned char)((unsigned char)0);
                     return;
                 }

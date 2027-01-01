@@ -275,28 +275,28 @@ inline uint8_t * acc_0x68_0(uint8_t *r) { return *(uint8_t * *)(r + 0x68); }
 
 uint8_t * CombatBehaviorTrackTarget_ctor(uint8_t *self,float afMaxDistance,bool abTrackLastSeen)
 {
-    int64_t *v1;
+    int64_t *oldAimController;
     struct { uint8_t *v; } w_this_00;
-    int64_t *v2;
+    int64_t *newAimController;
 
-    v2 = (int64_t *)0x0;
+    newAimController = (int64_t *)0x0;
     *(uint64_t *)self = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     w_this_00.v = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x48, 0, false)));
     if (w_this_00.v != (uint8_t *)0x0) {
-        v2 = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),CombatAimController::LOW, afMaxDistance,abTrackLastSeen);
+        newAimController = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),CombatAimController::LOW, afMaxDistance,abTrackLastSeen);
     }
-    v1 = *(int64_t **)self;
-    if (v1 != v2) {
-        if (v2 != (int64_t *)0x0) {
-            _InterlockedIncrement((long *)&*(int *)(v2 + 1));
+    oldAimController = *(int64_t **)self;
+    if (oldAimController != newAimController) {
+        if (newAimController != (int64_t *)0x0) {
+            _InterlockedIncrement((long *)&*(int *)(newAimController + 1));
         }
-        *(int64_t **)self = v2;
-        if (v1 != (int64_t *)0x0) {
-            v2 = v1 + 1;
-            decref_21(v1, v2);
+        *(int64_t **)self = newAimController;
+        if (oldAimController != (int64_t *)0x0) {
+            newAimController = oldAimController + 1;
+            decref_21(oldAimController, newAimController);
         }
     }
     return self;
@@ -2408,20 +2408,20 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 uint64_t CombatPathingGoalPolicyReturnToCombatArea_SaveGame(layout::CombatPathingGoalPolicyReturnToCombatArea* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<uint64_t>(self->spCombatArea.m_pObject));
-    const float value441 = self->GoalLocation.x;
-    const float value491 = self->GoalLocation.y;
-    const float value541 = self->GoalLocation.z;
-    const uint32_t value601 = apSaveGameBuffer->iBufferPosition;
-    if (!((value601 + 12) <= apSaveGameBuffer->iBufferSize)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value601 + 12));
+    const float goalLocationX = self->GoalLocation.x;
+    const float goalLocationY = self->GoalLocation.y;
+    const float goalLocationZ = self->GoalLocation.z;
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 12) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 12));
     }
-    const uint32_t value811 = apSaveGameBuffer->iBufferPosition;
+    const uint32_t oldBufferPosition = apSaveGameBuffer->iBufferPosition;
     const uint64_t value841 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value811) + value841)) = value441;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value811) + value841) + 0x4) = value491;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value811) + value841) + 0x8) = value541;
-    apSaveGameBuffer->iBufferPosition = (value601 + 12);
-    return (static_cast<uint64_t>(value811) + value841);
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value841)) = goalLocationX;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value841) + 0x4) = goalLocationY;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value841) + 0x8) = goalLocationZ;
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 12);
+    return (static_cast<uint64_t>(oldBufferPosition) + value841);
 }
 }   // namespace ns_CombatPathingGoalPolicyReturnToCombatArea_SaveGame
 
@@ -2891,18 +2891,18 @@ uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachab
 
 uint64_t CombatBehaviorStack_Allocate_CombatUnreachableTargetAddedEvent(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 8));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 8);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 8));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 8);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(value3) + value7) + 0x1);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x4) = 3;
+    CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 3;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatUnreachableTargetAddedEvent
@@ -2917,26 +2917,26 @@ extern unsigned char BSTScatterTableKernel_deadbeef_AITimeStamp[];
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorCheckUnreachableTarget(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x50));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x50);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x50));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 0x50);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(value3) + value7) + 0x1);
-    CombatBehaviorEventSink_ctor_CombatAreaChangedEvent((static_cast<uint64_t>(value3) + value7) + 0x2);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x14) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x1c) = 0;
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x20) = reinterpret_cast<uintptr_t>(BSTScatterTableKernel_deadbeef_AITimeStamp);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x40) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x44) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x48) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatAreaChangedEvent((static_cast<uint64_t>(oldSize) + value7) + 0x2);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x14) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x1c) = 0;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x30) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x20) = reinterpret_cast<uintptr_t>(BSTScatterTableKernel_deadbeef_AITimeStamp);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x38) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x40) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x44) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x48) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCheckUnreachableTarget
@@ -7965,11 +7965,11 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorMisc(CombatPathRequestGener
     const uint32_t value541 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value541;
     self->GoalData.spCombatArea.m_pObject = arg2->GoalData.spCombatArea.m_pObject;
-    CombatArea* value681 = arg2->GoalData.spCombatArea.m_pObject;
-    if (!(value681 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value);
+    CombatArea* combatArea = arg2->GoalData.spCombatArea.m_pObject;
+    if (!(combatArea == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(combatArea)->value);
     }
-    self->GoalData.spCombatArea.m_pObject = value681;
+    self->GoalData.spCombatArea.m_pObject = combatArea;
     *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.x) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.y) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.z) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.z);
@@ -10271,11 +10271,11 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
+            delete reinterpret_cast<CombatPathingRequest*>(oldRequest);
         }
     }
     return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
@@ -15181,10 +15181,10 @@ void* CombatBehaviorReturnToCombatArea_scalar_deleting_dtor(CombatBehaviorReturn
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -17948,10 +17948,10 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForEvent(Com
 {
     __int64 tmp;
     AutoSetCurrentCombatBehaviorThread_ctor(&tmp, apArg1->pPointer);
-    Object2* result2 = CombatPtr_GetObjectA(apArg1);
-    if ((((uint8_t)(result2->m4 >> 2) & 1)) != 0)
+    Object2* objectA = CombatPtr_GetObjectA(apArg1);
+    if ((((uint8_t)(objectA->m4 >> 2) & 1)) != 0)
     {
-        result2->m4 = result2->m4 & 0xfffffffb;
+        objectA->m4 = objectA->m4 & 0xfffffffb;
         CombatBehaviorThread_Resume(CombatBehaviorController_pCurrentThread);
     }
     AutoSetCurrentCombatBehaviorThread_dtor(&tmp);

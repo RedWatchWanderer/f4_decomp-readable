@@ -735,8 +735,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation;
 }
@@ -767,8 +767,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
 }
@@ -799,8 +799,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation;
 }
@@ -831,8 +831,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea;
 }
@@ -3049,9 +3049,9 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCheckUnreachableTar
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x50;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)oldStackSize);
 	if (v2)
 	{
 	CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent(&v2->k1);

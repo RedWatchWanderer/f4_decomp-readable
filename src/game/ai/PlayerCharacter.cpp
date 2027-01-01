@@ -1729,10 +1729,10 @@ uint64_t TravelMarkerStateChange_NotifyOfChange(layout::BSPointerHandle_TESObjec
         uint8_t value4;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = ahMarkerRef->iBits;
+    const uint32_t markerRefBits = ahMarkerRef->iBits;
     localState1.value2 = apData;
     localState1.value3 = static_cast<uint32_t>(aSelectedMarkerIndex);
-    localState1.value1 = value1;
+    localState1.value1 = markerRefBits;
     localState1.value4 = static_cast<uint8_t>(Discovered);
     const uint64_t callResult1 = TravelMarkerStateChange_QEventSource();
     const uint64_t callResult2 = BSTEventSource_TravelMarkerStateChange_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
@@ -3193,8 +3193,8 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
         if (0 == result)
         {
             TESObjectREFR_DisableInputForPlayer(this, "InitiateCannibalPackage", 0xde5);
-            BSTSmartPointer_MovementControllerNPC* result3 = Actor_QMovementControllerNPC(this);
-            MovementControllerNPC_SetAIDriven(result3->pPtr);
+            BSTSmartPointer_MovementControllerNPC* movementControllerNPC = Actor_QMovementControllerNPC(this);
+            MovementControllerNPC_SetAIDriven(movementControllerNPC->pPtr);
             Actor_StopSprinting(this);
             BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
             this->mdfe |= 2;
@@ -3216,8 +3216,8 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             TESPackage_SetPackageTarget(ppack, newtarget);
             ppack->ePROCEDURE_TYPE = 0x2d;
             PackageTarget_SetTargType(ppack->pPackTarg, PTT_REFERENCE);
-            void* value21 = ppack->pPackTarg;
-            PackageTarget_SetTargReference_BSPointerHandle(value21, (TESObjectREFR_GetHandle(apArg2, &tmp5)));
+            void* packTarg = ppack->pPackTarg;
+            PackageTarget_SetTargReference_BSPointerHandle(packTarg, (TESObjectREFR_GetHandle(apArg2, &tmp5)));
             auto t1 = ppack->pPackTarg;
             PackageTarget_SetTargValue(t1, 0);
             AIProcess_ComputeLastTimeProcessed(this->pCurrentProcess);
@@ -6676,32 +6676,32 @@ void PlayerCharacter::PlayerSleep()
 {
     uint8_t *self = (uint8_t *)this;
     uint32_t isecondsToSleep;
-    uint8_t *v2;
+    uint8_t *processLists;
     float v3;
-    float v4;
+    float systemTimeClock;
     float fgameTimeToPass;
 
     ((Actor *)(self))->InterruptCast(false);
     isecondsToSleep = iSecondsToSleepPerUpdate_uValue_str;
     fgameTimeToPass = (float)iSecondsToSleepPerUpdate_uValue_str;
     v3 = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetTimeScale();
-    v2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     v3 = fgameTimeToPass / v3;
-    v4 = ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->GetSystemTimeClock();
-    ((ProcessLists *)(v2))->SetSystemTimeClock(v4 + v3);
+    systemTimeClock = ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->GetSystemTimeClock();
+    ((ProcessLists *)(processLists))->SetSystemTimeClock(systemTimeClock + v3);
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateLowProcessStaticGameTimeValues();
     ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->Update(v3);
     if (((uint8_t)self[0xdff] & 0x10) == 0) {
         if (((uint8_t)self[0xcf2] & 2) == 0) {
-            v2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            if (v2[0x214] != (uint8_t)0x0) {
+            processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+            if (processLists[0x214] != (uint8_t)0x0) {
                 ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateLowProcessStaticGameTimeValues();
-                ((ProcessLists *)(v2))->RunActorUpdates(fgameTimeToPass, true);
-                ((ProcessLists *)(v2))->UpdateActorsMovementPlayerSleepWait(fgameTimeToPass);
-                ((ProcessLists *)(v2))->UpdateNonHighActors(fgameTimeToPass, true, (ProcessLists::LevelFlags)(6));
+                ((ProcessLists *)(processLists))->RunActorUpdates(fgameTimeToPass, true);
+                ((ProcessLists *)(processLists))->UpdateActorsMovementPlayerSleepWait(fgameTimeToPass);
+                ((ProcessLists *)(processLists))->UpdateNonHighActors(fgameTimeToPass, true, (ProcessLists::LevelFlags)(6));
                 isecondsToSleepLow = isecondsToSleepLow + isecondsToSleep;
                 if (0xe10 <= isecondsToSleepLow) {
-                    ((ProcessLists *)(v2))->UpdateNonHighActors((float)isecondsToSleepLow, true, (ProcessLists::LevelFlags)(1));
+                    ((ProcessLists *)(processLists))->UpdateNonHighActors((float)isecondsToSleepLow, true, (ProcessLists::LevelFlags)(1));
                     isecondsToSleepLow = 0;
                 }
             }
@@ -7777,22 +7777,22 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0);
-    void* value9 = result5;
-    if (result5 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0);
+    void* value9 = memory;
+    if (memory != 0)
     {
-        value9 = AIProcess_ctor(result5);
+        value9 = AIProcess_ctor(memory);
     }
     apArg1->pCurrentProcess = value9;
     {
         int tmp;
         tmp = hPlayer;
-        void* value10 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        ProcessLists_RemoveReference(value10, &tmp, Actor_GetCurrentProcessType(apArg1));
+        void* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
         AIProcess_MoveToHigh(apArg1->pCurrentProcess, apArg1);
         tmp = hPlayer;
-        value10 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        ProcessLists_RemoveReference(value10, &tmp, Actor_GetCurrentProcessType(apArg1));
+        processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
     }
     ((Object3*)apArg1)->m428;
     apArg1->InitHavok();
@@ -10181,16 +10181,16 @@ int PlayerCharacter_PopulateGraphProjectsToLoad(void* apArg1, void* ap3D, BSScra
     BSTArrayBase_SetAllocSize(&apArg3->m18, &tmp, value, 2, 0x118);
     unsigned char result2 = Actor_PopulateGraphProjectsToLoad(apArg1, ap3D, apArg3);
     BSFixedString_ctor(&tmp2);
-    void* result4 = BGSAnimationSystemUtils_GetProjectForActor(apArg1);
-    unsigned char result5 = AnimationSystemUtils_GetPotentialFirstPersonProject(result4, &tmp2);
-    unsigned char value8 = result2;
+    void* project = BGSAnimationSystemUtils_GetProjectForActor(apArg1);
+    unsigned char result5 = AnimationSystemUtils_GetPotentialFirstPersonProject(project, &tmp2);
+    unsigned char result = result2;
     if (result5 != 0)
     {
         BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_BSFixedString(apArg3, &tmp2);
-        value8 = 1;
+        result = 1;
     }
     BSFixedString_dtor(&tmp2);
-    return value8;
+    return result;
 }
 }   // namespace ns_PlayerCharacter_PopulateGraphProjectsToLoad
 
@@ -10223,7 +10223,7 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
     uint64_t v4;
     uint8_t *v5;
     char *v6;
-    bool v7;
+    bool result;
     uint64_t home_18;
     uint64_t projectName;
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } modelName;
@@ -10231,7 +10231,7 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } graphRootPath;
     struct { uint8_t f0[264]; char *f1; uint32_t f2; } temp;
 
-    v7 = false;
+    result = false;
     v3 = ((char *)(((TESObjectREFR *)(self))->GetModel()));
     thirdModelName.f1 = (char *)0x0;
     thirdModelName.f2 = 0;
@@ -10300,7 +10300,7 @@ LAB:
                             v5 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_18),v3);
                             BSFixedString_operator_assign_2(arSkeletonModelName,v5);
                             BSFixedString_dtor((uint8_t *)(&home_18));
-                            v7 = true;
+                            result = true;
                         }
                         break;
                     }
@@ -10344,7 +10344,7 @@ LAB:
         }
     }
     BSFixedString_dtor((uint8_t *)(&projectName));
-    return v7;
+    return result;
 }
 }   // namespace ns_PlayerCharacter_Get1stPersonSkeletonModelName
 
@@ -18378,9 +18378,9 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
 {
     uint8_t *self = (uint8_t *)this;
     uint16_t v1;
-    int64_t v2;
-    uint8_t *v3;
-    uint8_t *v4;
+    int64_t currentPrisonFaction;
+    uint8_t *factionJailMarker;
+    uint8_t *addCrimeGold;
     uint64_t v5;
     uint8_t *this_00;
     uint8_t *v6;
@@ -18389,17 +18389,17 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
     uint8_t escapeJailevent[16];
     char strTemp [272];
 
-    v2 = *(int64_t *)(self + 0xa28);
-    if ((v2 != 0) && (*(uint16_t *)(v2 + 0xa0) > 0)) {
+    currentPrisonFaction = *(int64_t *)(self + 0xa28);
+    if ((currentPrisonFaction != 0) && (*(uint16_t *)(currentPrisonFaction + 0xa0) > 0)) {
         if (abEscaped) {
-            v3 = *(uint8_t **)(v2 + 0x60);
+            factionJailMarker = *(uint8_t **)(currentPrisonFaction + 0x60);
             ((AIProcess *)(*(uint8_t **)(pPlayer + 0x300)))->SetEndAlarm(false);
             (**(vfunc_t **)(*(int64_t *)self + 0x6b8)) (self,*(int64_t *)(self + 0xa28),0, *(uint16_t *)(*(int64_t *)(self + 0xa28) + 0xa0));
-            v4 = sAddCrimeGold_uValue_str;
-            v2 = *(int64_t *)(self + 0xa28);
-            v1 = *(uint16_t *)(v2 + 0xa0);
-            v5 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(v2 + 0x20) + 0x40)))(v2 + 0x20);
-            BSsprintf(strTemp, 0x104, (char const *)("%u %s %s"), (uint64_t)v1, v4, v5);
+            addCrimeGold = sAddCrimeGold_uValue_str;
+            currentPrisonFaction = *(int64_t *)(self + 0xa28);
+            v1 = *(uint16_t *)(currentPrisonFaction + 0xa0);
+            v5 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(currentPrisonFaction + 0x20) + 0x40)))(currentPrisonFaction + 0x20);
+            BSsprintf(strTemp, 0x104, (char const *)("%u %s %s"), (uint64_t)v1, addCrimeGold, v5);
             BGSEscapeJailEvent_ctor(escapeJailevent,*(uint8_t **)(self + 0xcc8),*(uint8_t **)(self + 0xa28));
             this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
             ((BGSStoryEventManager *)(this_00))->AddEvent(BGSEscapeJailEvent_uiIndex, (void const *)(escapeJailevent));
@@ -18413,7 +18413,7 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
             *(uint32_t *)(self + 0xa30) = 0;
             this_01 = (uint8_t *)JailEscape_QEventSource();
             BSTEventSource_JailEscape_Event_Notify(this_01,home_8);
-            ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->MoveActorsToJailMarker((TESObjectREFR *)((uint8_t *)0x0), (TESObjectREFR *)(v3), false);
+            ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->MoveActorsToJailMarker((TESObjectREFR *)((uint8_t *)0x0), (TESObjectREFR *)(factionJailMarker), false);
         }
         self[0xdfc] = (uint8_t)((uint8_t)self[0xdfc] & 0x7f);
         self[0xdfc] = (uint8_t)((uint8_t)self[0xdfc] | abFlag << 7);
@@ -20854,12 +20854,12 @@ void PlayerCharacter::AddSayOnceTopicInfo(const TESTopicInfo* apTopicInfo)
         BSSpinLock* __restrict lock = (BSSpinLock*)&CurrentSayOnceInfosMapLock;
         lock->Lock();
         int result2 = AIProcess_GetPackedDate();
-        int value3 = apTopicInfo->iFormID;
-        tmp3 = value3;
+        int formID = apTopicInfo->iFormID;
+        tmp3 = formID;
         timestamp.fHour = AIProcess_fCurrentGameHour;
         timestamp.uiDate = result2;
         BSTScatterTableBase* sub = (BSTScatterTableBase*)&m828;
-        BSCRC32_GenerateCRC_2(&tmp2, value3, 0);
+        BSCRC32_GenerateCRC_2(&tmp2, formID, 0);
         int value6 = tmp2;
         auto t2 = sub->pTable;
         unsigned char result4 = BSTScatterTableKernel_SetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(sub, t2, tmp2, &tmp3, &timestamp, &tmp4);
@@ -23169,11 +23169,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 void PlayerCharacter_TogglePipboyLight(layout::PlayerCharacter* self)
 {
-    BSLight* value1 = self->spPipboyLight.m_pObject;
-    UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>("UIPipBoyLightOff") : reinterpret_cast<uintptr_t>("UIPipBoyLightOn"));
+    BSLight* pipboyLight = self->spPipboyLight.m_pObject;
+    UIUtils_PlayMenuSound_char((pipboyLight != 0) ? reinterpret_cast<uintptr_t>("UIPipBoyLightOff") : reinterpret_cast<uintptr_t>("UIPipBoyLightOn"));
     PlayerCharacter_ShowPipboyLight(self, self->spPipboyLight.m_pObject == 0, 0);
-    const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-    BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, self->spPipboyLight.m_pObject != 0);
+    const uint64_t inputDeviceManager = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+    BSInputDeviceManager_SetInputDeviceLightState(inputDeviceManager, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, self->spPipboyLight.m_pObject != 0);
 }
 
 // @f4 0x140eb93f0  game/ai/PlayerCharacter.cpp:15926
@@ -25855,12 +25855,12 @@ uint64_t Actor_ForceUpdateCachedMovementType(uint64_t);
 
 uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
-    if ((static_cast<uint8_t>((value1 >> 8)) & 1) == 0) {
+    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(arEvent);
+    if ((static_cast<uint8_t>((owningThread >> 8)) & 1) == 0) {
         return Continue;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
-    if ((static_cast<uint8_t>((value2 >> 8)) & 1) != 0) {
+    const uint32_t lockCount = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
+    if ((static_cast<uint8_t>((lockCount >> 8)) & 1) != 0) {
         return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));

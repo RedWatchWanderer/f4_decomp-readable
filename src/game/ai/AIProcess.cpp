@@ -527,9 +527,9 @@ extern unsigned int AIProcess_eCurrentGameMonth;
 
 void AIProcess::ComputeLastTimeProcessed()
 {
-	float v0 = AIProcess_fCurrentGameHour;
+	float currentGameHour = AIProcess_fCurrentGameHour;
 	fTimeAdjustmentsMade = 0;
-	fHourLastProcessed = v0;
+	fHourLastProcessed = currentGameHour;
 	unsigned int v1 = AIProcess_cCurrentGameDay;
 	iDateLastProcessed = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
 }
@@ -1644,9 +1644,9 @@ extern float AITimer_fTimer;
 
 void AIProcess::SetCombatDelayTimer(float afvalue)
 {
-	float v0 = AITimer_fTimer;
+	float timer = AITimer_fTimer;
 	fCombatDelayTimer_fTargetTime = afvalue;
-	fCombatDelayTimer_fStartTime = v0;
+	fCombatDelayTimer_fStartTime = timer;
 }
 }   // namespace ns_AIProcess_SetCombatDelayTimer
 
@@ -1978,7 +1978,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     int v3;
     uint8_t *this_00;
     int64_t middleHigh;
-    uint8_t *v5;
+    uint8_t *commandPackage;
 
     this_00 = (uint8_t *)AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
     if (this_00 == (uint8_t *)0x0) {
@@ -2029,8 +2029,8 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
             if (v1) {
                 ((TESObjectREFR *)(a1))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
             }
-            v5 = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
-            if (this_00 != v5) {
+            commandPackage = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
+            if (this_00 != commandPackage) {
                 if (((uint8_t)self[0xde] & 0x20) != 0) {
                     return;
                 }
@@ -3922,8 +3922,8 @@ void AIProcess::ResetTarget(Actor* apActor)
                     value10 = (Object5*)value9;
                 }
                 NiRefObject* sub = (NiRefObject*)&value10->m20;
-                long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result6 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -4569,7 +4569,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
     unsigned char result7;
     float result10;
     NiRefObject* sub2;
-    long result15;
+    long oldRefCount;
     sptarget = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
     if (sptarget == 0)
@@ -4633,8 +4633,8 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         value22 = (Object5*)value21;
         L_140: ;
         sub2 = (NiRefObject*)&value22->m20;
-        result15 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result15 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub2->DeleteThis();
         }
@@ -7168,15 +7168,15 @@ void ExtraDataList_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ObjectstoAcquire_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* oldExtra = *reinterpret_cast<char**>((self + 0x18));
+    if (oldExtra != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldExtra));
         if (interlockedDecrement == 0) {
-            ExtraDataList_dtor(value1);
+            ExtraDataList_dtor(oldExtra);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldExtra, false);
         }
         return;
     }

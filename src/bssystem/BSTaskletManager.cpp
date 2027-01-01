@@ -164,10 +164,10 @@ void BSTaskletManager_DestroyTaskGroup(uint64_t self, BSTaskletGroup* aGroup, ui
 {
     if (!(aGroup->pData == 0)) {
         reinterpret_cast<DispatchInterface_24*>(aGroup->pData)->Cancel();
-        BSTaskletGroupData* value391 = aGroup->pData;
-        if (!(value391 == 0)) {
-            if (!(value391->bComplete != 0)) {
-                reinterpret_cast<DispatchInterface_3c*>(value391)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
+        BSTaskletGroupData* oldGroup = aGroup->pData;
+        if (!(oldGroup == 0)) {
+            if (!(oldGroup->bComplete != 0)) {
+                reinterpret_cast<DispatchInterface_3c*>(oldGroup)->WaitForCompletion(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abPoll))));
             }
         }
         reinterpret_cast<DispatchInterface_48*>(self)->DestroyTaskGroupData(reinterpret_cast<uint64_t>(aGroup->pData));

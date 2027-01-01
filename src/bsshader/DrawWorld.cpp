@@ -1433,9 +1433,9 @@ extern uint64_t BSShaderManager_spCamera;
 
 void DrawWorld_DeferredPrePassLODAndBlendedDecals()
 {
-    const uint64_t value2 = DrawWorld_spDrawWorldAccum;
+    const uint64_t drawWorldAccum = DrawWorld_spDrawWorldAccum;
     BSShaderManager_spCamera = DrawWorld_pCamera;
-    BSShaderAccumulator_RenderOpaqueDecals(value2);
+    BSShaderAccumulator_RenderOpaqueDecals(drawWorldAccum);
     BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 0, 0);
     const uint64_t callResult3 = BSDistantObjectInstanceRenderer_QInstance();
     BSDistantObjectInstanceRenderer_Render(callResult3);

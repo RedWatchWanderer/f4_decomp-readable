@@ -707,12 +707,12 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     __int64 v1010;
     unsigned char v1011;
     __int64 v1015;
-    __int64 v1029;
+    __int64 player;
     __int64 v1030;
     __int64 inventoryObjectCount;
     __int64 v1044;
     __int64 v1045;
-    __int64 v1058;
+    __int64 sinksBuffer;
     unsigned int v1059;
     layout::PipboyPrimitiveValue_unsigned_int* pipboyInventoryData;
     __int64 v1088;
@@ -749,19 +749,19 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             }
             v1015 = (__int64)((__int64)(self) + (__int64)(-184));
             PipboyDataGroup_LockDataGroup((__int64)(v1015));
-            v1029 = (__int64)((__int64)(*(__int64*)pPlayer));
+            player = (__int64)((__int64)(*(__int64*)pPlayer));
             if (isStimpak != (unsigned char)0) {
                 v1030 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
-                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1030));
+                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(player), (__int64)(v1030));
                 v1044 = (__int64)((__int64)PipboyStatsData_StimpakCountKeySC);
             } else {
                 v1045 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
-                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1045));
+                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(player), (__int64)(v1045));
                 v1044 = (__int64)((__int64)PipboyStatsData_RadawayCountKeySC);
             }
-            v1058 = (__int64)(*(__int64*)((char*)(v1005) + 16));
+            sinksBuffer = (__int64)(*(__int64*)((char*)(v1005) + 16));
             v1059 = (unsigned int)((unsigned int)(inventoryObjectCount) + (unsigned int)(-1));
-            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
+            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(sinksBuffer), (__int64)(v1044));
             if ((int)pipboyInventoryData->Value != (int)(v1059)) {
                 pipboyInventoryData->Value = (int)(v1059);
                 ((vc0*)(pipboyInventoryData))->OnValueChanged();

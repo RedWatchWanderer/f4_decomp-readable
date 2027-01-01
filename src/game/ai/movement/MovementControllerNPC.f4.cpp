@@ -289,7 +289,7 @@ public:
 void MovementControllerNPC::SetAIDriven()
 {
     uint8_t *self = (uint8_t *)this;
-    char v2;
+    char motionDriven;
     uint8_t *v4;
 
     MemoryContextScope ctx0(0x4c);
@@ -297,8 +297,8 @@ void MovementControllerNPC::SetAIDriven()
         reinterpret_cast<IMovementSelectIdle*>((self + 0x130))->FlushIdle();
         self[0x1a1] = (uint8_t)0x0;
         v4 = self + 0x128;
-        v2 = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
-        if (v2 != '\0') {
+        motionDriven = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
+        if (motionDriven != '\0') {
             reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetMotionDriven();
             return;
         }
@@ -330,7 +330,7 @@ public:
 void MovementControllerNPC::SetControlsDriven()
 {
     uint8_t *self = (uint8_t *)this;
-    char v2;
+    char motionDriven;
     uint8_t *v4;
 
     MemoryContextScope ctx0(0x4c);
@@ -338,8 +338,8 @@ void MovementControllerNPC::SetControlsDriven()
         reinterpret_cast<IMovementSelectIdle*>((self + 0x130))->FlushIdle();
         self[0x1a1] = (uint8_t)0x1;
         v4 = self + 0x128;
-        v2 = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
-        if (v2 != '\0') {
+        motionDriven = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
+        if (motionDriven != '\0') {
             reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetMotionDriven();
             return;
         }

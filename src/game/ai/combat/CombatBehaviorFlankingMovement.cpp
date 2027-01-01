@@ -2188,18 +2188,18 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextFlankingMovement(layo
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextFlankingMovement();
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3));
-    const uint32_t value5 = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + value3);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value5) + value9) == 0) {
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement((static_cast<uint64_t>(value5) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value5) + value9)) = 0;
+    CombatStaticBlackboard_ctor_CombatBehaviorContextFlankingMovement((static_cast<uint64_t>(oldSize) + buffer));
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer)) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextFlankingMovement
@@ -2467,13 +2467,13 @@ void* CombatBehaviorStack_Allocate_CombatBehaviorWatchTarget_float(CombatBehavio
     value = 0x10 + apArg1->uiSize;
     auto t1 = apArg1->uiSize;
     CombatBehaviorStack_CheckBuffer(apArg1, t1 + 0x10, arData1);
-    int value3 = apArg1->uiSize;
+    int oldSize = apArg1->uiSize;
     apArg2->pStack = apArg1;
-    apArg2->uiPosition = value3;
+    apArg2->uiPosition = oldSize;
     apArg1->uiSize = value;
-    if (((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)value3)) != 0)
+    if (((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)oldSize)) != 0)
     {
-        CombatBehaviorWatchTarget_ctor((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)value3), arData1->m0, 3.402823466e+38f, 0);
+        CombatBehaviorWatchTarget_ctor((uint8_t*)apArg1->pBuffer + ((unsigned __int64)(unsigned int)oldSize), arData1->m0, 3.402823466e+38f, 0);
     }
     return apArg2;
 }
@@ -8808,11 +8808,11 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(CombatPath
     const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
     self->GoalData.spSearchData.m_pObject = arg2->GoalData.spSearchData.m_pObject;
-    layout::CombatFlankingSearchData* value771 = arg2->GoalData.spSearchData.m_pObject;
-    if (!(value771 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
+    layout::CombatFlankingSearchData* searchData = arg2->GoalData.spSearchData.m_pObject;
+    if (!(searchData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
     }
-    self->GoalData.spSearchData.m_pObject = value771;
+    self->GoalData.spSearchData.m_pObject = searchData;
     CombatPathingSearchPolicyFlank_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), (reinterpret_cast<uint64_t>(&arg2->SearchData)));
     return reinterpret_cast<uint64_t>(self);
 }
@@ -8885,17 +8885,17 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(CombatPa
     const uint32_t value631 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value631;
     self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    CombatTargetLocationSearch* value771 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    if (!(value771 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
+    CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    if (!(targetLocationSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
-    self->GoalData.spTargetLocationSearch.m_pObject = value771;
+    self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
     self->GoalData.spSearchData.m_pObject = arg2->GoalData.spSearchData.m_pObject;
-    layout::CombatFlankingSearchData* value1021 = arg2->GoalData.spSearchData.m_pObject;
-    if (!(value1021 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value);
+    layout::CombatFlankingSearchData* searchData = arg2->GoalData.spSearchData.m_pObject;
+    if (!(searchData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
     }
-    self->GoalData.spSearchData.m_pObject = value1021;
+    self->GoalData.spSearchData.m_pObject = searchData;
     CombatPathingSearchPolicyFlank_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), (reinterpret_cast<uint64_t>(&arg2->SearchData)));
     return reinterpret_cast<uint64_t>(self);
 }
@@ -8927,17 +8927,17 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(CombatPa
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
     self->GoalData.spTargetLocationSearch.m_pObject = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    CombatTargetLocationSearch* value651 = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    if (!(value651 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value651)->value);
+    CombatTargetLocationSearch* targetLocationSearch = arGoalPolicy->spTargetLocationSearch.m_pObject;
+    if (!(targetLocationSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
-    self->GoalData.spTargetLocationSearch.m_pObject = value651;
+    self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
     self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
-    layout::CombatFlankingSearchData* value901 = arGoalPolicy->spSearchData.m_pObject;
-    if (!(value901 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value);
+    layout::CombatFlankingSearchData* searchData = arGoalPolicy->spSearchData.m_pObject;
+    if (!(searchData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
     }
-    self->GoalData.spSearchData.m_pObject = value901;
+    self->GoalData.spSearchData.m_pObject = searchData;
     CombatPathingSearchPolicyFlank_ctor((reinterpret_cast<uint64_t>(&self->SearchData)), arSearchPolicy);
     return reinterpret_cast<uint64_t>(self);
 }
@@ -11928,17 +11928,17 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(Comba
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arGoalPolicy->Goal.Location.z);
     self->GoalData.spTargetLocationSearch.m_pObject = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    CombatTargetLocationSearch* value1091 = arGoalPolicy->spTargetLocationSearch.m_pObject;
-    if (!(value1091 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1091)->value);
+    CombatTargetLocationSearch* targetLocationSearch = arGoalPolicy->spTargetLocationSearch.m_pObject;
+    if (!(targetLocationSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
-    self->GoalData.spTargetLocationSearch.m_pObject = value1091;
+    self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
     self->GoalData.spSearchData.m_pObject = arGoalPolicy->spSearchData.m_pObject;
-    layout::CombatFlankingSearchData* value1401 = arGoalPolicy->spSearchData.m_pObject;
-    if (!(value1401 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value);
+    layout::CombatFlankingSearchData* searchData = arGoalPolicy->spSearchData.m_pObject;
+    if (!(searchData == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(searchData)->value);
     }
-    self->GoalData.spSearchData.m_pObject = value1401;
+    self->GoalData.spSearchData.m_pObject = searchData;
     CombatPathingSearchPolicyFlank_ctor(reinterpret_cast<uint64_t>(&self->SearchData), arSearchPolicy);
     return reinterpret_cast<uint64_t>(self);
 }
@@ -13089,11 +13089,11 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
+            delete reinterpret_cast<CombatPathingRequest*>(oldRequest);
         }
     }
     return CombatSharedPathT_CombatCoveredPath_dtor(self);
@@ -13185,11 +13185,11 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
+            delete reinterpret_cast<CombatPathingRequest*>(oldRequest);
         }
     }
     return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
@@ -20398,18 +20398,18 @@ void* CombatBehaviorDistract_scalar_deleting_dtor(CombatBehaviorDistract* apArg1
     }
     if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatDisableAimController* value2 = apArg1->spAimController_m_pObject;
+        CombatDisableAimController* oldAimController = apArg1->spAimController_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldAimController->DeleteThis();
         }
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -20492,10 +20492,10 @@ void* CombatBehaviorFlankDistant_scalar_deleting_dtor(CombatBehaviorFlankDistant
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -20556,10 +20556,10 @@ void* CombatBehaviorStalk_scalar_deleting_dtor(CombatBehaviorStalk* apArg1, int 
     }
     if (apArg1->spPath != 0)
     {
-        CombatPath* value2 = apArg1->spPath;
+        CombatPath* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

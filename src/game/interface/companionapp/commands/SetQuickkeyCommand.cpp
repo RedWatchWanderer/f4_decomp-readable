@@ -269,12 +269,12 @@ void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
-    if (result5 != 0)
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    if (memory != 0)
     {
-        return PipboyCommandResult_ctor(result5, apArg1->uiId, 1, 0);
+        return PipboyCommandResult_ctor(memory, apArg1->uiId, 1, 0);
     }
-    return result5;
+    return memory;
 }
 }   // namespace ns_SetQuickkeyCommand_DoExecute
 

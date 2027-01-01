@@ -2594,10 +2594,10 @@ void UpdateRobot3D(Actor& arRobot)
             BuildABot_AnimLoadFormBuffer_Buffer_uiSize = 0;
             BuildABot_AnimLoadFormBuffer_iBufferSize = 0;
             BGSSaveFormBuffer_ctor(&saveFormBuffer);
-            int value4 = arRobot.cFormType;
-            int value5 = arRobot.iFormID;
-            unsigned char result4 = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
-            BGSSaveFormBuffer_SetHeader(&saveFormBuffer, value5, 0x10000000, value4, result4);
+            int formType = arRobot.cFormType;
+            int formID = arRobot.iFormID;
+            unsigned char minorVersion = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
+            BGSSaveFormBuffer_SetHeader(&saveFormBuffer, formID, 0x10000000, formType, minorVersion);
             saveStream.m0 = AnimationStreamSaveGame_vftable;
             saveFormBuffer.pForm = &arRobot;
             saveStream.apSaveGameBuffer = &saveFormBuffer;
@@ -3184,9 +3184,9 @@ int BuildABot_lambda_f060e465_operator_call(Object2* apArg1, TESForm* apArg2)
     {
         int value2 = apArg1->ui->m0;
         tmp = apArg2->iFormID;
-        int value3 = apArg2->iFormID;
+        int formID = apArg2->iFormID;
         tmp2 = value2;
-        BSCRC32_GenerateCRC_2(&tmp3, value3, 0);
+        BSCRC32_GenerateCRC_2(&tmp3, formID, 0);
         int value4 = tmp3;
         if ((BSTScatterTableKernel_SetAt_uchar_NoOpPreviousValueFunctor(BuildABot_AssignedModToIndexMap_at_8, BuildABot_AssignedModToIndexMap_pTable, tmp3, &tmp, &tmp2, &tmp4)) == 0)
         {
@@ -4464,11 +4464,11 @@ uint32_t BuildABot_lambda_0180d530_operator_call(lambda_0180d530* self, layout::
     LocalHelperState1 localState1;
     uint64_t pkeywordBase;
     uint64_t localState3;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
-    if (value1 == 0) {
+    const uint64_t equipSlot = reinterpret_cast<uint64_t>(arEquippedItem->pEquipSlot);
+    if (equipSlot == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(equipSlot + 0x38);
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
         return BSContainer::Continue;
     }
@@ -5214,7 +5214,7 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
     layout::Attachment_Mod* modFromID;
     const lambda_c19da631* v1021;
 
-    unsigned int v1023;
+    unsigned int formFlags;
 
     __int64 v1025;
     __int64 v1026;
@@ -5232,8 +5232,8 @@ int BuildABot_lambda_ad5a55a4_operator_call(lambda_ad5a55a4* self, layout::BGSMo
             v1021 = self->arFunctor;
             if ((unsigned char)arData->bDisabled == (unsigned char)0) {
                 if ((unsigned char)*(unsigned char*)((char*)(v1021->abIgnoreCollections)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(static_cast<int>(modFromID->iFormFlags));
-                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1023 >> (unsigned char)7));
+                    formFlags = (unsigned int)(static_cast<int>(modFromID->iFormFlags));
+                    t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(formFlags >> (unsigned char)7));
                     if (t5 != (unsigned char)0) {
                         ;
         v1032 = (unsigned int)(v1007);

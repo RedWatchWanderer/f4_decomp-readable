@@ -4009,21 +4009,21 @@ extern float NiPoint3_ZERO_z;
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x20);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x20));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(value3) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x10) = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x14) = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x18) = NiPoint3_ZERO_z;
+    CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x14) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = NiPoint3_ZERO_z;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover
@@ -9477,16 +9477,16 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector(uint64_t self, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    const uint32_t value151 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value191 = apThread->uiStackPosition;
-    const uint64_t value251 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(static_cast<uint64_t>(value191) + value251 + 0x4);
-    if (!((value151 + 4) <= apSaveGameBuffer->iBufferSize)) {
-        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value151 + 4));
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(static_cast<uint64_t>(stackPosition) + stackBuffer + 0x4);
+    if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (bufferPosition + 4));
     }
     const uint64_t value571 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value571) = value281;
-    apSaveGameBuffer->iBufferPosition = (value151 + 4);
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector
 

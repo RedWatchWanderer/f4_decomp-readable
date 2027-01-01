@@ -424,14 +424,14 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     void* value9 = apArg1->pMuzzleFlash;
     if (apArg1->pMuzzleFlash != 0)
     {
-        void* value5 = apArg1->pMuzzleFlash;
+        void* oldMuzzleFlash = apArg1->pMuzzleFlash;
         MuzzleFlash_dtor(apArg1->pMuzzleFlash);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
-        value9 = value5;
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldMuzzleFlash, 0);
+        value9 = oldMuzzleFlash;
     }
     if (apArg1->spWeaponPreload != 0)
     {
@@ -448,27 +448,27 @@ void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
     EquippedWeaponData_StopLoopingFireSounds(apArg1);
     if (apArg1->spReserveProjectileClones != 0)
     {
-        BSCloneReserver* value14 = apArg1->spReserveProjectileClones;
+        BSCloneReserver* oldReserveProjectileClones = apArg1->spReserveProjectileClones;
         long count0 = _InterlockedDecrement((long*)&apArg1->spReserveProjectileClones->m_uiRefCount);
         if (count0 == 0)
         {
-            value14->DeleteThis();
+            oldReserveProjectileClones->DeleteThis();
         }
     }
     if (apArg1->spProjectilePreload != 0)
     {
-        QueuedFile* value16 = apArg1->spProjectilePreload;
+        QueuedFile* projectilePreload = apArg1->spProjectilePreload;
         if (_InterlockedDecrement((long*)&apArg1->spProjectilePreload->iRefCount) == 0)
         {
-            value16->vf0(1);
+            projectilePreload->vf0(1);
         }
     }
     if (apArg1->spWeaponPreload != 0)
     {
-        IOTask* value18 = apArg1->spWeaponPreload;
+        IOTask* weaponPreload = apArg1->spWeaponPreload;
         if (_InterlockedDecrement((long*)&apArg1->spWeaponPreload->iRefCount) == 0)
         {
-            value18->vf0(1);
+            weaponPreload->vf0(1);
         }
     }
     BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(&apArg1->m40);
@@ -2156,19 +2156,19 @@ void AIProcess::ForceEquipmentWornQueue(Actor* apActor)
                 ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, &tmp, pitem->EquipParams_uiStackID, pitem->EquipParams_uiNumber, pitem->EquipParams_pEquipSlot, 0, pitem->EquipParams_bForceEquip, pitem->EquipParams_bPlayEquipSounds, pitem->EquipParams_bApplyNow, pitem->EquipParams_bLocked);
                 if (tmp.spInstanceData != 0)
                 {
-                    TBO_InstanceData* value5 = tmp.spInstanceData;
+                    TBO_InstanceData* instanceData = tmp.spInstanceData;
                     long count0 = _InterlockedDecrement((long*)&tmp.spInstanceData->uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf0(1);
+                        instanceData->vf0(1);
                     }
                 }
                 if (pitem->spQueuedFiles != 0)
                 {
-                    IOTask* value7 = pitem->spQueuedFiles;
+                    IOTask* queuedFiles = pitem->spQueuedFiles;
                     if (_InterlockedDecrement((long*)&pitem->spQueuedFiles->iRefCount) == 0)
                     {
-                        value7->vf0(1);
+                        queuedFiles->vf0(1);
                     }
                 }
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -2970,13 +2970,13 @@ bool AIProcess::SetAnimationGraphManager(BSTSmartPointer_BSAnimationGraphManager
             BSAnimationGraphManager* value8 = pMiddleHigh->spAnimationGraphManager_pPtr;
             if (aspAnimGraphMgr->pPtr != 0)
             {
-                void* value3 = pMiddleHigh;
-                void* value4 = aspAnimGraphMgr->pPtr;
-                void* value5 = pMiddleHigh->spAnimationGraphManager_pPtr;
+                void* middleHighProcess = pMiddleHigh;
+                void* animGraphMgr = aspAnimGraphMgr->pPtr;
+                void* animationGraphManager = pMiddleHigh->spAnimationGraphManager_pPtr;
                 _InterlockedIncrement((long*)&aspAnimGraphMgr->pPtr->uiRefCount);
-                value6 = value4;
-                value7 = (MiddleHighProcessData*)value3;
-                value8 = (BSAnimationGraphManager*)value5;
+                value6 = animGraphMgr;
+                value7 = (MiddleHighProcessData*)middleHighProcess;
+                value8 = (BSAnimationGraphManager*)animationGraphManager;
             }
             value7->spAnimationGraphManager_pPtr = (BSAnimationGraphManager*)value6;
             if (value8 != 0)
@@ -4943,12 +4943,12 @@ void AIProcess::SetCharController(NiPointer_bhkCharacterController* apControl)
         if (apControl->m_pObject != 0)
         {
             void* value = pMiddleHigh;
-            void* value2 = pMiddleHigh->spCharController_m_pObject;
-            void* value3 = apControl->m_pObject;
+            void* charController = pMiddleHigh->spCharController_m_pObject;
+            void* control = apControl->m_pObject;
             _InterlockedIncrement((long*)&apControl->m_pObject->m_uiRefCount);
-            value4 = value3;
+            value4 = control;
             value5 = (MiddleHighProcessData*)value;
-            value6 = (bhkCharacterController*)value2;
+            value6 = (bhkCharacterController*)charController;
         }
         value5->spCharController_m_pObject = (bhkCharacterController*)value4;
         if (value6 != 0)
@@ -4962,10 +4962,10 @@ void AIProcess::SetCharController(NiPointer_bhkCharacterController* apControl)
     }
     if (apControl->m_pObject != 0)
     {
-        NiRefObject* value8 = apControl->m_pObject;
+        NiRefObject* oldControl = apControl->m_pObject;
         if (_InterlockedDecrement((long*)&apControl->m_pObject->m_uiRefCount) == 0)
         {
-            value8->DeleteThis();
+            oldControl->DeleteThis();
         }
     }
 }
@@ -6479,9 +6479,9 @@ void AIProcess_Set3DUpdateFlag_Owner::AIProcess_Set3DUpdateFlag(uint16_t aeFlag)
 // @f4 0x140e74940  game/ai/AIProcess_MiddleHigh.cpp:4437
 void AIProcess_Clear3DUpdateFlag(uint64_t self, uint64_t aeFlag)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value1 == 0)) {
-        *reinterpret_cast<uint16_t*>(value1 + 0x496) = (*reinterpret_cast<const uint16_t*>(value1 + 0x496) & (~static_cast<uint16_t>(aeFlag)));
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(middleHighProcess == 0)) {
+        *reinterpret_cast<uint16_t*>(middleHighProcess + 0x496) = (*reinterpret_cast<const uint16_t*>(middleHighProcess + 0x496) & (~static_cast<uint16_t>(aeFlag)));
     }
 }
 
@@ -6919,11 +6919,11 @@ NiPoint3* AIProcess::AIProcess_GetFurnitureEntryPosition() const
 // @f4 0x140e75640  game/ai/AIProcess_MiddleHigh.cpp:4773
 void AIProcess_SetFurnitureEntryPosition(uint64_t self, uint64_t arPoint)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value1 == 0)) {
-        *reinterpret_cast<uint32_t*>(value1 + 0xdc) = *reinterpret_cast<const uint32_t*>(arPoint);
-        *reinterpret_cast<uint32_t*>(value1 + 0xe0) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-        *reinterpret_cast<uint32_t*>(value1 + 0xe4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(middleHighProcess == 0)) {
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xdc) = *reinterpret_cast<const uint32_t*>(arPoint);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xe0) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xe4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     }
 }
 
@@ -7665,11 +7665,11 @@ NiPoint3* AIProcess::AIProcess_GetActorMountEntryPosition()
 // @f4 0x140e767f0  game/ai/AIProcess_MiddleHigh.cpp:5274
 void AIProcess_SetHorseMountEntryPosition(uint64_t self, uint64_t arPoint)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value1 == 0)) {
-        *reinterpret_cast<uint32_t*>(value1 + 0xd0) = *reinterpret_cast<const uint32_t*>(arPoint);
-        *reinterpret_cast<uint32_t*>(value1 + 0xd4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-        *reinterpret_cast<uint32_t*>(value1 + 0xd8) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(middleHighProcess == 0)) {
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd0) = *reinterpret_cast<const uint32_t*>(arPoint);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+        *reinterpret_cast<uint32_t*>(middleHighProcess + 0xd8) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     }
 }
 
@@ -7738,10 +7738,10 @@ extern float appTimer_fDelta;
 
 void AIProcess_ModTorchEvalTimer(AIProcess* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
-    if (!(value1 == 0)) {
-        const float value2 = *reinterpret_cast<const float*>(value1 + 0x444);
-        *reinterpret_cast<float*>(value1 + 0x444) = (value2 - appTimer_fDelta);
+    const uint64_t middleHighProcess = reinterpret_cast<uint64_t>(self->pMiddleHigh);
+    if (!(middleHighProcess == 0)) {
+        const float torchEvalTimer = *reinterpret_cast<const float*>(middleHighProcess + 0x444);
+        *reinterpret_cast<float*>(middleHighProcess + 0x444) = (torchEvalTimer - appTimer_fDelta);
     }
 }
 }   // namespace ns_AIProcess_ModTorchEvalTimer
@@ -9885,11 +9885,11 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 value5 = (Object3*)value3;
             }
-            void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
             void* value8 = 0;
-            if (result3 != 0)
+            if (memory != 0)
             {
-                value8 = MuzzleFlash_ctor(result3, apArg2, apParentRef);
+                value8 = MuzzleFlash_ctor(memory, apArg2, apParentRef);
             }
             value5->m28 = value8;
             value9 = value8;
@@ -12368,8 +12368,8 @@ void AIProcess_ApplyPerksFromBase(AIProcess* self, uint64_t apOwner)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
-    if (value1 == 0) {
+    const uint64_t middleHighProcess = reinterpret_cast<uint64_t>(self->pMiddleHigh);
+    if (middleHighProcess == 0) {
         return;
     }
     const uint64_t callResult1 = Actor_GetActorBase(apOwner);
@@ -14147,15 +14147,15 @@ extern float fBetaDeferredKillTimer_uValue_str;
 
 void AIProcess_StartDeferredKillTimer(AIProcess* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
-    if (value1 == 0) {
+    const uint64_t middleHighProcess = reinterpret_cast<uint64_t>(self->pMiddleHigh);
+    if (middleHighProcess == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x488);
-    if (value2 <= 0) {
+    const uint32_t deferredKill = *reinterpret_cast<const uint32_t*>(middleHighProcess + 0x488);
+    if (deferredKill <= 0) {
         return;
     }
-    *reinterpret_cast<float*>(value1 + 0x454) = fBetaDeferredKillTimer_uValue_str;
+    *reinterpret_cast<float*>(middleHighProcess + 0x454) = fBetaDeferredKillTimer_uValue_str;
     return;
 }
 }   // namespace ns_AIProcess_StartDeferredKillTimer
@@ -14210,14 +14210,14 @@ void AIProcess_UpdateKillMoveTimer(uint64_t self, uint64_t arActor, float afDelt
     if (value1 == 0) {
         return;
     }
-    const float value2 = *reinterpret_cast<const float*>(value1 + 0x458);
-    if (!(value2 > _mm_cvtss_f32(_mm_setzero_ps()))) {
+    const float killMoveTimer = *reinterpret_cast<const float*>(value1 + 0x458);
+    if (!(killMoveTimer > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-    *reinterpret_cast<float*>(value1 + 0x458) = (value2 - afDelta);
+    *reinterpret_cast<float*>(value1 + 0x458) = (killMoveTimer - afDelta);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const float value5 = *reinterpret_cast<const float*>(value4 + 0x458);
-    if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= value5)) {
+    const float oldKillMoveTimer = *reinterpret_cast<const float*>(value4 + 0x458);
+    if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= oldKillMoveTimer)) {
         return;
     }
     *reinterpret_cast<uint32_t*>(value4 + 0x458) = 0;
@@ -14232,14 +14232,14 @@ void AIProcess_UpdateStaggerTimer(uint64_t self, uint64_t arActor, float afDelta
     if (value1 == 0) {
         return;
     }
-    const float value2 = *reinterpret_cast<const float*>(value1 + 0x45c);
-    if (!(value2 > _mm_cvtss_f32(_mm_setzero_ps()))) {
+    const float staggerTimer = *reinterpret_cast<const float*>(value1 + 0x45c);
+    if (!(staggerTimer > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-    *reinterpret_cast<float*>(value1 + 0x45c) = (value2 - afDelta);
+    *reinterpret_cast<float*>(value1 + 0x45c) = (staggerTimer - afDelta);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const float value5 = *reinterpret_cast<const float*>(value4 + 0x45c);
-    if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= value5)) {
+    const float oldStaggerTimer = *reinterpret_cast<const float*>(value4 + 0x45c);
+    if (!(_mm_cvtss_f32(_mm_setzero_ps()) >= oldStaggerTimer)) {
         return;
     }
     *reinterpret_cast<uint32_t*>(value4 + 0x45c) = 0;
@@ -16787,9 +16787,9 @@ extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 void MiddleHighUtil_AddItemToTargetKeywords(const BGSObjectInstance& arItem, BSScrapArray_IKeywordFormBase_ptr* arKeywordBaseA) {
     void* pkeydata = BGSKeywordForm_GetFormAsKeywordForm(arItem.pObject);
     if (pkeydata) {
-        void* v2 = BGSKeywordForm_GetInstanceKeywordData(pkeydata, arItem.spInstanceData);
-        if (v2) {
-            void* pkeywordBase = (char*)v2 + 8;
+        void* instanceKeywordData = BGSKeywordForm_GetInstanceKeywordData(pkeydata, arItem.spInstanceData);
+        if (instanceKeywordData) {
+            void* pkeywordBase = (char*)instanceKeywordData + 8;
             if (pkeywordBase) {
                 BSTArrayAllocatorFunctor functor;
                 functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -17448,12 +17448,12 @@ uint64_t AIProcess_EnterCombat(AIProcess*, layout::Actor*, uint64_t, uint64_t);
 
 uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(lambda_3eca36aa* self, layout::NiPointer_Actor* arspRider)
 {
-    layout::Actor* value1 = reinterpret_cast<layout::Actor*>(arspRider->m_pObject);
-    if (value1->pCurrentProcess == 0) {
+    layout::Actor* rider = reinterpret_cast<layout::Actor*>(arspRider->m_pObject);
+    if (rider->pCurrentProcess == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self->apAlly);
-    AIProcess_EnterCombat(value1->pCurrentProcess, value1, *reinterpret_cast<const uint64_t*>(self->apTarget), value6);
+    AIProcess_EnterCombat(rider->pCurrentProcess, rider, *reinterpret_cast<const uint64_t*>(self->apTarget), value6);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call
@@ -18600,8 +18600,8 @@ uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(lambda_f28200fb* sel
     }
     const uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
     EquippedItemData* value7 = arEquippedItem->spData.m_pObject;
-    const Actor* value9 = self->arFunctor->arFunctor->arActor;
-    EquippedWeaponData_GenerateFireLocationData(reinterpret_cast<uint64_t>(value7), reinterpret_cast<uint64_t>(value9), reinterpret_cast<uint64_t>(arEquippedItem), value6);
+    const Actor* actor = self->arFunctor->arFunctor->arActor;
+    EquippedWeaponData_GenerateFireLocationData(reinterpret_cast<uint64_t>(value7), reinterpret_cast<uint64_t>(actor), reinterpret_cast<uint64_t>(arEquippedItem), value6);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_f28200fb_operator_call

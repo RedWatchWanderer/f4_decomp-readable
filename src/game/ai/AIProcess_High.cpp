@@ -1370,8 +1370,8 @@ void AIProcess::CallVampireFeedAttack(Actor* apActor)
             value7 = (Object3*)value3;
         }
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -2105,24 +2105,24 @@ void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArena
 void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64_t arPreloadExtra)
 
 {
-  uint64_t value1;
+  uint64_t subGraphHandleBuffer;
   int64_t value2;
-  int64_t value3;
+  int64_t oldSubGraphHandleBuffer;
 
-  value1 = *(uint64_t *)(arPreloadExtra + 0x30);
+  subGraphHandleBuffer = *(uint64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
     value2 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
     if (*(int *)(value2 + 0x18) != 0) {
       BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(value2),(uint8_t)(1));
     }
-    BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(value1),(uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8)));
+    BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(subGraphHandleBuffer),(uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8)));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0xf0),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2d0));
   }
   value2 = *(int64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
-    value3 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
-    if (*(int *)(value3 + 0x58) != 0) {
-      BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(value3 + 0x40),(uint8_t)(1));
+    oldSubGraphHandleBuffer = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
+    if (*(int *)(oldSubGraphHandleBuffer + 0x58) != 0) {
+      BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(oldSubGraphHandleBuffer + 0x40),(uint8_t)(1));
     }
     BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(value2 + 0x40),(uint64_t)(*(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8) + 0x40));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0x110),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x310));
@@ -2169,9 +2169,9 @@ unsigned char AIProcess::LoadInitialSubGraphs(Actor* arActorC, unsigned __int64 
 	if (pMiddleHigh)
 	{
 	unsigned int cellPriority = TES_GetCellPriority(tes, arActorC->pParentCell, 0);
-	unsigned __int64 v0 = pMiddleHigh;
+	unsigned __int64 middleHighProcess = pMiddleHigh;
 	epriority.u0 = (unsigned int)cellPriority;
-	unsigned char bresult = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, v0);
+	unsigned char bresult = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, middleHighProcess);
 	return (unsigned char)bresult;
 	}
 	return 0;
@@ -2590,12 +2590,12 @@ extern unsigned char IsDefaultAnimationChangeNecessary_address[];
 
 void AIProcess_ClearUnusedDefaultAnimationSet(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (middleHighProcess == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x2b8);
-    ClearUnusedSubgraph_bool_cdecl_Actor_BSTSmallArray_SubgraphIdentifier_2(arActor, reinterpret_cast<uintptr_t>(IsDefaultAnimationChangeNecessary_address), (value1 + 0x2d0), value2, value1 + 0x2f0, value2 + 0x20);
+    const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(middleHighProcess + 0x2b8);
+    ClearUnusedSubgraph_bool_cdecl_Actor_BSTSmallArray_SubgraphIdentifier_2(arActor, reinterpret_cast<uintptr_t>(IsDefaultAnimationChangeNecessary_address), (middleHighProcess + 0x2d0), subGraphHandleBuffer, middleHighProcess + 0x2f0, subGraphHandleBuffer + 0x20);
     return;
 }
 }   // namespace ns_AIProcess_ClearUnusedDefaultAnimationSet
@@ -2851,12 +2851,12 @@ extern unsigned char IsWeaponAnimationChangeNecessary_address[];
 
 void AIProcess_ClearUnusedWeaponAnimationSet(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (middleHighProcess == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x2b8);
-    ClearUnusedSubgraph_bool_cdecl_Actor_BSTSmallArray_SubgraphIdentifier_2(arActor, reinterpret_cast<uintptr_t>(IsWeaponAnimationChangeNecessary_address), (value1 + 0x310), (value2 + 0x40), value1 + 0x330, value2 + 0x60);
+    const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(middleHighProcess + 0x2b8);
+    ClearUnusedSubgraph_bool_cdecl_Actor_BSTSmallArray_SubgraphIdentifier_2(arActor, reinterpret_cast<uintptr_t>(IsWeaponAnimationChangeNecessary_address), (middleHighProcess + 0x310), (subGraphHandleBuffer + 0x40), middleHighProcess + 0x330, subGraphHandleBuffer + 0x60);
     return;
 }
 
@@ -3209,12 +3209,12 @@ uint64_t BGSAnimationSystemUtils_SwapSubGraphContainers(uint64_t, uint64_t);
 
 void AIProcess_SwapFurnitureSubGraphs(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (middleHighProcess == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x2b8);
-    BGSAnimationSystemUtils_SwapSubGraphContainers((value2 + 0xa0), value2 + 0xc0);
+    const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(middleHighProcess + 0x2b8);
+    BGSAnimationSystemUtils_SwapSubGraphContainers((subGraphHandleBuffer + 0xa0), subGraphHandleBuffer + 0xc0);
     return;
 }
 
@@ -4607,10 +4607,10 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void AIProcess_SetupNewPackage(AIProcess* self)
 {
     uint32_t outputValue1;
-    MiddleHighProcessData* value101 = self->pMiddleHigh;
+    MiddleHighProcessData* middleHighProcess = self->pMiddleHigh;
     self->pItemBeingUsed = nullptr;
-    if (!(value101 == 0)) {
-        value101->iAnimActionSuccess = 2;
+    if (!(middleHighProcess == 0)) {
+        middleHighProcess->iAnimActionSuccess = 2;
         if (!(self->pHigh == 0)) {
             self->pHigh->bContinuingPackageforPC = false;
         }
@@ -4836,19 +4836,19 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void AIProcess_RemoveAvoidPathingNode(int64_t self,int64_t apRef)
 {
   int64_t pHigh2;
-  int64_t value2;
+  int64_t oldAvoidAreas;
 
   pHigh2 = *(int64_t *)&((fields::AIProcess *)self)->pHigh;
-  if ((pHigh2 == 0) || (value2 = *(int64_t *)(pHigh2 + 0x2d0), value2 == 0)) {
+  if ((pHigh2 == 0) || (oldAvoidAreas = *(int64_t *)(pHigh2 + 0x2d0), oldAvoidAreas == 0)) {
     return;
   }
   do {
-  } while (*(int64_t *)(value2 + 0x28) != apRef);
-  *(uint64_t *)(pHigh2 + 0x2d0) = *(uint64_t *)(value2 + 0x30);
+  } while (*(int64_t *)(oldAvoidAreas + 0x28) != apRef);
+  *(uint64_t *)(pHigh2 + 0x2d0) = *(uint64_t *)(oldAvoidAreas + 0x30);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value2), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(oldAvoidAreas), (uint64_t)(0));
   return;
 }
 }   // namespace ns_AIProcess_RemoveAvoidPathingNode
@@ -5016,16 +5016,16 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void AIProcess_CleanUpGreetingInfo(int64_t self)
 
 {
-  int64_t value1;
+  int64_t oldGreetTopic;
 
   if (*(int64_t *)&((fields::AIProcess *)self)->pHigh != 0) {
-    value1 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x438);
-    if (value1 != 0) {
-      DialogueItem_dtor((uint64_t)(value1));
+    oldGreetTopic = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x438);
+    if (oldGreetTopic != 0) {
+      DialogueItem_dtor((uint64_t)(oldGreetTopic));
       if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
       }
-      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(oldGreetTopic),(uint64_t)(0));
     }
     *(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x438) = 0;
     *(uint32_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x440) = 0;
@@ -6053,7 +6053,7 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
     __int64 ptr2;
     __int64 ptr3;
     __int64 ptr4;
-    __int64 ptr5;
+    __int64 highProcess;
     __int64 value3;
     __int64 ptr6;
     __int64 ptr = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
@@ -6070,9 +6070,9 @@ void AIProcess_SetCurrentRetrieveTarget(__int64 obj, __int64 value, __int64 valu
         ptr4 = *(__int64*)((char*)*(__int64 *)&((fields::AIProcess *)obj)->pHigh + 0x560);
         if (ptr4 != 0) {
             if (((VObject2*)ptr4)->IsReference() != 0) {
-                ptr5 = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
+                highProcess = *(__int64 *)&((fields::AIProcess *)obj)->pHigh;
                 value3 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-                ptr6 = *(__int64*)(ptr5 + 0x560);
+                ptr6 = *(__int64*)(highProcess + 0x560);
                 BGSDynamicPersistenceManager_PromoteReference(value3, ((VObject3*)ptr6)->IsReference(), value2);
             }
         }
@@ -12436,8 +12436,8 @@ void AIProcess_FadeIn(layout::AIProcess* self, uint64_t arg2, uint64_t abTelepor
     if (self->pHigh == 0) {
         return;
     }
-    const uint32_t value2 = self->pHigh->eFadeState;
-    if ((value2 - 5) <= 1) {
+    const uint32_t oldFadeState = self->pHigh->eFadeState;
+    if ((oldFadeState - 5) <= 1) {
         return;
     }
     self->pHigh->eFadeState = (static_cast<uint8_t>(abTeleport) != 0) ? 3 : 1;
@@ -12870,10 +12870,10 @@ void AIProcess_ClearScriptHeadTrackTarget(uint64_t self, uint64_t apForActor)
     }
     const uint64_t callResult1 = AIProcess_GetFaceAnimationData();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint32_t*>(value4 + 0x244) = BSUntypedPointerHandle_21_5_hNull;
     *reinterpret_cast<uint8_t*>(value4 + 0x250) = 0;
-    OnNewHeadTrackTarget(value4, value5, apForActor, callResult1);
+    OnNewHeadTrackTarget(value4, middleHighProcess, apForActor, callResult1);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint32_t*>(value9 + 0x254) = 0;
     if (apForActor == 0) {
@@ -12899,10 +12899,10 @@ void AIProcess_ClearCombatHeadTrackTarget(uint64_t self, uint64_t apForActor)
     }
     const uint64_t callResult1 = AIProcess_GetFaceAnimationData();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t middleHighProcess = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint32_t*>(value4 + 0x23c) = BSUntypedPointerHandle_21_5_hNull;
     *reinterpret_cast<uint8_t*>(value4 + 0x24e) = 0;
-    OnNewHeadTrackTarget(value4, value5, apForActor, callResult1);
+    OnNewHeadTrackTarget(value4, middleHighProcess, apForActor, callResult1);
     return;
 }
 }   // namespace ns_AIProcess_ClearCombatHeadTrackTarget
@@ -14269,14 +14269,14 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void AIProcess_ClearPathLookTarget(layout::AIProcess* self, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    layout::HighProcessData* value1 = reinterpret_cast<layout::HighProcessData*>(self->pHigh);
-    if (value1 == 0) {
+    layout::HighProcessData* highProcess = reinterpret_cast<layout::HighProcessData*>(self->pHigh);
+    if (highProcess == 0) {
         return;
     }
-    if (value1->hPathLookAtTarget.iBits != ahRef->iBits) {
+    if (highProcess->hPathLookAtTarget.iBits != ahRef->iBits) {
         return;
     }
-    value1->hPathLookAtTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
+    highProcess->hPathLookAtTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
     return;
 }
 }   // namespace ns_AIProcess_ClearPathLookTarget
@@ -18458,8 +18458,8 @@ void AIProcess_SetMovementOutputData(layout::AIProcess* self, uint64_t arOutputD
     _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(value1) + 0x120), value2);
     const __m128 value4 = _mm_load_ps(reinterpret_cast<const float*>(arOutputData + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(reinterpret_cast<uint64_t>(value1) + 0x130), value4);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x20);
-    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.HandlerData.fMovementSpeed) = value6;
+    const uint32_t movementSpeed = *reinterpret_cast<const uint32_t*>(arOutputData + 0x20);
+    *reinterpret_cast<uint32_t*>(&value1->MovementOutput.HandlerData.fMovementSpeed) = movementSpeed;
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x30);
     *reinterpret_cast<uint32_t*>(&value1->MovementOutput.TweenerData.Velocity.x) = value8;
     const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arOutputData + 0x34);
@@ -18535,9 +18535,9 @@ void AIProcess_SetTalkIdle(uint64_t self, uint64_t apIdle)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value131 == 0)) {
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value131 + 0x418);
-        if (!(value251 == 0)) {
-            delete reinterpret_cast<DispatchInterface_2d*>(value251);
+        const uint64_t oldTalkIdle = *reinterpret_cast<const uint64_t*>(value131 + 0x418);
+        if (!(oldTalkIdle == 0)) {
+            delete reinterpret_cast<DispatchInterface_2d*>(oldTalkIdle);
         }
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(value471 + 0x418) = apIdle;
@@ -18954,10 +18954,10 @@ void AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t arN
     if (value181 == 0) {
         return;
     } else {
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
-        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361 + 0x18);
+        const uint64_t oldSubGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
+        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0x18);
         if (!(value431 == 0)) {
-            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, value361, 1);
+            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, oldSubGraphHandleBuffer, 1);
         }
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSTArray_CopyTo_SubgraphHandle_16(arNewDefaultSubgraphHandle, *reinterpret_cast<const uint64_t*>(value601 + 0x2b8));
@@ -18982,13 +18982,13 @@ void AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint64_t
     if (self->pMiddleHigh == 0) {
         return;
     } else {
-        const uint64_t value281 = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
-        const uint32_t value351 = *reinterpret_cast<const uint32_t*>(value281 + 0xb8);
+        const uint64_t oldSubGraphHandleBuffer = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
+        const uint32_t value351 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0xb8);
         if (!(value351 == 0)) {
-            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (value281 + 0xa0), 1);
+            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (oldSubGraphHandleBuffer + 0xa0), 1);
         }
-        const uint64_t value691 = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
-        BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (value691 + 0xa0));
+        const uint64_t subGraphHandleBuffer = reinterpret_cast<uint64_t>(self->pMiddleHigh->SubGraphHandleA.pBuffer);
+        BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (subGraphHandleBuffer + 0xa0));
         return;
     }
 }
@@ -19006,14 +19006,14 @@ void AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNe
     if (value181 == 0) {
         return;
     } else {
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
-        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361 + 0x58);
+        const uint64_t oldSubGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
+        const uint32_t value431 = *reinterpret_cast<const uint32_t*>(oldSubGraphHandleBuffer + 0x58);
         if (!(value431 == 0)) {
-            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (value361 + 0x40), 1);
+            BGSAnimationSystemUtils_ReleaseSubGraph(arActorC, (oldSubGraphHandleBuffer + 0x40), 1);
         }
         const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x2b8);
-        BSTArray_CopyTo_SubgraphHandle_16(arNewWeaponSubgraphHandle, (value711 + 0x40));
+        const uint64_t subGraphHandleBuffer = *reinterpret_cast<const uint64_t*>(value641 + 0x2b8);
+        BSTArray_CopyTo_SubgraphHandle_16(arNewWeaponSubgraphHandle, (subGraphHandleBuffer + 0x40));
         const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSTArray_CopyTo_SubgraphIdentifier(arNewWeaponSubgraphID, (value871 + 0x310));
         return;
@@ -19255,15 +19255,15 @@ Part* AIProcess::AIProcess_QKnowledgeArray()
 // @f4 0x140e4ba80  game/ai/AIProcess_High.cpp:1975
 void AIProcess_UpdateHitReactionTimer(layout::AIProcess* self, float afDelta)
 {
-    HighProcessData* value1 = self->pHigh;
-    if (value1 == 0) {
+    HighProcessData* highProcess = self->pHigh;
+    if (highProcess == 0) {
         return;
     }
-    const float value2 = value1->fHitReactionTimer;
-    if (!(value2 >= _mm_cvtss_f32(_mm_setzero_ps()))) {
+    const float hitReactionTimer = highProcess->fHitReactionTimer;
+    if (!(hitReactionTimer >= _mm_cvtss_f32(_mm_setzero_ps()))) {
         return;
     }
-    value1->fHitReactionTimer = (value2 - afDelta);
+    highProcess->fHitReactionTimer = (hitReactionTimer - afDelta);
     return;
 }
 

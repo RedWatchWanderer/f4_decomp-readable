@@ -499,9 +499,9 @@ uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>((self + 0x30)) = BGSMessage_GetConvertedDescription(value1, (self + 0x10));
+    char* messageForm = *reinterpret_cast<char**>(self);
+    if (messageForm != 0) {
+        *reinterpret_cast<uint32_t*>((self + 0x30)) = BGSMessage_GetConvertedDescription(messageForm, (self + 0x10));
     }
 }
 
@@ -789,29 +789,29 @@ uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t
 {
   uint32_t activeArray_iSize;
   int64_t index2;
-  uint32_t value4;
+  uint32_t result;
   uint32_t index;
 
   SpinLockGuard guard((BSSpinLock *)(self + 0x40));
   activeArray_iSize = ((fields::HelpMessageManager *)self)->ActiveArray_iSize;
-  value4 = 0xffffffff;
+  result = 0xffffffff;
   index = 0;
   if (activeArray_iSize != 0) {
     index2 = 0;
     do {
-      if (value4 != 0xffffffff) break;
+      if (result != 0xffffffff) break;
       if (*(int64_t *)(index2 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) == *aTargetValue) {
-        value4 = index;
+        result = index;
       }
       index = index + 1;
       index2 = index2 + 0x40;
     } while (index < activeArray_iSize);
   }
-  if (value4 < activeArray_iSize) {
-    *(uint8_t *)((uint64_t)value4 * 0x40 + 0x39 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) = 0;
+  if (result < activeArray_iSize) {
+    *(uint8_t *)((uint64_t)result * 0x40 + 0x39 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) = 0;
   }
 
-  return value4;
+  return result;
 }
 }   // namespace ns_HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage
 

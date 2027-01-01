@@ -1749,10 +1749,10 @@ void CombatCoverSearch_dtor(CombatCoverSearch* apArg1)
     BSTArrayHeapAllocator_dtor(&apArg1->CoverEdgeArray_pBuffer);
     if (apArg1->SearchData_spAimController != 0)
     {
-        CombatAimController* value14 = apArg1->SearchData_spAimController;
+        CombatAimController* oldAimController = apArg1->SearchData_spAimController;
         if (_InterlockedDecrement((long*)&apArg1->SearchData_spAimController->m_uiRefCount) == 0)
         {
-            value14->DeleteThis();
+            oldAimController->DeleteThis();
         }
     }
     if (apArg1->SearchData_SecondaryThreatArray_pBuffer != 0)
@@ -2240,17 +2240,17 @@ void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, BGSLoadGameBuffer* ap
 {
     CombatObjectT_LoadGame_CombatObject(apArg1, apLoadGameBuffer);
     CombatCoverSearchData_LoadGame(&apArg1->m10, apLoadGameBuffer);
-    NiRefObject* result3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    apArg1->pCoverSearchResult = result3;
+    NiRefObject* combatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    apArg1->pCoverSearchResult = combatObject;
     NiRefObject* result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     if (apArg1->spSearchArea != (void*)result4)
     {
         CombatPathingSearchArea* value6 = apArg1->spSearchArea;
         if (result4 != 0)
         {
-            void* value5 = apArg1->spSearchArea;
+            void* searchArea = apArg1->spSearchArea;
             _InterlockedIncrement((long*)&result4->m_uiRefCount);
-            value6 = (CombatPathingSearchArea*)value5;
+            value6 = (CombatPathingSearchArea*)searchArea;
         }
         apArg1->spSearchArea = (CombatPathingSearchArea*)result4;
         if (value6 != 0)
@@ -5267,9 +5267,9 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, BGS
         CombatCoverSearch* value4 = apArg1->spCoverSearch;
         if (result2 != 0)
         {
-            void* value3 = apArg1->spCoverSearch;
+            void* coverSearch = apArg1->spCoverSearch;
             _InterlockedIncrement((long*)&result2->m_uiRefCount);
-            value4 = (CombatCoverSearch*)value3;
+            value4 = (CombatCoverSearch*)coverSearch;
         }
         apArg1->spCoverSearch = (CombatCoverSearch*)result2;
         if (value4 != 0)
@@ -8487,8 +8487,8 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arR
     reinterpret_cast<BSPathingStreamRead*>(self)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
-        const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
+        const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(arRetVal + 0x8);
         reinterpret_cast<DispatchInterface_5b*>(self)->DoRead(arRetVal + 0x10);
@@ -8545,8 +8545,8 @@ uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, BSNavmeshTriH
     reinterpret_cast<BSPathingStreamRead*>(self)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
-        const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
+        const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         arRetVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         reinterpret_cast<DispatchInterface_4e*>(self)->DoRead(reinterpret_cast<uint64_t>(arRetVal) + 0x8);
         return 1;
@@ -9135,14 +9135,14 @@ public:
 
 unsigned char BSPathingStreamWrite::Write(BSNavmeshEdgeHandle* arVal)
 {
-	BSNavmeshInfo* v0 = arVal->pNavMeshInfo;
-	unsigned int v1;
-	v1 = 0;
-	if (v0)
+	BSNavmeshInfo* navMeshInfo = arVal->pNavMeshInfo;
+	unsigned int navMeshID;
+	navMeshID = 0;
+	if (navMeshInfo)
 	{
-	v1 = v0->NavMeshID;
+	navMeshID = navMeshInfo->NavMeshID;
 	}
-	DoWriteNumericID(v1);
+	DoWriteNumericID(navMeshID);
 	V6(arVal->usTriangle);
 	V5(arVal->iEdgeIndex);
 	return 1;
@@ -11778,17 +11778,17 @@ void CombatPathingRequest_ctor();
 uint64_t * CombatPathingRequestGeneric_ctor_CombatCoverUtilities(uint64_t *self,uint64_t *arGoalPolicy,uint64_t *arSearchPolicy)
 
 {
-  int64_t value1;
+  int64_t coverSearch;
 
   CombatPathingRequest_ctor();
   *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover;
   self[0x2d] = *arGoalPolicy;
   self[0x2e] = arGoalPolicy[1];
-  value1 = arGoalPolicy[1];
-  if (value1 != 0) {
-        _InterlockedIncrement((long *)((int *)(value1 + 8)));
+  coverSearch = arGoalPolicy[1];
+  if (coverSearch != 0) {
+        _InterlockedIncrement((long *)((int *)(coverSearch + 8)));
   }
-  self[0x2e] = value1;
+  self[0x2e] = coverSearch;
   self[0x2f] = *arSearchPolicy;
   self[0x30] = arSearchPolicy[1];
   self[0x31] = arSearchPolicy[2];
@@ -19653,8 +19653,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover;
 }

@@ -196,8 +196,8 @@ extern __declspec(thread) uint64_t BSDynamicObjectQueryManager_pJobDataTLS;
 
 void BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t apFadeNode)
 {
-    const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
-    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
+    const uint64_t jobDataTLS = BSDynamicObjectQueryManager_pJobDataTLS;
+    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(jobDataTLS);
     if (!(callResult451 == 0)) {
         *reinterpret_cast<uint64_t*>(callResult451) = apLight;
         *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = apFadeNode;

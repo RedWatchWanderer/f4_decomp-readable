@@ -232,42 +232,42 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
     BSFixedString_dtor(&apArg1->m88);
     if (apArg1->spNormalMap != 0)
     {
-        Object5* value14 = apArg1->spNormalMap;
+        Object5* oldNormalMap = apArg1->spNormalMap;
         if (_InterlockedDecrement((long*)&apArg1->spNormalMap->m_uiRefCount) == 0)
         {
-            value14->DeleteThis();
+            oldNormalMap->DeleteThis();
         }
     }
     if (apArg1->spEnvMapMask != 0)
     {
-        Object6* value16 = apArg1->spEnvMapMask;
+        Object6* oldEnvMapMask = apArg1->spEnvMapMask;
         if (_InterlockedDecrement((long*)&apArg1->spEnvMapMask->m_uiRefCount) == 0)
         {
-            value16->DeleteThis();
+            oldEnvMapMask->DeleteThis();
         }
     }
     if (apArg1->spEnvMap != 0)
     {
-        Object4* value18 = apArg1->spEnvMap;
+        Object4* oldEnvMap = apArg1->spEnvMap;
         if (_InterlockedDecrement((long*)&apArg1->spEnvMap->m_uiRefCount) == 0)
         {
-            value18->DeleteThis();
+            oldEnvMap->DeleteThis();
         }
     }
     if (apArg1->spGrayscaleTexture != 0)
     {
-        NiRefObject* value20 = apArg1->spGrayscaleTexture;
+        NiRefObject* oldGrayscaleTexture = apArg1->spGrayscaleTexture;
         if (_InterlockedDecrement((long*)&apArg1->spGrayscaleTexture->m_uiRefCount) == 0)
         {
-            value20->DeleteThis();
+            oldGrayscaleTexture->DeleteThis();
         }
     }
     if (apArg1->spBaseTexture != 0)
     {
-        NiTexture* value22 = apArg1->spBaseTexture;
+        NiTexture* oldBaseTexture = apArg1->spBaseTexture;
         if (_InterlockedDecrement((long*)&apArg1->spBaseTexture->m_uiRefCount) == 0)
         {
-            value22->DeleteThis();
+            oldBaseTexture->DeleteThis();
         }
     }
     BSShaderMaterial_dtor(apArg1);

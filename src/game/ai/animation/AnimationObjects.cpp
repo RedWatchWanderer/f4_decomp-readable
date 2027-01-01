@@ -267,9 +267,9 @@ void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, BSPointerHan
     void* value3 = arspQueued->m_pObject;
     if (arspQueued->m_pObject != 0)
     {
-        void* value2 = arspQueued->m_pObject;
+        void* queued = arspQueued->m_pObject;
         _InterlockedIncrement((long*)&arspQueued->m_pObject->iRefCount);
-        value3 = value2;
+        value3 = queued;
     }
     apArg1->spQueuedAnimObj = value3;
     apArg1->m40 = 0;
@@ -938,9 +938,9 @@ extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_a
     Cls_arg* rcx = apObj;
     void* result = reinterpret_cast<NiAVObject*>(rcx)->IsLight();
     if (result != nullptr) {
-        void* result2 = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
+        void* light = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
         void* p = *reinterpret_cast<void**>(self->pssn);
-        ShadowSceneNode_RemoveLight_NiLight(p, result2);
+        ShadowSceneNode_RemoveLight_NiLight(p, light);
     }
     return nullptr;
 }

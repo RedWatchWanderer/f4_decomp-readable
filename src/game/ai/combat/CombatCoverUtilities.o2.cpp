@@ -2567,8 +2567,8 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
-        const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
+        const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
         reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
@@ -2625,8 +2625,8 @@ uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavme
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
-        const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
+        const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
         return 1;

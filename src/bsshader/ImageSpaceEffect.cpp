@@ -31,7 +31,7 @@ void ImageSpaceEffect_dtor(__int64 obj)
     unsigned int index2;
     __int64 ptr2;
     __int64 value3;
-    unsigned int value4;
+    unsigned int effectOutputSize;
     __int64 value5;
     __int64 value6;
     __int64 value7;
@@ -78,9 +78,9 @@ void ImageSpaceEffect_dtor(__int64 obj)
                 }
                 *(__int64*)(ptr2 + *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_pBase) = 0;
             }
-            value4 = *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize;
+            effectOutputSize = *(unsigned short *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_usSize;
             ++index2;
-        } while (index2 < value4);
+        } while (index2 < effectOutputSize);
     }
     value5 = *(__int64 *)&((fields::ImageSpaceEffect *)obj)->pEffectOutput_m_pBase;
     *(__int64*)(obj + 0x88) = (__int64)NiTArray_int_NiTMallocInterface_int_vftable;

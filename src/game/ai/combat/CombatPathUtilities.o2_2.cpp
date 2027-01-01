@@ -7255,10 +7255,10 @@ void* CombatFollowTargetPathController_scalar_deleting_dtor(CombatFollowTargetPa
     }
     if (apArg1->spNextController != 0)
     {
-        CombatPathController* value3 = apArg1->spNextController;
+        CombatPathController* oldNextController = apArg1->spNextController;
         if (_InterlockedDecrement((long*)&apArg1->spNextController->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldNextController->DeleteThis();
         }
     }
     CombatObjectBase_dtor(apArg1);
@@ -10212,14 +10212,14 @@ char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xF0, 0, false));
-    if (result3 != 0) {
-        CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(result3);
-        CombatPathRequestHover_ctor((result3 + 0xD0));
-        *reinterpret_cast<char**>(result3) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover;
-        return result3;
+    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xF0, 0, false));
+    if (memory != 0) {
+        CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(memory);
+        CombatPathRequestHover_ctor((memory + 0xD0));
+        *reinterpret_cast<char**>(memory) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover;
+        return memory;
     }
-    return result3;
+    return memory;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
@@ -10710,16 +10710,16 @@ char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_C
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false));
-    if (result3 != 0) {
-        CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(result3);
-        CombatPathRequestWeightedMultiGoal_ctor((result3 + 0x120));
-        CombatPathDestinationRefs_ctor_CombatPathUtilities_2((result3 + 0xD0));
-        *reinterpret_cast<char**>(result3) = CombatPathT_vftable_68;
-        *reinterpret_cast<char**>((result3 + 0xD0)) = CombatPathT_vftable_69;
-        return result3;
+    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false));
+    if (memory != 0) {
+        CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(memory);
+        CombatPathRequestWeightedMultiGoal_ctor((memory + 0x120));
+        CombatPathDestinationRefs_ctor_CombatPathUtilities_2((memory + 0xD0));
+        *reinterpret_cast<char**>(memory) = CombatPathT_vftable_68;
+        *reinterpret_cast<char**>((memory + 0xD0)) = CombatPathT_vftable_69;
+        return memory;
     }
-    return result3;
+    return memory;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_12
 
@@ -11013,14 +11013,14 @@ char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xB8, 0, false));
-    if (result3 != 0) {
-        CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(result3);
-        CombatPathRequestHover_ctor((result3 + 0x98));
-        *reinterpret_cast<char**>(result3) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
-        return result3;
+    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xB8, 0, false));
+    if (memory != 0) {
+        CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(memory);
+        CombatPathRequestHover_ctor((memory + 0x98));
+        *reinterpret_cast<char**>(memory) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
+        return memory;
     }
-    return result3;
+    return memory;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestHover
 
@@ -11530,16 +11530,16 @@ char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatPa
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x108, 0, false));
-    if (result3 != 0) {
-        CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(result3);
-        CombatPathRequestWeightedMultiGoal_ctor((result3 + 0xE8));
-        CombatPathDestinationRefs_ctor_CombatPathUtilities_2((result3 + 0x98));
-        *reinterpret_cast<char**>(result3) = CombatPathT_vftable_66;
-        *reinterpret_cast<char**>((result3 + 0x98)) = CombatPathT_vftable_67;
-        return result3;
+    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x108, 0, false));
+    if (memory != 0) {
+        CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(memory);
+        CombatPathRequestWeightedMultiGoal_ctor((memory + 0xE8));
+        CombatPathDestinationRefs_ctor_CombatPathUtilities_2((memory + 0x98));
+        *reinterpret_cast<char**>(memory) = CombatPathT_vftable_66;
+        *reinterpret_cast<char**>((memory + 0x98)) = CombatPathT_vftable_67;
+        return memory;
     }
-    return result3;
+    return memory;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_2
 

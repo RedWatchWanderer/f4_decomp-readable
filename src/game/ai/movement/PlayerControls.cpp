@@ -444,8 +444,8 @@ uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t a
 {
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
     if (!(value2 != pPlayer)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
-        if (!(value3 != 0)) {
+        const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
+        if (!(allocSize != 0)) {
             *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);
             return Continue;
         }
@@ -1177,14 +1177,14 @@ void PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     bool bflag;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
-    reinterpret_cast<HeldStateHandler*>(value2)->SetHeldStateActive(static_cast<uint32_t>(bflag));
+    const uint64_t sprintHandler = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
+    reinterpret_cast<HeldStateHandler*>(sprintHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x220);
-    reinterpret_cast<AttackBlockHandler*>(value7)->SetHeldStateActive(static_cast<uint32_t>(bflag));
+    const uint64_t attackHandler = *reinterpret_cast<const uint64_t*>(self + 0x220);
+    reinterpret_cast<AttackBlockHandler*>(attackHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
-    reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(bflag));
+    const uint64_t runHandler = *reinterpret_cast<const uint64_t*>(self + 0x228);
+    reinterpret_cast<DispatchInterface_85*>(runHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     PlayerControls_SetupHeldStatesForForceRelease(self);
 }
 }   // namespace ns_PlayerControls_LoadGame
@@ -6549,41 +6549,41 @@ struct ObservedLayout1 {
 
 float MovementUtils_WrapEulerAngleVector(ObservedLayout1* arAngleVector)
 {
-    const float value61 = arAngleVector->x;
+    const float angleVectorX = arAngleVector->x;
     const float value151 = -3.1415927f;
     const float value371 = 3.1415927f;
     const float value451 = 6.2831855f;
-    if (!(!(value61 > value371))) {
-        const float callResult671 = fmodf_2((value61 - value151), value451);
+    if (!(!(angleVectorX > value371))) {
+        const float callResult671 = fmodf_2((angleVectorX - value151), value451);
         arAngleVector->x = (callResult671 - value371);
     } else {
-        if (!(value61 >= value151)) {
-            const float callResult911 = fmodf_2((value61 - value151), value451);
+        if (!(angleVectorX >= value151)) {
+            const float callResult911 = fmodf_2((angleVectorX - value151), value451);
             arAngleVector->x = (callResult911 + value371);
         }
     }
-    const float value1041 = arAngleVector->y;
-    if (!(!(value1041 > value371))) {
-        const float callResult1221 = fmodf_2((value1041 - value151), value451);
+    const float angleVectorY = arAngleVector->y;
+    if (!(!(angleVectorY > value371))) {
+        const float callResult1221 = fmodf_2((angleVectorY - value151), value451);
         arAngleVector->y = (callResult1221 - value371);
     } else {
-        if (!(value1041 >= value151)) {
-            const float callResult1461 = fmodf_2((value1041 - value151), value451);
+        if (!(angleVectorY >= value151)) {
+            const float callResult1461 = fmodf_2((angleVectorY - value151), value451);
             arAngleVector->y = (callResult1461 + value371);
         }
     }
-    const float value1601 = arAngleVector->z;
-    if (!(!(value1601 > value371))) {
-        const float callResult1781 = fmodf_2((value1601 - value151), value451);
+    const float angleVectorZ = arAngleVector->z;
+    if (!(!(angleVectorZ > value371))) {
+        const float callResult1781 = fmodf_2((angleVectorZ - value151), value451);
         arAngleVector->z = (callResult1781 - value371);
         return (callResult1781 - value371);
     } else {
-        if (!(value1601 >= value151)) {
-            const float callResult2021 = fmodf_2((value1601 - value151), value451);
+        if (!(angleVectorZ >= value151)) {
+            const float callResult2021 = fmodf_2((angleVectorZ - value151), value451);
             arAngleVector->z = (callResult2021 + value371);
             return (callResult2021 + value371);
         } else {
-            return value1601;
+            return angleVectorZ;
         }
     }
 }

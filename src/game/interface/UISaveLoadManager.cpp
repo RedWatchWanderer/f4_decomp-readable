@@ -767,12 +767,12 @@ void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
             value = (BGSSaveLoadFileEntry*)(((t2))[(unsigned int)((((t5)) - auiSaveIndex) - 1)]);
             auto t6 = (void**)pSaveLoadManager->m8;
             BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - auiSaveIndex) - 1)], auiSaveIndex, pSaveLoadManager);
-            float value2 = value->fLevelThreshold;
-            float value3;
-            value3 = value->fLevelProgress;
+            float levelThreshold = value->fLevelThreshold;
+            float levelProgress;
+            levelProgress = value->fLevelProgress;
             LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(value);
-            LoadingMenu_fLoadGameLevelProgress = value3;
-            LoadingMenu_fLoadGameLevelThreshold = value2;
+            LoadingMenu_fLoadGameLevelProgress = levelProgress;
+            LoadingMenu_fLoadGameLevelThreshold = levelThreshold;
             pSaveLoadManager->m48 = value;
             (pSaveLoadManager->m40) |= 64;
             value4 = value;

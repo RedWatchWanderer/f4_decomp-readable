@@ -1175,18 +1175,18 @@ unsigned __int64 PipboyObject_CreateMember_PipboyObject(unsigned __int64 auiArg0
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x98, 0, false);
-	unsigned __int64 v0;
+	unsigned __int64 result;
 	if (r1)
 	{
 	unsigned __int64 r2 = PipboyObject_ctor(r1, auiArg0);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	PipboyObject_AddMember(auiArg0, arName, v0);
-	return v0;
+	PipboyObject_AddMember(auiArg0, arName, result);
+	return result;
 }
 }   // namespace ns_PipboyObject_CreateMember_PipboyObject
 
@@ -2604,8 +2604,8 @@ extern void* imp_DeleteCriticalSection;
 void PipboyInventoryData_dtor(char* self)
 {
     BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy((self + 0x170));
-    char* value2 = *reinterpret_cast<char**>((self + 0x150));
-    if (value2 != 0) {
+    char* sortedItemsBuffer = *reinterpret_cast<char**>((self + 0x150));
+    if (sortedItemsBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x150));
         *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
     }
@@ -2675,15 +2675,15 @@ void PipboyMapData_dtor(char* self)
 {
     BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x1B8));
     BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x188));
-    char* value3 = *reinterpret_cast<char**>((self + 0x168));
-    if (value3 != 0) {
+    char* doorRefrHandlesBuffer = *reinterpret_cast<char**>((self + 0x168));
+    if (doorRefrHandlesBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x168));
         *reinterpret_cast<uint32_t*>((self + 0x178)) = 0;
     }
     BSTArrayBase_dtor((self + 0x178));
     BSTArrayHeapAllocator_dtor((self + 0x168));
-    char* value8 = *reinterpret_cast<char**>((self + 0x150));
-    if (value8 != 0) {
+    char* doorMarkersBuffer = *reinterpret_cast<char**>((self + 0x150));
+    if (doorMarkersBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x150));
         *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
     }

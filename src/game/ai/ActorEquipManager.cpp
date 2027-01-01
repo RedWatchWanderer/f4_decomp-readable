@@ -1443,9 +1443,9 @@ void ActorEquipManager_DoEquip_SpellItem_MagicEquipParams(uint64_t self, uint64_
 {
     if (!(apEquipper == 0)) {
         if (!(apSpell == 0)) {
-            const BGSEquipSlot* value261 = arParams->pEquipSlot;
-            if (!(value261 == 0)) {
-                const uint64_t callResult371 = Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, reinterpret_cast<uint64_t>(value261));
+            const BGSEquipSlot* equipSlot = arParams->pEquipSlot;
+            if (!(equipSlot == 0)) {
+                const uint64_t callResult371 = Actor_GetMagicCastingSource_BGSEquipSlot(apEquipper, reinterpret_cast<uint64_t>(equipSlot));
                 Actor_SetSelectedSpell(apEquipper, static_cast<uint32_t>(callResult371), apSpell);
                 if (!(apEquipper != TESObjectREFR_pPlayerRefr)) {
                     UIUtils_PlayMenuSound_char(reinterpret_cast<uintptr_t>("UIMagicSelect"));
@@ -2858,7 +2858,7 @@ unsigned char Actor_IsCrippled(__int64, __int64);
 
 struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int size; E* begin() { return size == 0 ? 0 : data; } E* end() { return size == 0 ? 0 : data + size; } }; int BGSEquipSlot_ForEachBaseSlot_lambda_4e09f749_lambda_0dd7b510(layout::BGSEquipSlot* self, __int64 arCheckSlotFunctor, lambda_0dd7b510* arFunctor)
 {
-    unsigned int v1008;
+    unsigned int flags;
     unsigned char v1010;
     __int64 v1012;
     unsigned int v1013;
@@ -2868,7 +2868,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     lambda_0dd7b510* v1017;
     __int64 v1018;
     unsigned int v1023;
-    layout::ActorValueInfo* v1041;
+    layout::ActorValueInfo* conditionActorValue;
     unsigned int v1042;
     __int64 v1043;
 
@@ -2881,8 +2881,8 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned char t2;
     ;
     if ((int)self->ParentSlotA.iSize != (int)0) {
-        v1008 = (unsigned int)(static_cast<int>(self->uiFlags));
-        v1010 = (unsigned char)(~(unsigned char)(v1008 >> (int)1));
+        flags = (unsigned int)(static_cast<int>(self->uiFlags));
+        v1010 = (unsigned char)(~(unsigned char)(flags >> (int)1));
         t2 = (unsigned char)(v1010 & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             ;
@@ -2911,12 +2911,12 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
         }
         return (int)((int)(1));
     }
-    v1041 = self->pConditionActorValue;
+    conditionActorValue = self->pConditionActorValue;
     v1042 = (unsigned int)((unsigned int)0);
-    if (v1041 != (__int64)0) {
+    if (conditionActorValue != (__int64)0) {
         v1043 = (__int64)(arFunctor->apEquipper);
 
-        crippled = (unsigned char)Actor_IsCrippled((__int64)(((__int64)(*(__int64*)((char*)(v1043))))), (__int64)(v1041));
+        crippled = (unsigned char)Actor_IsCrippled((__int64)(((__int64)(*(__int64*)((char*)(v1043))))), (__int64)(conditionActorValue));
         if (crippled != (unsigned char)0) {
             v1058 = (__int64)(arFunctor->apEquipper);
 
@@ -2942,7 +2942,7 @@ unsigned char Actor_IsCrippled(__int64, __int64);
 
 struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int size; E* begin() { return size == 0 ? 0 : data; } E* end() { return size == 0 ? 0 : data + size; } }; int BGSEquipSlot_ForEachBaseSlot_lambda_b46c7991_lambda_5a997000(layout::BGSEquipSlot* self, __int64 arCheckSlotFunctor, lambda_5a997000* arFunctor)
 {
-    unsigned int v1008;
+    unsigned int flags;
     unsigned char v1010;
     __int64 v1012;
     unsigned int v1013;
@@ -2952,7 +2952,7 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     lambda_5a997000* v1017;
     __int64 v1018;
     unsigned int v1023;
-    layout::ActorValueInfo* v1041;
+    layout::ActorValueInfo* conditionActorValue;
     unsigned int v1042;
     __int64 v1043;
 
@@ -2965,8 +2965,8 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
     unsigned char t2;
     ;
     if ((int)self->ParentSlotA.iSize != (int)0) {
-        v1008 = (unsigned int)(static_cast<int>(self->uiFlags));
-        v1010 = (unsigned char)(~(unsigned char)(v1008 >> (int)1));
+        flags = (unsigned int)(static_cast<int>(self->uiFlags));
+        v1010 = (unsigned char)(~(unsigned char)(flags >> (int)1));
         t2 = (unsigned char)(v1010 & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             ;
@@ -2995,12 +2995,12 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
         }
         return (int)((int)(1));
     }
-    v1041 = self->pConditionActorValue;
+    conditionActorValue = self->pConditionActorValue;
     v1042 = (unsigned int)((unsigned int)0);
-    if (v1041 != (__int64)0) {
+    if (conditionActorValue != (__int64)0) {
         v1043 = (__int64)(arFunctor->apEquipper);
 
-        crippled = (unsigned char)Actor_IsCrippled((__int64)(((__int64)(*(__int64*)((char*)(v1043))))), (__int64)(v1041));
+        crippled = (unsigned char)Actor_IsCrippled((__int64)(((__int64)(*(__int64*)((char*)(v1043))))), (__int64)(conditionActorValue));
         if (crippled != (unsigned char)0) {
             v1058 = (__int64)(arFunctor->apEquipper);
 

@@ -1582,15 +1582,15 @@ unsigned char CombatPathingGoalPolicyFindTargetLocation::IsGoal(CombatNavmeshSea
 // @f4 0x1410962c0  game/ai/combat/CombatTargetMap.cpp:1199
 uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t arGoalLocation)
 {
-    layout::CombatTargetLocationSearch* value1 = reinterpret_cast<layout::CombatTargetLocationSearch*>(self->spTargetLocationSearch.m_pObject);
-    if (!(value1 == 0)) {
-        const uint32_t value2 = value1->uiGoalLocationIndex;
-        const uint64_t value3 = reinterpret_cast<uint64_t>(value1->GoalLocationArray.pBuffer);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x14);
+    layout::CombatTargetLocationSearch* targetLocationSearch = reinterpret_cast<layout::CombatTargetLocationSearch*>(self->spTargetLocationSearch.m_pObject);
+    if (!(targetLocationSearch == 0)) {
+        const uint32_t goalLocationIndex = targetLocationSearch->uiGoalLocationIndex;
+        const uint64_t goalLocationArrayBuffer = reinterpret_cast<uint64_t>(targetLocationSearch->GoalLocationArray.pBuffer);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(goalLocationIndex) << 5) + goalLocationArrayBuffer + 0x14);
         *reinterpret_cast<uint32_t*>(arGoalLocation) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x18);
+        const uint32_t value6 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(goalLocationIndex) << 5) + goalLocationArrayBuffer + 0x18);
         *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value6;
-        const uint32_t value8 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x1c);
+        const uint32_t value8 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(goalLocationIndex) << 5) + goalLocationArrayBuffer + 0x1c);
         *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value8;
         return 1;
     }
@@ -1628,22 +1628,22 @@ public:
 void CombatPathingGoalPolicyFindTargetLocation_LoadGame(layout::CombatPathingGoalPolicyFindTargetLocation* self, uint64_t apLoadGameBuffer)
 {
     const uint64_t callResult121 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    CombatTargetLocationSearch* value171 = self->spTargetLocationSearch.m_pObject;
-    if (reinterpret_cast<uint64_t>(value171) == callResult121) {
+    CombatTargetLocationSearch* oldTargetLocationSearch = self->spTargetLocationSearch.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldTargetLocationSearch) == callResult121) {
         return;
     } else {
         if (!(callResult121 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult121)->value);
         }
         self->spTargetLocationSearch.m_pObject = reinterpret_cast<CombatTargetLocationSearch*>(callResult121);
-        if (value171 == 0) {
+        if (oldTargetLocationSearch == 0) {
             return;
         } else {
-            const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value171)->value));
+            const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTargetLocationSearch)->value));
             if (atomicValue441 != 0) {
                 return;
             } else {
-                reinterpret_cast<NiRefObject*>(value171)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldTargetLocationSearch)->DeleteThis();
                 return;
             }
         }
@@ -1968,9 +1968,9 @@ uint64_t BSTArray_ConstructItems_CombatTargetLocationAngle(uint64_t, uint32_t, u
 
 uint32_t BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_float(uint64_t self, float aP0, float aP1)
 {
-    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value251), static_cast<uint32_t>(16));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(allocSize), static_cast<uint32_t>(16));
     if (!(iindex == 0xffffffffu)) {
         BSTArray_ConstructItems_CombatTargetLocationAngle(self, iindex, 1, aP0, aP1);
     }
@@ -9885,10 +9885,10 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindTargetLocatio
         NiRefObject* value5 = apRequest->m190;
         if (apArg1->GoalData_spTargetLocationSearch != 0)
         {
-            void* value2 = apArg1->GoalData_spTargetLocationSearch;
+            void* targetLocationSearch = apArg1->GoalData_spTargetLocationSearch;
             void* value3 = apRequest->m190;
             _InterlockedIncrement((long*)&apArg1->GoalData_spTargetLocationSearch->m_uiRefCount);
-            value4 = value2;
+            value4 = targetLocationSearch;
             value5 = (NiRefObject*)value3;
         }
         apRequest->m190 = (NiRefObject*)value4;
@@ -10978,8 +10978,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
 }
@@ -11010,8 +11010,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation;
 }

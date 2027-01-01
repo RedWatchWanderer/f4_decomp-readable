@@ -4295,9 +4295,9 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorAcquireResource(CombatBeh
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	unsigned __int64 v2 = (unsigned __int64)v1 + apThread->Stack_pBuffer;
+	unsigned __int64 v2 = (unsigned __int64)oldStackSize + apThread->Stack_pBuffer;
 	if ((v2))
 	{
 	CombatBehaviorAcquireResource_ctor_BSFixedString(v2, &apThis->k28, apThis->u30, 0);

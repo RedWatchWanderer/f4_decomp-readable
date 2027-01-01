@@ -1510,11 +1510,11 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
-            if (v4 != (MagicItem *)0x0) {
-                v4->busy = v4->busy + 1;
-                uint8_t **it = v4->begin();
-                uint8_t **end = v4->end();
+            MagicItem *activeEffectList = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
+            if (activeEffectList != (MagicItem *)0x0) {
+                activeEffectList->busy = activeEffectList->busy + 1;
+                uint8_t **it = activeEffectList->begin();
+                uint8_t **end = activeEffectList->end();
                 if (it != end) {
                     do {
                         if (((uint8_t *)*it != (uint8_t *)0x0)) {
@@ -1530,7 +1530,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
                         it = it + 1;
                     } while (it != end);
                 }
-                v4->busy = v4->busy - 1;
+                activeEffectList->busy = activeEffectList->busy - 1;
             }
         }
     }
@@ -2137,10 +2137,10 @@ uint64_t CachedValues_SetActorValueDirty(uint64_t);
 void Actor_SetCachedActorValueDirty(Actor* self, layout::ActorValueInfo* arInfo)
 {
     if (!(self->pCurrentProcess == 0)) {
-        CachedValues* value281 = self->pCurrentProcess->pCachedValues;
-        if (!(value281 == 0)) {
+        CachedValues* cachedValues = self->pCurrentProcess->pCachedValues;
+        if (!(cachedValues == 0)) {
             if (!((static_cast<uint8_t>((arInfo->uFlags >> 4)) & 1) == 0)) {
-                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(value281));
+                CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(cachedValues));
             }
             if (!((static_cast<uint8_t>((arInfo->uFlags >> 5)) & 1) == 0)) {
                 CachedValues_SetPermanentActorValueDirty(self->pCurrentProcess->pCachedValues, arInfo);
@@ -3474,10 +3474,10 @@ uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* se
     ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(self->__this) + 0x338));
     Actor* value311 = self->__this;
     if (!(value311->pCurrentProcess == 0)) {
-        CachedValues* value461 = value311->pCurrentProcess->pCachedValues;
-        if (!(value461 == 0)) {
+        CachedValues* cachedValues = value311->pCurrentProcess->pCachedValues;
+        if (!(cachedValues == 0)) {
             if (!((static_cast<uint8_t>((arInfo->uFlags >> 4)) & 1) == 0)) {
-                CachedValues_SetActorValueDirty(value461, arInfo);
+                CachedValues_SetActorValueDirty(cachedValues, arInfo);
             }
             if (!((static_cast<uint8_t>((arInfo->uFlags >> 5)) & 1) == 0)) {
                 CachedValues_SetPermanentActorValueDirty(value311->pCurrentProcess->pCachedValues, arInfo);

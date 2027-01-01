@@ -5151,7 +5151,7 @@ int Actor_GetProcessLevel(uint8_t *);
 bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2)
 {
     uint8_t *this_00;
-    uint8_t *v1;
+    uint8_t *synchronizedAnimationManager;
     int v2;
     uint64_t home_10;
 
@@ -5169,8 +5169,8 @@ LAB:
     }
     RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)(arActor));
 LocalLAB:
-    v1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle(arActor,(uint8_t *)(&home_10)))));
+    synchronizedAnimationManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(synchronizedAnimationManager,(uint8_t)((TESObjectREFR_GetHandle(arActor,(uint8_t *)(&home_10)))));
     return true;
 }
 }   // namespace ns_PairedStopHandler_executeHandler

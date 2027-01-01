@@ -25,24 +25,24 @@ void BSDFCompositeShaderEnvmapAccumulator_Kill()
 	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, BSDFCompositeShaderEnvmapAccumulator_pTextureArray);
 	BSDFCompositeShaderEnvmapAccumulator_pTextureArray = 0;
 	}
-	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
-	if (v1)
+	unsigned __int64 oldSliceInfo = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
+	if (oldSliceInfo)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldSliceInfo, false);
 	BSDFCompositeShaderEnvmapAccumulator_sliceInfo = 0;
 	}
-	unsigned __int64 v2 = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
-	if (v2)
+	unsigned __int64 oldClaimedSliceInfo = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
+	if (oldClaimedSliceInfo)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v2, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldClaimedSliceInfo, false);
 	BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = 0;
 	}
 	unsigned __int64 v3 = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;

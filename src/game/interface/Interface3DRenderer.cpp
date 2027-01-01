@@ -4913,10 +4913,10 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
     }
     if (apArg1->spLookAtObject != 0)
     {
-        NiAVObject* value2 = apArg1->spLookAtObject;
+        NiAVObject* oldLookAtObject = apArg1->spLookAtObject;
         if (_InterlockedDecrement((long*)&apArg1->spLookAtObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldLookAtObject->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

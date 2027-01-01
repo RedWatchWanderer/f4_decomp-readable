@@ -1009,19 +1009,19 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     struct { __int64 q[5]; } spactor;
 
     __int64 combatObjectSaveLoadManager;
-    __int64 v1033;
+    __int64 oldCoveredPath;
 
     __int64 combatObjectSaveLoadManager2;
-    __int64 v1063;
+    __int64 oldCoverLocation;
 
     __int64 combatObjectSaveLoadManager3;
-    __int64 v1092;
+    __int64 oldCoverSearchResult;
 
     __int64 combatObjectSaveLoadManager4;
-    __int64 v1121;
+    __int64 oldAimController;
 
     __int64 combatObjectSharedSaveLoadManager;
-    __int64 v1150;
+    __int64 oldSuppressiveFireBehavior;
 
     __int64 v1181;
 
@@ -1032,7 +1032,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     int v_lh0;
     __int64 v1204;
     __int64 v1213;
-    unsigned int v1214;
+    unsigned int flags;
     __int64 v1215;
 
     unsigned int v1230;
@@ -1069,86 +1069,86 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     CombatPath_LoadGame();
 
     combatObjectSaveLoadManager = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1033 = (__int64)(((CombatCoveredPath*)self)->spCoveredPath);
-    if (v1033 != combatObjectSaveLoadManager) {
+    oldCoveredPath = (__int64)(((CombatCoveredPath*)self)->spCoveredPath);
+    if (oldCoveredPath != combatObjectSaveLoadManager) {
         if (combatObjectSaveLoadManager != (__int64)0) {
             t4 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager) + 8));
             t6 = (int)_InterlockedIncrement((long*)(t4));
         }
         ((CombatCoveredPath*)self)->spCoveredPath = (__int64)(combatObjectSaveLoadManager);
-        if (v1033 != (__int64)0) {
-            t8 = (__int64)((__int64)&*(int*)((char*)(v1033) + 8));
+        if (oldCoveredPath != (__int64)0) {
+            t8 = (__int64)((__int64)&*(int*)((char*)(oldCoveredPath) + 8));
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == (int)0) {
-                ((NiRefObject*)(v1033))->DeleteThis();
+                ((NiRefObject*)(oldCoveredPath))->DeleteThis();
             }
         }
     }
 
     combatObjectSaveLoadManager2 = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1063 = (__int64)(((CombatCoveredPath*)self)->spCoverLocation);
-    if (v1063 != combatObjectSaveLoadManager2) {
+    oldCoverLocation = (__int64)(((CombatCoveredPath*)self)->spCoverLocation);
+    if (oldCoverLocation != combatObjectSaveLoadManager2) {
         if (combatObjectSaveLoadManager2 != (__int64)0) {
             t16 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager2) + 8));
             t18 = (int)_InterlockedIncrement((long*)(t16));
         }
         ((CombatCoveredPath*)self)->spCoverLocation = (__int64)(combatObjectSaveLoadManager2);
-        if (v1063 != (__int64)0) {
-            t20 = (__int64)((__int64)&*(int*)((char*)(v1063) + 8));
+        if (oldCoverLocation != (__int64)0) {
+            t20 = (__int64)((__int64)&*(int*)((char*)(oldCoverLocation) + 8));
             t22 = (int)_InterlockedDecrement((long*)(t20));
             if (t22 == (int)0) {
-                ((vc1*)(v1063))->DeleteThis();
+                ((vc1*)(oldCoverLocation))->DeleteThis();
             }
         }
     }
 
     combatObjectSaveLoadManager3 = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1092 = (__int64)(((CombatCoveredPath*)self)->spCoverSearchResult);
-    if (v1092 != combatObjectSaveLoadManager3) {
+    oldCoverSearchResult = (__int64)(((CombatCoveredPath*)self)->spCoverSearchResult);
+    if (oldCoverSearchResult != combatObjectSaveLoadManager3) {
         if (combatObjectSaveLoadManager3 != (__int64)0) {
             t28 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager3) + 8));
             t30 = (int)_InterlockedIncrement((long*)(t28));
         }
         ((CombatCoveredPath*)self)->spCoverSearchResult = (__int64)(combatObjectSaveLoadManager3);
-        if (v1092 != (__int64)0) {
-            t32 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
+        if (oldCoverSearchResult != (__int64)0) {
+            t32 = (__int64)((__int64)&*(int*)((char*)(oldCoverSearchResult) + 8));
             t34 = (int)_InterlockedDecrement((long*)(t32));
             if (t34 == (int)0) {
-                ((vc2*)(v1092))->DeleteThis();
+                ((vc2*)(oldCoverSearchResult))->DeleteThis();
             }
         }
     }
 
     combatObjectSaveLoadManager4 = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1121 = (__int64)(((CombatCoveredPath*)self)->spAimController);
-    if (v1121 != combatObjectSaveLoadManager4) {
+    oldAimController = (__int64)(((CombatCoveredPath*)self)->spAimController);
+    if (oldAimController != combatObjectSaveLoadManager4) {
         if (combatObjectSaveLoadManager4 != (__int64)0) {
             t40 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager4) + 8));
             t42 = (int)_InterlockedIncrement((long*)(t40));
         }
         ((CombatCoveredPath*)self)->spAimController = (__int64)(combatObjectSaveLoadManager4);
-        if (v1121 != (__int64)0) {
-            t44 = (__int64)((__int64)&*(int*)((char*)(v1121) + 8));
+        if (oldAimController != (__int64)0) {
+            t44 = (__int64)((__int64)&*(int*)((char*)(oldAimController) + 8));
             t46 = (int)_InterlockedDecrement((long*)(t44));
             if (t46 == (int)0) {
-                ((vc3*)(v1121))->DeleteThis();
+                ((vc3*)(oldAimController))->DeleteThis();
             }
         }
     }
 
     combatObjectSharedSaveLoadManager = (__int64)CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1150 = (__int64)(((CombatCoveredPath*)self)->spSuppressiveFireBehavior);
-    if (v1150 != combatObjectSharedSaveLoadManager) {
+    oldSuppressiveFireBehavior = (__int64)(((CombatCoveredPath*)self)->spSuppressiveFireBehavior);
+    if (oldSuppressiveFireBehavior != combatObjectSharedSaveLoadManager) {
         if (combatObjectSharedSaveLoadManager != (__int64)0) {
             t52 = (__int64)((__int64)&*(int*)((char*)(combatObjectSharedSaveLoadManager) + 8));
             t54 = (int)_InterlockedIncrement((long*)(t52));
         }
         ((CombatCoveredPath*)self)->spSuppressiveFireBehavior = (__int64)(combatObjectSharedSaveLoadManager);
-        if (v1150 != (__int64)0) {
-            t56 = (__int64)((__int64)&*(int*)((char*)(v1150) + 8));
+        if (oldSuppressiveFireBehavior != (__int64)0) {
+            t56 = (__int64)((__int64)&*(int*)((char*)(oldSuppressiveFireBehavior) + 8));
             t58 = (int)_InterlockedDecrement((long*)(t56));
             if (t58 == (int)0) {
-                ((vc4*)(v1150))->DeleteThis();
+                ((vc4*)(oldSuppressiveFireBehavior))->DeleteThis();
             }
         }
     }
@@ -1168,8 +1168,8 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     if (v1213 != (__int64)0) {
         if ((__int64)*(__int64*)((char*)(v1213) + 808) != (__int64)0) {
             if ((__int64)((CombatCoveredPath*)self)->spCoverLocation != (__int64)0) {
-                v1214 = (unsigned int)(*(unsigned int*)((char*)(self) + 56));
-                unsigned int v1214b = v1214 >> 13;
+                flags = (unsigned int)(*(unsigned int*)((char*)(self) + 56));
+                unsigned int v1214b = flags >> 13;
                 t72 = (unsigned char)((unsigned char)(v1214b) & (unsigned char)1);
                 if (t72 != (unsigned char)0) {
                     v1215 = (__int64)((__int64)&spactor + (__int64)16);
@@ -2177,16 +2177,16 @@ void CombatPathRequestCovered_LoadGame(uint64_t self, uint64_t apLoadGameBuffer,
     uint64_t stream;
     CombatPathRequest_CombatPathingRequestCovered_LoadGame(self, apLoadGameBuffer, arg3, arg4);
     const uint64_t callResult241 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value291 == callResult241)) {
+    const uint64_t oldCoverSearch = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(oldCoverSearch == callResult241)) {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult241;
-        if (!(value291 == 0)) {
-            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+        if (!(oldCoverSearch == 0)) {
+            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCoverSearch)->value));
             if (!(atomicValue561 != 0)) {
-                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldCoverSearch)->DeleteThis();
             }
         }
     }
@@ -2322,22 +2322,22 @@ public:
 
 void CombatPathingRequestCovered_SetData(CombatPathingRequestCovered* self, uint64_t apCoverSearch, uint64_t arspPath, CombatCoveredPathParameters* arParameters)
 {
-    CombatCoverSearch* value181 = self->spCoverSearch.m_pObject;
-    if (!(reinterpret_cast<uint64_t>(value181) == apCoverSearch)) {
+    CombatCoverSearch* oldCoverSearch = self->spCoverSearch.m_pObject;
+    if (!(reinterpret_cast<uint64_t>(oldCoverSearch) == apCoverSearch)) {
         if (!(apCoverSearch == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apCoverSearch)->value);
         }
         self->spCoverSearch.m_pObject = reinterpret_cast<CombatCoverSearch*>(apCoverSearch);
-        if (!(value181 == 0)) {
-            const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
+        if (!(oldCoverSearch == 0)) {
+            const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCoverSearch)->value));
             if (!(atomicValue571 != 0)) {
-                reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldCoverSearch)->DeleteThis();
             }
         }
     }
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(reinterpret_cast<uint64_t>(&self->spPath), arspPath);
-    const uint32_t value841 = *reinterpret_cast<uint32_t*>(&arParameters->fAdvanceDistance);
-    *reinterpret_cast<uint32_t*>(&self->Parameters.fAdvanceDistance) = value841;
+    const uint32_t advanceDistance = *reinterpret_cast<uint32_t*>(&arParameters->fAdvanceDistance);
+    *reinterpret_cast<uint32_t*>(&self->Parameters.fAdvanceDistance) = advanceDistance;
     *reinterpret_cast<uint32_t*>(&self->Parameters.fStopDistance) = *reinterpret_cast<uint32_t*>(&arParameters->fStopDistance);
     *reinterpret_cast<uint32_t*>(&self->Parameters.fActorHeading) = *reinterpret_cast<uint32_t*>(&arParameters->fActorHeading);
     self->Parameters.uiCoverKey = arParameters->uiCoverKey;
@@ -5927,9 +5927,9 @@ void* CombatNavmeshSearchT_ctor_CombatPathingSearchPolicyCovered(CombatPathBuild
     sub->m1c = NiPoint3_ZERO_y;
     sub->m20 = NiPoint3_ZERO_z;
     (&sub->m24)[0] = 0;
-    CombatPathingRequest* value2 = apBuilder->m170;
+    CombatPathingRequest* request = apBuilder->m170;
     apBuilder->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyCovered;
-    if (value2->SetupSearch(apBuilder) == 0)
+    if (request->SetupSearch(apBuilder) == 0)
     {
         apBuilder->m1c8 = 2;
     }
@@ -6427,29 +6427,29 @@ uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestCovered_CombatPathD
     self->spCoverSearchResult.m_pObject = nullptr;
     self->spAimController.m_pObject = nullptr;
     self->spSuppressiveFireBehavior.m_pObject = nullptr;
-    CombatPathingRequest* value611 = arRequest->spRequest.pPtr;
+    CombatPathingRequest* request = arRequest->spRequest.pPtr;
     *reinterpret_cast<uint32_t*>(&self->CoverTimer.fStartTime) = 0xff7fffffu;
     *reinterpret_cast<uint32_t*>(&self->CoverTimer.fTargetTime) = 0xff7fffffu;
-    self->spRequest.pPtr = value611;
+    self->spRequest.pPtr = request;
     if (!(arRequest->spRequest.pPtr == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arRequest->spRequest.pPtr)->value);
     }
     self->spCoverSearch.m_pObject = arRequest->spCoverSearch.m_pObject;
-    CombatCoverSearch* value1051 = arRequest->spCoverSearch.m_pObject;
-    if (!(value1051 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1051)->value);
+    CombatCoverSearch* coverSearch = arRequest->spCoverSearch.m_pObject;
+    if (!(coverSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(coverSearch)->value);
     }
-    self->spCoverSearch.m_pObject = value1051;
+    self->spCoverSearch.m_pObject = coverSearch;
     self->spPath.pPtr = arRequest->spPath.pPtr;
     if (!(arRequest->spPath.pPtr == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(arRequest->spPath.pPtr)->value);
     }
-    const uint32_t value1481 = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fAdvanceDistance);
-    *reinterpret_cast<uint32_t*>(&self->Parameters.fAdvanceDistance) = value1481;
-    const uint32_t value1571 = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fStopDistance);
-    *reinterpret_cast<uint32_t*>(&self->Parameters.fStopDistance) = value1571;
-    const uint32_t value1661 = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fActorHeading);
-    *reinterpret_cast<uint32_t*>(&self->Parameters.fActorHeading) = value1661;
+    const uint32_t advanceDistance = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fAdvanceDistance);
+    *reinterpret_cast<uint32_t*>(&self->Parameters.fAdvanceDistance) = advanceDistance;
+    const uint32_t stopDistance = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fStopDistance);
+    *reinterpret_cast<uint32_t*>(&self->Parameters.fStopDistance) = stopDistance;
+    const uint32_t actorHeading = *reinterpret_cast<uint32_t*>(&arRequest->Parameters.fActorHeading);
+    *reinterpret_cast<uint32_t*>(&self->Parameters.fActorHeading) = actorHeading;
     self->Parameters.uiCoverKey = arRequest->Parameters.uiCoverKey;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone);
     return reinterpret_cast<uint64_t>(self);
@@ -7488,15 +7488,15 @@ public:
 
 uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x40);
-    if (!(value91 == 0)) {
-        const uint32_t atomicValue181 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value91 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldBehavior = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    if (!(oldBehavior == 0)) {
+        const uint32_t atomicValue181 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldBehavior + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue181 != 0)) {
-            reinterpret_cast<NiRefObject*>(value91)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldBehavior)->DeleteThis();
         }
     }
-    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value301 == 0)) {
+    const uint64_t suppressorArrayBuffer = *reinterpret_cast<const uint64_t*>(self);
+    if (!(suppressorArrayBuffer == 0)) {
         BSTArrayHeapAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
@@ -11147,8 +11147,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered;
 }
@@ -11179,8 +11179,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestCovered = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestCovered = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestCovered;
 }

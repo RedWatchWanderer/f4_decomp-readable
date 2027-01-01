@@ -150,10 +150,10 @@ uint64_t CombatEquipment_ctor(uint64_t self, uint64_t arg2, uint64_t arg3, uint6
     BSTArrayBase_InitialReserve(self + 0x10, reinterpret_cast<uintptr_t>(&localState1), value1, 8);
     *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
     *reinterpret_cast<float*>(self + 0x1c) = fCombatMaximumRange_uValue_str;
-    const float value10 = fCombatMaximumRange_uValue_str;
+    const float combatMaximumRange = fCombatMaximumRange_uValue_str;
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     *reinterpret_cast<uint16_t*>(self + 0x28) = static_cast<uint16_t>(0);
-    *reinterpret_cast<float*>(self + 0x20) = value10;
+    *reinterpret_cast<float*>(self + 0x20) = combatMaximumRange;
     return self;
 }
 }   // namespace ns_CombatEquipment_ctor
@@ -1245,8 +1245,8 @@ struct CombatInventory { char pad00[0xe0]; const BSTArray_EquipSlotData* pEquipS
 uint64_t CombatInventory_GetEquipSlot(CombatInventory* self, uint64_t auiIndex)
 {
     if (!(static_cast<uint32_t>(auiIndex) >= self->pEquipSlotArray->iSize)) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(self->pEquipSlotArray->pBuffer);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex))) * 8));
+        const uint64_t equipSlotArrayBuffer = reinterpret_cast<uint64_t>(self->pEquipSlotArray->pBuffer);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(equipSlotArrayBuffer + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex))) * 8));
         return value4;
     }
     return static_cast<uint64_t>(0);
@@ -1735,10 +1735,10 @@ float CombatInventory_CalculateCurrentEquipmentScore(const CombatInventory* targ
             }
             else
             {
-                float v2 = apItem->GetMinRange();
-                if (v2 > 0.0f)
+                float minRange = apItem->GetMinRange();
+                if (minRange > 0.0f)
                 {
-                    float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;
+                    float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + minRange;
                     if (t > target->fEffectiveDistanceMax)
                         fscore *= fCombatInventoryMinRangeScoreMult_uValue_str;
                 }

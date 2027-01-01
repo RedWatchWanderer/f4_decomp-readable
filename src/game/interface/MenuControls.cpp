@@ -275,7 +275,7 @@ void MenuControls_ForcePauseGame(__int64 self)
     unsigned int v1086;
     __int64 pause;
     __int64 v1114;
-    __int64 v1129;
+    __int64 menuOpenHandler;
     __int64 v1145;
     __int64 pauseMenu;
     bool pauseMenuOpenedC;
@@ -328,8 +328,8 @@ void MenuControls_ForcePauseGame(__int64 self)
             pause = (__int64)UserEvents_QPause();
             v1114 = (__int64)((__int64)&pauseEvent + (__int64)40);
             BSFixedString_operator_assign((__int64)(v1114), (__int64)(pause));
-            v1129 = (__int64)(*(__int64*)((char*)(self) + 80));
-            ((MenuOpenHandler*)(v1129))->HandleEvent((__int64)(&pauseEvent));
+            menuOpenHandler = (__int64)(*(__int64*)((char*)(self) + 80));
+            ((MenuOpenHandler*)(menuOpenHandler))->HandleEvent((__int64)(&pauseEvent));
             v1145 = (__int64)((__int64)&pauseEvent + (__int64)40);
             BSFixedString_dtor((__int64)(v1145));
             goto LocalL;
@@ -3354,12 +3354,12 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEv
         Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QPause_PauseStr)
         {
-            Object3* result7 = UserEvents_QConsole(UserEvents_QPause_PauseStr);
+            Object3* consoleString = UserEvents_QConsole(UserEvents_QPause_PauseStr);
             Object2* result8 = apEvent->QUserEvent();
-            Object5* value14 = (Object5*)result7;
-            if (result8->m0 != result7->m0)
+            Object5* value14 = (Object5*)consoleString;
+            if (result8->m0 != consoleString->m0)
             {
-                Object4* result9 = UserEvents_QConsoleToggles(result7->m0);
+                Object4* result9 = UserEvents_QConsoleToggles(consoleString->m0);
                 Object2* result10 = apEvent->QUserEvent();
                 Object5* value13 = (Object5*)result9;
                 if (result10->m0 != result9->m0)
@@ -3407,7 +3407,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned int v1010;
     unsigned int v1012;
     unsigned char v1014;
-    __int64 v1021;
+    __int64 userEvent;
     unsigned char validPipboyOpenEvent;
     __int64 v1045;
     unsigned char pipboyActive;
@@ -3443,8 +3443,8 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     LCopy:;
     if (deadOrDying == (unsigned char)0) {
         if (v1014 == (unsigned char)0) {
-            v1021 = (__int64)((InputEvent*)(apEvent))->QUserEvent();
-            validPipboyOpenEvent = (unsigned char)PipboyHandler_IsValidPipboyOpenEvent((__int64)(self), (__int64)(v1021));
+            userEvent = (__int64)((InputEvent*)(apEvent))->QUserEvent();
+            validPipboyOpenEvent = (unsigned char)PipboyHandler_IsValidPipboyOpenEvent((__int64)(self), (__int64)(userEvent));
             if (validPipboyOpenEvent != (unsigned char)0) {
                 v1045 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_PipboyManager));
                 if ((unsigned char)*(unsigned char*)((char*)(v1045) + 454) == (unsigned char)0) {
@@ -3529,9 +3529,9 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputE
         Object3* result3 = apEvent->QUserEvent();
         if (result3->m0 != UserEvents_QQuicksave_QuicksaveStr)
         {
-            Object4* result4 = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
+            Object4* quickloadString = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
             Object3* result5 = apEvent->QUserEvent();
-            if (result5->m0 != result4->m0)
+            if (result5->m0 != quickloadString->m0)
             {
                 return false;
             }
@@ -3586,11 +3586,11 @@ bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* 
         BSFixedString_ctor_char(&UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
-    Object2* result3 = apEvent->QUserEvent();
-    if (result3->pData == UserEvents_QScreenshot_ScreenshotStr)
+    Object2* userEvent = apEvent->QUserEvent();
+    if (userEvent->pData == UserEvents_QScreenshot_ScreenshotStr)
     {
-        BSGameStreamUtility* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
-        unsigned char result5 = result4->doGetAllGameDataAvailable();
+        BSGameStreamUtility* gameStreamUtility = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
+        unsigned char result5 = gameStreamUtility->doGetAllGameDataAvailable();
         if (result5 != 0)
         {
             return true;

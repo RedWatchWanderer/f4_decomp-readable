@@ -2184,9 +2184,9 @@ float CombatPathBuilder::GetTargetHeight() const
 // @f4 0x1411e5140  game/ai/combat/CombatPathBuilder.cpp:552
 void CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
 {
-    const uint32_t value1 = self->eState;
-    if (!(value1 <= 1)) {
-        if (!(value1 != 2)) {
+    const uint32_t oldState = self->eState;
+    if (!(oldState <= 1)) {
+        if (!(oldState != 2)) {
             self->eState = 0;
             return;
         }
@@ -5627,18 +5627,18 @@ unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e
     unsigned short value = arStart->usTriangle;
     tmp = 0;
     if (value == arEnd->usTriangle && arStart->pNavMesh == arEnd->pNavMesh) return true;
-    float value2 = arStart->Location_x;
-    float value3 = arStart->Location_y;
+    float locationX = arStart->Location_x;
+    float locationY = arStart->Location_y;
     traverseFunctor.bresult = &tmp;
-    void* value4 = arStart->pNavMesh;
+    void* navMesh = arStart->pNavMesh;
     traverseFunctor.arEnd = arEnd;
-    edgeLocation.Location_x = value2;
-    float value5 = arStart->Location_z;
-    edgeLocation.Location_y = value3;
-    edgeLocation.pNavMesh = value4;
+    edgeLocation.Location_x = locationX;
+    float locationZ = arStart->Location_z;
+    edgeLocation.Location_y = locationY;
+    edgeLocation.pNavMesh = navMesh;
     int value6 = ariLastEdge->m0;
     traverseFunctor.arStart = arStart;
-    edgeLocation.Location_z = value5;
+    edgeLocation.Location_z = locationZ;
     edgeLocation.iEdgeIndex = value6;
     traverseFunctor.arFunctor = arFunctor;
     rayCast.rStartLocation = &edgeLocation;
@@ -8236,12 +8236,12 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
-    if (value1 == 0) {
+    const uint64_t combatController = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
+    if (combatController == 0) {
         return;
     }
     outputValue1 = apActor;
-    CombatEventSource_NotifyInternal_CombatPathTeleportEvent(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    CombatEventSource_NotifyInternal_CombatPathTeleportEvent(combatController, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
 }
 

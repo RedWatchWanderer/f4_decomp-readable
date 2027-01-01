@@ -48,9 +48,9 @@ uint64_t BSShadowParabolicLight_dtor(uint64_t self)
     }
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);
-    const uint32_t value681 = *reinterpret_cast<const uint32_t*>(self + 0x190);
+    const uint32_t shadowMapCount = *reinterpret_cast<const uint32_t*>(self + 0x190);
     *reinterpret_cast<uint64_t*>(self + 0x140) = static_cast<uint64_t>(0);
-    if (!(value681 != 2)) {
+    if (!(shadowMapCount != 2)) {
         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x198);
         *reinterpret_cast<uint64_t*>(value841 + 0x1d0) = static_cast<uint64_t>(0);
     }

@@ -4738,50 +4738,50 @@ struct DetectionData   // the members used here
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 DetectionData* DetectionData_ctor_Actor(DetectionData* self, DetectionData* arg1)
 {
-    uint32_t value1 = arg1->eLOSLocation;
-    self->eLOSLocation = value1;
+    uint32_t losLocation = arg1->eLOSLocation;
+    self->eLOSLocation = losLocation;
     *reinterpret_cast<uint32_t*>(&self->fTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&arg1->fTimeStamp.fTimeStamp);
-    uint32_t value3 = arg1->iAmbush;
-    self->iAmbush = value3;
-    uint32_t value4 = arg1->iTargetRaceSize;
-    self->iTargetRaceSize = value4;
-    uint32_t value5 = arg1->iTargetActionSound;
-    self->iTargetActionSound = value5;
+    uint32_t ambush = arg1->iAmbush;
+    self->iAmbush = ambush;
+    uint32_t targetRaceSize = arg1->iTargetRaceSize;
+    self->iTargetRaceSize = targetRaceSize;
+    uint32_t targetActionSound = arg1->iTargetActionSound;
+    self->iTargetActionSound = targetActionSound;
     *reinterpret_cast<uint32_t*>(&self->fLightLevel) = *reinterpret_cast<uint32_t*>(&arg1->fLightLevel);
     *reinterpret_cast<uint32_t*>(&self->fModifiedLightLevel) = *reinterpret_cast<uint32_t*>(&arg1->fModifiedLightLevel);
-    uint32_t value8 = *reinterpret_cast<uint32_t*>(&arg1->fVisualDetectionDistance);
-    *reinterpret_cast<uint32_t*>(&self->fVisualDetectionDistance) = value8;
+    uint32_t visualDetectionDistance = *reinterpret_cast<uint32_t*>(&arg1->fVisualDetectionDistance);
+    *reinterpret_cast<uint32_t*>(&self->fVisualDetectionDistance) = visualDetectionDistance;
     *reinterpret_cast<uint32_t*>(&self->fSoundDetectionDistance) = *reinterpret_cast<uint32_t*>(&arg1->fSoundDetectionDistance);
     *reinterpret_cast<uint32_t*>(&self->fPerception) = *reinterpret_cast<uint32_t*>(&arg1->fPerception);
     *reinterpret_cast<uint32_t*>(&self->fBasePerception) = *reinterpret_cast<uint32_t*>(&arg1->fBasePerception);
-    uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg1->fBlindness);
-    *reinterpret_cast<uint32_t*>(&self->fBlindness) = value12;
-    uint32_t value13 = *reinterpret_cast<uint32_t*>(&arg1->fDeafness);
-    *reinterpret_cast<uint32_t*>(&self->fDeafness) = value13;
-    uint32_t value14 = *reinterpret_cast<uint32_t*>(&arg1->fTargetDistance);
-    *reinterpret_cast<uint32_t*>(&self->fTargetDistance) = value14;
-    uint32_t value15 = *reinterpret_cast<uint32_t*>(&arg1->fTargetAngle);
-    *reinterpret_cast<uint32_t*>(&self->fTargetAngle) = value15;
-    uint32_t value16 = *reinterpret_cast<uint32_t*>(&arg1->fTargetVerticalAngle);
-    *reinterpret_cast<uint32_t*>(&self->fTargetVerticalAngle) = value16;
-    uint32_t value17 = *reinterpret_cast<uint32_t*>(&arg1->fTargetAgility);
-    *reinterpret_cast<uint32_t*>(&self->fTargetAgility) = value17;
-    uint32_t value18 = *reinterpret_cast<uint32_t*>(&arg1->fTargetSneakSkill);
-    *reinterpret_cast<uint32_t*>(&self->fTargetSneakSkill) = value18;
-    uint32_t value19 = *reinterpret_cast<uint32_t*>(&arg1->fTargetBaseStealth);
-    *reinterpret_cast<uint32_t*>(&self->fTargetBaseStealth) = value19;
-    uint32_t value20 = *reinterpret_cast<uint32_t*>(&arg1->fTargetEquippedWeight);
-    *reinterpret_cast<uint32_t*>(&self->fTargetEquippedWeight) = value20;
-    uint32_t value21 = *reinterpret_cast<uint32_t*>(&arg1->fTargetMovementNoiseMult);
-    *reinterpret_cast<uint32_t*>(&self->fTargetMovementNoiseMult) = value21;
-    uint32_t value22 = *reinterpret_cast<uint32_t*>(&arg1->fTargetStealth);
-    *reinterpret_cast<uint32_t*>(&self->fTargetStealth) = value22;
-    uint32_t value23 = *reinterpret_cast<uint32_t*>(&arg1->fTargetVisibility);
-    *reinterpret_cast<uint32_t*>(&self->fTargetVisibility) = value23;
-    uint32_t value24 = *reinterpret_cast<uint32_t*>(&arg1->fVisualDetectionLevel);
-    *reinterpret_cast<uint32_t*>(&self->fVisualDetectionLevel) = value24;
-    uint32_t value25 = *reinterpret_cast<uint32_t*>(&arg1->fSoundDetectionLevel);
-    *reinterpret_cast<uint32_t*>(&self->fSoundDetectionLevel) = value25;
+    uint32_t blindness = *reinterpret_cast<uint32_t*>(&arg1->fBlindness);
+    *reinterpret_cast<uint32_t*>(&self->fBlindness) = blindness;
+    uint32_t deafness = *reinterpret_cast<uint32_t*>(&arg1->fDeafness);
+    *reinterpret_cast<uint32_t*>(&self->fDeafness) = deafness;
+    uint32_t targetDistance = *reinterpret_cast<uint32_t*>(&arg1->fTargetDistance);
+    *reinterpret_cast<uint32_t*>(&self->fTargetDistance) = targetDistance;
+    uint32_t targetAngle = *reinterpret_cast<uint32_t*>(&arg1->fTargetAngle);
+    *reinterpret_cast<uint32_t*>(&self->fTargetAngle) = targetAngle;
+    uint32_t targetVerticalAngle = *reinterpret_cast<uint32_t*>(&arg1->fTargetVerticalAngle);
+    *reinterpret_cast<uint32_t*>(&self->fTargetVerticalAngle) = targetVerticalAngle;
+    uint32_t targetAgility = *reinterpret_cast<uint32_t*>(&arg1->fTargetAgility);
+    *reinterpret_cast<uint32_t*>(&self->fTargetAgility) = targetAgility;
+    uint32_t targetSneakSkill = *reinterpret_cast<uint32_t*>(&arg1->fTargetSneakSkill);
+    *reinterpret_cast<uint32_t*>(&self->fTargetSneakSkill) = targetSneakSkill;
+    uint32_t targetBaseStealth = *reinterpret_cast<uint32_t*>(&arg1->fTargetBaseStealth);
+    *reinterpret_cast<uint32_t*>(&self->fTargetBaseStealth) = targetBaseStealth;
+    uint32_t targetEquippedWeight = *reinterpret_cast<uint32_t*>(&arg1->fTargetEquippedWeight);
+    *reinterpret_cast<uint32_t*>(&self->fTargetEquippedWeight) = targetEquippedWeight;
+    uint32_t targetMovementNoiseMult = *reinterpret_cast<uint32_t*>(&arg1->fTargetMovementNoiseMult);
+    *reinterpret_cast<uint32_t*>(&self->fTargetMovementNoiseMult) = targetMovementNoiseMult;
+    uint32_t targetStealth = *reinterpret_cast<uint32_t*>(&arg1->fTargetStealth);
+    *reinterpret_cast<uint32_t*>(&self->fTargetStealth) = targetStealth;
+    uint32_t targetVisibility = *reinterpret_cast<uint32_t*>(&arg1->fTargetVisibility);
+    *reinterpret_cast<uint32_t*>(&self->fTargetVisibility) = targetVisibility;
+    uint32_t visualDetectionLevel = *reinterpret_cast<uint32_t*>(&arg1->fVisualDetectionLevel);
+    *reinterpret_cast<uint32_t*>(&self->fVisualDetectionLevel) = visualDetectionLevel;
+    uint32_t soundDetectionLevel = *reinterpret_cast<uint32_t*>(&arg1->fSoundDetectionLevel);
+    *reinterpret_cast<uint32_t*>(&self->fSoundDetectionLevel) = soundDetectionLevel;
     uint32_t value26 = *reinterpret_cast<uint32_t*>((reinterpret_cast<char*>(arg1) + 0x64));
     *reinterpret_cast<uint32_t*>((reinterpret_cast<char*>(self) + 0x64)) = value26;
     uint32_t value27 = *reinterpret_cast<uint32_t*>((reinterpret_cast<char*>(arg1) + 0x68));
@@ -4796,10 +4796,10 @@ DetectionData* DetectionData_ctor_Actor(DetectionData* self, DetectionData* arg1
     *reinterpret_cast<uint32_t*>(&self->DetectedLocation.y) = value31;
     uint32_t value32 = *reinterpret_cast<uint32_t*>(&arg1->DetectedLocation.z);
     *reinterpret_cast<uint32_t*>(&self->DetectedLocation.z) = value32;
-    uint32_t value33 = *reinterpret_cast<uint32_t*>(&arg1->DetectionLevel);
-    *reinterpret_cast<uint32_t*>(&self->DetectionLevel) = value33;
-    uint32_t value34 = arg1->eDetectionType;
-    self->eDetectionType = value34;
+    uint32_t detectionLevel = *reinterpret_cast<uint32_t*>(&arg1->DetectionLevel);
+    *reinterpret_cast<uint32_t*>(&self->DetectionLevel) = detectionLevel;
+    uint32_t detectionType = arg1->eDetectionType;
+    self->eDetectionType = detectionType;
     return self;
 }
 }   // namespace ns_DetectionData_ctor_Actor
@@ -7036,15 +7036,15 @@ void BSPathingSolution_dtor(layout::BSPathingSolution*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CombatPathStartedEvent_dtor(CombatPathStartedEvent* self)
 {
-    layout::BSPathingSolution* value1 = self->spPath.pPtr;
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    layout::BSPathingSolution* oldPath = self->spPath.pPtr;
+    if (oldPath != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldPath));
         if (interlockedDecrement == 0) {
-            BSPathingSolution_dtor(value1);
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldPath), false);
         }
         return;
     }
@@ -9003,8 +9003,8 @@ uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
 {
     char* value1 = *reinterpret_cast<char**>(arItem);
     if (value1 != 0) {
-        uint8_t result3 = reinterpret_cast<TESBoundObject*>(value1)->IsMagicItem();
-        if (result3 != 0) {
+        uint8_t isMagicItem = reinterpret_cast<TESBoundObject*>(value1)->IsMagicItem();
+        if (isMagicItem != 0) {
             char* value4 = *reinterpret_cast<char**>(arItem);
             uint8_t result6 = (*reinterpret_cast<uint8_t (***)(char*)>(value4))[113](value4);
             if (result6 != 0) {

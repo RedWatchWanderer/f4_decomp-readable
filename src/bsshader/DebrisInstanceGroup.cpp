@@ -81,10 +81,10 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
     }
     if (apArg1->m_visibleInstances != 0)
     {
-        NiRefObject* value5 = apArg1->m_visibleInstances;
+        NiRefObject* oldVisibleInstances = apArg1->m_visibleInstances;
         if (_InterlockedDecrement((long*)&apArg1->m_visibleInstances->m_uiRefCount) == 0)
         {
-            value5->DeleteThis();
+            oldVisibleInstances->DeleteThis();
         }
     }
     NVFlex_DebrisInstanceDataOwner_dtor(apArg1);

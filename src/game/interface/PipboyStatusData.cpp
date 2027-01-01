@@ -2987,20 +2987,20 @@ Result1* PipboyArray_CreateElement_float(unsigned __int64 auiArg0, float aValue)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	Result1* v0;
+	Result1* result;
 	if (r1)
 	{
 	PipboyValue_ctor(r1, auiArg0);
 	r1->pVtable = PipboyPrimitiveValue_float_vftable;
 	r1->f18 = aValue;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	PipboyArray_AddElement(auiArg0, v0);
-	return v0;
+	PipboyArray_AddElement(auiArg0, result);
+	return result;
 }
 }   // namespace ns_PipboyArray_CreateElement_float
 

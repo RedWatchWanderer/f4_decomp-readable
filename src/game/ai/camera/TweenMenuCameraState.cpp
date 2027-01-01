@@ -70,13 +70,13 @@ extern float fTweenCamZoomFOVMod_uValue_str;
 float TweenMenuCameraState_Begin(char* self)
 {
     *((self + 0x54)) = 0;
-    float result2 = PlayerCamera_GetDefaultFOV(*reinterpret_cast<char**>((self + 0x18)));
+    float defaultFOV = PlayerCamera_GetDefaultFOV(*reinterpret_cast<char**>((self + 0x18)));
     *reinterpret_cast<uint32_t*>((self + 0x4C)) = 0;
-    *reinterpret_cast<float*>((self + 0x38)) = result2;
+    *reinterpret_cast<float*>((self + 0x38)) = defaultFOV;
     *reinterpret_cast<float*>((self + 0x50)) = fTweenCamZoomFOVMod_uValue_str;
     *reinterpret_cast<char**>((self + 0x3C)) = NiPoint2_ZERO;
     *reinterpret_cast<char**>((self + 0x44)) = NiPoint2_ZERO;
-    return result2;
+    return defaultFOV;
 }
 
 // @f4 0x141255dc0  game/ai/camera/TweenMenuCameraState.cpp:51
@@ -172,12 +172,12 @@ extern char* NiPoint2_ZERO;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));
-    if (value1 == 0) {
-        char* value2 = NiPoint2_ZERO;
+    uint8_t oldEndingState = *reinterpret_cast<uint8_t*>((self + 0x54));
+    if (oldEndingState == 0) {
+        char* zero = NiPoint2_ZERO;
         *reinterpret_cast<uint32_t*>((self + 0x50)) = 0;
         *reinterpret_cast<uint8_t*>((self + 0x54)) = 1;
-        *reinterpret_cast<char**>((self + 0x44)) = value2;
+        *reinterpret_cast<char**>((self + 0x44)) = zero;
     }
 }
 

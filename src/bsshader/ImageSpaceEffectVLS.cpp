@@ -86,11 +86,11 @@ uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
         }
         *reinterpret_cast<uint64_t*>(typed1->pEffectParamList_m_pBase + 0x38) = 0;
     }
-    const uint64_t value961 = typed1->spNoiseLUT;
-    if (!(value961 == 0)) {
-        const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value961)->value));
+    const uint64_t oldNoiseLUT = typed1->spNoiseLUT;
+    if (!(oldNoiseLUT == 0)) {
+        const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNoiseLUT)->value));
         if (!(atomicValue1081 != 0)) {
-            reinterpret_cast<NiRefObject*>(value961)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldNoiseLUT)->DeleteThis();
         }
     }
     return ImageSpaceEffect_dtor(reinterpret_cast<uintptr_t>(typed1));

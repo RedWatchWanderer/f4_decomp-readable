@@ -575,8 +575,8 @@ SubtitleInfo* SubtitleInfo_ctor_SubtitleManager(SubtitleInfo* self, SubtitleInfo
     self->hSpeaker.iBits = p1->hSpeaker.iBits;
     BSFixedStringCS_ctor_2((reinterpret_cast<char*>(&self->strSubtitleText)), (&p1->strSubtitleText));
     self->pTopicInfo = p1->pTopicInfo;
-    uint32_t v4 = p1->ePriority;
-    self->ePriority = v4;
+    uint32_t priority = p1->ePriority;
+    self->ePriority = priority;
     *reinterpret_cast<uint32_t*>(&self->fDistFromPlayer) = *reinterpret_cast<uint32_t*>(&p1->fDistFromPlayer);
     return self;
 }

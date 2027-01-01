@@ -124,15 +124,15 @@ struct InterlockedWord4At8 {
 PlayerActiveEffectData* PlayerActiveEffectData_ctor(PlayerActiveEffectData* self, BSTSmartPointer_ActiveEffect* arspEffect)
 {
     self->spEffect.pPtr = arspEffect->pPtr;
-    ActiveEffect* value3 = arspEffect->pPtr;
-    if (value3 == 0) {
+    ActiveEffect* effect = arspEffect->pPtr;
+    if (effect == 0) {
         const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
         self->eEffectID = static_cast<uint32_t>(callResult1);
         const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
         self->eColor = static_cast<uint32_t>(callResult2);
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value3)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(effect)->value);
     const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
     self->eEffectID = static_cast<uint32_t>(callResult1);
     const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
@@ -405,8 +405,8 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_PlayerActiveEffectChanged);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_EndLoadGameEvent);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
-    if (value3 == 0) {
+    const uint64_t endLoadGameEvent = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
+    if (endLoadGameEvent == 0) {
         const uint64_t callResult1 = PlayerActiveEffectChanged_UnregisterSink(self);
         const uint64_t callResult2 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
         const uint64_t callResult3 = BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);
@@ -414,7 +414,7 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
         return reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
     }
-    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((value3 + 16), self + 0x8);
+    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((endLoadGameEvent + 16), self + 0x8);
     const uint64_t callResult2 = PlayerActiveEffectChanged_UnregisterSink(self);
     const uint64_t callResult3 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
     BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);

@@ -940,8 +940,8 @@ float CombatSearchLocation_GetScore(const CombatSearchLocation* self)
 {
     if (!(!(self->fTimeStamp.fTimeStamp > -FLT_MAX))) {
         if (!(self->fTimeStamp.fTimeStamp >= FLT_MAX)) {
-            const int32_t value4 = self->eType;
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pCombatSearchLocationScoreArray) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8));
+            const int32_t type = self->eType;
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pCombatSearchLocationScoreArray) + (static_cast<uint64_t>(static_cast<int64_t>(type)) * 8));
             const float value7 = *reinterpret_cast<const float*>(value6 + 0x8);
             return (value7 - (AITimer_fTimer - self->fTimeStamp.fTimeStamp));
         }
@@ -1106,7 +1106,7 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         __int64 second;
     } spmember;
     int enewPriority;
-    unsigned int value2;
+    unsigned int ownerHandleBits;
     __int64 value3;
     __int64 value4;
     int value5;
@@ -1115,14 +1115,14 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
     int value9;
     __int64 ptr;
     __int64 ptr2;
-    __int64 value10;
+    __int64 detectionState;
     enewPriority = 0;
     if (*(__int64 *)&((fields::CombatGroupDetectionListener *)obj)->pCombatGroup != 0) {
-        value2 = *(int *)&((fields::ActorKnowledge *)apKnowledge)->hOwner_iBits;
+        ownerHandleBits = *(int *)&((fields::ActorKnowledge *)apKnowledge)->hOwner_iBits;
         value3 = (__int64)&value5;
         value4 = (__int64)&spmember;
         (&spmember.first)[0] = 0;
-        value5 = value2;
+        value5 = ownerHandleBits;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value3, value4);
         auto t3 = apKnowledge;
         value6 = *(int*)(t3 + 0x14);
@@ -1135,10 +1135,10 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         ptr2 = spmember.second;
         if (ptr != 0) {
             if (ptr2 == 0) goto done;
-            value10 = (&*(__int64 *)&((fields::ActorKnowledge *)apKnowledge)->spDetectionState_m_pObject)[0];
-            if (value10 != 0) {
+            detectionState = (&*(__int64 *)&((fields::ActorKnowledge *)apKnowledge)->spDetectionState_m_pObject)[0];
+            if (detectionState != 0) {
                 auto t2 = obj;
-                enewPriority = CombatGroup_UpdateDetection(*(__int64*)(t2 + 0x10), ptr, ptr2, value10);
+                enewPriority = CombatGroup_UpdateDetection(*(__int64*)(t2 + 0x10), ptr, ptr2, detectionState);
             }
         }
         if (ptr2 != 0) {
@@ -2057,9 +2057,9 @@ void CombatGroup::RemoveAllMembers()
         do
         {
             (&spmember.spObject)[0] = 0;
-            void* __restrict value4;
-            value4 = MemberArray_pBuffer;
-            auto t1 = (uint8_t*)value4;
+            void* __restrict buffer;
+            buffer = MemberArray_pBuffer;
+            auto t1 = (uint8_t*)buffer;
             tmp2 = (*(uint32_t*)(cur2 + t1));
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&tmp2, &spmember);
             value11 = spmember.spObject;
@@ -5067,11 +5067,11 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* apDoor)
     void* result = CombatGroup_GetCombatSearchDoor(this, apDoor);
     if (result == 0)
     {
-        DoorTeleportData* result2 = TESObjectREFR_GetTeleport(apDoor);
-        int value3 = result2->hLinkedDoor;
+        DoorTeleportData* teleport = TESObjectREFR_GetTeleport(apDoor);
+        int linkedDoorHandle = teleport->hLinkedDoor;
         splinkedDoor = 0;
-        tmp2 = value3;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkedDoor, value3);
+        tmp2 = linkedDoorHandle;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkedDoor, linkedDoorHandle);
         if (splinkedDoor != 0)
         {
             _InterlockedIncrement((long*)&splinkedDoor->m28);
@@ -5082,8 +5082,8 @@ void CombatGroup::AddSearchDoor(TESObjectREFR* apDoor)
         if (value5 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&value5->m20;
-            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }

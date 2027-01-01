@@ -1034,9 +1034,9 @@ bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* ap
         Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QZoomIn_ZoomInStr)
         {
-            Object3* result7 = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
+            Object3* zoomOutString = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
             Object2* result8 = apArg2->QUserEvent();
-            if (result8->m0 != result7->pData)
+            if (result8->m0 != zoomOutString->pData)
             {
                 goto tail_p2;
             }

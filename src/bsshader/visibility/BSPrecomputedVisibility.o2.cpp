@@ -607,10 +607,10 @@ void MultiCellVisibilityData::ClearAllData()
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value24, 0);
         }
     }
-    void* value33 = spPendingUmbraTomeCollection;
-    if (value33 != 0)
+    void* pendingUmbraTomeCollection = spPendingUmbraTomeCollection;
+    if (pendingUmbraTomeCollection != 0)
     {
-        BSPrecomputedVisibility_TomeCollection* value29 = (BSPrecomputedVisibility_TomeCollection*)value33;
+        BSPrecomputedVisibility_TomeCollection* value29 = (BSPrecomputedVisibility_TomeCollection*)pendingUmbraTomeCollection;
         (&spPendingUmbraTomeCollection)[0] = 0;
         long count3 = _InterlockedDecrement((long*)&value29->uiRefCount);
         if (count3 == 0)

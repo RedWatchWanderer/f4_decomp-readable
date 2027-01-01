@@ -5423,11 +5423,11 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(pPlayer + 0x14);
     const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arg2);
     localState1.value2 = localState2;
-    const uint64_t value10 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+    const uint64_t inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
     localState1.value1 = value6;
     localState1.value3 = static_cast<uint32_t>(callResult2);
     localState1.value4 = 0;
-    BSTEventSource_InventoryInterface_CountChangedEvent_Notify((value10 + 8), reinterpret_cast<uintptr_t>(&localState1));
+    BSTEventSource_InventoryInterface_CountChangedEvent_Notify((inventoryInterface + 8), reinterpret_cast<uintptr_t>(&localState1));
     InventoryInterface_Handle_dtor(reinterpret_cast<uintptr_t>(&localState2));
     return BSContainer::Continue;
 }

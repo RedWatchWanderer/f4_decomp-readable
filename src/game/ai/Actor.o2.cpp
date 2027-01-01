@@ -694,8 +694,8 @@ void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistanc
         } else {
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         }
-        const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
-        ExtraDataList_AddFollower(value521, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
+        const uint64_t extraList = *reinterpret_cast<const uint64_t*>(self + 0x100);
+        ExtraDataList_AddFollower(extraList, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
         reinterpret_cast<TESForm*>(self)->AddChange(0x800);
     }
 }
@@ -2220,8 +2220,8 @@ void Actor::UpdatePackageStartLocation()
         void* result2 = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
         if (0 != result2)
         {
-            void* value3 = pParentCell;
-            TESObjectREFR_SetPackageStartLocation(this, (TESObjectREFR_GetWorldSpace(this)), value3, &md0, data_Angle_z);
+            void* parentCell = pParentCell;
+            TESObjectREFR_SetPackageStartLocation(this, (TESObjectREFR_GetWorldSpace(this)), parentCell, &md0, data_Angle_z);
         }
     }
 }
@@ -2289,11 +2289,11 @@ char* AIProcess_GetActorKnowledge(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetDetectionState(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x300));
-    if (value1 != 0) {
-        char* result2 = AIProcess_GetActorKnowledge(value1);
-        if (result2 != 0) {
-            return *reinterpret_cast<char**>((result2 + 0x28));
+    char* currentProcess = *reinterpret_cast<char**>((self + 0x300));
+    if (currentProcess != 0) {
+        char* actorKnowledge = AIProcess_GetActorKnowledge(currentProcess);
+        if (actorKnowledge != 0) {
+            return *reinterpret_cast<char**>((actorKnowledge + 0x28));
         }
         return 0;
     }
@@ -3064,17 +3064,17 @@ bool Actor::CanDetectActor(Actor * apTarget)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apTarget;
     uint8_t *this_00;
-    bool v1;
+    bool isTarget;
     int v2;
     uint8_t *this_01;
     uint8_t *this_02;
-    uint8_t *v3;
+    uint8_t *detectionState;
     short v4;
 
     this_01 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x790)))(self);
     if (this_01 != (uint8_t *)0x0) {
-        v1 = ((CombatGroup *)(this_01))->IsTarget((Actor *)(a1));
-        if (v1) {
+        isTarget = ((CombatGroup *)(this_01))->IsTarget((Actor *)(a1));
+        if (isTarget) {
             v2 = ((CombatGroup *)(this_01))->GetTargetDetectionLevel((Actor *)(a1));
             goto LAB;
         }
@@ -3082,11 +3082,11 @@ bool Actor::CanDetectActor(Actor * apTarget)
     if (((a1 != (uint8_t *)0x0) && (this_00 = *(uint8_t **)(self + 0x300), this_00 != (uint8_t *)0x0)) && (this_00[0xdf] == (uint8_t)0x0)) {
         this_02 = ((uint8_t *)(((AIProcess *)(this_00))->CreateActorKnowledge((Actor *)(self), (Actor *)(a1))));
         if (this_02 != (uint8_t *)0x0) {
-            v3 = ((uint8_t *)(((ActorKnowledge *)(this_02))->RequestDetectionState((DETECTION_PRIORITY)(2))));
-            if (v3 != (uint8_t *)0x0) {
-                v4 = *(short *)(v3 + 0x4e);
-                if (*(short *)(v3 + 0x4c) > *(short *)(v3 + 0x4e)) {
-                    v4 = *(short *)(v3 + 0x4c);
+            detectionState = ((uint8_t *)(((ActorKnowledge *)(this_02))->RequestDetectionState((DETECTION_PRIORITY)(2))));
+            if (detectionState != (uint8_t *)0x0) {
+                v4 = *(short *)(detectionState + 0x4e);
+                if (*(short *)(detectionState + 0x4c) > *(short *)(detectionState + 0x4e)) {
+                    v4 = *(short *)(detectionState + 0x4c);
                 }
                 v2 = (int)v4;
                 goto LAB;
@@ -4227,12 +4227,12 @@ namespace ns_Actor_DestroyMovementController {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DestroyMovementController(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x318));
-    if (value1 != 0) {
+    char* oldMovementController = *reinterpret_cast<char**>((self + 0x318));
+    if (oldMovementController != 0) {
         *reinterpret_cast<char**>((self + 0x318)) = 0;
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldMovementController + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<MovementControllerNPC*>(value1);
+            delete reinterpret_cast<MovementControllerNPC*>(oldMovementController);
         }
         return;
     }
@@ -8183,7 +8183,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigned int auiExcludeFlags)
 {
-    BSTSmartPointer_BipedAnim* result2;
+    BSTSmartPointer_BipedAnim* biped;
     Object6* result7;
     Object5* value7;
     Object7* value10;
@@ -8196,8 +8196,8 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
             {
                 if ((void*)this == TESObjectREFR_pPlayerRefr)
                 {
-                    result2 = pPlayer->GetBiped(0);
-                    BipedAnim* spbipedAnim = result2->pPtr;
+                    biped = pPlayer->GetBiped(0);
+                    BipedAnim* spbipedAnim = biped->pPtr;
                     if (spbipedAnim != 0)
                     {
                         _InterlockedIncrement((long*)&spbipedAnim->uiRefCount);
@@ -12684,8 +12684,8 @@ void AIProcess_CloseEyesInstantly(AIProcess*, Actor*);
 void Actor_OnHeadInitialized(Actor* self)
 {
     Actor_SetFaceToArchetypeExpression();
-    uint8_t result3 = reinterpret_cast<Actor*>(self)->IsDead(false);
-    if (result3 != 0) {
+    uint8_t isDead = reinterpret_cast<Actor*>(self)->IsDead(false);
+    if (isDead != 0) {
         if (self->pCurrentProcess != 0) {
             AIProcess_CloseEyesInstantly(self->pCurrentProcess, self);
         }
@@ -14996,8 +14996,8 @@ void Actor_CheckInCombat(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_UpdateCombatControllerSettings(char* self)
 {
-    uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
-    if (result2 != 0) {
+    uint8_t isInCombat = reinterpret_cast<Actor*>(self)->IsInCombat();
+    if (isInCombat != 0) {
         Actor_CheckInCombat(self);
     }
 }
@@ -17642,10 +17642,10 @@ char* Actor_FindHorsetoRide(char* self, bool abSteal)
     };
     Local20 actorFunctor;
     actorFunctor.f0 = self;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    char* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     actorFunctor.f10 = abSteal;
     actorFunctor.f8 = 0x0;
-    ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(value1, &actorFunctor);
+    ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(processLists, &actorFunctor);
     return actorFunctor.f8;
 }
 }   // namespace ns_Actor_FindHorsetoRide
@@ -17901,8 +17901,8 @@ void Actor_PreUpdateAnimationGraphManager(char* self, layout::BSTSmartPointer_BS
             AnimationFileManagerSingleton_UpdateForManager(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton);
         }
         if (BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton != 0) {
-            BSAnimationGraphManager* value5 = aspAnimGraphMgrC->pPtr;
-            BSBehaviorGraphSwapSingleton_UpdateForManager(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, value5);
+            BSAnimationGraphManager* animGraphMgrC = aspAnimGraphMgrC->pPtr;
+            BSBehaviorGraphSwapSingleton_UpdateForManager(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, animGraphMgrC);
         }
         return;
     }
@@ -19686,8 +19686,8 @@ extern float fWaterKnockdownVelocity_uValue_str;
 float CalcVelocityMult(TESRace* apRace)
 {
     if (!(apRace == 0)) {
-        const uint32_t value91 = apRace->Data.eRaceSize;
-        const float callResult221 = AiFormulas_GetWaterKnockdownMult(value91);
+        const uint32_t raceSize = apRace->Data.eRaceSize;
+        const float callResult221 = AiFormulas_GetWaterKnockdownMult(raceSize);
         return (fWaterKnockdownVelocity_uValue_str * callResult221);
     } else {
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(RACE_SIZE_MEDIUM);
@@ -20167,11 +20167,11 @@ int Actor_lambda_8fcb0e5b_operator_call(Object2* apArg1, BSTSmartPointer_RefrInt
     }
     if (aspInteraction->pPtr != 0)
     {
-        RefrInteraction* value5 = aspInteraction->pPtr;
+        RefrInteraction* interaction = aspInteraction->pPtr;
         int value7 = apArg1->hactor->iBits;
         if (_InterlockedDecrement((long*)&aspInteraction->pPtr->uiRefCount) == 0)
         {
-            value5->unk0(1, value7, apArg1);
+            interaction->unk0(1, value7, apArg1);
         }
     }
     return BSContainer::Continue;
@@ -20212,8 +20212,8 @@ uint32_t Actor_lambda_67fe10fa_operator_call(lambda_67fe10fa* self, layout::Equi
 {
     TESForm* value2 = arEquippedItem->Item.pObject;
     Actor* value3 = self->__this;
-    char* value4 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueAttachTorch(value4, value3, reinterpret_cast<char*>(value2), arEquippedItem->EquipIndex.uiIndex);
+    char* taskQueueInterface = TaskQueueInterface_pInstance;
+    TaskQueueInterface_QueueAttachTorch(taskQueueInterface, value3, reinterpret_cast<char*>(value2), arEquippedItem->EquipIndex.uiIndex);
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_67fe10fa_operator_call
@@ -20251,8 +20251,8 @@ uint32_t Actor_lambda_c0ccfbcf_operator_call(char* self, char* arStack)
 {
     char* value1 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>((value1 + 0x8));
-    char* result4 = ExtraDataList_GetInstanceData(*reinterpret_cast<char**>((arStack + 0x18)));
-    if (value3 == result4) {
+    char* instanceData = ExtraDataList_GetInstanceData(*reinterpret_cast<char**>((arStack + 0x18)));
+    if (value3 == instanceData) {
         *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8))) = arStack;
         return BSContainer::Stop;
     }

@@ -4936,8 +4936,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
             CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
         }
-        uint32_t value2 = CombatMagicCasterArmor_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterArmor_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterArmor;
 }
@@ -4967,8 +4967,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
             CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
         }
-        uint32_t value2 = CombatMagicCasterBoundItem_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterBoundItem_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
 }
@@ -4998,8 +4998,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterChameleon;
 }
@@ -5029,8 +5029,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterCloak;
 }
@@ -5059,8 +5059,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterDisarm;
 }
@@ -5089,8 +5089,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
             CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
         }
-        uint32_t value2 = CombatMagicCasterInvisibility_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterInvisibility_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
 }
@@ -5121,8 +5121,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterLight;
 }
@@ -5216,8 +5216,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterParalyze;
 }
@@ -5248,8 +5248,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterReanimate;
 }
@@ -5280,8 +5280,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
             CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
         }
-        uint32_t value2 = CombatMagicCasterRestore_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterRestore_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterRestore;
 }
@@ -5312,8 +5312,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterScript;
 }
@@ -5344,8 +5344,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
             CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
         }
-        uint32_t value2 = CombatMagicCasterStagger_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterStagger_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterStagger;
 }
@@ -5375,8 +5375,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterSummon;
 }
@@ -5406,8 +5406,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterTargetEffect_GetClassType_local_static_guard |= 1;
             CombatMagicCasterTargetEffect_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterTargetEffect");
         }
-        uint32_t value2 = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
 }
@@ -5438,8 +5438,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatM
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1;
             CombatMagicCasterWard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
         }
-        uint32_t value2 = CombatMagicCasterWard_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t combatMagicCasterWardClassType = CombatMagicCasterWard_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ combatMagicCasterWardClassType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemMagic_CombatMagicCasterWard;
 }
@@ -5470,8 +5470,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
             CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
         }
-        uint32_t value2 = CombatMagicCasterArmor_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterArmor_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterArmor;
 }
@@ -5502,8 +5502,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
             CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
         }
-        uint32_t value2 = CombatMagicCasterBoundItem_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterBoundItem_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
 }
@@ -5534,8 +5534,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterChameleon;
 }
@@ -5566,8 +5566,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterCloak;
 }
@@ -5598,8 +5598,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterDisarm;
 }
@@ -5629,8 +5629,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
             CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
         }
-        uint32_t value2 = CombatMagicCasterInvisibility_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterInvisibility_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
 }
@@ -5660,8 +5660,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterLight;
 }
@@ -5692,8 +5692,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
             CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
         }
-        uint32_t value2 = CombatMagicCasterOffensive_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterOffensive_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterOffensive;
 }
@@ -5724,8 +5724,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterParalyze;
 }
@@ -5756,8 +5756,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterReanimate;
 }
@@ -5788,8 +5788,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
             CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
         }
-        uint32_t value2 = CombatMagicCasterRestore_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterRestore_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterRestore;
 }
@@ -5820,8 +5820,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterScript;
 }
@@ -5852,8 +5852,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
             CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
         }
-        uint32_t value2 = CombatMagicCasterStagger_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterStagger_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterStagger;
 }
@@ -5883,8 +5883,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterSummon;
 }
@@ -5961,8 +5961,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_Combat
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1;
             CombatMagicCasterWard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
         }
-        uint32_t value2 = CombatMagicCasterWard_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t combatMagicCasterWardClassType = CombatMagicCasterWard_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ combatMagicCasterWardClassType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemPotion_CombatMagicCasterWard;
 }
@@ -6074,8 +6074,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 }
@@ -6106,8 +6106,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterCloak;
 }
@@ -6138,8 +6138,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 }
@@ -6212,8 +6212,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterLight;
 }
@@ -6244,8 +6244,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
             CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
         }
-        uint32_t value2 = CombatMagicCasterOffensive_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterOffensive_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterOffensive;
 }
@@ -6276,8 +6276,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 }
@@ -6308,8 +6308,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
             CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterReanimate");
         }
-        uint32_t value2 = CombatMagicCasterReanimate_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterReanimate_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterReanimate = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterReanimate;
 }
@@ -6387,8 +6387,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterScript;
 }
@@ -6465,8 +6465,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_Combat
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemScroll_CombatMagicCasterSummon;
 }
@@ -6590,8 +6590,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterArmor_GetClassType_local_static_guard |= 1;
             CombatMagicCasterArmor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterArmor");
         }
-        uint32_t value2 = CombatMagicCasterArmor_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterArmor_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterArmor = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterArmor;
 }
@@ -6621,8 +6621,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterBoundItem_GetClassType_local_static_guard |= 1;
             CombatMagicCasterBoundItem_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterBoundItem");
         }
-        uint32_t value2 = CombatMagicCasterBoundItem_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterBoundItem_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
 }
@@ -6652,8 +6652,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterChameleon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterChameleon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterChameleon");
         }
-        uint32_t value2 = CombatMagicCasterChameleon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterChameleon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterChameleon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterChameleon;
 }
@@ -6683,8 +6683,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterCloak_GetClassType_local_static_guard |= 1;
             CombatMagicCasterCloak_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterCloak");
         }
-        uint32_t value2 = CombatMagicCasterCloak_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterCloak_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterCloak = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterCloak;
 }
@@ -6714,8 +6714,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterDisarm_GetClassType_local_static_guard |= 1;
             CombatMagicCasterDisarm_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterDisarm");
         }
-        uint32_t value2 = CombatMagicCasterDisarm_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterDisarm_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterDisarm = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterDisarm;
 }
@@ -6744,8 +6744,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterInvisibility_GetClassType_local_static_guard |= 1;
             CombatMagicCasterInvisibility_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterInvisibility");
         }
-        uint32_t value2 = CombatMagicCasterInvisibility_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterInvisibility_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 }
@@ -6774,8 +6774,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterLight_GetClassType_local_static_guard |= 1;
             CombatMagicCasterLight_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterLight");
         }
-        uint32_t value2 = CombatMagicCasterLight_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterLight_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterLight = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterLight;
 }
@@ -6805,8 +6805,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterOffensive_GetClassType_local_static_guard |= 1;
             CombatMagicCasterOffensive_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterOffensive");
         }
-        uint32_t value2 = CombatMagicCasterOffensive_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterOffensive_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterOffensive = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterOffensive;
 }
@@ -6836,8 +6836,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
             CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterParalyze");
         }
-        uint32_t value2 = CombatMagicCasterParalyze_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterParalyze_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterParalyze = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterParalyze;
 }
@@ -6898,8 +6898,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterRestore_GetClassType_local_static_guard |= 1;
             CombatMagicCasterRestore_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterRestore");
         }
-        uint32_t value2 = CombatMagicCasterRestore_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterRestore_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterRestore = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterRestore;
 }
@@ -6929,8 +6929,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
             CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterScript");
         }
-        uint32_t value2 = CombatMagicCasterScript_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterScript_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterScript = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterScript;
 }
@@ -6960,8 +6960,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterStagger_GetClassType_local_static_guard |= 1;
             CombatMagicCasterStagger_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterStagger");
         }
-        uint32_t value2 = CombatMagicCasterStagger_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterStagger_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterStagger = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterStagger;
 }
@@ -6990,8 +6990,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterSummon_GetClassType_local_static_guard |= 1;
             CombatMagicCasterSummon_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterSummon");
         }
-        uint32_t value2 = CombatMagicCasterSummon_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterSummon_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterSummon;
 }
@@ -7020,8 +7020,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterTargetEffect_GetClassType_local_static_guard |= 1;
             CombatMagicCasterTargetEffect_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterTargetEffect");
         }
-        uint32_t value2 = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t classType = CombatMagicCasterTargetEffect_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ classType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
 }
@@ -7051,8 +7051,8 @@ uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatM
             CombatMagicCasterWard_GetClassType_local_static_guard |= 1;
             CombatMagicCasterWard_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatMagicCasterWard");
         }
-        uint32_t value2 = CombatMagicCasterWard_GetClassType_uiclassType;
-        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ value2 ^ value;
+        uint32_t combatMagicCasterWardClassType = CombatMagicCasterWard_GetClassType_uiclassType;
+        CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterWard = CombatObjectBase_GenerateClassType("CombatInventoryItemMagicT") ^ combatMagicCasterWardClassType ^ value;
     }
     return CombatInventoryItemMagicT_uiclassType_CombatInventoryItemStaff_CombatMagicCasterWard;
 }

@@ -2437,11 +2437,11 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_Enter(CombatB
 {
     int value = apThread->Stack_uiSize + 0x10;
     CombatBehaviorStack_CheckBuffer(apThread, apThread->Stack_uiSize + 0x10);
-    int stackSize = apThread->Stack_uiSize;
+    int oldStackSize = apThread->Stack_uiSize;
     apThread->Stack_uiSize = value;
-    if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)stackSize)) != 0)
+    if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)oldStackSize)) != 0)
     {
-        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)stackSize), apArg1->Data1, 3.402823466e+38f, 0);
+        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)oldStackSize), apArg1->Data1, 3.402823466e+38f, 0);
     }
     CombatBehaviorMovementIdle_Enter((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)apThread->uiStackPosition));
 }
@@ -4127,8 +4127,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyDistract() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract;
 }
@@ -4159,8 +4159,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank;
 }
@@ -4191,8 +4191,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant;
 }
@@ -4271,8 +4271,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlank() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlank;
 }
@@ -4303,8 +4303,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant;
 }

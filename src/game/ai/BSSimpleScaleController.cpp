@@ -109,8 +109,8 @@ uint64_t BSSimpleScaleController_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSimpleScaleController_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
-    const uint16_t value381 = *reinterpret_cast<const uint16_t*>(self + 0x10);
-    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value381)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value381)) & static_cast<uint16_t>(0xfff7)))) | 1)));
+    const uint16_t flags = *reinterpret_cast<const uint16_t*>(self + 0x10);
+    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7)))) | 1)));
     return self;
 }
 
@@ -229,12 +229,12 @@ void NiTimeController_SetAnimType(layout::NiTimeController* self, uint64_t eType
 {
     self->m_uFlags.Flags = (self->m_uFlags.Flags & static_cast<uint16_t>(0xfffe));
     self->m_uFlags.Flags = (self->m_uFlags.Flags | static_cast<uint16_t>(eType));
-    const uint16_t value3 = self->m_uFlags.Flags;
+    const uint16_t oldFlags = self->m_uFlags.Flags;
     if (!(static_cast<uint32_t>(eType) != 0)) {
-        self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) | 8);
+        self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) | 8);
         return;
     }
-    self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(value3)) & static_cast<uint16_t>(0xfff7));
+    self->m_uFlags.Flags = (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) & static_cast<uint16_t>(0xfff7));
     return;
 }
 

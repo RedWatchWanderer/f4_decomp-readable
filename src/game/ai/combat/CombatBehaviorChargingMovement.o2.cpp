@@ -1698,11 +1698,11 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    if (!(value341 == 0)) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            delete reinterpret_cast<CombatPathingRequest*>(value341);
+            delete reinterpret_cast<CombatPathingRequest*>(oldRequest);
         }
     }
     return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
@@ -2076,11 +2076,11 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
             }
         }
     }
-    void* v1027 = *(void**)((char*)self + 0x60);
-    if (v1027 != 0) {
-        int v1028 = *(int*)((char*)v1027 + 0x10);
+    void* movementRequest = *(void**)((char*)self + 0x60);
+    if (movementRequest != 0) {
+        int v1028 = *(int*)((char*)movementRequest + 0x10);
         int v1030 = (*(int*)((char*)self + 0x14) == 6);
-        *(int*)((char*)v1027 + 0x10) = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
+        *(int*)((char*)movementRequest + 0x10) = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
     }
     if (pObject != 0) {
         void* v1036 = (char*)pObject + 0x20;
@@ -2095,25 +2095,25 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
     }
     BSTArrayBase_dtor((char*)self + 0x78);
     BSTArrayHeapAllocator_dtor((char*)self + 0x68);
-    NiRefObject* v1096 = *(NiRefObject**)((char*)self + 0x60);
-    if (v1096 != 0)
-        v1096->DecRefCount();
-    NiRefObject* v1111 = *(NiRefObject**)((char*)self + 0x58);
-    if (v1111 != 0)
-        v1111->DecRefCount();
-    NiRefObject* v1126 = *(NiRefObject**)((char*)self + 0x50);
-    if (v1126 != 0)
-        v1126->DecRefCount();
-    NiRefObject* v1141 = *(NiRefObject**)((char*)self + 0x48);
-    if (v1141 != 0)
-        v1141->DecRefCount();
-    void* v1156 = *(void**)((char*)self + 0x40);
-    if (v1156 != 0) {
-        if (_InterlockedDecrement((long*)v1156) == 0) {
-            BSPathingSolution_dtor(v1156);
+    NiRefObject* oldMovementRequest = *(NiRefObject**)((char*)self + 0x60);
+    if (oldMovementRequest != 0)
+        oldMovementRequest->DecRefCount();
+    NiRefObject* oldPartnerFollowPath = *(NiRefObject**)((char*)self + 0x58);
+    if (oldPartnerFollowPath != 0)
+        oldPartnerFollowPath->DecRefCount();
+    NiRefObject* oldPartnerPath = *(NiRefObject**)((char*)self + 0x50);
+    if (oldPartnerPath != 0)
+        oldPartnerPath->DecRefCount();
+    NiRefObject* oldMeetPartnerPath = *(NiRefObject**)((char*)self + 0x48);
+    if (oldMeetPartnerPath != 0)
+        oldMeetPartnerPath->DecRefCount();
+    void* oldPath = *(void**)((char*)self + 0x40);
+    if (oldPath != 0) {
+        if (_InterlockedDecrement((long*)oldPath) == 0) {
+            BSPathingSolution_dtor(oldPath);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, v1156, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
     }
     CombatPath_dtor(self);
@@ -7813,10 +7813,10 @@ void* CombatBehaviorAOEAttack_scalar_deleting_dtor(CombatBehaviorAOEAttack* apAr
     }
     if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatDisableAimController* value2 = apArg1->spAimController_m_pObject;
+        CombatDisableAimController* oldAimController = apArg1->spAimController_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldAimController->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -7899,10 +7899,10 @@ void* CombatBehaviorAnimate_scalar_deleting_dtor(CombatBehaviorAnimate* apArg1, 
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

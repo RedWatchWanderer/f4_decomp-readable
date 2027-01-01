@@ -395,8 +395,8 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     {
         if (bMPSEnabled == 0)
         {
-            void* result4 = spAVObject->IsNode();
-            TESObjectREFR_AddMasterParticleAddonNodes(result4, badjust1stPerson);
+            void* node = spAVObject->IsNode();
+            TESObjectREFR_AddMasterParticleAddonNodes(node, badjust1stPerson);
             bMPSEnabled = 1;
         }
     }
@@ -424,10 +424,10 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
         {
             return;
         }
-        int value14 = pProjectile->Data_fMuzzleFlashDuration;
+        int muzzleFlashDuration = pProjectile->Data_fMuzzleFlashDuration;
         (*(int*)&fEnableTimer) = 0x3dcccccd;
         bEnabled = 0;
-        (*(int*)&fDurationTimer) = value14;
+        (*(int*)&fDurationTimer) = muzzleFlashDuration;
         bUpdateLight = 1;
     }
 }

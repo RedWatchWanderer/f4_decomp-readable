@@ -1197,8 +1197,8 @@ void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BS
         }
         value7->AddChange(0x80000000);
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1316,8 +1316,8 @@ void PassengerInteraction::BeginMountState()
         if (tmp2 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&tmp2->m20;
-            long result8 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (0 == ((result8) & 0x3ff))
+            long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+            if (0 == ((refCount) & 0x3ff))
             {
                 sub->DeleteThis();
             }

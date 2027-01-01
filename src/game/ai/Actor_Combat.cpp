@@ -1158,9 +1158,9 @@ void CombatGroup_IsInCombatWithGuard(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_IsInCombatWithGuard(char* self)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
-    if (result2 != 0) {
-        CombatGroup_IsInCombatWithGuard(result2);
+    char* combatGroup = reinterpret_cast<char*>(reinterpret_cast<Actor*>(self)->GetCombatGroup());
+    if (combatGroup != 0) {
+        CombatGroup_IsInCombatWithGuard(combatGroup);
     }
 }
 
@@ -1865,8 +1865,8 @@ bool CombatController_CheckValidTarget(CombatController*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_CheckValidTarget(Actor* self, char* arRef)
 {
-    uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
-    if (result2 != 0) {
+    uint8_t isInCombat = reinterpret_cast<Actor*>(self)->IsInCombat();
+    if (isInCombat != 0) {
         if (self->pCurrentProcess != 0) {
             uint8_t result4 = AIProcess_GetIgnoringCombat(self->pCurrentProcess);
             if (result4 == 0) {
@@ -2315,8 +2315,8 @@ extern char* pDefaultUnarmedWeapon;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetUnarmedWeapon(char* arg0, char* arg1)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arg0)->GetVisualsRace());
-    char* value4 = *reinterpret_cast<char**>((result2 + 0x5F8));
+    char* visualsRace = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arg0)->GetVisualsRace());
+    char* value4 = *reinterpret_cast<char**>((visualsRace + 0x5F8));
     char* value5 = value4 != 0 ? value4 : pDefaultUnarmedWeapon;
     BGSObjectInstance_ctor_TESForm(arg1, value5, 0);
     return arg1;
@@ -2333,8 +2333,8 @@ uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
     uint64_t outputValue1;
     uint64_t outputValue2;
     *reinterpret_cast<uint32_t*>(arg2) = BGSEquipIndex_INVALID;
-    AIProcess* value3 = arg1->pCurrentProcess;
-    if (value3 == 0) {
+    AIProcess* currentProcess = arg1->pCurrentProcess;
+    if (currentProcess == 0) {
         return arg2;
     }
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arg1) + 0x130);
@@ -2343,7 +2343,7 @@ uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
     }
     outputValue1 = arg2;
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    AIProcess_ForEachEquippedItem_lambda_42b7009f(value3, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
+    AIProcess_ForEachEquippedItem_lambda_42b7009f(currentProcess, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
     return arg2;
 }
 
@@ -8924,16 +8924,16 @@ extern "C" void* BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(BSTArray_BGSInventoryItem* apArg1, Object3* functor)
 {
     void* value = 0;
-    void* value2 = 0;
+    void* buffer = 0;
     if (apArg1->iSize != 0)
     {
-        value2 = *(void**)(apArg1 + 0x0);
-        value = (uint8_t*)value2 + (((unsigned __int64)(unsigned int)apArg1->iSize) << 4);
+        buffer = *(void**)(apArg1 + 0x0);
+        value = (uint8_t*)buffer + (((unsigned __int64)(unsigned int)apArg1->iSize) << 4);
     }
     int result = 1;
-    if (value2 != value)
+    if (buffer != value)
     {
-        BGSInventoryItem* cur = (BGSInventoryItem*)value2;
+        BGSInventoryItem* cur = (BGSInventoryItem*)buffer;
         do
         {
             int value9;
@@ -11086,12 +11086,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBSIgnorePoseBoundForActorsInFurnitureCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }

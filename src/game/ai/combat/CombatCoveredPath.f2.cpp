@@ -241,8 +241,8 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
     float* vp9000;
     float* vp9001;
     U_lframe lframe;
-    __int64 v1007;
-    __int64 v1015;
+    __int64 coveredPath;
+    __int64 request;
     __int64 v1025;
     unsigned int v1026;
     unsigned int v1027;
@@ -308,26 +308,26 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
     unsigned char t2;
     __int64 t5;
     __int64 t6;
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 72));
-    v1015 = (__int64)((vc0*)(v1007))->GetRequest();
-    v1025 = (__int64)(*(__int64*)((char*)(v1015) + 360));
+    coveredPath = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 72));
+    request = (__int64)((vc0*)(coveredPath))->GetRequest();
+    v1025 = (__int64)(*(__int64*)((char*)(request) + 360));
     v1026 = (unsigned int)(*(int*)((char*)(v1025) + 76));
     *(int*)((char*)(a1)) = (int)(v1026);
     v1027 = (unsigned int)(*(int*)((char*)(v1025) + 80));
     *(int*)((char*)(a1) + 4) = (int)(v1027);
     v1028 = (unsigned int)(*(int*)((char*)(v1025) + 84));
     *(int*)((char*)(a1) + 8) = (int)(v1028);
-    v1029 = (__int64)(*(__int64*)((char*)(v1015) + 360));
+    v1029 = (__int64)(*(__int64*)((char*)(request) + 360));
     v1030 = (unsigned int)(*(int*)((char*)(v1029) + 20));
     t2 = (unsigned char)((unsigned char)(v1030 >> (unsigned char)17) & (unsigned char)1);
     if (t2 != (unsigned char)0) {
-        uipathNode = (unsigned int)(*(int*)((char*)(v1015) + 392));
+        uipathNode = (unsigned int)(*(int*)((char*)(request) + 392));
         if (uipathNode >= (unsigned int)(-1)) {
-            v1033 = (__int64)(*(__int64*)((char*)(v1015) + 368));
+            v1033 = (__int64)(*(__int64*)((char*)(request) + 368));
             v1034 = (unsigned int)(*(int*)((char*)(v1033) + 160));
             uipathNode = (unsigned int)(v1034 - (unsigned int)1);
         }
-        v1035 = (__int64)(*(__int64*)((char*)(v1015) + 368));
+        v1035 = (__int64)(*(__int64*)((char*)(request) + 368));
         v1037 = (__int64)(*(__int64*)((char*)(v1035) + 144));
         v1036 = (__int64)((__int64)&lframe + (__int64)16);
         v1038 = (unsigned int)(uipathNode + (unsigned int)(-1));
@@ -378,8 +378,8 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
             v1090 = (float)(v1072 - (float)*(float*)((char*)(v1037) + (v1042)*8));
             v1089 = (float)(v1074 - (float)*(float*)((char*)(v1037) + (v1042)*8 + 4));
             v1091 = (float)(v1075 - (float)*(float*)((char*)(v1037) + (v1042)*8 + 8));
-            v1092 = (unsigned int)(*(int*)((char*)(v1015) + 392));
-            v1093 = (__int64)(*(__int64*)((char*)(v1015) + 368));
+            v1092 = (unsigned int)(*(int*)((char*)(request) + 392));
+            v1093 = (__int64)(*(__int64*)((char*)(request) + 368));
             v1094 = (float)((float)0);
             v1095 = (__int64)((__int64)&v_lh0);
             v1096 = (float)(v1089 * v1089);

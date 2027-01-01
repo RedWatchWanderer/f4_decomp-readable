@@ -597,10 +597,10 @@ uint64_t TESPackage_QMaxSpeed(TESPackage*);
 
 void ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 {
-    TESPackage* value1 = self->pPackage;
-    self->iModifiedPackageFlag = value1->PackData.iPackFlags;
-    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(value1->PackData.iFOBehaviorFlags));
-    const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
+    TESPackage* package = self->pPackage;
+    self->iModifiedPackageFlag = package->PackData.iPackFlags;
+    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(package->PackData.iFOBehaviorFlags));
+    const uint64_t callResult1 = TESPackage_QMaxSpeed(package);
     self->ucPreferredSpeed = static_cast<uint8_t>(callResult1);
 }
 

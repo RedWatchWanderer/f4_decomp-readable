@@ -1158,10 +1158,10 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(&apArg1->m30, apArg2);
     if (apArg1->spDetectionState != 0)
     {
-        DetectionState* value2 = apArg1->spDetectionState;
+        DetectionState* oldDetectionState = apArg1->spDetectionState;
         if (_InterlockedDecrement((long*)&apArg1->spDetectionState->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDetectionState->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;

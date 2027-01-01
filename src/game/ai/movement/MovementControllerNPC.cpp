@@ -198,10 +198,10 @@ MovementControllerNPC::~MovementControllerNPC()
     etMemContextS = value;
     if (this->spIdleMessage_pPtr != 0)
     {
-        MovementMessagePlayIdle* value10 = this->spIdleMessage_pPtr;
+        MovementMessagePlayIdle* idleMessage = this->spIdleMessage_pPtr;
         if (_InterlockedDecrement((long*)&this->spIdleMessage_pPtr->uiRefCount) == 0)
         {
-            value10->vf0(1);
+            idleMessage->vf0(1);
         }
     }
     Object3* sub = (Object3*)&this->m170;
@@ -5195,8 +5195,8 @@ uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg
     *reinterpret_cast<uint32_t*>(self + 0xb8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
     *reinterpret_cast<uint32_t*>(self + 0xbc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
     *reinterpret_cast<uint32_t*>(self + 0xc0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
-    *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
+    const uint8_t usesAllowRotation = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
+    *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(usesAllowRotation));
     return self;
 }
 }   // namespace ns_IdleMovementData_ctor_MovementControllerNPC

@@ -816,13 +816,13 @@ void CombatBehaviorTreeCombat_Initialize(CombatBehaviorTreeCombat* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = (Object*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Object* memory = (Object*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     Object* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        CombatBehaviorTreeNode_ctor(result2);
-        result2->m0 = CombatBehaviorTreeNodeObject_CombatBehaviorParallel_vftable;
-        value5 = result2;
+        CombatBehaviorTreeNode_ctor(memory);
+        memory->m0 = CombatBehaviorTreeNodeObject_CombatBehaviorParallel_vftable;
+        value5 = memory;
     }
     else
     {

@@ -1765,16 +1765,16 @@ void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x18));
     CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x20));
     AITimer_SaveGame(self + 0x28, apSaveGameBuffer);
-    const float value921 = *reinterpret_cast<const float*>(self + 0x30);
-    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-    const uint32_t value1031 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
-    if (!((value971 + 4) <= value1031)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value971 + 4));
+    const float searchRadius = *reinterpret_cast<const float*>(self + 0x30);
+    const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+    if (!((bufferPosition + 4) <= bufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint32_t value1181 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
     const uint64_t value1211 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(value1181) + value1211) = value921;
-    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value971 + 4);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(oldBufferPosition) + value1211) = searchRadius;
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 4);
 }
 }   // namespace ns_CombatBehaviorFindCover_SaveGame
 
@@ -4081,14 +4081,14 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 void CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindFlankCover* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingGoalPolicyFindCover_SaveGame();
-    const float value261 = self->fThreatHeading;
-    const uint32_t value311 = apSaveGameBuffer->iBufferPosition;
-    if (!((value311 + 4) <= apSaveGameBuffer->iBufferSize)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value311 + 4));
+    const float threatHeading = self->fThreatHeading;
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
     const uint64_t value551 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value551) = value261;
-    apSaveGameBuffer->iBufferPosition = (value311 + 4);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value551) = threatHeading;
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame
 
@@ -5179,23 +5179,23 @@ uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x20);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x20));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(value3) + value7) + 0x1);
-    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(value3) + value7) + 0x2);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldSize) + value7) + 0x2);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover
@@ -5208,23 +5208,23 @@ uint64_t CombatBehaviorEventSink_ctor_CombatActorHitEvent(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x20);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x20));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
     const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(value3) + value7) + 0x1);
-    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(value3) + value7) + 0x2);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldSize) + value7) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldSize) + value7) + 0x2);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover
@@ -6617,18 +6617,18 @@ void* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(void* apAct
     void* value3 = arGoalPolicy->spCoverSearch_m_pObject;
     if (arGoalPolicy->spCoverSearch_m_pObject != 0)
     {
-        void* value2 = arGoalPolicy->spCoverSearch_m_pObject;
+        void* coverSearch = arGoalPolicy->spCoverSearch_m_pObject;
         _InterlockedIncrement((long*)&arGoalPolicy->spCoverSearch_m_pObject->m_uiRefCount);
-        value3 = value2;
+        value3 = coverSearch;
     }
-    float value4 = arGoalPolicy->fThreatHeading;
+    float threatHeading = arGoalPolicy->fThreatHeading;
     tmp.m10 = (NiRefObject*)value3;
-    void* value5 = arSearchPolicy->pSearch;
-    tmp.m18 = value4;
-    tmp.m20 = value5;
+    void* search = arSearchPolicy->pSearch;
+    tmp.m18 = threatHeading;
+    tmp.m20 = search;
     tmp.m28 = arSearchPolicy->pRequest;
     tmp.m30 = arSearchPolicy->m10;
-    void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(value4, &tmp, arDestination, aParameters);
+    void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(threatHeading, &tmp, arDestination, aParameters);
     if (tmp.m10 != 0)
     {
         if (_InterlockedDecrement((long*)&tmp.m10->m_uiRefCount) == 0)
@@ -8573,8 +8573,8 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Act
             unsigned char result2 = Actor_IsInActiveCombat(spmember);
             if (result2 != 0)
             {
-                unsigned char result3 = spmember->IsDead(0);
-                if (result3 == 0 && spmember != apArg1)
+                unsigned char isDead = spmember->IsDead(0);
+                if (isDead == 0 && spmember != apArg1)
                 {
                     void* hoist0 = apIgnoreMember->m0[1];
                     unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
@@ -8585,8 +8585,8 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Act
                 }
             }
             NiRefObject* sub = (NiRefObject*)&spmember->m20;
-            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -16073,10 +16073,10 @@ void* CombatBehaviorChangeCoverPosition_scalar_deleting_dtor(CombatBehaviorChang
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -16243,10 +16243,10 @@ void* CombatBehaviorCoverRush_scalar_deleting_dtor(CombatBehaviorCoverRush* apAr
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

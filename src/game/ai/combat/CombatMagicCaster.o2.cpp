@@ -829,12 +829,12 @@ float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t a
     if (!(static_cast<uint8_t>(callResult271) == 0)) {
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
         if (!(value361 == 0)) {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
-            const uint64_t callResult471 = EffectSetting_GetResistanceVariable(value431);
+            const uint64_t effectSetting = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
+            const uint64_t callResult471 = EffectSetting_GetResistanceVariable(effectSetting);
             if (!(callResult471 == 0)) {
                 const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
-                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
-                const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->CheckResistance(value611, apEffect, 0);
+                const uint64_t magic = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
+                const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->CheckResistance(magic, apEffect, 0);
                 return (fresistance * afMagnitude);
             } else {
                 return afMagnitude;

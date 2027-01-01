@@ -2635,8 +2635,8 @@ void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* a
 {
     const float value31 = apEvent->fValue;
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
-        const float value91 = apEvent->fHeldDownSecs;
-        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
+        const float heldDownSecs = apEvent->fHeldDownSecs;
+        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > heldDownSecs)) {
             self->rData->bRunning = static_cast<uint8_t>(self->rData->bRunning == 0);
         }
     }
@@ -2966,9 +2966,9 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_BEGIN_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 1;
-	Type* v0 = pPlayer;
+	Type* player = pPlayer;
 	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->hLoopingActivateRef = activatePickRef->iBits;
+	player->hLoopingActivateRef = activatePickRef->iBits;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{

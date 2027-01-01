@@ -549,12 +549,12 @@ bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEve
                     Object7* value18 = (Object7*)result11;
                     if (result12->m0 != result11->m0)
                     {
-                        Object6* result13 = UserEvents_QLook(result11->m0);
+                        Object6* lookString = UserEvents_QLook(result11->m0);
                         Object2* result14 = apEvent->QUserEvent();
-                        Object7* value17 = (Object7*)result13;
-                        if (result14->m0 != result13->m0)
+                        Object7* value17 = (Object7*)lookString;
+                        if (result14->m0 != lookString->m0)
                         {
-                            Object7* result15 = UserEvents_QTogglePOV(result13->m0);
+                            Object7* result15 = UserEvents_QTogglePOV(lookString->m0);
                             Object2* result16 = apEvent->QUserEvent();
                             if (result16->m0 != result15->m0)
                             {

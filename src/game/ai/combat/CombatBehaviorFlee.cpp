@@ -2911,9 +2911,9 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindCover_Com
     void* value3 = arGoalPolicy->spCoverSearch_m_pObject;
     if (arGoalPolicy->spCoverSearch_m_pObject != 0)
     {
-        void* value2 = arGoalPolicy->spCoverSearch_m_pObject;
+        void* coverSearch = arGoalPolicy->spCoverSearch_m_pObject;
         _InterlockedIncrement((long*)&arGoalPolicy->spCoverSearch_m_pObject->m_uiRefCount);
-        value3 = value2;
+        value3 = coverSearch;
     }
     tmp.GoalData_spCoverSearch = (NiRefObject*)value3;
     tmp.SearchData_pSearch = arSearchPolicy->pSearch;
@@ -6915,11 +6915,11 @@ uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     }
     self->GoalData.pSearch = arRequest->GoalData.pSearch;
     self->GoalData.spCoverSearch.m_pObject = arRequest->GoalData.spCoverSearch.m_pObject;
-    CombatCoverSearch* value701 = arRequest->GoalData.spCoverSearch.m_pObject;
-    if (!(value701 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value);
+    CombatCoverSearch* coverSearch = arRequest->GoalData.spCoverSearch.m_pObject;
+    if (!(coverSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(coverSearch)->value);
     }
-    self->GoalData.spCoverSearch.m_pObject = value701;
+    self->GoalData.spCoverSearch.m_pObject = coverSearch;
     self->SearchData.pSearch = arRequest->SearchData.pSearch;
     self->SearchData.pRequest = arRequest->SearchData.pRequest;
     const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arRequest) + 0x28);
@@ -7262,11 +7262,11 @@ uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathi
     }
     self->GoalData.pSearch = arRequest->GoalData.pSearch;
     self->GoalData.spCoverSearch.m_pObject = arRequest->GoalData.spCoverSearch.m_pObject;
-    CombatCoverSearch* value671 = arRequest->GoalData.spCoverSearch.m_pObject;
-    if (!(value671 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value);
+    CombatCoverSearch* coverSearch = arRequest->GoalData.spCoverSearch.m_pObject;
+    if (!(coverSearch == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(coverSearch)->value);
     }
-    self->GoalData.spCoverSearch.m_pObject = value671;
+    self->GoalData.spCoverSearch.m_pObject = coverSearch;
     self->SearchData.pSearch = arRequest->SearchData.pSearch;
     self->SearchData.pRequest = arRequest->SearchData.pRequest;
     const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arRequest) + 0x28);
@@ -11159,10 +11159,10 @@ void* CombatBehaviorFlee_scalar_deleting_dtor(CombatBehaviorFlee* apArg1, int ap
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11222,10 +11222,10 @@ void* CombatBehaviorFleeThroughDoor_scalar_deleting_dtor(CombatBehaviorFleeThrou
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11285,10 +11285,10 @@ void* CombatBehaviorFleeToAlly_scalar_deleting_dtor(CombatBehaviorFleeToAlly* ap
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -13223,9 +13223,9 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_Enter(Object* apThis
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	Blob2* v2 = (Blob2*)(apThread->Stack_pBuffer + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(apThread->Stack_pBuffer + (unsigned __int64)oldStackSize);
 	if (v2)
 	{
 	v2->u0 = 0;
@@ -13476,9 +13476,9 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorForceSuccess_Enter(void*, Combat
 	unsigned int v0 = apThread->Stack_uiSize + 4;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
 	apThread->Stack_uiSize = v0;
-	unsigned __int64 v1 = CombatBehaviorController_pCurrentThread;
-	CombatBehaviorThread_SetFailed(v1, 0);
-	CombatBehaviorThread_Ascend(v1);
+	unsigned __int64 currentThread = CombatBehaviorController_pCurrentThread;
+	CombatBehaviorThread_SetFailed(currentThread, 0);
+	CombatBehaviorThread_Ascend(currentThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorForceSuccess_Enter
 
@@ -13702,9 +13702,9 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorForceSuccess_Enter()
 {
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    CombatBehaviorThread_Ascend(value321);
+    const uint64_t currentThread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(currentThread, 0);
+    CombatBehaviorThread_Ascend(currentThread);
 }
 }   // namespace ns_CombatBehaviorForceSuccess_Enter
 
@@ -15164,8 +15164,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee;
 }

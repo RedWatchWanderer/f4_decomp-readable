@@ -1006,14 +1006,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->_Myfirst;
-	if (v0)
+	unsigned __int64 oldMyfirst = apThis->_Myfirst;
+	if (oldMyfirst)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldMyfirst, false);
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;

@@ -2128,17 +2128,17 @@ uint32_t DialogueCameraState_SetCameraTranslation(char*, char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x28));
-    if (value1 != 0) {
+    char* currentState = *reinterpret_cast<char**>((self + 0x28));
+    if (currentState != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x140));
-        if (value1 == value2) {
-            DialogueCameraState_SetCameraTranslation(value2, arNewPosition, value1);
+        if (currentState == value2) {
+            DialogueCameraState_SetCameraTranslation(value2, arNewPosition, currentState);
             return;
         }
-        VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, value1);
+        VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, currentState);
         return;
     }
-    VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, value1);
+    VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, currentState);
 }
 }   // namespace ns_PlayerCamera_SetSpecialCameraPosition
 
@@ -2149,17 +2149,17 @@ uint32_t DialogueCameraState_SetCameraRotation(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_SetSpecialCameraRotation(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x28));
-    if (value1 != 0) {
+    char* currentState = *reinterpret_cast<char**>((self + 0x28));
+    if (currentState != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x140));
-        if (value1 == value2) {
-            DialogueCameraState_SetCameraRotation(value2, value1);
+        if (currentState == value2) {
+            DialogueCameraState_SetCameraRotation(value2, currentState);
             return;
         }
-        VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), value1);
+        VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), currentState);
         return;
     }
-    VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), value1);
+    VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), currentState);
 }
 
 // @f4 0x14124ac10  game/ai/camera/PlayerCamera.cpp:664
@@ -4375,8 +4375,8 @@ void PlayerCamera::SetZeroOutPitch(bool abEnable)
         if (value4 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&value4->m20;
-            long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result3 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -5939,10 +5939,10 @@ void* PlayerCameraTransitionState_scalar_deleting_dtor(PlayerCameraTransitionSta
     }
     if (apArg1->spStartState != 0)
     {
-        Object3* value3 = apArg1->spStartState;
+        Object3* startState = apArg1->spStartState;
         if (_InterlockedDecrement((long*)&apArg1->spStartState->uiRefCount) == 0)
         {
-            value3->vf0(1);
+            startState->vf0(1);
         }
     }
     apArg1->m0 = BSInputEventUser_vftable;

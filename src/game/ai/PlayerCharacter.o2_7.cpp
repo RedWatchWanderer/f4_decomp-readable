@@ -57,10 +57,10 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHandleToSet, uint64_t *arpMarkerPath)
 {
-    uint8_t *v2;
+    uint8_t *memory;
     uint8_t *v3;
     uint8_t *createHandle;
-    uint8_t *v5;
+    uint8_t *persistentCell;
     uint8_t *self;
     uint8_t *this_00;
     bool v6;
@@ -76,9 +76,9 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
-        v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
-        if (v2 != (uint8_t *)0x0) {
-            v3 = (uint8_t *)TESObjectREFR_ctor(v2);
+        memory = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
+        if (memory != (uint8_t *)0x0) {
+            v3 = (uint8_t *)TESObjectREFR_ctor(memory);
             if (v3 != (uint8_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 0x28));
                 this_00 = v3;
@@ -99,9 +99,9 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
             v6 = true;
         }
         else if (apSpace[0x1a] == (uint8_t)0x4a) {
-            v5 = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
-            if (v5 != (uint8_t *)0x0) {
-                *(uint8_t **)(this_00 + 0xb8) = v5;
+            persistentCell = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
+            if (persistentCell != (uint8_t *)0x0) {
+                *(uint8_t **)(this_00 + 0xb8) = persistentCell;
             }
         }
     }

@@ -664,12 +664,12 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
     if (apArg1->spLookAtTarget != 0)
     {
         NiRefObject* __restrict sub = (NiRefObject*)&apArg1->spLookAtTarget->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (0 == ((result2) & 0x3ff))
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (0 == ((refCount) & 0x3ff))
         {
             sub->DeleteThis();
         }
-        value6 = result2;
+        value6 = refCount;
     }
     (&apArg1->m0)[0] = VATSCamera_BaseState_vftable;
     if (apArg1->Mods_pBuffer != 0)

@@ -523,8 +523,8 @@ uint64_t BSFixedString_QString(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
-        const uint32_t value81 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-        if (!((static_cast<uint8_t>((value81 >> 14)) & 1) == 0)) {
+        const uint32_t flags = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
+        if (!((static_cast<uint8_t>((flags >> 14)) & 1) == 0)) {
             return BSStringPool_Entry_GetStringC(*reinterpret_cast<const uint64_t*>(value1 + 0x10));
         } else {
             return value1 + 0x18;

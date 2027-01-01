@@ -647,9 +647,9 @@ unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis
 // @f4 0x140fc46c0  game/ai/combat/MissileProjectile.cpp:138
 uint64_t MissileProjectile_Handle3DLoaded(MissileProjectile* self)
 {
-    const uint64_t value1 = self->uiFlags;
-    self->uiFlags = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
-    return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+    const uint64_t oldFlags = self->uiFlags;
+    self->uiFlags = ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
+    return ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 
 // @f4 0x140fc46f0  game/ai/combat/MissileProjectile.cpp:882

@@ -438,8 +438,8 @@ public:
 void RefrInteraction_FinishLoadGame(uint64_t self)
 {
     reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint8_t synced = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    if (synced == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_20*>(self)->SyncImpl();
@@ -515,9 +515,9 @@ bool RefrInteraction::GetActor(NiPointer_Actor* arspActor)
         Actor* value3 = arspActor->m_pObject;
         if (tmp != 0)
         {
-            void* value2 = arspActor->m_pObject;
+            void* actor = arspActor->m_pObject;
             _InterlockedIncrement((long*)&tmp->m28);
-            value3 = (Actor*)value2;
+            value3 = (Actor*)actor;
         }
         arspActor->m_pObject = (Actor*)tmp;
         if (value3 != 0)
@@ -1283,14 +1283,14 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
 {
     uint8_t * a1 = (uint8_t *)&arRef;
     struct { uint8_t *v; } w_self;
-    int64_t v2;
+    int64_t extraList;
     bool v3;
     int64_t *spint;
 
-    v2 = *(int64_t *)(a1 + 0x100);
-    w_self.v = (uint8_t *)(v2 + 0x20);
+    extraList = *(int64_t *)(a1 + 0x100);
+    w_self.v = (uint8_t *)(extraList + 0x20);
     ((BSReadWriteLock *)(w_self.v))->LockForRead();
-    v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
+    v3 = ((BaseExtraList *)((uint8_t *)(extraList + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
     if (w_self.v != (uint8_t *)0x0) {
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }

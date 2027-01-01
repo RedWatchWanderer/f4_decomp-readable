@@ -266,50 +266,50 @@ void BSLightingShaderMaterialBase_dtor(BSLightingShaderMaterialBase* apArg1)
     }
     if (apArg1->spTextureSet != 0)
     {
-        BSTextureSet* value9 = apArg1->spTextureSet;
+        BSTextureSet* oldTextureSet = apArg1->spTextureSet;
         if (_InterlockedDecrement((long*)&apArg1->spTextureSet->m_uiRefCount) == 0)
         {
-            value9->DeleteThis();
+            oldTextureSet->DeleteThis();
         }
     }
     if (apArg1->spLookupTexture != 0)
     {
-        Object7* value11 = apArg1->spLookupTexture;
+        Object7* oldLookupTexture = apArg1->spLookupTexture;
         if (_InterlockedDecrement((long*)&apArg1->spLookupTexture->m_uiRefCount) == 0)
         {
-            value11->DeleteThis();
+            oldLookupTexture->DeleteThis();
         }
     }
     if (apArg1->spSmoothnessSpecMaskTexture != 0)
     {
-        Object5* value13 = apArg1->spSmoothnessSpecMaskTexture;
+        Object5* oldSmoothnessSpecMaskTexture = apArg1->spSmoothnessSpecMaskTexture;
         if (_InterlockedDecrement((long*)&apArg1->spSmoothnessSpecMaskTexture->m_uiRefCount) == 0)
         {
-            value13->DeleteThis();
+            oldSmoothnessSpecMaskTexture->DeleteThis();
         }
     }
     if (apArg1->spRimSoftLightingTexture != 0)
     {
-        Object4* value15 = apArg1->spRimSoftLightingTexture;
+        Object4* oldRimSoftLightingTexture = apArg1->spRimSoftLightingTexture;
         if (_InterlockedDecrement((long*)&apArg1->spRimSoftLightingTexture->m_uiRefCount) == 0)
         {
-            value15->DeleteThis();
+            oldRimSoftLightingTexture->DeleteThis();
         }
     }
     if (apArg1->spNormalTexture != 0)
     {
-        NiRefObject* value17 = apArg1->spNormalTexture;
+        NiRefObject* oldNormalTexture = apArg1->spNormalTexture;
         if (_InterlockedDecrement((long*)&apArg1->spNormalTexture->m_uiRefCount) == 0)
         {
-            value17->DeleteThis();
+            oldNormalTexture->DeleteThis();
         }
     }
     if (apArg1->spDiffuseTexture != 0)
     {
-        NiTexture* value19 = apArg1->spDiffuseTexture;
+        NiTexture* oldDiffuseTexture = apArg1->spDiffuseTexture;
         if (_InterlockedDecrement((long*)&apArg1->spDiffuseTexture->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldDiffuseTexture->DeleteThis();
         }
     }
     BSShaderMaterial_dtor(apArg1);
@@ -4724,7 +4724,7 @@ void BSLightingShaderMaterialBase_ctor(uint64_t);
 uint64_t * BSLightingShaderMaterialParallaxOcc_Create(void)
 
 {
-  int64_t value1;
+  int64_t defaultHeightMap;
   uint64_t *destination2;
 
   if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4735,11 +4735,11 @@ uint64_t * BSLightingShaderMaterialParallaxOcc_Create(void)
     BSLightingShaderMaterialBase_ctor((uint64_t)(destination2));
     *destination2 = (uint64_t)BSLightingShaderMaterialParallaxOcc_vftable;
     destination2[0x18] = BSGraphics_gState_pDefaultHeightMap_m_pObject;
-    value1 = BSGraphics_gState_pDefaultHeightMap_m_pObject;
+    defaultHeightMap = BSGraphics_gState_pDefaultHeightMap_m_pObject;
     if (BSGraphics_gState_pDefaultHeightMap_m_pObject != 0) {
             _InterlockedIncrement((long *)((int *)(BSGraphics_gState_pDefaultHeightMap_m_pObject + 8)));
     }
-    destination2[0x18] = value1;
+    destination2[0x18] = defaultHeightMap;
     destination2[0x19] = 0;
     return destination2;
   }
@@ -10772,18 +10772,18 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
-    const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (!(value1351 != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
+    const uint64_t oldSmoothnessSpecMaskTexture = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (!(oldSmoothnessSpecMaskTexture != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
         const uint64_t value1481 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
-        if (!(value1351 == value1481)) {
+        if (!(oldSmoothnessSpecMaskTexture == value1481)) {
             if (!(value1481 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1481)->value);
             }
             *reinterpret_cast<uint64_t*>(self + 0x60) = value1481;
-            if (!(value1351 == 0)) {
-                const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1351)->value));
+            if (!(oldSmoothnessSpecMaskTexture == 0)) {
+                const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSmoothnessSpecMaskTexture)->value));
                 if (!(atomicValue1781 != 0)) {
-                    reinterpret_cast<NiRefObject*>(value1351)->DeleteThis();
+                    reinterpret_cast<NiRefObject*>(oldSmoothnessSpecMaskTexture)->DeleteThis();
                 }
             }
         }
@@ -10813,18 +10813,18 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x10), 2, reinterpret_cast<void*>(self + 0x58), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x38), 7, reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x18), 3, reinterpret_cast<void*>(self + 0x68), true);
-    const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (!(value1811 != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
+    const uint64_t oldSmoothnessSpecMaskTexture = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (!(oldSmoothnessSpecMaskTexture != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
         const uint64_t value1941 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
-        if (!(value1811 == value1941)) {
+        if (!(oldSmoothnessSpecMaskTexture == value1941)) {
             if (!(value1941 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1941)->value);
             }
             *reinterpret_cast<uint64_t*>(self + 0x60) = value1941;
-            if (!(value1811 == 0)) {
-                const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1811)->value));
+            if (!(oldSmoothnessSpecMaskTexture == 0)) {
+                const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSmoothnessSpecMaskTexture)->value));
                 if (!(atomicValue2241 != 0)) {
-                    reinterpret_cast<NiRefObject*>(value1811)->DeleteThis();
+                    reinterpret_cast<NiRefObject*>(oldSmoothnessSpecMaskTexture)->DeleteThis();
                 }
             }
         }

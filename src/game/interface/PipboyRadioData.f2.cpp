@@ -375,7 +375,7 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
 {
     float v1008;
     __int64 radioStationName;
-    __int64 v1023;
+    __int64 radioStations;
     __int64 pipboyObject;
     __int64 v1044;
     __int64 v1053;
@@ -419,8 +419,8 @@ void PipboyRadioData_AddStation(__int64 self, float afFrequency)
     v1008 = (float)((float)(afFrequency));
     radioStationName = (__int64)RadioManager_GetRadioStationName((float)(afFrequency));
     if (radioStationName != (__int64)0) {
-        v1023 = (__int64)(*(__int64*)((char*)(self) + 168));
-        pipboyObject = (__int64)PipboyArray_CreateElement_PipboyObject((__int64)(v1023));
+        radioStations = (__int64)(*(__int64*)((char*)(self) + 168));
+        pipboyObject = (__int64)PipboyArray_CreateElement_PipboyObject((__int64)(radioStations));
         v1044 = (__int64)BSFixedStringCS_ctor_char((__int64)(&v_lh2), (__int64)(radioStationName));
         v1053 = (__int64)((__int64)PipboyRadioData_StationNameKeySC);
         PipboyObject_CreateMember_BSFixedStringCS((__int64)(pipboyObject), (__int64)(v1053), (__int64)(v1044));

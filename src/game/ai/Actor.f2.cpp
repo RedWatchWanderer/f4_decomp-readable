@@ -179,9 +179,9 @@ uint64_t Actor_GetLocationOnActor(uint64_t self)
     if (!(static_cast<uint8_t>(callResult211) == 0)) {
         const float callResult331 = TESObjectREFR_GetRelevantWaterHeight(self);
         if (!(callResult331 == -FLT_MAX)) {
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self + 0x300);
-            if (!(value471 == 0)) {
-                return AIProcess_GetLocationOffsetByWaterLevel(value471, self);
+            const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(self + 0x300);
+            if (!(currentProcess == 0)) {
+                return AIProcess_GetLocationOffsetByWaterLevel(currentProcess, self);
             } else {
                 return self + 0xd0;
             }
@@ -761,7 +761,7 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
     uint8_t *this_00;
     bool v1;
     uint32_t v2;
-    uint8_t *v3;
+    uint8_t *charController;
     int64_t v4;
     float v5;
 
@@ -776,10 +776,10 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
         }
         ((TESObjectREFR *)(self))->TESObjectREFR::SetParentCell((TESObjectCELL *)(a1));
         if (a1 != (uint8_t *)0x0) {
-            if (!((*(uint8_t **)(self + 0x300) == (uint8_t *)0x0) || (v3 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCharController())), v3 == (uint8_t *)0x0))) {
+            if (!((*(uint8_t **)(self + 0x300) == (uint8_t *)0x0) || (charController = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCharController())), charController == (uint8_t *)0x0))) {
                 v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight();
-                *(float *)(v3 + 800) = fBS2HkScaleSC_Actor * v5;
-                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)((uint8_t *)(v3 + 0x2a0)))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
+                *(float *)(charController + 800) = fBS2HkScaleSC_Actor * v5;
+                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)((uint8_t *)(charController + 0x2a0)))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
                     if (*(uint8_t **)(self + 0xb8) != (uint8_t *)0x0) {
                         TESObjectCELL_GetWaterHeight(*(uint8_t **)(self + 0xb8),(uint8_t *)(self + 0xd0), (float *)(*(int64_t *)(self + 0xf0) + 0x18), (uint8_t *)0x0);
                     }
@@ -6974,10 +6974,10 @@ void Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
 {
     const float value31 = FLT_MAX;
     *reinterpret_cast<uint32_t*>(&arRetAngles->x) = *reinterpret_cast<const uint32_t*>(self - 0x68);
-    const float value161 = arRetAngles->x;
+    const float retAnglesX = arRetAngles->x;
     *reinterpret_cast<uint32_t*>(&arRetAngles->y) = *reinterpret_cast<const uint32_t*>(self - 0x64);
     *reinterpret_cast<uint32_t*>(&arRetAngles->z) = *reinterpret_cast<const uint32_t*>(self - 0x60);
-    if (!(value31 != value161)) {
+    if (!(value31 != retAnglesX)) {
         arRetAngles->x = 0.0f;
     }
 }
@@ -8030,7 +8030,7 @@ float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHei
     float v1006;
     float v1008;
     float fresult;
-    TESObjectCELL* v1009;
+    TESObjectCELL* parentCell;
     __int64 v1010;
     float v1012;
     float pointDeepUnderWater;
@@ -8046,10 +8046,10 @@ float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHei
     v1008 = (float)((float)(afMinFallHeightMult));
     fresult = (float)(v1005);
     if (!(v1006 <= v1005)) {
-        v1009 = arActor->pParentCell;
+        parentCell = arActor->pParentCell;
         v1010 = (__int64)((__int64)(arActor) + (__int64)208);
         v1012 = (float)((float)(*(float*)fShouldersUnderwaterThreshold_uValue_str));
-        pointDeepUnderWater = (float)Actor_IsPointDeepUnderWater((float)(v1005), (__int64)(v1010), (__int64)(v1009), (int)((int)(0)));
+        pointDeepUnderWater = (float)Actor_IsPointDeepUnderWater((float)(v1005), (__int64)(v1010), (__int64)(parentCell), (int)((int)(0)));
         if (!(pointDeepUnderWater >= v1012)) {
             if (reinterpret_cast<__int64>(arActor) == (__int64)(*(__int64*)TESObjectREFR_pPlayerRefr)) {
                 v1027 = (float)((float)(*(float*)fJumpFallHeightMin_uValue_str));

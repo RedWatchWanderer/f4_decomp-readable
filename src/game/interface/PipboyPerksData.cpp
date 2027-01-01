@@ -278,7 +278,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     __int64 v1027;
     unsigned int v1028;
     __int64 v1029;
-    unsigned int v1030;
+    unsigned int level;
     __int64 v1031;
     __int64 v1032;
     unsigned char perkRank;
@@ -311,9 +311,9 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         auto t1 = v1026 != (__int64)0 ? ((BGSPerk*)v1026)->pNextPerk : v1027;
         v1029 = (__int64)(t1);
         if (v1029 != (__int64)0) {
-            v1030 = (unsigned int)(((BGSPerk*)v1026)->Data_cLevel);
+            level = (unsigned int)(((BGSPerk*)v1026)->Data_cLevel);
             do {
-                if ((signed char)*(unsigned char*)((char*)(v1029) + 89) <= (signed char)((unsigned char)(v1030))) goto LCopy;
+                if ((signed char)*(unsigned char*)((char*)(v1029) + 89) <= (signed char)((unsigned char)(level))) goto LCopy;
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));
             } while (v1029 != (__int64)0);
         }

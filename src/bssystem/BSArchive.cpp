@@ -3058,12 +3058,12 @@ uint64_t BSsprintf_char_uint64(uint64_t, uint32_t, uint64_t, uint32_t, uint32_t,
 void BSHash_MakeHashString(BSHash* self, uint64_t apString)
 {
     if (!(apString == 0)) {
-        const uint8_t value101 = self->cLast;
-        const uint32_t value141 = self->iCRC;
+        const uint8_t last = self->cLast;
+        const uint32_t crc = self->iCRC;
         const uint8_t value171 = self->cLast2;
-        const uint8_t value221 = self->cLength;
+        const uint8_t length = self->cLength;
         const uint8_t value271 = self->cFirst;
-        BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>("%c%02X%c%c%08X"), static_cast<uint32_t>(value271), static_cast<uint32_t>(value221), static_cast<uint32_t>(value171), static_cast<uint32_t>(value101), value141);
+        BSsprintf_char_uint64(apString, 0x20, reinterpret_cast<uintptr_t>("%c%02X%c%c%08X"), static_cast<uint32_t>(value271), static_cast<uint32_t>(length), static_cast<uint32_t>(value171), static_cast<uint32_t>(last), crc);
     }
 }
 

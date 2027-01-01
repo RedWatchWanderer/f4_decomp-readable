@@ -1759,8 +1759,8 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
     void* value6;
     void* result;
     NiRefObject* sub;
-    long result2;
-    float result4;
+    long oldRefCount;
+    float distanceSquared;
     tmp.m0 = 0;
     void* value5;
     if (arArg1->hObject != 0)
@@ -1773,8 +1773,8 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
             goto L_61;
         }
         sub = (NiRefObject*)&tmp.m0->m20;
-        result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1786,9 +1786,9 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
     }
     value6 = value5;
     L_61: ;
-    result4 = CombatUtilities_CalculateDistanceSquared_NiPoint3(value6, arArg2);
+    distanceSquared = CombatUtilities_CalculateDistanceSquared_NiPoint3(value6, arArg2);
     apArg1->fOffsetDistance = 0;
-    apArg1->fDistanceSquared = result4;
+    apArg1->fDistanceSquared = distanceSquared;
     return apArg1;
 }
 }   // namespace ns_CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3
@@ -6371,11 +6371,11 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
         CombatPath_Fail();
     }
     CombatPathingGoalPolicyFindAttackLocation_dtor(self + 0xd8);
-    const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
-    if (!(value461 == 0)) {
-        const uint32_t atomicValue581 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value461 + 0x8)->fetch_sub(1) - 1);
+    const uint64_t oldRequest = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+    if (!(oldRequest == 0)) {
+        const uint32_t atomicValue581 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldRequest + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue581 != 0)) {
-            delete reinterpret_cast<CombatPathingRequest*>(value461);
+            delete reinterpret_cast<CombatPathingRequest*>(oldRequest);
         }
     }
     return CombatSharedPathT_CombatCoveredPath_dtor(self);
@@ -9291,10 +9291,10 @@ void* CombatBehaviorFindAttackLocation_scalar_deleting_dtor(CombatBehaviorFindAt
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -9384,10 +9384,10 @@ void* CombatBehaviorFindLateralAttackLocation_scalar_deleting_dtor(CombatBehavio
     }
     if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->spPath_m_pObject;
+        CombatPath* oldPath = apArg1->spPath_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11492,8 +11492,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindAttackLocation() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindAttackLocation;
 }

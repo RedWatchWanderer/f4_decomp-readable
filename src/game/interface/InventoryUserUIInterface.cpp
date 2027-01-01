@@ -460,9 +460,9 @@ void InventoryUserUIInterfaceEntry_SetQuickkeyIndex(unsigned __int64 auiArg0, ch
 	Local8 kLocal8;
 	Local18 kLocal18;
 	kLocalm38.__this = auiArg0;
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+	unsigned __int64 inventoryInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 	kLocalm38.acNewVal = &acNewVal;
-	unsigned __int64 requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(v0, auiArg0);
+	unsigned __int64 requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(inventoryInterface, auiArg0);
 	unsigned __int64 v1;
 	v1 = requestInventoryItem;
 	if (requestInventoryItem)
@@ -2873,8 +2873,8 @@ uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(lambda_0c8daead*
         return BSContainer::Continue;
     }
     const uint64_t callResult2 = BGSInventoryItem_GetEquippedStackID(arItem);
-    BSScrapArray* value8 = self->aComparisonItems;
-    BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(value8), arItem, static_cast<uint32_t>(callResult2));
+    BSScrapArray* comparisonItems = self->aComparisonItems;
+    BSTArray_Add_BGSInventoryItem_uint(reinterpret_cast<uint64_t>(comparisonItems), arItem, static_cast<uint32_t>(callResult2));
     return BSContainer::Continue;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call
@@ -8123,8 +8123,8 @@ void Scaleform_GFx_Value_SetString(uint64_t self, uint64_t p)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
+        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, *reinterpret_cast<const uint64_t*>(self + 0x10));
         *reinterpret_cast<uint64_t*>(self) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
         *reinterpret_cast<uint64_t*>(self + 0x10) = p;

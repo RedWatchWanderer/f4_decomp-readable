@@ -1103,9 +1103,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFaceAngle_LoadGame(void*, Co
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x10;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int stackSize = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	unsigned __int64 v2 = (unsigned __int64)stackSize + apThread->Stack_pBuffer;
+	unsigned __int64 v2 = (unsigned __int64)oldStackSize + apThread->Stack_pBuffer;
 	if ((v2))
 	{
 	CombatBehaviorFaceAngle_ctor(v2, 0.0f, 0);
@@ -1365,9 +1365,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_LoadGame(Container* con
         float value = AITimer_fTimer;
         *(uint32_t*)(block + 4) = 0x461c4000;
         *(float*)(block + 0) = value;
-        float value2 = AITimer_fTimer;
+        float timer = AITimer_fTimer;
         *(uint32_t*)(block + 12) = 0x3f800000;
-        *(float*)(block + 8) = value2;
+        *(float*)(block + 8) = timer;
     }
 
     uint8_t* target = apThread->Stack_pBuffer + apThread->uiStackPosition;

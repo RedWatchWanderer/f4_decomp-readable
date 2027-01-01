@@ -212,17 +212,17 @@ public:
 
 void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value61 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        if (!(value191 == 0)) {
+    const uint64_t oldOwner = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (!(oldOwner == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value);
+        const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (!(buffer == 0)) {
             *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
         }
-        NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, self);
-        const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value));
+        NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(oldOwner, self);
+        const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value));
         if (!(atomicValue441 != 0)) {
-            reinterpret_cast<NiRefObject*>(value61)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldOwner)->DeleteThis();
             return;
         } else {
             return;

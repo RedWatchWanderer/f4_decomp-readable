@@ -1315,11 +1315,11 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
     BSPathingSolution* ppath;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        ppath = BSPathingSolution_ctor(result2);
+        ppath = BSPathingSolution_ctor(memory);
     }
     else
     {
@@ -1353,7 +1353,7 @@ void BSPathingLocation_dtor(uint64_t);
 bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,BSScrapArray_BSPathingStart* arPathStartArray)
 
 {
-  int value1;
+  int pathStartArraySize;
   uint64_t value2;
   char calculateMantleLocation;
   uint8_t mantleLocation [48];
@@ -1365,9 +1365,9 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,B
     value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(mantleLocation));
     BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),(uint64_t)(value2));
   }
-  value1 = arPathStartArray->iSize;
+  pathStartArraySize = arPathStartArray->iSize;
   BSPathingLocation_dtor((uint64_t)(mantleLocation));
-  return value1 != 0;
+  return pathStartArraySize != 0;
 }
 }   // namespace ns_CombatPathUtilities_CalculateAlternatePathStartLocations
 

@@ -31,15 +31,15 @@ uint64_t BSDFCompositeShader_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_BSReloadShaderI);
     BSDFCompositeShader_pInstance = 0;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x120);
-    if (value4 == 0) {
+    const uint64_t oldScreenTriShape = *reinterpret_cast<const uint64_t*>(self + 0x120);
+    if (oldScreenTriShape == 0) {
         return BSShader_dtor(self);
     }
-    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(oldScreenTriShape + 0x8)->fetch_sub(1) - 1);
     if (atomicValue5 != 0) {
         return BSShader_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value4)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldScreenTriShape)->DeleteThis();
     return BSShader_dtor(self);
 }
 }   // namespace ns_BSDFCompositeShader_dtor

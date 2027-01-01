@@ -119,7 +119,7 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
 {
-    uint64_t v3;
+    uint64_t form;
     uint8_t *v4;
     bool v5;
     char v6;
@@ -127,7 +127,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     uint8_t *tESForm;
     uint8_t *v9;
     uint8_t *v10;
-    uint8_t *v11;
+    uint8_t *instanceData;
     char *v12;
     bool home_18;
     uint64_t home_20;
@@ -140,11 +140,11 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&CompanionListener_CurrCompanion, (uint8_t *)spcompanion);
     v4 = spcompanion[0];
     tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
-    v3 = CompanionDisableMenuAllDO_SC_pForm;
+    form = CompanionDisableMenuAllDO_SC_pForm;
     v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
     if ((((tESForm != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
-        v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
-        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,v3,v11);
+        instanceData = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
+        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,form,instanceData);
         home_18 = true;
         if (v6 == '\0') goto LAB;
     }

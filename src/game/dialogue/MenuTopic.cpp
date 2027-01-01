@@ -1346,15 +1346,15 @@ uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 {
-    BSInputEnableLayer* value1 = self->pInputLayer.pPtr;
-    if (value1 != 0) {
+    BSInputEnableLayer* oldInputLayer = self->pInputLayer.pPtr;
+    if (oldInputLayer != 0) {
         self->pInputLayer.pPtr = nullptr;
-        uint32_t result2 = BSInputEnableLayer_DecRef(value1);
+        uint32_t result2 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result2 == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldInputLayer), false);
         }
         return;
     }

@@ -18886,16 +18886,16 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apActor;
     int64_t v2;
-    char v3;
-    bool v4;
+    char isInCombat;
+    bool isInterruptPackage;
     uint64_t v5;
     uint8_t *v6;
     uint8_t target[24];
     uint8_t loc[40];
 
     MemoryContextScope ctx0(0x6d);
-    v3 = ((::Actor *)self)->IsInCombat();
-    if (v3 == '\0') {
+    isInCombat = ((::Actor *)self)->IsInCombat();
+    if (isInCombat == '\0') {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(Actor *)(self));
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), true);
         v5 = *(int64_t *)(self + 0x300);
@@ -18907,8 +18907,8 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
                 if (*(int64_t *)(self + 0x300) != 0) {
                     v6 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300));
                 }
-                v4 = ((TESPackage *)(v6))->IsInterruptPackage();
-                if (v4) {
+                isInterruptPackage = ((TESPackage *)(v6))->IsInterruptPackage();
+                if (isInterruptPackage) {
                     ((::Actor *)self)->EndDialogue();
                 }
             }

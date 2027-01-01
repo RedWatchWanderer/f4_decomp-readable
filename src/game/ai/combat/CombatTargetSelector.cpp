@@ -575,10 +575,10 @@ void CombatTargetSelectorStandard_FinishLoadGame(CombatTargetSelectorStandard* a
 	if (apThis->pCombatController)
 	{
 	CombatPtr_ctor(&kLocalm28, apThis);
-	unsigned int v0 = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
+	unsigned int eventID = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 	unsigned __int64 u102 = apThis->pCombatController;
 	kLocalm28.pfn10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
-	CombatEventSource_Register(u102, v0, &kLocalm28);
+	CombatEventSource_Register(u102, eventID, &kLocalm28);
 	}
 }
 }   // namespace ns_CombatTargetSelectorStandard_FinishLoadGame
@@ -2963,11 +2963,11 @@ CombatTargetSelectorPreferred* CombatTargetSelectorPreferred_scalar_deleting_dto
         CombatPtr_ctor(tmp, apArg1);
         CombatEventSource_Unregister(apArg1->pCombatController, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, tmp);
     }
-    void* value3 = apArg1->pCombatController;
+    void* combatController = apArg1->pCombatController;
     apArg1->m0 = CombatTargetSelector_vftable;
-    if (value3 != 0)
+    if (combatController != 0)
     {
-        CombatController_RemoveTargetSelector(value3, apArg1);
+        CombatController_RemoveTargetSelector(combatController, apArg1);
     }
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)

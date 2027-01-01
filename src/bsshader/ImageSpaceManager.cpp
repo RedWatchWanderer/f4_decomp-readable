@@ -727,9 +727,9 @@ void ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
 {
     BSReadWriteLock_LockForRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
     ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
-    const ImageSpaceBaseData* value3 = self->pOverRideBaseData;
-    if (value3 != 0) {
-        const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value3));
+    const ImageSpaceBaseData* overRideBaseData = self->pOverRideBaseData;
+    if (overRideBaseData != 0) {
+        const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(overRideBaseData));
         const uint64_t callResult4 = ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
         const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
         *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value6;
@@ -737,8 +737,8 @@ void ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
         BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
         return;
     }
-    const ImageSpaceBaseData* value4 = self->pBaseData;
-    const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value4));
+    const ImageSpaceBaseData* baseData = self->pBaseData;
+    const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(baseData));
     const uint64_t callResult4 = ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
     const uint32_t value7 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
     *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value7;
@@ -1993,28 +1993,28 @@ struct ImageSpaceManager {
 
 void ImageSpaceManager::ShutdownGeometry()
 {
-    const uint64_t value131 = spScreenTriShape;
-    if (!(value131 == 0)) {
+    const uint64_t oldScreenTriShape = spScreenTriShape;
+    if (!(oldScreenTriShape == 0)) {
         spScreenTriShape = 0;
-        const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldScreenTriShape)->value));
         if (!(atomicValue301 != 0)) {
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldScreenTriShape)->DeleteThis();
         }
     }
-    const uint64_t value421 = spPartialScreenTriShape;
-    if (!(value421 == 0)) {
+    const uint64_t oldPartialScreenTriShape = spPartialScreenTriShape;
+    if (!(oldPartialScreenTriShape == 0)) {
         spPartialScreenTriShape = 0;
-        const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
+        const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPartialScreenTriShape)->value));
         if (!(atomicValue591 != 0)) {
-            reinterpret_cast<DispatchInterface_44*>(value421)->DeleteThis();
+            reinterpret_cast<DispatchInterface_44*>(oldPartialScreenTriShape)->DeleteThis();
         }
     }
-    const uint64_t value711 = spDynamicScreenTriShape;
-    if (!(value711 == 0)) {
+    const uint64_t oldDynamicScreenTriShape = spDynamicScreenTriShape;
+    if (!(oldDynamicScreenTriShape == 0)) {
         spDynamicScreenTriShape = 0;
-        const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
+        const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldDynamicScreenTriShape)->value));
         if (!(atomicValue881 != 0)) {
-            reinterpret_cast<DispatchInterface_61*>(value711)->DeleteThis();
+            reinterpret_cast<DispatchInterface_61*>(oldDynamicScreenTriShape)->DeleteThis();
         }
     }
 }

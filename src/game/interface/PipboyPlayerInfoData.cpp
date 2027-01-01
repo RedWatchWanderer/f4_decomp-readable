@@ -1965,18 +1965,18 @@ unsigned __int64 PipboyArray_CreateElement_PipboyArray(unsigned __int64 auiArg0)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x80, 0, false);
-	unsigned __int64 v0;
+	unsigned __int64 result;
 	if (r1)
 	{
 	unsigned __int64 r2 = PipboyArray_ctor(r1, auiArg0);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	PipboyArray_AddElement(auiArg0, v0);
-	return v0;
+	PipboyArray_AddElement(auiArg0, result);
+	return result;
 }
 }   // namespace ns_PipboyArray_CreateElement_PipboyArray
 
@@ -2011,21 +2011,21 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
-	Result1* v1;
+	Result1* result;
 	if (r1)
 	{
 	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
 	r1->u18 = (unsigned char)v0;
 	r1->pVtable = PipboyPrimitiveValue_char_vftable;
-	v1 = r1;
+	result = r1;
 	}
 	else
 	{
-	v1 = 0;
+	result = 0;
 	}
-	PipboyObject_AddMember(auiArg0, arName, v1);
-	return v1;
+	PipboyObject_AddMember(auiArg0, arName, result);
+	return result;
 }
 }   // namespace ns_PipboyObject_CreateMember_char
 

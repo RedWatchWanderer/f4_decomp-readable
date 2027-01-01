@@ -1627,12 +1627,12 @@ extern uint64_t pPlayer;
 bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
     bool result;
-    const uint8_t value191 = arItem->pObject->cFormType;
-    *reinterpret_cast<uint8_t*>(self->bhasWeap) = static_cast<uint8_t>(value191 == 0x2b);
+    const uint8_t formType = arItem->pObject->cFormType;
+    *reinterpret_cast<uint8_t*>(self->bhasWeap) = static_cast<uint8_t>(formType == 0x2b);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self->bhasWeap);
     if (!(value361 == 0)) {
         TESBoundObject* value411 = arItem->pObject;
-        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, value191 == 0x2b);
+        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, formType == 0x2b);
         if (!(callResult491 == 0)) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (!(value591 == 0)) {

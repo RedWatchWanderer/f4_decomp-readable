@@ -2641,8 +2641,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 }
@@ -2673,8 +2673,8 @@ uint32_t CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover = CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover;
 }
@@ -4106,31 +4106,31 @@ struct CombatBehaviorThread {
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value151 = typed2->Stack_uiSize;
-    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 0x20));
-    const uint32_t value371 = typed2->Stack_uiSize;
-    typed2->Stack_uiSize = (value151 + 0x20);
+    const uint32_t stackSize = typed2->Stack_uiSize;
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (stackSize + 0x20));
+    const uint32_t oldStackSize = typed2->Stack_uiSize;
+    typed2->Stack_uiSize = (stackSize + 0x20);
     const uint64_t value451 = typed2->Stack_pBuffer;
-    if (!((static_cast<uint64_t>(value371) + value451) == 0)) {
-        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(value371) + value451) + 0x1);
-        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(value371) + value451) + 0x2);
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x4) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0xc) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x10) = 0xff7fffffu;
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x18) = 0;
+    if (!((static_cast<uint64_t>(oldStackSize) + value451) == 0)) {
+        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldStackSize) + value451) + 0x1);
+        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldStackSize) + value451) + 0x2);
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x4) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x8) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0xc) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x10) = 0xff7fffffu;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x18) = 0;
     }
-    const uint32_t value1041 = typed2->uiStackPosition;
+    const uint32_t stackPosition = typed2->uiStackPosition;
     const uint64_t value1131 = typed2->Stack_pBuffer;
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0x4, apLoadGameBuffer);
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0xc, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0x4, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0xc, apLoadGameBuffer);
     const uint64_t callResult1401 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18);
+    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18);
     if (!(value1451 == callResult1401)) {
         if (!(callResult1401 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1401)->value);
         }
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18) = callResult1401;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18) = callResult1401;
         if (!(value1451 == 0)) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
@@ -4175,31 +4175,31 @@ struct CombatBehaviorThread {
 
 void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value151 = typed2->Stack_uiSize;
-    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 0x20));
-    const uint32_t value371 = typed2->Stack_uiSize;
-    typed2->Stack_uiSize = (value151 + 0x20);
+    const uint32_t stackSize = typed2->Stack_uiSize;
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (stackSize + 0x20));
+    const uint32_t oldStackSize = typed2->Stack_uiSize;
+    typed2->Stack_uiSize = (stackSize + 0x20);
     const uint64_t value451 = typed2->Stack_pBuffer;
-    if (!((static_cast<uint64_t>(value371) + value451) == 0)) {
-        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(value371) + value451) + 0x1);
-        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(value371) + value451) + 0x2);
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x4) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0xc) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x10) = 0xff7fffffu;
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x18) = 0;
+    if (!((static_cast<uint64_t>(oldStackSize) + value451) == 0)) {
+        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldStackSize) + value451) + 0x1);
+        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldStackSize) + value451) + 0x2);
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x4) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x8) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0xc) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x10) = 0xff7fffffu;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x18) = 0;
     }
-    const uint32_t value1041 = typed2->uiStackPosition;
+    const uint32_t stackPosition = typed2->uiStackPosition;
     const uint64_t value1131 = typed2->Stack_pBuffer;
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0x4, apLoadGameBuffer);
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0xc, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0x4, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0xc, apLoadGameBuffer);
     const uint64_t callResult1401 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18);
+    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18);
     if (!(value1451 == callResult1401)) {
         if (!(callResult1401 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1401)->value);
         }
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18) = callResult1401;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18) = callResult1401;
         if (!(value1451 == 0)) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
@@ -6880,14 +6880,14 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 void CombatChangePositionPathController_SaveGame(CombatChangePositionPathController* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathController_SaveGame();
-    const uint32_t value261 = self->uiDirection;
-    const uint32_t value291 = apSaveGameBuffer->iBufferPosition;
-    if (!((value291 + 4) <= apSaveGameBuffer->iBufferSize)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value291 + 4));
+    const uint32_t direction = self->uiDirection;
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint64_t value531 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value531) = value261;
-    apSaveGameBuffer->iBufferPosition = (value291 + 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + buffer) = direction;
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatChangePositionPathController_SaveGame
 
@@ -8150,9 +8150,9 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update()
 {
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    CombatBehaviorThread_Ascend(value321);
+    const uint64_t currentThread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(currentThread, 0);
+    CombatBehaviorThread_Ascend(currentThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update
 

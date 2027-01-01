@@ -225,22 +225,22 @@ void CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadG
     CombatAcquireObject_LoadGame(self, apLoadGameBuffer);
     CombatAcquireObject_LoadGame(self + 0x30, apLoadGameBuffer);
     const uint64_t callResult471 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (value521 == callResult471) {
+    const uint64_t oldPath = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (oldPath == callResult471) {
         return;
     } else {
         if (!(callResult471 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult471)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult471;
-        if (value521 == 0) {
+        if (oldPath == 0) {
             return;
         } else {
-            const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
+            const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
             if (atomicValue791 != 0) {
                 return;
             } else {
-                reinterpret_cast<NiRefObject*>(value521)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldPath)->DeleteThis();
                 return;
             }
         }
@@ -2146,10 +2146,10 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAcquireReso
 {
 	unsigned int v0 = this->uiSize + 0x18;
 	CombatBehaviorStack_CheckBuffer(this, v0);
-	unsigned int size = this->uiSize;
-	Arg1 kResult(this, size);
+	unsigned int oldSize = this->uiSize;
+	Arg1 kResult(this, oldSize);
 	this->uiSize = (unsigned int)v0;
-	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)size);
+	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)oldSize);
 	if (v2)
 	{
 	CombatBehaviorAcquireResource_ctor_BSFixedString(v2, arData1, arData2->u0, arData3->u0);
@@ -2166,19 +2166,19 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorFindObject(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x20);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x20));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    BSTArrayHeapAllocator_ctor((static_cast<uint64_t>(value3) + value7));
-    BSTArrayBase_ctor((static_cast<uint64_t>(value3) + value7) + 0x10);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = 0;
+    BSTArrayHeapAllocator_ctor((static_cast<uint64_t>(oldSize) + buffer));
+    BSTArrayBase_ctor((static_cast<uint64_t>(oldSize) + buffer) + 0x10);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindObject
@@ -5302,25 +5302,25 @@ struct CombatBehaviorAcquireFurniture {
 
 void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* typed1)
 {
-    const uint64_t value131 = typed1->Furniture_Object_spInstanceData;
-    if (!(value131 == 0)) {
-        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+    const uint64_t oldInstanceData = typed1->Furniture_Object_spInstanceData;
+    if (!(oldInstanceData == 0)) {
+        const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInstanceData)->value));
         if (!(atomicValue221 != 0)) {
-            delete reinterpret_cast<TBO_InstanceData*>(value131);
+            delete reinterpret_cast<TBO_InstanceData*>(oldInstanceData);
         }
     }
-    const uint64_t value381 = typed1->spAimController;
-    if (!(value381 == 0)) {
-        const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
+    const uint64_t oldAimController = typed1->spAimController;
+    if (!(oldAimController == 0)) {
+        const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (!(atomicValue471 != 0)) {
-            reinterpret_cast<NiRefObject*>(value381)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
-    const uint64_t value591 = typed1->spPath;
-    if (!(value591 == 0)) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value591)->value));
+    const uint64_t oldPath = typed1->spPath;
+    if (!(oldPath == 0)) {
+        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (!(atomicValue671 != 0)) {
-            reinterpret_cast<DispatchInterface_4c*>(value591)->DeleteThis();
+            reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
 }
@@ -6430,18 +6430,18 @@ void* CombatBehaviorAcquireFurniture_scalar_deleting_dtor(CombatBehaviorAcquireF
     }
     if (apArg1->spAimController != 0)
     {
-        CombatAimController* value2 = apArg1->spAimController;
+        CombatAimController* oldAimController = apArg1->spAimController;
         if (_InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldAimController->DeleteThis();
         }
     }
     if (apArg1->spPath != 0)
     {
-        CombatPath* value3 = apArg1->spPath;
+        CombatPath* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -6501,10 +6501,10 @@ void* CombatBehaviorAcquireItem_scalar_deleting_dtor(CombatBehaviorAcquireItem* 
     }
     if (apArg1->spPath != 0)
     {
-        CombatPath* value2 = apArg1->spPath;
+        CombatPath* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldPath->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -8467,9 +8467,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_LoadGame(void*, C
 {
 	unsigned int v0 = apThread->Stack_uiSize + 0x20;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apThread->Stack_pBuffer + (unsigned __int64)oldStackSize);
 	if (v2)
 	{
 	BSTArrayHeapAllocator_ctor(v2);
@@ -8748,11 +8748,11 @@ uint64_t CombatAcquireObject_SaveGame(uint64_t, uint64_t);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = apThread->uiStackPosition;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + stackBuffer));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value3);
-    CombatAcquireObject_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x10, apSaveGameBuffer);
+    CombatAcquireObject_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame
 

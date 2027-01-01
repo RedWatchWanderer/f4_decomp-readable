@@ -569,9 +569,9 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
         Object2* result4 = apEvent->QUserEvent();
         if (result4->m0 != UserEvents_QTogglePOV_TogglePOVStr)
         {
-            Object3* result5 = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
+            Object3* zoomOutString = UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);
             Object2* result6 = apEvent->QUserEvent();
-            if (result6->m0 != result5->pData)
+            if (result6->m0 != zoomOutString->pData)
             {
                 return false;
             }

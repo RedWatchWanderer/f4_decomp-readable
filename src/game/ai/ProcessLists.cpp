@@ -5614,8 +5614,8 @@ void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned 
             }
         }
         NiRefObject* sub = (NiRefObject*)&result->m20;
-        long result5 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result5) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -7359,10 +7359,10 @@ uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layou
 {
     const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(aspTempEffect->m_pObject)->GetType();
     if (!(static_cast<uint32_t>(callResult221) != 5)) {
-        BSTempEffect* value331 = aspTempEffect->m_pObject;
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
+        BSTempEffect* tempEffect = aspTempEffect->m_pObject;
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(tempEffect) + 0x42);
         if (!(value361 == 0)) {
-            const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
+            const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(tempEffect)->Get3D());
             if (!(callResult451 == 0)) {
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(self->ar1stPersonObjects, callResult451);
             }
@@ -12481,8 +12481,8 @@ uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout
         BGSSaveGameBuffer_SaveDataEndian(arg1->pSaveGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4, 0);
         BSTempEffect* value781 = arg2->m_pObject;
         const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value781);
-        BGSSaveGameBuffer* value841 = arg1->pSaveGameBuffer;
-        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(value841));
+        BGSSaveGameBuffer* saveGameBuffer = arg1->pSaveGameBuffer;
+        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(saveGameBuffer));
     }
     return BSContainer::Continue;
 }
@@ -12768,10 +12768,10 @@ void* PackageLocationsAwaitingPaths_scalar_deleting_dtor(PackageLocationsAwaitin
     }
     if (apArg1->spRequest_pPtr != 0)
     {
-        PathingRequestClosePoint* value2 = apArg1->spRequest_pPtr;
+        PathingRequestClosePoint* request = apArg1->spRequest_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spRequest_pPtr->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            request->vf0(1);
         }
     }
     if ((apArg2 & 1) != 0)
@@ -14378,7 +14378,7 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
 {
 
     __int64 v1005;
-    unsigned int v1006;
+    unsigned int parentReferenceHandleBits;
 
     int v_lh0;
     __int64 v1021;
@@ -14389,17 +14389,17 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
 
     unsigned int t11;
     v1005 = (__int64)((__int64)&v_lh0);
-    v1006 = (unsigned int)(static_cast<int>(self->pFlash->hParentReference.iBits));
+    parentReferenceHandleBits = (unsigned int)(static_cast<int>(self->pFlash->hParentReference.iBits));
     {
       __int64 pparentref;
     pparentref = (__int64)((__int64)0);
-    v_lh0 = (int)(v1006);
+    v_lh0 = (int)(parentReferenceHandleBits);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1005), (__int64)(&pparentref));
     v1021 = (__int64)(pparentref);
     }
-    float v1023;
-    v1023 = (float)(self->fDeltaTime);
-    v1029 = (__int64)MuzzleFlash_Update((__int64)(self->pFlash), (float)(v1023), (__int64)(v1021));
+    float deltaTime;
+    deltaTime = (float)(self->fDeltaTime);
+    v1029 = (__int64)MuzzleFlash_Update((__int64)(self->pFlash), (float)(deltaTime), (__int64)(v1021));
     if ((unsigned char)self->bRemoved != (unsigned char)0) {
         v1029 = (__int64)DeferredDeleter_Add_MuzzleFlash((__int64)(self->pFlash));
     }

@@ -317,9 +317,9 @@ extern unsigned char BSGraphics_gRenderTargetManager[];
 
 void BSShadowFrustumLight_Render(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t shadowMapDataBuffer = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
-    *reinterpret_cast<uint32_t*>(value1 + 0x50) = static_cast<uint32_t>(callResult1);
+    *reinterpret_cast<uint32_t*>(shadowMapDataBuffer + 0x50) = static_cast<uint32_t>(callResult1);
     BSShadowLight_RenderShadowMap(self, *reinterpret_cast<const uint64_t*>(self + 0x198));
 }
 

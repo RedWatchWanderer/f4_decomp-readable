@@ -1187,8 +1187,8 @@ void BSTArrayHeapAllocator_dtor(char*);
 uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* parameter0, char* apObjectiveArray)
 {
     if (apObjectiveArray != 0) {
-        char* value1 = *reinterpret_cast<char**>(apObjectiveArray);
-        if (value1 != 0) {
+        char* buffer = *reinterpret_cast<char**>(apObjectiveArray);
+        if (buffer != 0) {
             BSTArrayHeapAllocator_Deallocate(apObjectiveArray);
             *reinterpret_cast<uint32_t*>((apObjectiveArray + 0x10)) = 0;
         }
@@ -2514,8 +2514,8 @@ bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty(
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool BGSInstancedQuestObjective_QFailed(BGSInstancedQuestObjective* self)
 {
-    uint32_t value1 = self->eInstanceState;
-    return (value1 - 4) <= 1;
+    uint32_t instanceState = self->eInstanceState;
+    return (instanceState - 4) <= 1;
 }
 
 // @f4 0x140c3a5a0  shared/tesforms/character/BGSInstancedQuestObjective.h:36
@@ -2705,9 +2705,9 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(layout::BST
     uint64_t outputValue2;
     BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
-    layout::BSTScatterTableEntry_BSTTuple_TESQuest* value3 = self->pTable;
+    layout::BSTScatterTableEntry_BSTTuple_TESQuest* table = self->pTable;
     outputValue2 = aValue;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(reinterpret_cast<uint64_t>(self), table, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective

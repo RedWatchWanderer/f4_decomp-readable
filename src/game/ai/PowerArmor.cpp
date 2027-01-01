@@ -4305,29 +4305,29 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
   uint64_t bodyPartData;
   int64_t value4;
   int64_t *value5;
-  int64_t value6;
+  int64_t result;
   uint32_t i;
 
-  value6 = 0;
+  result = 0;
   value2 = (uint64_t)((Actor *)arWearer)->GetVisualsRace();
   value2 = TESRace_GetBodyPartData((uint64_t)(value2));
   bodyPartData = TESRace_GetBodyPartData((uint64_t)(arWearer[0x83]));
   i = 0;
   value5 = (int64_t *)pModLimbConditionActorValuesA;
   do {
-    if (value6 != 0) {
-      return value6;
+    if (result != 0) {
+      return result;
     }
     value4 = BGSBodyPartData_GetBodyPart_ActorValueInfo((uint64_t)(value2), (uint64_t)(*value5));
     value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs((uint64_t)(bodyPartData), (uint64_t)(*(uint8_t *)(value4 + 0x115)));
     if ((value4 != 0) &&
        (value1 = (char)(TESObjectARMO_Protects((uint64_t)(arArmor), (uint64_t)(*(uint64_t *)(value4 + 0x100)), (uint64_t)(0))), value1 != '\0')) {
-      value6 = *value5;
+      result = *value5;
     }
     i = i + 1;
     value5 = value5 + 1;
   } while (i < 6);
-  return value6;
+  return result;
 }
 }   // namespace ns_GetPowerArmorConditionProtectedByArmor
 
@@ -10021,13 +10021,13 @@ void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(Actor* arWearer, uint64_
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
     localState2 = functor;
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
-        if (!(value1 + 0x78 == 0)) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (!(inventoryList == 0)) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState2));
+        if (!(inventoryList + 0x78 == 0)) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -10061,13 +10061,13 @@ void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(Actor* arWear
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
     localState2 = functor;
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
-        if (!(value1 + 0x78 == 0)) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (!(inventoryList == 0)) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState2));
+        if (!(inventoryList + 0x78 == 0)) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;

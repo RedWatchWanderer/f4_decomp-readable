@@ -111,9 +111,9 @@ extern uint32_t NiQuaternion_IDENTITY_m_fZ;
 uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotation)
 {
     uint64_t spcameraRoot;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t camera = *reinterpret_cast<const uint64_t*>(self + 0x18);
     spcameraRoot = 0;
-    const uint64_t callResult271 = TESCamera_GetCameraRoot(value61, reinterpret_cast<uintptr_t>(&spcameraRoot));
+    const uint64_t callResult271 = TESCamera_GetCameraRoot(camera, reinterpret_cast<uintptr_t>(&spcameraRoot));
     if (!(static_cast<uint8_t>(callResult271) == 0)) {
         const uint64_t callResult481 = NiQuaternion_FromRotation(arRotation, (spcameraRoot + 0x70));
         const uint64_t value901 = spcameraRoot;

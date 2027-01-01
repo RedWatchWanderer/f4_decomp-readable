@@ -1797,10 +1797,10 @@ void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2
     }
     if (apArg1->spDismemberedLimbRoot_m_pObject != 0)
     {
-        NiRefObject* value2 = apArg1->spDismemberedLimbRoot_m_pObject;
+        NiRefObject* oldDismemberedLimbRoot = apArg1->spDismemberedLimbRoot_m_pObject;
         if (_InterlockedDecrement((long*)&apArg1->spDismemberedLimbRoot_m_pObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDismemberedLimbRoot->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

@@ -1660,22 +1660,22 @@ void* Explosion::GetOwnerActor()
 {
     Actor* spowner = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m590, &spowner);
-    Actor* value6;
+    Actor* result;
     if (spowner != 0)
     {
         NiRefObject* sub = (NiRefObject*)&spowner->m20;
-        value6 = (spowner->cFormType == 0x41 ? spowner : 0);
-        long result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        result = (spowner->cFormType == 0x41 ? spowner : 0);
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
     }
     else
     {
-        value6 = 0;
+        result = 0;
     }
-    return value6;
+    return result;
 }
 }   // namespace ns_Explosion_GetOwnerActor
 
@@ -7144,29 +7144,29 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
         apArg1->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = apArg1->pRoot;
+    void* root = apArg1->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
     tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, root, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)
     {
         BSTBTreePolicy_Node* value9;
         if (apArg1->pAvailNodes != 0)
         {
-            void* value7 = apArg1->pAvailNodes;
+            void* oldAvailNodes = apArg1->pAvailNodes;
             apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m20;
-            value9 = (BSTBTreePolicy_Node*)value7;
+            value9 = (BSTBTreePolicy_Node*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
             apArg1->uiAllocatedSize += 8;
-            value9 = (BSTBTreePolicy_Node*)result3;
+            value9 = (BSTBTreePolicy_Node*)memory;
         }
         value9->uiUsedEntries = 1;
-        value9->m20 = value5;
+        value9->m20 = root;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
         apArg1->pRoot = value9;

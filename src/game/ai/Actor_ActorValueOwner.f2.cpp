@@ -72,10 +72,10 @@ void Actor_RestoreHealth(__int64 obj, float afSecondsElapsed)
             unsigned int value = ((unsigned int)*(int*)(ptr2 + 0x2c) >> 21) & 1;
             if ((unsigned char)value != 0) {
                 if (bdelay == 0) {
-                    __int64 value2 = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
-                    float f = Actor_GetRestoreActorValueRate(obj, value2);
+                    __int64 health = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
+                    float f = Actor_GetRestoreActorValueRate(obj, health);
                     if (!(f <= (float)0))
-                        ((Actor*)(obj + 0x58))->RestoreActorValue(value2, f * afSecondsElapsed);
+                        ((Actor*)(obj + 0x58))->RestoreActorValue(health, f * afSecondsElapsed);
                 }
             }
         }

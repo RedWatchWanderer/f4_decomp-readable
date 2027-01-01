@@ -1642,24 +1642,24 @@ void CombatMathUtilities_Shutdown()
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
     }
-    void* value3 = CombatMathUtilities_pCheckIntersectionFunctionArray;
+    void* oldCheckIntersectionFunctionArray = CombatMathUtilities_pCheckIntersectionFunctionArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
-    void* value4 = CombatMathUtilities_pCalculateDistanceFunctionArray;
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCheckIntersectionFunctionArray, 0);
+    void* oldCalculateDistanceFunctionArray = CombatMathUtilities_pCalculateDistanceFunctionArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value4, 0);
-    void* value5 = CombatMathUtilities_pShapeDataArray;
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCalculateDistanceFunctionArray, 0);
+    void* oldShapeDataArray = CombatMathUtilities_pShapeDataArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldShapeDataArray, 0);
 }
 }   // namespace ns_CombatMathUtilities_Shutdown
 
@@ -10041,16 +10041,16 @@ uint64_t CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(uint64_t,
 uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, SweptShape* arSweptShape, NiPoint3* arDirection)
 {
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(arg1, (reinterpret_cast<uint64_t>(arSweptShape) + 4));
-    const float value2 = arSweptShape->Translation.x;
-    const float value5 = arSweptShape->Translation.y;
-    const float value6 = arSweptShape->Translation.z;
-    const float value7 = arDirection->x;
-    if (!((((arDirection->y * value5) + (value2 * value7)) + (arDirection->z * value6)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
+    const float translationX = arSweptShape->Translation.x;
+    const float translationY = arSweptShape->Translation.y;
+    const float translationZ = arSweptShape->Translation.z;
+    const float directionX = arDirection->x;
+    if (!((((arDirection->y * translationY) + (translationX * directionX)) + (arDirection->z * translationZ)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return arg1;
     }
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
-    *reinterpret_cast<float*>(arg1) = (value2 + value9);
+    *reinterpret_cast<float*>(arg1) = (translationX + value9);
     *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + arSweptShape->Translation.y);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (arSweptShape->Translation.z + value14);
@@ -10719,16 +10719,16 @@ uint64_t CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(uint64_t, 
 uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, SweptShape* arSweptShape, NiPoint3* arDirection)
 {
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_Box(arg1, (reinterpret_cast<uint64_t>(arSweptShape) + 16));
-    const float value2 = arSweptShape->Translation.x;
-    const float value5 = arSweptShape->Translation.y;
-    const float value6 = arSweptShape->Translation.z;
-    const float value7 = arDirection->x;
-    if (!((((arDirection->y * value5) + (value2 * value7)) + (arDirection->z * value6)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
+    const float translationX = arSweptShape->Translation.x;
+    const float translationY = arSweptShape->Translation.y;
+    const float translationZ = arSweptShape->Translation.z;
+    const float directionX = arDirection->x;
+    if (!((((arDirection->y * translationY) + (translationX * directionX)) + (arDirection->z * translationZ)) > _mm_cvtss_f32(_mm_setzero_ps()))) {
         return arg1;
     }
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
-    *reinterpret_cast<float*>(arg1) = (value2 + value9);
+    *reinterpret_cast<float*>(arg1) = (translationX + value9);
     *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + arSweptShape->Translation.y);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (arSweptShape->Translation.z + value14);

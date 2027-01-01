@@ -156,11 +156,11 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
     }
     if (apArg1->spNodeToFollow != 0)
     {
-        NiAVObject* value2 = apArg1->spNodeToFollow;
+        NiAVObject* oldNodeToFollow = apArg1->spNodeToFollow;
         long count0 = _InterlockedDecrement((long*)&apArg1->spNodeToFollow->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->DeleteThis();
+            oldNodeToFollow->DeleteThis();
         }
     }
     apArg1->m20 = ITweenerNodeFollowerSetup_vftable;

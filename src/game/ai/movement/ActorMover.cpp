@@ -721,9 +721,9 @@ bool ActorMover::HasLookAtTarget() const
     uint8_t *movementControllerNPC;
     int64_t *v3;
     int *v4;
-    bool v5;
+    bool result;
 
-    v5 = false;
+    result = false;
     movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
     v1 = *(int64_t **)movementControllerNPC;
     if (v1 != (int64_t *)0x0) {
@@ -732,7 +732,7 @@ bool ActorMover::HasLookAtTarget() const
             v3 = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*v1 + 0x18)))(v1,&IMovementQueryState_TypeString);
             if (v3 != (int64_t *)0x0) {
                 v4 = (int *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 8)))(v3);
-                v5 = *v4 != 0;
+                result = *v4 != 0;
             }
             v3 = v1 + 1;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
@@ -740,7 +740,7 @@ bool ActorMover::HasLookAtTarget() const
             }
         }
     }
-    return v5;
+    return result;
 }
 }   // namespace ns_ActorMover_HasLookAtTarget
 

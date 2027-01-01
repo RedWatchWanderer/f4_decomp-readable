@@ -707,12 +707,12 @@ bool CombatBehaviorThread::Update() throw()
 // @f4 0x1410c7be0  game/ai/combat/CombatBehaviorThread.cpp:133
 void CombatBehaviorThread_Ascend(CombatBehaviorThread* self)
 {
-    const CombatBehaviorTreeNode* value1 = self->pCurrentNode;
-    if (!(value1 == 0)) {
-        self->pPreviousNode = value1;
-        CombatBehaviorTreeNode* value3 = value1->pParent;
+    const CombatBehaviorTreeNode* oldCurrentNode = self->pCurrentNode;
+    if (!(oldCurrentNode == 0)) {
+        self->pPreviousNode = oldCurrentNode;
+        CombatBehaviorTreeNode* parent = oldCurrentNode->pParent;
         self->eState = 0;
-        self->pCurrentNode = value3;
+        self->pCurrentNode = parent;
     }
 }
 
@@ -1052,8 +1052,8 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorThread_Abort(layout::CombatBehaviorThread* self)
 {
-    const uint32_t value61 = self->eStatus;
-    if (!(value61 == 2)) {
+    const uint32_t status = self->eStatus;
+    if (!(status == 2)) {
         CombatBehaviorThread_SetAborted();
     }
     const uint8_t value231 = *reinterpret_cast<const uint8_t*>(&self->Flags);

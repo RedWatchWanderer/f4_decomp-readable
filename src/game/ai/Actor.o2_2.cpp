@@ -205,8 +205,8 @@ uint32_t Actor_lambda_18c83139_operator_call(lambda_18c83139* self, layout::Equi
     TESForm* value1 = arEquippedWeapon->Item.pObject;
     if (value1 != 0) {
         uint32_t value2 = arEquippedWeapon->EquipIndex.uiIndex;
-        char* value4 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueReparentWeapon(value4, self->__this, reinterpret_cast<char*>(value1), value2, 0x0);
+        char* taskQueueInterface = TaskQueueInterface_pInstance;
+        TaskQueueInterface_QueueReparentWeapon(taskQueueInterface, self->__this, reinterpret_cast<char*>(value1), value2, 0x0);
     }
     return BSContainer::Continue;
 }
@@ -706,8 +706,8 @@ uint32_t Actor_lambda_dd887424_operator_call(char* self, char* apGeom)
     }
     char* value10 = *reinterpret_cast<char**>((apGeom + 0x140));
     if (value10 != 0) {
-        char* result12 = BSSkin_Instance_MakeClone(value10, *reinterpret_cast<char**>((self + 0x18)));
-        BSGeometry_SetSkinInstance(apGeom, result12);
+        char* clone = BSSkin_Instance_MakeClone(value10, *reinterpret_cast<char**>((self + 0x18)));
+        BSGeometry_SetSkinInstance(apGeom, clone);
     }
     return BSVisit::Continue;
 }
@@ -2897,12 +2897,12 @@ int Object2::Actor_lambda_e166874b_operator_call(EquippedItem* arEquippedItem)
         TaskQueueInterface_QueueReparentWeapon(TaskQueueInterface_pInstance, this->arFunctor->arActor, arEquippedItem->Item_pObject, arEquippedItem->EquipIndex, 0);
         value2 = (Object3*)value;
     }
-    int value3;
-    value3 = arEquippedItem->EquipIndex;
+    int equipIndex;
+    equipIndex = arEquippedItem->EquipIndex;
     Object4* value4;
     value4 = value2->pprocess;
     tmp.eEvent = 2;
-    tmp.EquipIndex = value3;
+    tmp.EquipIndex = equipIndex;
     AIProcess_NotifyInventoryEvent(value4->m0, &tmp);
     EquippedWeaponData_ReleaseSounds(arEquippedItem->spData, 0);
     return BSContainer::Continue;
@@ -3017,9 +3017,9 @@ uint32_t Actor_lambda_ff10f3e6_operator_call(lambda_ff10f3e6* self, layout::Equi
     uint8_t value3 = *value1;
     if (arEquippedItem->Item.pObject->cFormType == value3) {
         uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
-        char* value7 = TaskQueueInterface_pInstance;
+        char* taskQueueInterface = TaskQueueInterface_pInstance;
         Actor* value8 = self->arFunctor->__this;
-        TaskQueueInterface_QueueAttachTorch(value7, value8, reinterpret_cast<char*>(arEquippedItem->Item.pObject), value6);
+        TaskQueueInterface_QueueAttachTorch(taskQueueInterface, value8, reinterpret_cast<char*>(arEquippedItem->Item.pObject), value6);
     }
     return BSContainer::Continue;
 }
@@ -3769,8 +3769,8 @@ uint32_t Actor_lambda_3560a192_operator_call(lambda_3560a192* self, layout::Equi
         char* value3 = reinterpret_cast<char*>(value2->bweaponDrawn);
         uint32_t value4 = arEquippedItem->EquipIndex.uiIndex;
         uint8_t value6 = *value3;
-        char* value7 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueReparentWeapon(value7, value2->__this, reinterpret_cast<char*>(value1), value4, value6);
+        char* taskQueueInterface = TaskQueueInterface_pInstance;
+        TaskQueueInterface_QueueReparentWeapon(taskQueueInterface, value2->__this, reinterpret_cast<char*>(value1), value4, value6);
     }
     return BSContainer::Continue;
 }
@@ -4098,8 +4098,8 @@ uint32_t ActorUtils_ArmorRatingVisitorBase_operator_call(char*, char*, uint32_t)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_3d1c463c_operator_call(char* self, char* arItem, uint32_t arg2)
 {
-    uint8_t result1 = BGSInventoryItem_IsEquipped(arItem, 0);
-    if (result1 != 0) {
+    uint8_t isEquipped = BGSInventoryItem_IsEquipped(arItem, 0);
+    if (isEquipped != 0) {
         return ActorUtils_ArmorRatingVisitorBase_operator_call(*reinterpret_cast<char**>(self), arItem, arg2 | 0xffffffff);
     }
     return BSContainer::Continue;
@@ -8403,7 +8403,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     struct { __int64 rz_v; } v1010;
 
 
-    __int64 v1013;
+    __int64 aeFormType;
     __int64 rz_v2;
     unsigned int v1015;
     __int64 v1016;
@@ -8417,7 +8417,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     __int64 v1024;
     __int64 v1025;
     struct { unsigned int rz_v; } v1026;
-    __int64 v1032;
+    __int64 biped;
     __int64 v1041;
 
     unsigned int rz_v3;
@@ -8435,9 +8435,9 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     ;
     if (v1010.rz_v != v1007) {
         do {
-            v1013 = (__int64)(*(__int64*)((char*)(functor)));
+            aeFormType = (__int64)(*(__int64*)((char*)(functor)));
             rz_v2 = (__int64)(*(__int64*)((char*)(v1010.rz_v)));
-            v1015 = (unsigned int)(*(unsigned char*)((char*)(v1013)));
+            v1015 = (unsigned int)(*(unsigned char*)((char*)(aeFormType)));
             if ((unsigned char)*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
                 v1016 = (__int64)(*(__int64*)((char*)(functor) + 8));
                 v1017 = (__int64)(*(__int64*)((char*)(v1010.rz_v) + 32));
@@ -8453,11 +8453,11 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
                     *(int*)((char*)(v1024)) -= (int)(v1023);
                     v1025 = (__int64)(*(__int64*)((char*)(v1018) + 16));
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
-                    v1032 = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
+                    biped = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
                     v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
 
                     rz_v3 = (unsigned int)(v1026.rz_v);
-                    Actor_AdjustArrowsInQuiver((__int64)(v1041), (__int64)(v1032), (int)((int)(rz_v3)), (int)((int)(((unsigned int)((unsigned int)0)))));
+                    Actor_AdjustArrowsInQuiver((__int64)(v1041), (__int64)(biped), (int)((int)(rz_v3)), (int)((int)(((unsigned int)((unsigned int)0)))));
                 }
             }
             v1010.rz_v = (__int64)(v1010.rz_v + (__int64)40);
@@ -17624,10 +17624,10 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_CombatPathMovementM
                   CombatPathMovementMessage_GetClassType_local_static_guard |= 1;
                   CombatPathMovementMessage_GetClassType_uiclassType = CombatObjectBase::GenerateClassType("CombatPathMovementMessage");
               }
-              int result2 = CombatPathMovementMessage_GetClassType_uiclassType;
-              tmp3 = result2;
+              int classType = CombatPathMovementMessage_GetClassType_uiclassType;
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)
@@ -17756,10 +17756,10 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActi
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageActivateDoor;
                   _mm_storeu_ps((float*)((uint8_t*)elem + 8), xmm0);
               }
-              int result2 = MovementMessageActivateDoor_GetClassType();
-              tmp3 = result2;
+              int classType = MovementMessageActivateDoor_GetClassType();
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)
@@ -18152,10 +18152,10 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageB
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageBlocked;
                   _mm_storeu_ps((float*)((uint8_t*)elem + 8), xmm0);
               }
-              int result2 = MovementMessageBlocked_GetClassType();
-              tmp3 = result2;
+              int classType = MovementMessageBlocked_GetClassType();
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)
@@ -18977,10 +18977,10 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePlay
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessagePlayIdle;
                   _mm_storeu_ps((float*)((uint8_t*)elem + 8), xmm0);
               }
-              int result2 = MovementMessagePlayIdle_GetClassType();
-              tmp3 = result2;
+              int classType = MovementMessagePlayIdle_GetClassType();
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)
@@ -19109,10 +19109,10 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageSetS
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageSetStaticPath;
                   _mm_storeu_ps((float*)((uint8_t*)elem + 8), xmm0);
               }
-              int result2 = MovementMessageSetStaticPath_GetClassType();
-              tmp3 = result2;
+              int classType = MovementMessageSetStaticPath_GetClassType();
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)
@@ -19384,10 +19384,10 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageWarpToLocation;
                   _mm_storeu_ps((float*)((uint8_t*)elem + 8), xmm0);
               }
-              int result2 = MovementMessageWarpToLocation_GetClassType();
-              tmp3 = result2;
+              int classType = MovementMessageWarpToLocation_GetClassType();
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)
@@ -19516,10 +19516,10 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
                   (&elem->m0)[0] = ActorMovementMessageMap_MessageHandlerWrapper_vftable_MovementMessageWarpToMultiple;
                   _mm_storeu_ps((float*)((uint8_t*)elem + 8), xmm0);
               }
-              int result2 = MovementMessageWarpToMultiple_GetClassType();
-              tmp3 = result2;
+              int classType = MovementMessageWarpToMultiple_GetClassType();
+              tmp3 = classType;
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
-              BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
+              BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
               unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
               if (result4 != 0)

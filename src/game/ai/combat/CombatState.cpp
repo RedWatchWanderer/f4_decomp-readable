@@ -1348,9 +1348,9 @@ float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 uint8_t CombatState_BoostConfidence(layout::CombatState* self)
 {
-    const uint8_t value91 = self->cCurrentConfidence;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
-        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
+    const uint8_t oldCurrentConfidence = self->cCurrentConfidence;
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(oldCurrentConfidence)) >= 4)) {
+        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(oldCurrentConfidence)));
         if (!(callResult181 >= 100.0f)) {
             self->cCurrentConfidence = (self->cCurrentConfidence + 1);
             return 1;
@@ -1600,13 +1600,13 @@ bool CombatState::CheckShouldFlee()
     Object5* __restrict value5;
     Actor* value6;
     int value7;
-    unsigned char result2;
+    unsigned char isChild;
     float result3;
     float fconfidence;
     float fconfidenceLevel;
     bool bresult;
     NiRefObject* sub2;
-    long result5;
+    long oldRefCount;
     if (pCombatController->hTarget != 0)
     {
         tmp = pCombatController->hAttacker;
@@ -1628,8 +1628,8 @@ bool CombatState::CheckShouldFlee()
         spattacker.tmp2.m8 = value6;
         if ((value7 & 0x1e0000) != 0xe0000)
         {
-            result2 = value6->IsChild();
-            if (result2 == 0)
+            isChild = value6->IsChild();
+            if (isChild == 0)
             {
                 auto t1 = pCombatController->pCombatInventory;
                 result3 = CombatInventory_CalculateMaximumDPS(t1, 0);
@@ -1651,8 +1651,8 @@ bool CombatState::CheckShouldFlee()
         if (value5 != 0)
         {
             sub2 = (NiRefObject*)&value5->m20;
-            result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub2->DeleteThis();
             }

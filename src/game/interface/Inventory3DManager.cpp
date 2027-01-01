@@ -251,15 +251,15 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 	p102->DeleteThis();
 	}
 	}
-	TESForm* v2 = apThis->spItemBase;
-	if (v2)
+	TESForm* itemBase = apThis->spItemBase;
+	if (itemBase)
 	{
-	unsigned char created = TESForm_IsCreated(v2);
+	unsigned char created = TESForm_IsCreated(itemBase);
 	if ((unsigned char)created)
 	{
-	if (v2->cFormType == ALCH_ID)
+	if (itemBase->cFormType == ALCH_ID)
 	{
-	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, v2);
+	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, itemBase);
 	return;
 	}
 	}
@@ -475,8 +475,8 @@ void BSFixedString_dtor(uint8_t *);
 void Inventory3DManager_dtor(uint8_t *self)
 {
     uint8_t *_Src;
-    uint8_t *v3;
-    uint64_t *v4;
+    uint8_t *oldOriginalExtra;
+    uint64_t *oldLoadTask;
     int64_t *v5;
     int64_t *_Dst;
     uint32_t home_8 [2];
@@ -515,20 +515,20 @@ void Inventory3DManager_dtor(uint8_t *self)
     BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy ((uint8_t *)(self + 0xf8));
     BGSInventoryItem_dtor((uint8_t *)(self + 200));
     BSFixedString_dtor((uint8_t *)(self + 0xc0));
-    v3 = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
-    if (v3 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*v3) == 0) {
-            ClearEmbeddedList((Record *)(v3));
+    oldOriginalExtra = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
+    if (oldOriginalExtra != (uint8_t *)0x0) {
+        if (_InterlockedDecrement((long *)&*oldOriginalExtra) == 0) {
+            ClearEmbeddedList((Record *)(oldOriginalExtra));
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldOriginalExtra), false);
         }
     }
-    v4 = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
-    if (v4 != (uint64_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)(v4 + 6)) == 0) {
-            delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)v4;
+    oldLoadTask = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
+    if (oldLoadTask != (uint64_t *)0x0) {
+        if (_InterlockedDecrement((long *)&*(int *)(oldLoadTask + 6)) == 0) {
+            delete (nsInventory3DManager::NewInventoryMenuItemLoadTask *)oldLoadTask;
         }
     }
     if (*(int64_t *)&((fields::Inventory3DManager *)self)->LoadedModelsA_pBuffer != 0) {

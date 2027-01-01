@@ -4618,8 +4618,8 @@ uint32_t hknpCharacterContext_getState(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool bhkCharacterController_QIsSwimming(char* self)
 {
-    uint32_t result1 = hknpCharacterContext_getState((self + 0x2A0));
-    return result1 == 5;
+    uint32_t state = hknpCharacterContext_getState((self + 0x2A0));
+    return state == 5;
 }
 }   // namespace ns_bhkCharacterController_QIsSwimming
 

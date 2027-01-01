@@ -4722,8 +4722,8 @@ TESTopicInfo * Actor::GetForceGreetTopic()
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
-    uint8_t *v2;
-    int64_t *v3;
+    uint8_t *actorPackageData;
+    int64_t *procedureExecState;
     uint8_t *this_00;
     uint8_t *v4;
     uint8_t *v5;
@@ -4740,11 +4740,11 @@ TESTopicInfo * Actor::GetForceGreetTopic()
         else {
             v7 = (uint8_t *)0x0;
         }
-        v2 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->GetActorPackageData()));
-        if (v2 != (uint8_t *)0x0) {
-            v7 = v2;
+        actorPackageData = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->GetActorPackageData()));
+        if (actorPackageData != (uint8_t *)0x0) {
+            v7 = actorPackageData;
         }
-        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
+        if (((v7 != (uint8_t *)0x0) && (procedureExecState = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), procedureExecState != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*procedureExecState + 0x18)))(procedureExecState), this_00 != (uint8_t *)0x0)) {
             home_8 = false;
             v4 = ((uint8_t *)(((BGSTopicSubtypeUnion *)(this_00))->GetTopicInfo((TESObjectREFR *)((uint8_t *)self), (TESObjectREFR *)(pPlayer), *(bool *)(&home_8))));
             if (v4 != (uint8_t *)0x0) {
@@ -6179,7 +6179,7 @@ extern unsigned char IMovementMotionDrivenControl_TypeString[];
 bool Actor::GetHeadingFixed()
 {
     IMovementMotionDrivenControl* result;
-    unsigned char result2;
+    unsigned char motionDriven;
     if ((((uint8_t)(m_uFlags >> 4) & 1)) == 0)
     {
         if (!((((unsigned int)m130 >> 0x15) & 0xf) != 0 && (((unsigned int)m130 >> 0x15) & 0xf) != 7))
@@ -6192,8 +6192,8 @@ bool Actor::GetHeadingFixed()
         result = (IMovementMotionDrivenControl*)spMovementController->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (result != 0)
         {
-            result2 = result->GetMotionDriven();
-            if (result2 == 0)
+            motionDriven = result->GetMotionDriven();
+            if (motionDriven == 0)
             {
                 L_4f: ;
                 return false;
@@ -6917,8 +6917,8 @@ extern char* NoPathFailureWarpingKeyword_SC_pForm;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool Actor_CanWarpOnPathFailure(char* self)
 {
-    char* value2 = NoPathFailureWarpingKeyword_SC_pForm;
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((self + 0x50)))[1]((self + 0x50), value2, 0);
+    char* form = NoPathFailureWarpingKeyword_SC_pForm;
+    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((self + 0x50)))[1]((self + 0x50), form, 0);
     return result3 == 0;
 }
 
@@ -7737,9 +7737,9 @@ void bhkCharacterController_SetTrueState(char*, uint32_t);
 void Actor_StartFloating(Actor* self)
 {
     if (self->pCurrentProcess != 0) {
-        char* result2 = AIProcess_GetCharController(self->pCurrentProcess);
-        if (result2 != 0) {
-            bhkCharacterController_SetTrueState(result2, hknpCharacterState::HK_CHARACTER_USER_STATE_1);
+        char* charController = AIProcess_GetCharController(self->pCurrentProcess);
+        if (charController != 0) {
+            bhkCharacterController_SetTrueState(charController, hknpCharacterState::HK_CHARACTER_USER_STATE_1);
         }
         return;
     }
@@ -9988,8 +9988,8 @@ char* Actor_GetRaceFullName(char* self)
 {
     char* prace = *reinterpret_cast<char**>((self + 0x418));
     if (prace != 0) {
-        uint32_t result3 = reinterpret_cast<TESFullName*>(prace + 0x20)->GetFullNameLength();
-        if (result3 != 0) {
+        uint32_t fullNameLength = reinterpret_cast<TESFullName*>(prace + 0x20)->GetFullNameLength();
+        if (fullNameLength != 0) {
             return (char *)((TESFullName *)(prace + 0x20))->GetFullName();
         }
         return "";
@@ -11423,12 +11423,12 @@ void Actor::ResetInventory(bool abLeveledOnly)
     uint8_t *self = (uint8_t *)this;
     uint8_t *this_00;
     uint8_t *this_01;
-    bool v1;
+    bool editorDead;
     uint32_t keywordItemCount;
     int64_t v3;
     uint8_t *v4;
     uint8_t *v5;
-    uint8_t *v6;
+    uint8_t *linkedRef;
 
     this_00 = *(uint8_t **)(self + 0x300);
     if (!((this_00 == (uint8_t *)0x0) || (1 < (uint8_t)this_00[0xdf]))) {
@@ -11441,8 +11441,8 @@ void Actor::ResetInventory(bool abLeveledOnly)
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearEquippedItems((Actor *)(self));
     }
     ((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::ResetInventory(abLeveledOnly);
-    v1 = ((TESObjectREFR *)((uint8_t *)self))->GetEditorDead();
-    if (v1) {
+    editorDead = ((TESObjectREFR *)((uint8_t *)self))->GetEditorDead();
+    if (editorDead) {
         ((Actor *)(self))->AddDeathItems();
     }
     v3 = (int64_t)((::Actor *)self)->Get3D();
@@ -11456,8 +11456,8 @@ void Actor::ResetInventory(bool abLeveledOnly)
         if (keywordItemCount == 0) {
             this_01 = *(uint8_t **)(self + 0x100);
             v5 = (uint8_t *)PowerArmor_GetLinkedFurnitureKeyword();
-            v6 = ((uint8_t *)(((ExtraDataList *)(this_01))->GetLinkedRef((BGSKeyword *)(v5), true)));
-            if (v6 == (uint8_t *)0x0) {
+            linkedRef = ((uint8_t *)(((ExtraDataList *)(this_01))->GetLinkedRef((BGSKeyword *)(v5), true)));
+            if (linkedRef == (uint8_t *)0x0) {
                 PowerArmor::SwitchToPowerArmor(*(Actor *)(self), (TESObjectREFR *)((uint8_t *)0x0), false);
             }
         }
@@ -11496,9 +11496,9 @@ static __forceinline void Help_1(unsigned int& v1131, unsigned char& v1136, __in
 
 unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
 {
-    __int64 v1005;
+    __int64 objectReference;
     __int64 v1006;
-    __int64 v1007;
+    __int64 extraList;
     __int64 v1013;
     __int64 v1022;
     unsigned char actorInPowerArmor;
@@ -11515,13 +11515,13 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
     unsigned int v1161;
     unsigned int v1162;
     unsigned char v1175;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 224));
+    objectReference = (__int64)(*(__int64*)((char*)((__int64)(self)) + 224));
     v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 256));
-    v1013 = (__int64)ExtraDataList_GetLevCreaOriginalBase((__int64)(v1007));
+    extraList = (__int64)(*(__int64*)((char*)((__int64)(self)) + 256));
+    v1013 = (__int64)ExtraDataList_GetLevCreaOriginalBase((__int64)(extraList));
     v1022 = (__int64)(v1013);
     if (v1013 != (__int64)0) {
-        if (v1013 != v1005) {
+        if (v1013 != objectReference) {
             if ((unsigned int)((unsigned int)(auiCurrentTime)) != (unsigned int)(-1)) {
                 v1013 = (unsigned char)Actor_ShouldReset((__int64)(v1006), (int)((int)(auiCurrentTime)), (unsigned char)(1));
                 if ((unsigned char)(v1013) == (unsigned char)0) goto LocalL;
@@ -11534,9 +11534,9 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             v1066 = (__int64)(*(__int64*)((char*)(v1006)));
             ((void (*)(__int64, int, unsigned char))(*(__int64*)((char*)(v1066) + 1088)))((__int64)(v1006), (int)((int)(0)), (unsigned char)(1));
             ((Actor *)v1006)->SetObjectReference((TESBoundObject *)v1022);
-            uistartID = (unsigned int)(((TESBoundObject*)v1005)->iFormID);
+            uistartID = (unsigned int)(((TESBoundObject*)objectReference)->iFormID);
             TESObjectREFR_SetLeveledCreature((__int64)(v1006), (int)((int)(0)), (int)((int)(0)));
-            DeferredDeleter_Add_TESBoundObject((__int64)(v1005));
+            DeferredDeleter_Add_TESBoundObject((__int64)(objectReference));
             {
             v1130 = (__int64)(v1022 + (__int64)104);
             v1175 = (unsigned char)((unsigned char)1);
@@ -15324,9 +15324,9 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 char* Actor_GetCurrentPackageTarget(Actor* arg0, char* arg1)
 {
     *reinterpret_cast<uint32_t*>(arg1) = BSUntypedPointerHandle_21_5_hNull;
-    layout::AIProcess* value2 = reinterpret_cast<layout::AIProcess*>(arg0->pCurrentProcess);
-    if (value2 != 0) {
-        *reinterpret_cast<uint32_t*>(arg1) = value2->CurrentPackage.hTarget.iBits;
+    layout::AIProcess* currentProcess = reinterpret_cast<layout::AIProcess*>(arg0->pCurrentProcess);
+    if (currentProcess != 0) {
+        *reinterpret_cast<uint32_t*>(arg1) = currentProcess->CurrentPackage.hTarget.iBits;
     }
     return arg1;
 }
@@ -17993,11 +17993,11 @@ void AIProcess_SetFurniture(uint8_t *, uint8_t *, uint32_t *);
 void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *apFurniture)
 {
     uint8_t *spExtraList_pPtr2;
-    char v2;
+    char isInCombat;
     bool v3;
     bool v4;
-    bool v5;
-    int v6;
+    bool isTargetActivated;
+    int procedureIndex;
     int64_t v7;
     uint8_t *v8;
     uint64_t target;
@@ -18007,8 +18007,8 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
     uint8_t loc[40];
 
     home_10 = apTarget;
-    v2 = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
-    if (v2 == '\0') {
+    isInCombat = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
+    if (isInCombat == '\0') {
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearActionHeadTrackTarget((Actor *)(self), false);
         if (*(int64_t *)&((fields::Actor *)self)->pCurrentProcess != 0) {
@@ -18041,11 +18041,11 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
         if (v7 != 0) {
             spExtraList_pPtr2 = *(uint8_t * *)&((fields::Actor *)self)->spExtraList_pPtr;
             v3 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->IsPackageDoneOnce();
-            v5 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->IsTargetActivated();
+            isTargetActivated = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->IsTargetActivated();
             v4 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->GetCurrentActionComplete();
             target = AIProcess_GetTarget(*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess,&home_8);
-            v6 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->GetCurrentProcedureIndex();
-            ExtraDataList_SetPackageExtra(spExtraList_pPtr2,(uint8_t *)(v7),v6,target,v4,v5,v3);
+            procedureIndex = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->GetCurrentProcedureIndex();
+            ExtraDataList_SetPackageExtra(spExtraList_pPtr2,(uint8_t *)(v7),procedureIndex,target,v4,isTargetActivated,v3);
             apTarget = home_10;
         }
         if (!((apFurniture == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apFurniture)->m_uiRefCount & 0x3ff) != 0))) {
@@ -20681,30 +20681,30 @@ void Actor::UpdateCommandState()
 {
     uint8_t *self = (uint8_t *)this;
     bool v1;
-    char v2;
+    char isInCombat;
     uint32_t CVar3;
-    uint8_t *v4;
+    uint8_t *commandPackage;
     uint64_t v5;
-    float v6;
+    float awarePlayerTimer;
 
-    if (((*(uint8_t ***)(self + 0x300) == (uint8_t **)0x0) || (v1 = AIProcess_GetCommandState((unsigned char const *const *)(*(uint8_t ***)(self + 0x300))), !v1)) && (v4 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCommandPackage())), v4 == (uint8_t *)0x0)) {
+    if (((*(uint8_t ***)(self + 0x300) == (uint8_t **)0x0) || (v1 = AIProcess_GetCommandState((unsigned char const *const *)(*(uint8_t ***)(self + 0x300))), !v1)) && (commandPackage = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCommandPackage())), commandPackage == (uint8_t *)0x0)) {
         return;
     }
     v1 = ((Actor *)(self))->IsFollowing((Actor *)(pPlayer));
     if (v1) {
         *(float *)(pPlayer + 0xcd8) = *(float *)(pPlayer + 0xcd8) - appTimer_fDelta;
     }
-    v6 = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
-    if (v6 > 0.0f) {
-        v2 = ((::Actor *)self)->IsInCombat();
-        if (!((v2 == '\0') || (CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType())), CVar3 == 0))) {
+    awarePlayerTimer = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
+    if (awarePlayerTimer > 0.0f) {
+        isInCombat = ((::Actor *)self)->IsInCombat();
+        if (!((isInCombat == '\0') || (CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType())), CVar3 == 0))) {
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetAwarePlayerTimer(0.0f);
         }
         else {
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ModAwarePlayerTimer(appTimer_fDelta * -1.0f);
         }
-        v6 = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
-        if (!(0.0f < v6)) {
+        awarePlayerTimer = ((AIProcess *)(*(float ***)(self + 0x300)))->GetAwarePlayerTimer();
+        if (!(0.0f < awarePlayerTimer)) {
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandPackage((TESPackage *)((uint8_t *)0x0));
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetPCapLineFired(false);
@@ -20717,7 +20717,7 @@ void Actor::UpdateCommandState()
         }
     }
     CVar3 = ((uint32_t)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->QCommandType()));
-    if (((CVar3 == 4) && (v5 = ((PlayerCharacter *)pPlayer)->IsInCombat(), (char)v5 == '\0')) && (v2 = ((::Actor *)self)->IsInCombat(), v2 == '\0')) {
+    if (((CVar3 == 4) && (v5 = ((PlayerCharacter *)pPlayer)->IsInCombat(), (char)v5 == '\0')) && (isInCombat = ((::Actor *)self)->IsInCombat(), isInCombat == '\0')) {
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
         return;
     }
@@ -22105,7 +22105,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     unsigned int v1015;
     __int64 v1016;
     __int64 v1017;
-    __int64 v1018;
+    __int64 objectReference;
     __int64 owner;
     __int64 v1032;
     __int64 v1046;
@@ -22151,12 +22151,12 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     __int64 v1298;
     unsigned int v1299;
     __int64 v1304;
-    __int64 v1320;
+    __int64 biped;
     unsigned int v1329;
     __int64 v1346;
     __int64 v1349;
     __int64 v1351;
-    unsigned int v1365;
+    unsigned int formFlags;
     __int64 v1367;
     unsigned int v1368;
     unsigned int v1370;
@@ -22189,9 +22189,9 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
         v1016 = (__int64)(*(__int64*)((char*)((__int64)(aspExtra))));
         if (v1016 == (__int64)0) goto LType;
         v1017 = (__int64)((__int64)(*(__int64*)pPlayer));
-        v1018 = (__int64)(*(__int64*)((char*)(v1017) + 224));
+        objectReference = (__int64)(*(__int64*)((char*)(v1017) + 224));
         owner = (__int64)ExtraDataList_GetOwner((__int64)(v1016));
-        if (owner == v1018) {
+        if (owner == objectReference) {
             v1032 = (__int64)(*(__int64*)((char*)(aspExtra)));
             ExtraDataList_RemoveOwnership((__int64)(v1032));
         }
@@ -22317,9 +22317,9 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
                 v1304 = (__int64)(v1011);
             }
             if (v1304 == v1296) {
-                v1320 = (__int64)((TESObjectREFR*)(v1014))->GetBiped((int)((int)(0)), (__int64)(v1295));
+                biped = (__int64)((TESObjectREFR*)(v1014))->GetBiped((int)((int)(0)), (__int64)(v1295));
                 v1329 = (unsigned int)((int)(*(int*)BGSEquipIndex_DEFAULT));
-                Actor_AdjustArrowsInQuiver((__int64)(v1297), (__int64)(v1320), (int)((int)(v1329)), (int)((int)(0)));
+                Actor_AdjustArrowsInQuiver((__int64)(v1297), (__int64)(biped), (int)((int)(v1329)), (int)((int)(0)));
                 v1296 = (__int64)((__int64)(apObj));
                 v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
             }
@@ -22339,8 +22339,8 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
         }
     }
     if (v1277 != (__int64)0) {
-        v1365 = (unsigned int)(*(int*)((char*)(v1014) + 16));
-        t86 = (unsigned char)((unsigned char)(v1365 >> (unsigned char)11) & (unsigned char)1);
+        formFlags = (unsigned int)(*(int*)((char*)(v1014) + 16));
+        t86 = (unsigned char)((unsigned char)(formFlags >> (unsigned char)11) & (unsigned char)1);
         if (t86 == (unsigned char)0) {
             v1367 = (__int64)(((unsigned char)*(unsigned char*)((char*)(v1277) + 26) == (unsigned char)65) ? v1277 : v1011);
             if (v1367 != (__int64)0) {
@@ -24429,13 +24429,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void Actor_DeleteCurrentProcess(Actor* self)
 {
     Actor_PreDeleteCachedActorValues();
-    AIProcess* value2 = self->pCurrentProcess;
-    if (value2 != 0) {
-        AIProcess_dtor(value2);
+    AIProcess* oldCurrentProcess = self->pCurrentProcess;
+    if (oldCurrentProcess != 0) {
+        AIProcess_dtor(oldCurrentProcess);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCurrentProcess, 0);
     }
     self->pCurrentProcess = nullptr;
 }
@@ -27494,8 +27494,8 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
     } brefreshClothExtraDataCache;
     __int64 ptr;
     __int64 bodyPartData;
-    __int64 ptr2;
-    __int64 value4;
+    __int64 bodyPart;
+    __int64 faceNodeSkinned;
     __int64 sixth2;
     __int64 ninth2;
     __int64 eighth2;
@@ -27514,12 +27514,12 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
         }
         bodyPartData = Actor_GetBodyPartData(obj);
         if (bodyPartData != 0) {
-            ptr2 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (unsigned int)aeLimbIndex);
-            brefreshClothExtraDataCache.seventh = ptr2;
-            if (ptr2 != 0) {
+            bodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (unsigned int)aeLimbIndex);
+            brefreshClothExtraDataCache.seventh = bodyPart;
+            if (bodyPart != 0) {
                 brefreshClothExtraDataCache.first = 0;
-                brefreshClothExtraDataCache.second = (unsigned char)((unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)ptr2 + 0x114) >> 4) & 1);
-                value4 = (__int64)((Actor *)obj)->GetFaceNodeSkinned();
+                brefreshClothExtraDataCache.second = (unsigned char)((unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)bodyPart + 0x114) >> 4) & 1);
+                faceNodeSkinned = (__int64)((Actor *)obj)->GetFaceNodeSkinned();
                 sixth2 = brefreshClothExtraDataCache.sixth;
                 ninth2 = (__int64)&brefreshClothExtraDataCache.ninth;
                 eighth2 = (__int64)&brefreshClothExtraDataCache.eighth;
@@ -27533,9 +27533,9 @@ void Actor_HideDismemberedLimb(__int64 obj, int aeLimbIndex, __int64 apDismember
                 brefreshClothExtraDataCache.item16 = (__int64)&apReplacementLimb;
                 brefreshClothExtraDataCache.item17 = (__int64)&brefreshClothExtraDataCache;
                 NiNode_ForEachChild_lambda_b643950f(sixth2, ninth2);
-                if (value4 != 0) {
+                if (faceNodeSkinned != 0) {
                     if (aeLimbIndex == BGSBodyPartDefs::LIMB_HEAD_1) {
-                        BGSBodyPart_HideShowMeatcap(value4, (unsigned int)*(unsigned char*)((char*)(__int64)brefreshClothExtraDataCache.seventh + 0x120), 101, 1, 0);
+                        BGSBodyPart_HideShowMeatcap(faceNodeSkinned, (unsigned int)*(unsigned char*)((char*)(__int64)brefreshClothExtraDataCache.seventh + 0x120), 101, 1, 0);
                     }
                 }
                 if (brefreshClothExtraDataCache.first != 0) {
@@ -27793,9 +27793,9 @@ void Actor_ClearDismemberedLimbs(__int64 self)
     if (BGSBodyPartData_pPlayerBodyPartData != 0) {
         v1024 = ((void*)self == TESObjectREFR_pPlayerRefr) ? BGSBodyPartData_pPlayerBodyPartData : 0;
     }
-    __int64 v1031 = ((Actor*)self)->GetVisualsRace();
+    __int64 visualsRace = ((Actor*)self)->GetVisualsRace();
     if (v1024 == 0) {
-        if (v1031 == 0 || (v1024 = (void*)TESRace_GetBodyPartData(v1031)) == 0) {
+        if (visualsRace == 0 || (v1024 = (void*)TESRace_GetBodyPartData(visualsRace)) == 0) {
             v1024 = BGSBodyPartData_pDefaultBodyPartData;
         }
     }
@@ -27813,10 +27813,10 @@ void Actor_ClearDismemberedLimbs(__int64 self)
                         BSVisit_TraverseScenegraphGeometries_lambda_770c739d(elem, &flag);
                     }
                 }
-                __int64 v1129 = ((Actor*)self)->GetFaceNodeSkinned();
-                if (v1129 != 0) {
-                    ((NiNode*)v1076)->AttachChild(v1129, 1);
-                    BipedAnim_AttachToSkeleton(v1076, v1129, 0, 0);
+                __int64 faceNodeSkinned = ((Actor*)self)->GetFaceNodeSkinned();
+                if (faceNodeSkinned != 0) {
+                    ((NiNode*)v1076)->AttachChild(faceNodeSkinned, 1);
+                    BipedAnim_AttachToSkeleton(v1076, faceNodeSkinned, 0, 0);
                 }
                 __int64 spExtraList_pPtr2 = ExtraDataList_GetDismembermentExtra(*(__int64 *)&((fields::Actor *)self)->spExtraList_pPtr);
                 if (spExtraList_pPtr2 != 0) {
@@ -30838,12 +30838,12 @@ uint64_t AIProcess_GetPerkRank(AIProcess*, Actor*, uint64_t);
 
 uint64_t Actor_GetPerkRank(Actor* self, uint64_t apPerk)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = AIProcess_GetPerkRank(value1, self, apPerk);
+    AIProcess* currentProcess = self->pCurrentProcess;
+    if (!(currentProcess == 0)) {
+        const uint64_t callResult1 = AIProcess_GetPerkRank(currentProcess, self, apPerk);
         return static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     }
-    return reinterpret_cast<uint64_t>(value1);
+    return reinterpret_cast<uint64_t>(currentProcess);
 }
 
 // @f4 0x140da6640  game/ai/Actor.cpp:34054

@@ -177,11 +177,11 @@ void HUDScreenModel::InitModel()
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
     }
-    float value1 = fUIFlatModel_TranslateY_uValue_str;
-    float value2 = fUIFlatModel_TranslateZ_uValue_str;
+    float translateY = fUIFlatModel_TranslateY_uValue_str;
+    float translateZ = fUIFlatModel_TranslateZ_uValue_str;
     result->m_kLocal_m_Translate_x = fUIFlatModel_TranslateX_uValue_str;
-    result->m_kLocal_m_Translate_y = value1;
-    result->m_kLocal_m_Translate_z = value2;
+    result->m_kLocal_m_Translate_y = translateY;
+    result->m_kLocal_m_Translate_z = translateZ;
     data.pCamera = 0;
     data.m10 = 0;
     data.FadeNodeDepth = 0;

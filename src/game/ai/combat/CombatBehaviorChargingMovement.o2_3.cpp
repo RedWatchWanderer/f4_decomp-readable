@@ -455,14 +455,14 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(Combat
     CombatPathingRequest_SaveGame();
     CombatPathingGoalPolicyWithdraw_SaveGame(reinterpret_cast<uint64_t>(&self->GoalData), apSaveGameBuffer);
     CombatPathingSearchPolicyStandard_SaveGame(reinterpret_cast<uint64_t>(&self->SearchData), apSaveGameBuffer);
-    const float value561 = self->SearchData.fGoalDirection;
-    const uint32_t value641 = apSaveGameBuffer->iBufferPosition;
-    if (!((value641 + 4) <= apSaveGameBuffer->iBufferSize)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value641 + 4));
+    const float goalDirection = self->SearchData.fGoalDirection;
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint64_t value881 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value881) = value561;
-    apSaveGameBuffer->iBufferPosition = (value641 + 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + buffer) = goalDirection;
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw
 
@@ -3415,12 +3415,12 @@ void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
             CombatSharedPathT_CombatCoveredPath_UpdatePath(self);
         } else {
             if (!(((value301 + 0xfffffff9u) & 0xfffffffdu) == 0)) {
-                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-                if (!(value641 == 0)) {
+                const uint64_t movementRequest = *reinterpret_cast<const uint64_t*>(self + 0x98);
+                if (!(movementRequest == 0)) {
                     CombatSharedPathT_CombatCoveredPath_UpdatePartner(self);
                 } else {
-                    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x78);
-                    if (!(value841 == 0)) {
+                    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x78);
+                    if (!(path == 0)) {
                         CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(self);
                     } else {
                         CombatPath_SetState(self, CombatPath::FAILED);

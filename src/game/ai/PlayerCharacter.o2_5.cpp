@@ -4596,12 +4596,12 @@ void PerkUtilities_RemoveGrenadeTrajectory()
     if (value10 != 0)
     {
         Object5* sub = (Object5*)&value10->m20;
-        long result6 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result6) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
-        value14 = result6;
+        value14 = refCount;
     }
 }
 }   // namespace ns_PerkUtilities_RemoveGrenadeTrajectory
@@ -4709,17 +4709,17 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 {
     uint32_t itime;
     uint8_t *self;
-    uint8_t *v2;
+    uint8_t *worldSpace;
 
     self = (uint8_t *)0x0;
     if (*(uint8_t **)(pPlayer + 0xb8) != (uint8_t *)0x0) {
         self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0((uint8_t *)(pPlayer))))->GetEncounterZone()));
     }
     else {
-        v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
-        if (v2 != (uint8_t *)0x0) {
-            v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
-            self = ((uint8_t *)(((TESWorldSpace *)(v2))->GetEncounterZone()));
+        worldSpace = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
+        if (worldSpace != (uint8_t *)0x0) {
+            worldSpace = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
+            self = ((uint8_t *)(((TESWorldSpace *)(worldSpace))->GetEncounterZone()));
         }
     }
     if (self != apNewZone) {
@@ -4874,9 +4874,9 @@ float TESObjectREFR_GetDistanceSqFromReference(unsigned __int64, unsigned __int6
 
 unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int64 apRef1, unsigned __int64 apRef2)
 {
-	unsigned __int64 v0 = pPlayer;
-	float distanceSqFromReference = TESObjectREFR_GetDistanceSqFromReference(apRef1, v0, 0, 0, 1);
-	float distanceSqFromReference2 = TESObjectREFR_GetDistanceSqFromReference(apRef2, v0, 0, 0, 1);
+	unsigned __int64 player = pPlayer;
+	float distanceSqFromReference = TESObjectREFR_GetDistanceSqFromReference(apRef1, player, 0, 0, 1);
+	float distanceSqFromReference2 = TESObjectREFR_GetDistanceSqFromReference(apRef2, player, 0, 0, 1);
 	return (int)(distanceSqFromReference - distanceSqFromReference2);
 }
 }   // namespace ns_PlayerCharacter_lambda_2a26719a_operator_call

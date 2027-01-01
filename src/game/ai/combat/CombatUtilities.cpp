@@ -4544,9 +4544,9 @@ uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
     if (!(arItem->pObject->cFormType != 0x2b)) {
-        TBO_InstanceData* value91 = arItem->spInstanceData.pPtr;
-        if (!(value91 == 0)) {
-            const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value91) + 0x110);
+        TBO_InstanceData* instanceData = arItem->spInstanceData.pPtr;
+        if (!(instanceData == 0)) {
+            const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(instanceData) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
             const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arItem->pObject) + 0x2a8);

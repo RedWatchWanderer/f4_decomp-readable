@@ -1942,11 +1942,11 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
     __int64 nPC;
     __int64 headPart;
     __int64 v1036;
-    __int64 v1037;
+    __int64 player;
     __int64 v1043;
     __int64 objectByName;
-    __int64 v1088;
-    __int64 v1097;
+    __int64 newGeo;
+    __int64 oldGeo;
     __int64 t13;
     __int64 t19;
     __int64 t23;
@@ -1959,10 +1959,10 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
         headPart = (__int64)TESNPC_GetHeadPart_2((__int64)(nPC), (unsigned int)((unsigned int)(v1005) + (unsigned int)2));
         v1036 = (__int64)(headPart);
         if (headPart != (__int64)0) {
-            v1037 = (__int64)((__int64)(*(__int64*)pPlayer));
-            if ((__int64)((__int64)(apActor)) == v1037) {
-                (*(__int64*)((char*)(v1037)));
-                v1043 = (__int64)((PlayerCharacter*)(v1037))->GetCurrent3D();
+            player = (__int64)((__int64)(*(__int64*)pPlayer));
+            if ((__int64)((__int64)(apActor)) == player) {
+                (*(__int64*)((char*)(player)));
+                v1043 = (__int64)((PlayerCharacter*)(player))->GetCurrent3D();
             } else {
                 (*(__int64*)((char*)(apActor)));
                 v1043 = (__int64)((TESObjectREFR*)(apActor))->Get3D();
@@ -1973,26 +1973,26 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
                 _InterlockedIncrement((long*)(t13));
                 (*(__int64*)((char*)(objectByName)));
                 v1005 = (__int64)(objectByName);
-                v1088 = (__int64)((NiObject*)(objectByName))->IsGeometry();
+                newGeo = (__int64)((NiObject*)(objectByName))->IsGeometry();
                 goto LocalL;
             }
         }
     }
-    v1088 = (__int64)(v1005);
+    newGeo = (__int64)(v1005);
     LocalL:;
-    v1097 = (__int64)(*(__int64*)((char*)(arGeo)));
-    if (v1097 != v1088) {
-        if (v1088 != (__int64)0) {
-            t19 = (__int64)((__int64)&*(int*)((char*)(v1088) + 8));
+    oldGeo = (__int64)(*(__int64*)((char*)(arGeo)));
+    if (oldGeo != newGeo) {
+        if (newGeo != (__int64)0) {
+            t19 = (__int64)((__int64)&*(int*)((char*)(newGeo) + 8));
             _InterlockedIncrement((long*)(t19));
         }
-        *(__int64*)((char*)(arGeo)) = (__int64)(v1088);
-        if (v1097 != (__int64)0) {
-            t23 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+        *(__int64*)((char*)(arGeo)) = (__int64)(newGeo);
+        if (oldGeo != (__int64)0) {
+            t23 = (__int64)((__int64)&*(int*)((char*)(oldGeo) + 8));
             t25 = (int)_InterlockedDecrement((long*)(t23));
             if (t25 == (int)0) {
-                (*(__int64*)((char*)(v1097)));
-                ((NiRefObject*)(v1097))->DeleteThis();
+                (*(__int64*)((char*)(oldGeo)));
+                ((NiRefObject*)(oldGeo))->DeleteThis();
             }
         }
     }
@@ -2285,8 +2285,8 @@ void ClearHeadTrackTarget_OptionalDefaultHold(void* apArg1, void* arMHData, void
     if (value8 != 0)
     {
         NiRefObject* sub2 = (NiRefObject*)&value8->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub2->DeleteThis();
         }
@@ -2349,7 +2349,7 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
     layout::TESRace* prace;
     unsigned int uichannelCount;
     unsigned int v1005;
-    __int64 v1006;
+    __int64 phonemeTargetsBuffer;
     __int64 v1007;
     unsigned char t3;
     if ((__int64)arData->NonMorphChannelsInstance.pInstanceData == (__int64)0) {
@@ -2364,9 +2364,9 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
             std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) return;
         }
         if ((int)prace->pPhonemeTargetsA.iSize != (int)0) {
-            v1006 = (__int64)(prace->pPhonemeTargetsA.pBuffer);
+            phonemeTargetsBuffer = (__int64)(prace->pPhonemeTargetsA.pBuffer);
             v1007 = (__int64)((__int64)72 + reinterpret_cast<__int64>(arActor));
-            NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)((int)(uichannelCount)), (__int64)(v1006), (__int64)(v1007));
+            NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)((int)(uichannelCount)), (__int64)(phonemeTargetsBuffer), (__int64)(v1007));
             return;
         }
     }
@@ -2751,7 +2751,7 @@ inline void decref_18(int * v1, uint64_t * home_8)
 bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriorityC,uint64_t arSubGraphHandle,uint64_t arSubGraphID)
 {
     char v2;
-    bool v3;
+    bool result;
     uint64_t *spmanager;
 
     spmanager = (uint64_t *)0x0;
@@ -2759,16 +2759,16 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
-            v3 = 1;
+            result = 1;
             goto LAB;
         }
     }
-    v3 = 0;
+    result = 0;
 LAB:
     if (spmanager != (uint64_t *)0x0) {
         decref_18((int *)(spmanager + 1), spmanager);
     }
-    return v3;
+    return result;
 }
 }   // namespace ns_RequestDefaultSubGraph_AIProcess_High
 
@@ -10746,14 +10746,14 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
         uint8_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    const uint64_t processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     localState1.value1 = *reinterpret_cast<const uint32_t*>(arEvt);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arEvt + 0x4);
     localState1.value2 = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    if (value2 == 0) {
+    if (processLists == 0) {
         return Continue;
     }
-    ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(value2, reinterpret_cast<uintptr_t>(&localState1));
+    ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(processLists, reinterpret_cast<uintptr_t>(&localState1));
     return Continue;
 }
 

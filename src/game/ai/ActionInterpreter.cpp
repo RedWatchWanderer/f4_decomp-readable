@@ -31,8 +31,8 @@ bool ActionInterpreter_InterpretAction(BGSActionData* arData)
         }
         return value5;
     }
-    char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(BSTSingletonSDMBase_pinstanceS_TESIdleManager, arData);
-    bool bretVal = result7 != 0;
+    char* idle = TESIdleManager_GetIdleToPlay_BGSActionData(BSTSingletonSDMBase_pinstanceS_TESIdleManager, arData);
+    bool bretVal = idle != 0;
     if (bretVal == 0) {
         arData->iResult = 0xFFFFFFFF;
     }

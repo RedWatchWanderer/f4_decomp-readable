@@ -532,7 +532,7 @@ void CombatPath_Start(__int64 self)
     unsigned int v1043;
     __int64 v1052;
     __int64 v1053;
-    unsigned int v1054;
+    unsigned int flags;
     unsigned int v1055;
     __int64 v1056;
     __int64 v1069;
@@ -566,8 +566,8 @@ void CombatPath_Start(__int64 self)
             if (v1052 != (__int64)0) {
                 v1053 = (__int64)(*(__int64*)((char*)(v1052) + 808));
                 if (v1053 != (__int64)0) {
-                    v1054 = (unsigned int)(*(int*)((char*)(self) + 56));
-                    v1043 = (unsigned int)(v1054 >> (unsigned char)4);
+                    flags = (unsigned int)(*(int*)((char*)(self) + 56));
+                    v1043 = (unsigned int)(flags >> (unsigned char)4);
                     t10 = (unsigned char)((unsigned char)(v1043) & (unsigned char)1);
                     if (t10 == (unsigned char)0) {
                         v1055 = (unsigned int)(*(int*)((char*)(self) + 20));
@@ -741,8 +741,8 @@ void CombatPath::Stop()
                 }
             }
             NiRefObject* sub = (NiRefObject*)((uint8_t*)raw + 0x20);
-            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -2394,16 +2394,16 @@ void CombatPath_LoadGame(layout::CombatPath* self, uint64_t apLoadGameBuffer)
     AITimer_LoadGame(reinterpret_cast<uint64_t>(&self->RetryTimer), apLoadGameBuffer);
     CombatFlagsT_int_LoadGame(reinterpret_cast<uint64_t>(&self->Flags), apLoadGameBuffer);
     const uint64_t callResult1351 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    CombatPathController* value1401 = self->spPathController.m_pObject;
-    if (!(reinterpret_cast<uint64_t>(value1401) == callResult1351)) {
+    CombatPathController* oldPathController = self->spPathController.m_pObject;
+    if (!(reinterpret_cast<uint64_t>(oldPathController) == callResult1351)) {
         if (!(callResult1351 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1351)->value);
         }
         self->spPathController.m_pObject = reinterpret_cast<CombatPathController*>(callResult1351);
-        if (!(value1401 == 0)) {
-            const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value));
+        if (!(oldPathController == 0)) {
+            const uint32_t atomicValue1671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathController)->value));
             if (!(atomicValue1671 != 0)) {
-                reinterpret_cast<NiRefObject*>(value1401)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldPathController)->DeleteThis();
                 return;
             } else {
                 return;
@@ -2899,12 +2899,12 @@ void CombatPath::StopMoving(float afDecelerationMult)
             value3 = fCombatPathingStopDecelerationMult_uValue_str;
         }
         Actor_StopMoving(ptr2, value3);
-        BSTSmartPointer_MovementControllerNPC* result3 = Actor_QMovementControllerNPC(ptr2);
-        auto t1 = result3->pPtr;
+        BSTSmartPointer_MovementControllerNPC* movementControllerNPC = Actor_QMovementControllerNPC(ptr2);
+        auto t1 = movementControllerNPC->pPtr;
         MovementControllerNPC_SetSprinting(t1, false);
         NiRefObject* sub = (NiRefObject*)((uint8_t*)ptr2 + 0x20);
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ffu) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ffu) == 0)
         {
             sub->DeleteThis();
         }
@@ -4247,7 +4247,7 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apSaveGameBuffer;
     float v1;
-    int64_t v2;
+    int64_t destinationArrayBuffer;
     uint32_t v3;
     uint64_t v4;
     int64_t index;
@@ -4263,9 +4263,9 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
     if (v3 != 0) {
         v4 = (uint64_t)v3;
         do {
-            v2 = *(int64_t *)self;
-            ((BGSWorldLocation *)((uint8_t *)(v2 + index)))->SaveGame((BGSSaveGameBuffer *)(a1));
-            v1 = *(float *)((uint8_t *)(v2 + index) + 0x18);
+            destinationArrayBuffer = *(int64_t *)self;
+            ((BGSWorldLocation *)((uint8_t *)(destinationArrayBuffer + index)))->SaveGame((BGSSaveGameBuffer *)(a1));
+            v1 = *(float *)((uint8_t *)(destinationArrayBuffer + index) + 0x18);
             v3 = *(int *)(a1 + 0x14) + 4;
             if (v3 > *(uint32_t *)(a1 + 0x10)) {
                 ((BGSSaveGameBuffer *)(a1))->ExpandBuffer(v3);
@@ -5048,8 +5048,8 @@ void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor*
     if ((apArg3.cFormType == ACHR_ID ? &apArg3 : 0) != 0)
     {
         TESObjectREFR* value = (TESObjectREFR*)(apArg3.cFormType == ACHR_ID ? &apArg3 : 0);
-        int value2 = arActor.hCurrentCombatTarget;
-        if (((Actor_GetActorHandle((apArg3.cFormType == ACHR_ID ? &apArg3 : 0), &tmp, &apArg3))->m0) == value2 && arActor.pCombatController->pCombatState->bTargetKnown == 0)
+        int currentCombatTargetHandle = arActor.hCurrentCombatTarget;
+        if (((Actor_GetActorHandle((apArg3.cFormType == ACHR_ID ? &apArg3 : 0), &tmp, &apArg3))->m0) == currentCombatTargetHandle && arActor.pCombatController->pCombatState->bTargetKnown == 0)
         {
             if ((CombatGroup_GetTargetLastKnownLocation(arActor.pCombatController->pCombatGroup, value, arRefWorldLoc, 3.402823466e+38f)) != 0)
             {
@@ -5593,13 +5593,13 @@ bool CombatPathManager_QueueRequest(void* apArg1, void* apPath, BSTSmartPointer_
             long old = _InterlockedExchangeAdd((long*)&pathData.spPath->uiRefCount, -1);
             if ((old - 1) == 0)
             {
-                BSPathingSolution* value12 = pathData.spPath;
-                BSPathingSolution_dtor(value12);
+                BSPathingSolution* oldPath = pathData.spPath;
+                BSPathingSolution_dtor(oldPath);
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value12, 0);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
             }
         }
         if (pathData.spRequest != 0)
@@ -7089,11 +7089,11 @@ public:
 
 void CombatPath_ForEachPathController_lambda_dbde230e(uint64_t self, uint64_t arFunctor)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value61 == 0) {
+    const uint64_t pathController = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (pathController == 0) {
         return;
     } else {
-        uint64_t loopValue1 = value61;
+        uint64_t loopValue1 = pathController;
         for (;;) {
             const uint64_t pnextPathController = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x10);
             reinterpret_cast<DispatchInterface_2a*>(loopValue1)->Update(*reinterpret_cast<const uint64_t*>(arFunctor));

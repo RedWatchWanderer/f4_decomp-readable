@@ -204,10 +204,10 @@ void CombatBehaviorContextMagic_dtor(CombatBehaviorContextMagic* apArg1)
     }
     if (apArg1->spCaster != 0)
     {
-        CombatMagicCaster* value3 = apArg1->spCaster;
+        CombatMagicCaster* oldCaster = apArg1->spCaster;
         if (_InterlockedDecrement((long*)&apArg1->spCaster->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldCaster->DeleteThis();
         }
     }
     CombatStaticBlackboardMemberArray* result3 = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
@@ -5731,18 +5731,18 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(uint64_t self, layout::CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    const uint32_t value151 = apThread->uiStackPosition;
-    const uint64_t value241 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    AITimer_SaveGame((static_cast<uint64_t>(value151) + value241), reinterpret_cast<uint64_t>(apSaveGameBuffer));
-    const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(value151) + value241) + 0x8);
-    const uint32_t value421 = apSaveGameBuffer->iBufferPosition;
-    if (!((value421 + 1) <= apSaveGameBuffer->iBufferSize)) {
-        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value421 + 1));
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    AITimer_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer), reinterpret_cast<uint64_t>(apSaveGameBuffer));
+    const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x8);
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 1) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (bufferPosition + 1));
     }
-    const uint32_t value621 = apSaveGameBuffer->iBufferPosition;
-    const uint64_t value651 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value621) + value651) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
-    apSaveGameBuffer->iBufferPosition = (value421 + 1);
+    const uint32_t oldBufferPosition = apSaveGameBuffer->iBufferPosition;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = static_cast<uint8_t>(static_cast<uint32_t>(value381));
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 1);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell
 

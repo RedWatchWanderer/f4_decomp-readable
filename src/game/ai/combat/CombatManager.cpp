@@ -650,9 +650,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 void CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatManager;
+    const uint64_t combatManager = BSTSingletonSDMBase_pinstanceS_CombatManager;
     outputValue1 = arJobList;
-    CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    CombatManager_ForEachCombatant_lambda_0170166f(combatManager, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_CombatManager_QueueCombatJobs
 
@@ -1984,11 +1984,11 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
     int v_lh0;
     __int64 v1035;
     __int64 actorHandle;
-    __int64 v1051;
+    __int64 jobList;
     unsigned int v1053;
     __int64 v1068;
     unsigned int interlockedDecrement;
-    unsigned int v1086;
+    unsigned int combatGroupsSize;
     __int64 v_lh2;
     __int64 t4;
     __int64 t14;
@@ -2013,9 +2013,9 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                         v1035 = GetSmartPointer((uint32_t)v_lh0);
                         if (v1035 != (__int64)0) {
                             actorHandle = (__int64)Actor_GetActorHandle((__int64)(v1035), (__int64)(&v_lh2));
-                            v1051 = (__int64)(*(__int64*)((char*)(arFunctor)));
+                            jobList = (__int64)(*(__int64*)((char*)(arFunctor)));
                             v1053 = (unsigned int)(*(int*)((char*)(actorHandle)));
-                            BSJobs_JobList_AddJob((__int64)(v1051), CombatUpdateJob, (int)((int)(v1053)), (int)((int)(0)));
+                            BSJobs_JobList_AddJob((__int64)(jobList), CombatUpdateJob, (int)((int)(v1053)), (int)((int)(0)));
                             v1068 = (__int64)(v1035 + (__int64)32);
                             t14 = (__int64)((__int64)&*(int*)((char*)(v1068) + 8));
                             interlockedDecrement = (int)_InterlockedDecrement((long*)(t14));
@@ -2029,9 +2029,9 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                     } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
                 }
             }
-            v1086 = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
+            combatGroupsSize = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
             v1011 = (unsigned int)(v1011 + (unsigned int)1);
-        } while (v1011 < v1086);
+        } while (v1011 < combatGroupsSize);
     }
     return (int)((int)(1));
 }

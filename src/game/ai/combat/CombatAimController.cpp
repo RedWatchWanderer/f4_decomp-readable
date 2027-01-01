@@ -370,9 +370,9 @@ extern float AITimer_fTimer;
 
 void CombatAimController_Update(CombatAimController* apThis)
 {
-	float v0 = AITimer_fTimer;
+	float timer = AITimer_fTimer;
 	apThis->UpdateTimer_fTargetTime = 0;
-	apThis->UpdateTimer_fStartTime = v0;
+	apThis->UpdateTimer_fStartTime = timer;
 }
 }   // namespace ns_CombatAimController_Update
 
@@ -5042,7 +5042,7 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self,int64_t argument2)
 
 {
-  int64_t value1;
+  int64_t fireNode;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)NiRefObject_vftable;
@@ -5087,11 +5087,11 @@ uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self
   *(uint64_t *)((int64_t)self + 0xac) = *(uint64_t *)(argument2 + 0xac);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = *(uint32_t *)(argument2 + 0xb4);
   self[0x17] = *(uint64_t *)(argument2 + 0xb8);
-  value1 = *(int64_t *)(argument2 + 0xb8);
-  if (value1 != 0) {
-        _InterlockedIncrement((long *)((int *)(value1 + 8)));
+  fireNode = *(int64_t *)(argument2 + 0xb8);
+  if (fireNode != 0) {
+        _InterlockedIncrement((long *)((int *)(fireNode + 8)));
   }
-  self[0x17] = value1;
+  self[0x17] = fireNode;
   *(uint32_t *)(self + 0x18) = *(uint32_t *)(argument2 + 0xc0);
   BSFixedString_ctor_2((uint64_t)(self + 0x19),(uint64_t)(argument2 + 200));
   return self;
@@ -5232,8 +5232,8 @@ extern unsigned char CombatAimControllerBase_vftable[];
 uint64_t CombatProjectileAimController_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0xc8));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
-    if (value2 == 0) {
+    const uint64_t fireNode = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    if (fireNode == 0) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
         if (value3 == 0) {
@@ -5244,7 +5244,7 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(fireNode + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
@@ -5256,7 +5256,7 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
+    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(fireNode)->DeleteThis();
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
     if (value6 == 0) {
@@ -7160,11 +7160,11 @@ CombatDisableAimController* CombatDisableAimController_scalar_deleting_dtor(Comb
     {
         CombatDisableAimController_SetAttackingDisabled(apArg1, 0);
     }
-    void* value2 = apArg1->pCombatController;
+    void* combatController = apArg1->pCombatController;
     apArg1->m0 = CombatAimController_vftable;
-    if (value2 != 0)
+    if (combatController != 0)
     {
-        CombatController_RemoveAimController(value2, apArg1);
+        CombatController_RemoveAimController(combatController, apArg1);
     }
     apArg1->m0 = CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(apArg1);
