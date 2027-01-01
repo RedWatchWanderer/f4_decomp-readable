@@ -5773,7 +5773,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct TerminalMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: TerminalMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *TerminalMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -5796,7 +5796,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct TerminalMenuButtons
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: TerminalMenuButtons::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *TerminalMenuButtons_scalar_deleting_dtor(unsigned int flag);
 };
 

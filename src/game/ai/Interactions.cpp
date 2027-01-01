@@ -2007,7 +2007,7 @@ struct HandleTableEntry
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 // Drops the table's reference to every object, last slot first, deleting those that reach zero.
-// src: reasoned name (exit-time release of every reference held by the handle table)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time release of every reference held by the handle table)
 void ReleaseHandleTableObjects()
 {
     int slot = 0x1fffff;

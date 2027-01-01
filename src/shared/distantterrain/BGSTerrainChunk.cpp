@@ -5295,7 +5295,7 @@ BGSTerrainChunk* BGSTerrainChunk::BGSTerrainChunk_scalar_deleting_dtor(uint32_t 
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSBtrDB {
 // Releases a tracked allocation after tearing down its two owned references.
 // BSFixedString_dtor releases the tracked form at offset 0x20; BGSBtrDB_DBTraits_ArgsType_dtor drops
-// the two remaining references held by the object.  // src: reasoned name
+// the two remaining references held by the object.  // Original: BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs::scalar deleting destru.... src: reasoned name
 void BSFixedString_dtor(void* form);
 void BGSBtrDB_DBTraits_ArgsType_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);

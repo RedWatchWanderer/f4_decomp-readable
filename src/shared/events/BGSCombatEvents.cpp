@@ -447,7 +447,7 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
-// Returns the block to the engine heap.  src: reasoned name
+// Returns the block to the engine heap.  Original: BGSStoryEventMember::scalar deleting destructor. src: reasoned name
 static inline void FreeBlock(void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)

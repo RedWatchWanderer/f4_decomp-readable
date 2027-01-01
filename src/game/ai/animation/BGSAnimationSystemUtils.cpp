@@ -4694,7 +4694,7 @@ void* BSTObjectDictionary_scalar_deleting_dtor_IHandlerFunctor(Object* apArg1, i
 
 // @f4 0x140f98240
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSResponse {
-// A reference-counted object whose first vtable slot releases it.  src: reasoned name
+// A reference-counted object whose first vtable slot releases it.  Original: BSTScatterTableEntry<BSFixedString,BSTSmartPointer<BSResponse<BSFixedString,Actor,BSFixedString,DoNothingUnhandledPol.... src: reasoned name
 struct BSResponse {
     virtual ~BSResponse();
     long uiRefCount;      // 0x08
@@ -4908,7 +4908,7 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 extern void AnimationGraph_dtor(void* object);
 extern void MemoryManager_UpdateInitState(void*, unsigned int*);
 extern void MemoryManager_Deallocate(void*, void*, bool);
-// src: reasoned name; destructor clears a singleton and optionally frees its allocation.
+// Original: AnimationGraph::scalar deleting destructor. src: reasoned name; destructor clears a singleton and optionally frees its allocation.
 void* DeleteSingletonOwner(void* object, unsigned int flags)
 {
     AnimationGraph_dtor(object);

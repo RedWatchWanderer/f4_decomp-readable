@@ -12,7 +12,7 @@ extern "C" uint8_t Projectile_fMostCommonRadius2S[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'Projectile::fMostCommonRadius2S'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -32,7 +32,7 @@ extern "C" uint8_t Projectile_fMostCommonRadius3S[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'Projectile::fMostCommonRadius3S'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

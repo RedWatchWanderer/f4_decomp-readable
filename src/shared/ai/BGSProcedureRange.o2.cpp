@@ -1479,7 +1479,7 @@ extern "C" float vBS2HkScaleSC_BGSProcedureRange;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSProcedureRange;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSProcedureRange;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSProcedureRange()
 {
     float v = fBS2HkScaleSC_BGSProcedureRange;

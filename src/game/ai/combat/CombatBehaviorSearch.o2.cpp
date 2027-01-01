@@ -667,7 +667,7 @@ Object* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicySearch_
 
 // @f4 0x1411a7700
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-// The sub-object destroyed before the owning object.  src: reasoned name
+// The sub-object destroyed before the owning object.  Original: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::scalar deleting destructor. src: reasoned name
 struct OwnedPart {
     char data[0x100];
 };
@@ -768,7 +768,7 @@ Object* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicySearchW
 
 // @f4 0x1411a7850
 namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation {
-// The engine memory manager with its one-time-init state.  src: reasoned name
+// The engine memory manager with its one-time-init state.  Original: CombatNavmeshSearchTunnel<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyStandard>::scalar delet.... src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -1482,7 +1482,7 @@ CombatPathT* CombatPathT_scalar_deleting_dtor_CombatPathingGoalPolicySearchWande
 
 // @f4 0x1411a8180
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyInvestigateLocation {
-// The engine memory manager with its one-time-init state.  src: reasoned name
+// The engine memory manager with its one-time-init state.  Original: CombatPathingRequestGeneric<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyStandard>::scalar del.... src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
@@ -1675,7 +1675,7 @@ struct CombatBehaviorSearchCenter {
     NiRefObject* spPath;
 };
 
-// src: reasoned name (scalar deleting destructor: drops the held reference, then frees the block when asked)
+// Original: CombatBehaviorSearchCenter::scalar deleting destructor. src: reasoned name (scalar deleting destructor: drops the held reference, then frees the block when asked)
 CombatBehaviorSearchCenter* ReferenceHolder_ScalarDeletingDestructor(CombatBehaviorSearchCenter* holder,
                                                                             uint32_t flags)
 {

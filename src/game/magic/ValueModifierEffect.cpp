@@ -1510,7 +1510,7 @@ void ValueModifierEffect_Instantiate();
 void ValueModifierEffect_CheckTarget();
 }
 
-// src: reasoned name -- registers a handler table with the runtime.
+// Original: dynamic initializer for '(anonymous namespace)::valueModifierRegistrar'. src: reasoned name -- registers a handler table with the runtime.
 void RegisterHandlerTable()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(&valueModifierRegistrar, EffectArchetypes::VALUE_MODIFIER, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
@@ -1519,7 +1519,7 @@ void RegisterHandlerTable()
 // @f4 0x142bd6480
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

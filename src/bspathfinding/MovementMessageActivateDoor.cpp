@@ -980,7 +980,7 @@ struct BSPathingDoor {
 };
 
 // The movement message door object.
-// src: reasoned name
+// Original: MovementMessageDoor::scalar deleting destructor. src: reasoned name
 struct MovementMessageDoor {
     void* vtable;            // +0x00
     char pad8[8];

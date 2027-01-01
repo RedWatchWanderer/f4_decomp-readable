@@ -628,7 +628,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct SitWaitMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SitWaitMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SitWaitMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -846,7 +846,7 @@ struct HandleTableEntry {
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];   // the handle table
 
-// src: reasoned name (exit-time destructor: releases every handle table slot, last to first)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every handle table slot, last to first)
 void DestroyHandleTable()
 {
     int remaining = 0x200000 - 1;

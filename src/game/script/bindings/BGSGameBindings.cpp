@@ -7467,7 +7467,7 @@ void MemoryManager_UpdateInitState(LocalMemoryManager* pool, int* initFlag);
 void MemoryManager_Deallocate(LocalMemoryManager* pool, void* block, int flags);
 void BSScript_NF_util_NativeFunctionBase_dtor(void* object);
 
-// src: reasoned name (scalar deleting destructor: runs the destructor, then returns the block to the heap)
+// Original: BSScript::NativeFunction1<BSScript::StaticFunctionTag,bool,float>::scalar deleting destructor. src: reasoned name (scalar deleting destructor: runs the destructor, then returns the block to the heap)
 void* ScalarDeletingDestructor(void* object, unsigned int flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(object);
@@ -13972,7 +13972,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameBindings()
 // @f4 0x142bf9600
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

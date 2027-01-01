@@ -549,7 +549,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneActionNPCResponseDialogue;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneActionNPCResponseDialogue;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneActionNPCResponseDialogue;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionNPCResponseDialogue()
 {
     float v = fBS2HkScaleSC_BGSSceneActionNPCResponseDialogue;
@@ -566,7 +566,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneActionNPCResponseDialogue;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneActionNPCResponseDialogue;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneActionNPCResponseDialogue;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionNPCResponseDialogue()
 {
     float v = fHk2BSScaleSC_BGSSceneActionNPCResponseDialogue;

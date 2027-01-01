@@ -1664,7 +1664,7 @@ void* DeleteEventSourceOfHUDSubtitleDisplayEvent(void* object, uint32_t flags) {
 
 // @f4 0x140ad7760
 namespace ns_HUDSubtitleDisplayData_scalar_deleting_dtor {
-// HUDSubtitleDisplayData_scalar_deleting_dtor  // src: reasoned name from the call pattern (unregister/lock release)
+// HUDSubtitleDisplayData_scalar_deleting_dtor  // Original: HUDSubtitleDisplayData::scalar deleting destructor. src: reasoned name from the call pattern (unregister/lock release)
 void BSFixedStringCS_dtor(void* object);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, int c);
@@ -3007,7 +3007,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a81750  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3052,7 +3052,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDSubtitleText()
 // @f4 0x142bcb0e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

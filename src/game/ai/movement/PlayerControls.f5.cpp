@@ -36,7 +36,7 @@ extern "C" uint8_t fGamepadHeadingSensitivityDefault[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fGamepadHeadingSensitivityDefault'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -135,7 +135,7 @@ extern "C" uint8_t fMouseHeadingSensitivity_G[];
 extern "C" INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 
 // Initializes and registers the static INIPrefSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fMouseHeadingSensitivity_G'. src: reasoned name
 void RegisterINIPrefSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

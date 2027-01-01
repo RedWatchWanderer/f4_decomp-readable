@@ -41,7 +41,7 @@ extern "C" uint8_t BSTreeNode_fLeafAnimDampenDistStart[];
 extern "C" void** SettingT_INIPrefSettingCollection_pCollection;
 
 // Initializes and registers the static INIPrefSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSTreeNode::fLeafAnimDampenDistStart'. src: reasoned name
 void RegisterINIPrefSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

@@ -1742,7 +1742,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x10 on top of its base part.
+// Original: CombatPathController::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x10 on top of its base part.
 struct CombatPathController {
     char base[0x10];          // 00 (destroyed by the base destructor)
     CountedRefObject* spNextController;  // 10
@@ -2497,7 +2497,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTunnelPath()
 // @f4 0x142bc5e70
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

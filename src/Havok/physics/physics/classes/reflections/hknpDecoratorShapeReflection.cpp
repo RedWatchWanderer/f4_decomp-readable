@@ -84,7 +84,7 @@ void init_hknpDecoratorShapeClass()
 // @f4 0x142b104a0  Havok/physics/physics/classes/reflections/hknpDecoratorShapeReflection.cpp:102
 namespace ns_init_hknpDecoratorShapeTypeInfo {
 // One Havok class-registration record: the type name, its negated name, the two
-// registration hooks, the class vtable and the class size.  src: reasoned name
+// registration hooks, the class vtable and the class size.  Original: dynamic initializer for 'hknpDecoratorShapeTypeInfo'. src: reasoned name
 struct ClassRecord
 {
     const char* m_pName;      // 0x00

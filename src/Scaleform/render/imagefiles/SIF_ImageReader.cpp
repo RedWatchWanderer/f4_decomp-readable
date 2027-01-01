@@ -139,7 +139,7 @@ void** Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_SIF(void** ap
 namespace ns_Scaleform_Render_SIF_FileReader_scalar_deleting_dtor {
 extern char Scaleform_Render_ImageFileHandler_vftable;
 
-// Frees an allocation made by the aligned allocator (src: reasoned name, mangled symbol in the executable).
+// Frees an allocation made by the aligned allocator (Original: Scaleform::Render::SIF::FileReader::scalar deleting destructor. src: reasoned name, mangled symbol in the executable).
 void FreeDefaultAlignedAllocation(void* memory);
 
 // Stand-in for a heap-allocated object whose first pointer is a table address.

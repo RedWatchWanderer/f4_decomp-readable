@@ -2172,7 +2172,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct WorkbenchMenuBase
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: WorkbenchMenuBase::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *WorkbenchMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 

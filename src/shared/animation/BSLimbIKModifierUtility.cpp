@@ -428,7 +428,7 @@ BSLimbIKModifierUtility* BSLimbIKModifierUtility::BSLimbIKModifierUtility_scalar
 namespace ns_BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor {
 // The v stamped on this object.  src: RTTI (??_7BSLimbIKModifierUtilityCastInfo@@6B@)
 extern "C" char BSLimbIKModifierUtilityCastInfo_vftable;
-// The shared scrap heap and its one-time initialisation state.  src: reasoned name
+// The shared scrap heap and its one-time initialisation state.  Original: BSLimbIKModifierUtilityCastInfo::scalar deleting destructor. src: reasoned name
 // (the lazy singleton and heap helpers used across this family).
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
@@ -639,7 +639,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility()
 // @f4 0x142bc2a40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

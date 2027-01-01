@@ -2186,7 +2186,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char BSShaderProperty_ForEachVisitor_vftable[];
 extern char ProcessObjects_vftable[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: ProcessObjects::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
@@ -3841,7 +3841,7 @@ void init_DEG_1_TextureManager()
 // @f4 0x142aa46c0  game/misc/TextureManager.cpp:79
 namespace ns_init_DetachedCellIDA {
 // One element of the global array: an allocator block followed by the element
-// count (the BSTArray layout).  src: reasoned name
+// count (the BSTArray layout).  Original: dynamic initializer for '(anonymous namespace)::DetachedCellIDA'. src: reasoned name
 struct GlobalArray
 {
     uint8_t m_auAllocator[0x10];  // 0x00
@@ -4220,7 +4220,7 @@ void init_bhkConvert_vHk2BSScaleSC_TextureManager()
 // @f4 0x142bdcb20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

@@ -51260,7 +51260,7 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-// src: reasoned name (scalar deleting destructor of a 0x50-byte Havok object freed to the thread's heap)
+// Original: hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ScaleAndTransformCollector::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a 0x50-byte Havok object freed to the thread's heap)
 hkBaseObject* hkObject50_ScalarDeletingDestructor(hkBaseObject* object, unsigned int flags)
 {
     object->hkBaseObject::~hkBaseObject();

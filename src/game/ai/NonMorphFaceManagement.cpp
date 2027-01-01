@@ -693,7 +693,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BSAnimationGraphManager* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager(BSTSmartPointer_BSAnimationGraphManager* holder, uint32_t flags)

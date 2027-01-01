@@ -477,7 +477,7 @@ void RegisterExitDestructor_std_System_error_category()
 // @f4 0x142a9de60  VC/xmemory0:627
 // Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id_char and a zero
 // second argument, then returns its result.
-// src: reasoned name
+// Original: dynamic initializer for 'std::num_put<char,std::back_insert_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::id'. src: reasoned name
 
 extern "C" char std_num_put_id_char;
 extern "C" void (*imp_0id_locale_std_QEAA_K_Z)(void*, int);

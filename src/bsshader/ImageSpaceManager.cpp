@@ -14409,7 +14409,7 @@ void MemoryManager_UpdateInitState(void* pool, int* initState);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 void BSImagespaceShader_dtor(void* object);
 
-// src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
+// Original: BSImagespaceShaderAmbientOcclusionBlur::scalar deleting destructor. src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
 void* ScalarDeletingDestructor(void* object, unsigned int flags)
 {
     BSImagespaceShader_dtor(object);

@@ -3569,7 +3569,7 @@ extern "C" float vBS2HkScaleSC_Simulation;
 extern "C" float vBS2HkScaleSC_m128_f32_1_Simulation;
 extern "C" float vBS2HkScaleSC_m128_f32_2_Simulation;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_Simulation()
 {
     float v = fBS2HkScaleSC_Simulation;
@@ -3586,7 +3586,7 @@ extern "C" float vHk2BSScaleSC_Simulation;
 extern "C" float vHk2BSScaleSC_m128_f32_1_Simulation;
 extern "C" float vHk2BSScaleSC_m128_f32_2_Simulation;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_Simulation()
 {
     float v = fHk2BSScaleSC_Simulation;
@@ -3614,7 +3614,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -3808,7 +3808,7 @@ extern PreferenceCollectionStorage* SettingT_INIPrefSettingCollection_pCollectio
 extern void SettingT_INIPrefSettingCollection_InitCollection();
 extern void Setting_dtor(PreferenceSettingStorage* setting);
 
-// src: reasoned name; registers the static preference setting located in this unit.
+// Original: dynamic atexit destructor for 'NVFlex::iMaxNeighbors1'. src: reasoned name; registers the static preference setting located in this unit.
 void RegisterStaticPreferenceSetting()
 {
     NVFlex_iMaxNeighbors1.vtable = SettingT_INIPrefSettingCollection_vftable;

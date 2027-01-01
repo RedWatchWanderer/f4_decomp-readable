@@ -1207,7 +1207,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-// src: reasoned name from the BSExtraData vtable and conditional deallocation.
+// Original: ExtraAnimSounds::scalar deleting destructor. src: reasoned name from the BSExtraData vtable and conditional deallocation.
 void* DestroyExtraData(uint8_t* object, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_ExtraAnimSounds(object + 0x20, BSTScatterTableKernel_NoOpFunctor_ExtraAnimSounds, true);

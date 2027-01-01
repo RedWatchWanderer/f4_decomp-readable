@@ -1899,7 +1899,7 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* ScalarDelete(unsigned int flags);
 };
 
-// src: reasoned name (scalar deleting destructor returning the block to the heap)
+// Original: BSTScatterTableEntry<unsigned int,BSScript::ErrorLogger::PerThreadErrorCounts,BSTScatterTableDefaultKVStorage>::scala.... src: reasoned name (scalar deleting destructor returning the block to the heap)
 BSTScatterTableEntry* BSTScatterTableEntry::ScalarDelete(unsigned int flags)
 {
     this->~BSTScatterTableEntry();

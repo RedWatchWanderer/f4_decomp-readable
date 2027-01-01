@@ -8024,7 +8024,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::MasterVolumeChangedEventSource'. src: reasoned name: initializes a group of global engine objects.
 void init_MasterVolumeChangedEventSource() {
   MasterVolumeChangedEventSource_mLock_uiLockCount = 0;
   (void)MasterVolumeChangedEventSource;

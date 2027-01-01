@@ -425,7 +425,7 @@ extern "C" MemoryBufferImage* Scaleform_Render_PNG_MemoryBufferImage_scalar_dele
 
 // @f4 0x142421620
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor {
-// src: reasoned name unknown; kept as the placeholder.
+// Original: Scaleform::Render::PNG::PNGFileImageSource::scalar deleting destructor. src: reasoned name: a placeholder.
 // Scalar deleting destructor shape: resets the vtable, destroys the owned
 // object at +0x40, runs the base teardown and optionally returns the memory
 // to the allocator singleton.

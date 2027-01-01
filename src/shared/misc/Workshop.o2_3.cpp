@@ -2467,7 +2467,7 @@ extern "C" float vBS2HkScaleSC_Workshop;
 extern "C" float vBS2HkScaleSC_m128_f32_1_Workshop;
 extern "C" float vBS2HkScaleSC_m128_f32_2_Workshop;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_Workshop()
 {
     float v = fBS2HkScaleSC_Workshop;
@@ -2484,7 +2484,7 @@ extern "C" float vHk2BSScaleSC_Workshop;
 extern "C" float vHk2BSScaleSC_m128_f32_1_Workshop;
 extern "C" float vHk2BSScaleSC_m128_f32_2_Workshop;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_Workshop()
 {
     float v = fHk2BSScaleSC_Workshop;
@@ -2649,7 +2649,7 @@ void atexit_Workshop_CurrentPlacementItemData() { Workshop_PlacementItemData_dto
 
 // @f4 0x142b5eb20
 namespace ns_atexit_Workshop_DropUnsupportedItemsA {
-// The array's element cleanup (a no-op in this build).  src: reasoned name
+// The array's element cleanup (a no-op in this build).  Original: dynamic atexit destructor for 'Workshop::DropUnsupportedItemsA'. src: reasoned name
 extern "C" void BSTArray_DestructItems_BGSProcedureStayAway(void* pArray, uint32_t uiFirst, uint32_t uiCount);
 // The size and base destructors (also no-ops).  src: reasoned name
 extern "C" void BSTArrayBase_dtor(void* pSize);
@@ -2818,7 +2818,7 @@ void atexit_PowerUtils_RadiatesPower() { BGSDefaultObject_dtor(&PowerUtils_Radia
 
 // @f4 0x142b5ece0
 namespace ns_atexit_Workshop_RecalculateResourcesA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for 'Workshop::RecalculateResourcesA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
@@ -2886,7 +2886,7 @@ void atexit_Workshop_StatusHandler()
 
 // @f4 0x142b5ee40
 namespace ns_atexit_Workshop_UpdatePositionAndMakeStaticItemsA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for 'Workshop::UpdatePositionAndMakeStaticItemsA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10

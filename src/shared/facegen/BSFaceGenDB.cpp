@@ -12760,7 +12760,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB(void) {
 
 // @f4 0x142a53280  shared/facegen/BSFaceGenDB.cpp:42
 namespace ns_init_BSFaceGenDB_FgID {
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenDB::(anonymous namespace)::FgID'. src: reasoned name
 
 extern unsigned char BSFaceGenDB_FgID[];
 void* BSResource_ID_ctor_char_BSResourceID(void*, void*);

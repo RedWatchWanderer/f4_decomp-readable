@@ -16956,7 +16956,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (a combat-object creator scalar deleting destructor; the base IBSTCreator destructor is inline)
+// Original: AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>,Co.... src: reasoned name (a combat-object creator scalar deleting destructor; the base IBSTCreator destructor is inline)
 IBSTCreator<CombatObjectBase>* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();

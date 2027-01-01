@@ -15773,7 +15773,7 @@ void MemoryManager_UpdateInitState(void* lock, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, unsigned int alignment);
 
 // Releases the held object and the holder's own resources.
-// src: reasoned name
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover,CombatPathingSearchPolicyStandard>::scalar deleting destru.... src: reasoned name
 void* RefHolder_DeleteThis(CombatNavmeshSearchT* self, unsigned int flags)
 {
     CombatCoverSearch* object = self->spCoverSearch;

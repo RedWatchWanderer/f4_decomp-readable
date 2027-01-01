@@ -18664,7 +18664,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::ASStringHash<Scaleform::GFx::AS3::Value>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_ASStringHash_Scaleform_GFx_AS3_Value_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -18777,7 +18777,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>,2,Scaleform::ArrayDefaultPolicy>::scalar deletin.... src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_ArrayLH_scalar_deleting_dtor_WeakPtr(unsigned int flag);
 };
 

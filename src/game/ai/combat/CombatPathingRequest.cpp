@@ -7899,7 +7899,7 @@ void init_autoRegisterCombatPathingRequestMultiGoalBuilder()
 
 // @f4 0x142ac0930  game/ai/combat/CombatPathingRequest.cpp:78
 namespace ns_init_autoRegisterCombatPathingRequestStandard {
-// The cached name id and its one-time-init state.  src: reasoned name
+// The cached name id and its one-time-init state.  Original: dynamic initializer for '(anonymous namespace)::autoRegisterCombatPathingRequestStandard'. src: reasoned name
 extern "C" int CombatPathingRequestStandard_GetClassType_uiclassType;
 extern "C" unsigned int CombatPathingRequestStandard_GetClassType_local_static_guard;
 
@@ -8077,7 +8077,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingRequest()
 // @f4 0x142bed9a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

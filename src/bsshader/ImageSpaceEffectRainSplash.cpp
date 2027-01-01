@@ -542,7 +542,7 @@ bool BSTArray<BSTArray<ImageSpaceEffectRainSplash::SplashSize, BSTArrayHeapAlloc
 }   // namespace ns_BSTArray_SetSize_ImageSpaceEffectRainSplash_SplashSize_ImageSpaceEffectRainSplash_2
 
 // @f4 0x142b4df20  bsresource/bsresourcestreamer.h:162
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectRainSplash();

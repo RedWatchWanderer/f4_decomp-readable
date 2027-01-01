@@ -2725,7 +2725,7 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_ContextMenuBuiltInItems_scalar_
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* object);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  src: reasoned name
+// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  Original: Scaleform::GFx::AS3::ClassTraits::fl_ui::ContextMenuBuiltInItems::scalar deleting destructor. src: reasoned name
 class MemoryHeap {
 public:
     virtual void unknown00();
@@ -2808,7 +2808,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -2953,7 +2953,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuClipboardItems::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4641,7 +4641,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsTouchEventsGe
 // @f4 0x142b368b0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

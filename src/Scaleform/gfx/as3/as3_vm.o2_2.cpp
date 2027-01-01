@@ -308,7 +308,7 @@ void FreeDefaultAlignedAllocation(void* block);
 
 // A holder of a tagged reference.  Bit 0 of the reference marks an untagged,
 // non-counted reference; a clear bit marks a heap object with a packed count.
-// src: reasoned name
+// Original: Scaleform::HashNode<Scaleform::GFx::AS3::Abc::MbiInd,Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::T.... src: reasoned name
 class Scaleform_HashNode {
 public:
     void* unk00;
@@ -440,7 +440,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::Render::ComplexFill,71>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_ComplexFill(unsigned int flag);
 };
 
@@ -463,7 +463,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::MovieImpl::WideStringStorage,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_MovieImpl(unsigned int flag);
 };
 
@@ -486,7 +486,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::AS3::RefCountCollector<328>,328>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_RefCountCollector(unsigned int flag);
 };
 
@@ -509,7 +509,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::ASIntervalTimerIntf,323>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_ASIntervalTimerIntf(unsigned int flag);
 };
 
@@ -532,7 +532,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::ASMovieRootBase,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_ASMovieRootBase(unsigned int flag);
 };
 
@@ -555,7 +555,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::AmpMovieObjectDesc,2>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_AmpMovieObjectDesc(unsigned int flag);
 };
 
@@ -578,7 +578,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::Render::ShapeDataInterface,71>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_scalar_deleting_dtor_ShapeDataInterface(unsigned int flag);
 };
 
@@ -616,7 +616,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseNTS<Scaleform::Render::Text::ImageDesc,74>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseNTS_scalar_deleting_dtor_ImageDesc(unsigned int flag);
 };
 
@@ -639,7 +639,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseNTS<Scaleform::Render::Text::Allocator,74>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Allocator(unsigned int flag);
 };
 
@@ -662,7 +662,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,323>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_323(unsigned int flag);
 };
 
@@ -685,7 +685,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_327(unsigned int flag);
 };
 
@@ -708,7 +708,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,328>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_328(unsigned int flag);
 };
 
@@ -731,7 +731,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl,71>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_71(unsigned int flag);
 };
 
@@ -754,7 +754,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl,74>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_74(unsigned int flag);
 };
 
@@ -1241,7 +1241,7 @@ void* Scaleform_GFx_AS3_SPtr_scalar_deleting_dtor_ClassTraits(Scaleform_GFx_AS3_
 
 // @f4 0x142076140
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_scalar_deleting_dtor {
-// src: reasoned name unknown; kept as the placeholder (SPtr<VMAbcFile>'s scalar deleting destructor).
+// Original: Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>::scalar deleting destructor. src: reasoned name: a placeholder (SPtr<VMAbcFile>'s scalar deleting destructor).
 // Drops the reference (a tagged pointer only loses its tag) and frees the pointer object when asked to.
 
 void FreeDefaultAlignedAllocation(void* p);

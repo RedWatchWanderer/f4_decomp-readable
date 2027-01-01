@@ -4134,7 +4134,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::Movie,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_Scaleform_GFx_Movie_327_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4157,7 +4157,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBase<Scaleform::GFx::StateBagImpl,2>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBase_Scaleform_GFx_StateBagImpl_2_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4180,7 +4180,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseNTS<Scaleform::GFx::FontManagerStates,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseNTS_scalar_deleting_dtor_FontManagerStates(unsigned int flag);
 };
 
@@ -4203,7 +4203,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::RefCountBaseStatImpl<Scaleform::RefCountNTSImpl,327>::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_327(unsigned int flag);
 };
 
@@ -4251,7 +4251,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct CharacterHandle
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::CharacterHandle::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_CharacterHandle_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4509,7 +4509,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MovieImpl
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::MovieImpl::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_MovieImpl_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -4647,7 +4647,7 @@ extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataCC_dtor(void* member);
 
-// src: reasoned name (frees the owned block, destroys the member at +0x10, then deletes itself when bit 0 is set)
+// Original: Scaleform::GFx::MovieImpl::ReturnValueHolder::scalar deleting destructor. src: reasoned name (frees the owned block, destroys the member at +0x10, then deletes itself when bit 0 is set)
 void** DestroyHeapBlockOwner(ReturnValueHolder* owner, unsigned int flags)
 {
     if (owner->CharBuffer) {
@@ -4669,7 +4669,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct StateBagImpl
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::StateBagImpl::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Scaleform_GFx_StateBagImpl_scalar_deleting_dtor(unsigned int flag);
 };
 

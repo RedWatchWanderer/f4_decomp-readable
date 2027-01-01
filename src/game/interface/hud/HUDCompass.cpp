@@ -2267,7 +2267,7 @@ void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) 
 
 // @f4 0x140a1f300
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDCompassDirectionMarker {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<HUDCompassDirectionMarker,std::default_delete<HUDCompassDirectionMarker> >::scalar deleting destructor. src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class HUDCompassDirectionMarker {
 public:
     virtual ~HUDCompassDirectionMarker();
@@ -2302,7 +2302,7 @@ std_unique_ptr_HUDCompassDirectionMarker* std_unique_ptr_scalar_deleting_dtor_HU
 
 // @f4 0x140a1f370
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDCompassMarker {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<HUDCompassMarker,std::default_delete<HUDCompassMarker> >::scalar deleting destructor. src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class HUDCompassMarker {
 public:
     virtual ~HUDCompassMarker();
@@ -3751,7 +3751,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a78840  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3974,7 +3974,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDCompass()
 // @f4 0x142bc8190
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

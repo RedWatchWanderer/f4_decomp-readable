@@ -1898,7 +1898,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for 'WeaponUtils::WeaponFiredEventSource'. src: reasoned name: initializes a group of global engine objects.
 void init_WeaponUtils_WeaponFiredEventSource() {
   WeaponUtils_WeaponFiredEventSource_mLock_uiLockCount = 0;
   (void)WeaponUtils_WeaponFiredEventSource;
@@ -5626,7 +5626,7 @@ extern "C" float vBS2HkScaleSC_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectWEAP;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectWEAP()
 {
     float v = fBS2HkScaleSC_TESObjectWEAP;
@@ -5642,7 +5642,7 @@ extern "C" float vHk2BSScaleSC_TESObjectWEAP;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectWEAP;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectWEAP;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectWEAP()
 {
     float v = fHk2BSScaleSC_TESObjectWEAP;
@@ -5676,7 +5676,7 @@ void init_WeaponUtils_weaponToWeaponBoneName()
 // @f4 0x142b65650
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

@@ -8245,7 +8245,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestCovered(Polymor
 
 // @f4 0x1408b4440
 namespace ns_BSTTuple_scalar_deleting_dtor_CombatCoverSearchDebugData {
-// src: reasoned name. A heap object holding one counted reference at +8.
+// Original: BSTTuple<unsigned int,NiPointer<CombatCoverSearchDebugData> >::scalar deleting destructor. src: reasoned name. A heap object holding one counted reference at +8.
 struct BSTTuple_unsigned_int_NiPointer_CombatCoverSearchDebugData {
     void* unk00;               // 00
     CountedRefObject* Second;  // 08
@@ -8282,7 +8282,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard.... src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchT {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -8316,7 +8316,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyCovered>::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchT {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -8350,7 +8350,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyStandard>::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchT {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -8430,7 +8430,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
+// Original: CombatNavmeshSearchTunnel<CombatPathingGoalPolicyCovered,CombatPathingSearchPolicyStandard>::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x1d8 on top of its base part.
 struct CombatNavmeshSearchTunnel {
     char base[0x1d8];          // 00 (destroyed by the base destructor)
     CountedRefObject* spCoverSearch;  // 1d8
@@ -16058,7 +16058,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatCoveredPath()
 // @f4 0x142bc59d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

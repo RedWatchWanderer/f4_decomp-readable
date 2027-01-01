@@ -33,7 +33,7 @@ extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VPosition3dTexTG
 extern uint32_t ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTGTexDensity_BinarySize;
 extern void* ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTGTexDensity_Attributes_2_Name[8];
 
-// src: reasoned name from the DXBC descriptor and the eight adjacent slots it initializes.
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTGTexDensity'. src: reasoned name from the DXBC descriptor and the eight adjacent slots it initializes.
 void InitializeD3DShaderDescriptorSlots()
 {
     ShaderDesc_VS_D3D1xFL11X_VPosition3dTexTGTexTGTexDensity_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VPosition3dTexTGTexTG_size;
@@ -950,7 +950,7 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VYUVEAlpha()
 
 // @f4 0x142b2eea0  Scaleform/render/d3d1x/D3D1x_ShaderDescs.cpp:38424
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VYUVEAlphaTexDensity {
-// The start-up state reset by this initializer.  src: reasoned name
+// The start-up state reset by this initializer.  Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL11X_VYUVEAlphaTexDensity'. src: reasoned name
 struct StartupGlobals {
     void* first;    // 0x00
     void* second;   // 0x08
@@ -2336,7 +2336,7 @@ struct StaticStateBlock {
 extern StaticStateBlock ShaderDesc_VS_D3D1xFL91_VPosition3dYUVEAlpha_BinarySize;
 extern const uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL91_VPosition3dTexTGEAlpha_size;   // the initial mode
 
-// src: reasoned name (dynamic initializer: sets the block's mode and clears its entry table)
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL91_VPosition3dYUVEAlpha'. src: reasoned name (dynamic initializer: sets the block's mode and clears its entry table)
 void InitStaticStateBlock()
 {
     ShaderDesc_VS_D3D1xFL91_VPosition3dYUVEAlpha_BinarySize.mode = Scaleform_Render_D3D1x_pBinary_D3D1xFL91_VPosition3dTexTGEAlpha_size;

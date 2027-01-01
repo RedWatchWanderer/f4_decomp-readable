@@ -2081,7 +2081,7 @@ extern float DEG_1_CombatBehaviorFlowControl;
 extern float fSmallAngleSpeedS_CombatBehaviorFlowControl;
 
 // Copies one float setting into its dependent global
-// src: reasoned name (static initializer)
+// Original: dynamic initializer for 'Movement::Constants::fSmallAngleSpeedS'. src: reasoned name (static initializer)
 void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl()
 {
     fSmallAngleSpeedS_CombatBehaviorFlowControl = DEG_1_CombatBehaviorFlowControl;

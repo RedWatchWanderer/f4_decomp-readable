@@ -2559,7 +2559,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSPr
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureTravel
 
 // @f4 0x142a5fe80  bsmain/bspointerhandlemanager.h:614
-// The callee clears both dwords of a BSSpinLock and returns the pointer: a lock initializer.  src: reasoned name
+// The callee clears both dwords of a BSSpinLock and returns the pointer: a lock initializer.  Original: dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock'. src: reasoned name
 BSSpinLock* BSReadWriteLock_ctor(BSSpinLock* lock);
 
 // The global lock initialized by this thunk.

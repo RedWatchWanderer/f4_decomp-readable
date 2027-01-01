@@ -4324,7 +4324,7 @@ extern "C" float vBS2HkScaleSC_TESScriptCompiler;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESScriptCompiler;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESScriptCompiler;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESScriptCompiler()
 {
     float v = fBS2HkScaleSC_TESScriptCompiler;
@@ -4340,7 +4340,7 @@ extern "C" float vHk2BSScaleSC_TESScriptCompiler;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESScriptCompiler;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESScriptCompiler;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESScriptCompiler()
 {
     float v = fHk2BSScaleSC_TESScriptCompiler;

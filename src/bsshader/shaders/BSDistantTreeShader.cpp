@@ -326,7 +326,7 @@ BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeS
 
 // @f4 0x142b4e350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader {
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader();

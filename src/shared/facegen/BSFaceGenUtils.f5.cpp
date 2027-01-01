@@ -12,7 +12,7 @@ extern "C" uint8_t BSFaceGenUtils_fGeneticBlendFactorBodyMorphRegions[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenUtils::fGeneticBlendFactorBodyMorphRegions'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -62,7 +62,7 @@ extern "C" uint8_t BSFaceGenUtils_fGeneticBlendFactorMorphSliders[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenUtils::fGeneticBlendFactorMorphSliders'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

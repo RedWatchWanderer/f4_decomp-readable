@@ -1743,7 +1743,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char IMovementAvoidanceManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: IMovementAvoidanceManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
@@ -2246,7 +2246,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager()
 // @f4 0x142be4fc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

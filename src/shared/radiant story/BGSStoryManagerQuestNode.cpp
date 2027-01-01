@@ -2343,7 +2343,7 @@ struct BSTScatterTableEntry_TESQuest_ptr_float {
     void* pNext;
 };
 
-// src: reasoned name (scalar deleting destructor returning the block to the pool)
+// Original: BSTScatterTableEntry<TESQuest *,float,BSTScatterTableDefaultKVStorage>::scalar deleting destructor. src: reasoned name (scalar deleting destructor returning the block to the pool)
 BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_float(BSTScatterTableEntry_TESQuest_ptr_float* holder, uint32_t flags)
 {
     holder->~BSTScatterTableEntry_TESQuest_ptr_float();

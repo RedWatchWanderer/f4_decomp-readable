@@ -4904,7 +4904,7 @@ extern float vBS2HkScaleSC_BGSGameScriptTrackedStatsEventHandler;
 extern float vBS2HkScaleSC_m128_f32_1_BGSGameScriptTrackedStatsEventHandler;
 extern float vBS2HkScaleSC_m128_f32_2_BGSGameScriptTrackedStatsEventHandler;
 
-// src: reasoned name (static initializer: fills a three-component global from a scalar constant)
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name (static initializer: fills a three-component global from a scalar constant)
 void init_bhkConvert_vBS2HkScaleSC_BGSGameScriptTrackedStatsEventHandler()
 {
     vBS2HkScaleSC_BGSGameScriptTrackedStatsEventHandler = fBS2HkScaleSC_BGSGameScriptTrackedStatsEventHandler;

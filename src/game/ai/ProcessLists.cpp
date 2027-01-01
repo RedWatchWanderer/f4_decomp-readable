@@ -10245,7 +10245,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_4ce17ca0(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -10588,7 +10588,7 @@ struct ScopedLock
     BSSpinLock* m_pLock;
 };
 
-// Reloads the owner's body under its lock.  src: reasoned name
+// Reloads the owner's body under its lock.  src: PDB 1.10.155 (name)
 void ProcessLists::ForEachGlobalEffect(void* aVisitor)
 {
     ScopedLock guard(&GlobalEffectsLock);
@@ -12692,7 +12692,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char IMovementFormIDManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: IMovementFormIDManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* IMovementFormIDManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = IMovementFormIDManager_vftable;
@@ -15850,7 +15850,7 @@ void atexit_LowListIndex_EndEvent()
 // @f4 0x142be44c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

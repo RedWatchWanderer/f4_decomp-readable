@@ -926,7 +926,7 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESTrackedEvents_sMiscStatDaysSurvived();
 int atexit_atonexit(void (*func)());
 
-// src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
+// Original: dynamic initializer for 'TESTrackedEvents::sMiscStatDaysSurvived'. src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
 void RegisterStaticEntry()
 {
     uint32_t savedContext = etMemContextS;
@@ -3229,7 +3229,7 @@ extern "C" bool atexit_atonexit(const void* callback);
 extern char TESTrackedEvents_strFatmanDeaths[];
 extern char atexit_TESTrackedEvents_strFatmanDeaths[];
 
-// src: reasoned name — dynamic initializer for the "Fatman Deaths" fixed string;
+// Original: dynamic initializer for 'TESTrackedEvents::strFatmanDeaths'. src: reasoned name — dynamic initializer for the "Fatman Deaths" fixed string;
 // it constructs the global name and hands its destructor to the atexit wrapper.
 void InitFatmanDeathsName()
 {

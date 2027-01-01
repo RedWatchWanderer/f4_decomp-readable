@@ -3374,7 +3374,7 @@ extern void VelocityObstacle_ObstacleMovingSphere_dtor(void* object);
 extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
 extern void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
-// src: reasoned name; invokes destruction and optionally frees the object.
+// Original: VelocityObstacle::ObstacleMovingSphere::scalar deleting destructor. src: reasoned name; invokes destruction and optionally frees the object.
 void* DestroyAndOptionallyFreeObject(void* object, unsigned int flags)
 {
     VelocityObstacle_ObstacleMovingSphere_dtor(object);
@@ -3396,7 +3396,7 @@ extern "C" void MemoryManager_Deallocate(void* a, void* b, int c);
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
-// VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor: staged object, name unknown.
+// Original: VelocityObstacle::ObstaclePolygon::scalar deleting destructor. VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor: staged object.
 void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int arg) {
     VelocityObstacle_ObstaclePolygon_dtor(thisPtr, arg);
     if (arg & 1) {

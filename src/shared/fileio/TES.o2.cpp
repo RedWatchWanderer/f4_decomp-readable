@@ -2375,7 +2375,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TES {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2786,7 +2786,7 @@ extern "C" float vBS2HkScaleSC_TES;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TES;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TES;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TES()
 {
     float v = fBS2HkScaleSC_TES;
@@ -2802,7 +2802,7 @@ extern "C" float vHk2BSScaleSC_TES;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TES;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TES;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TES()
 {
     float v = fHk2BSScaleSC_TES;
@@ -3010,7 +3010,7 @@ void DestroyINISetting_bSelectivePurgeUnusedOnFastTravel_BackgroundLoad()
 
 // @f4 0x142b55650
 namespace ns_atexit_LoadedQueuedRefArray {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::LoadedQueuedRefArray'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
@@ -3035,7 +3035,7 @@ void atexit_LoadedQueuedRefArray()
 
 // @f4 0x142b556b0
 namespace ns_atexit_PreloadedExtCellA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::PreloadedExtCellA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
@@ -3060,7 +3060,7 @@ void atexit_PreloadedExtCellA()
 
 // @f4 0x142b55710
 namespace ns_atexit_TransitionCellA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::TransitionCellA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10

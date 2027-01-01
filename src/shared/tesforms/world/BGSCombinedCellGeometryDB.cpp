@@ -8801,7 +8801,7 @@ struct ArrayBase {
     char unknown004[4];
 };
 
-// The inline-storage half.  src: reasoned name
+// The inline-storage half.  Original: BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::scalar deleting destructor. src: reasoned name
 struct SmallAllocator {
     char unknown000[0x38];
 };

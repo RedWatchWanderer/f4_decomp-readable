@@ -11,7 +11,7 @@ extern "C" uint8_t fCameraCasterMinTargetHeight_G[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fCameraCasterMinTargetHeight_G'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

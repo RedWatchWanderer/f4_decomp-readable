@@ -5239,7 +5239,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_6230ca1a_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -5269,7 +5269,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_ffce3b7b_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -7000,7 +7000,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: RobotModMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *RobotModMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -8532,7 +8532,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_RobotModMenu()
 // @f4 0x142a8a4d0  game/interface/menus/RobotModMenu.cpp:57
 namespace ns_init_g_RobotModMenuFactory {
 // Registers the "RobotModMenu" menu and its creation function with the UI, creating the UI singleton first if needed.
-// src: reasoned name unknown; kept as the placeholder (string "RobotModMenu").
+// Original: dynamic initializer for 'g_RobotModMenuFactory'. src: reasoned name: a placeholder (string "RobotModMenu").
 
 struct LocalUI;
 
@@ -8590,7 +8590,7 @@ void init_bhkConvert_vHk2BSScaleSC_RobotModMenu()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RobotModMenu {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

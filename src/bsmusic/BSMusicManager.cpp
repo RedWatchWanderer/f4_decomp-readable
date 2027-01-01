@@ -1373,7 +1373,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::MESource'. src: reasoned name: initializes a group of global engine objects.
 void init_MESource() {
   MESource_mLock_uiLockCount = 0;
   (void)MESource;

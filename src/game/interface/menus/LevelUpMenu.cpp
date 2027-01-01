@@ -2254,7 +2254,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct LevelUpMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LevelUpMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LevelUpMenu_scalar_deleting_dtor(unsigned int flag);
 };
 

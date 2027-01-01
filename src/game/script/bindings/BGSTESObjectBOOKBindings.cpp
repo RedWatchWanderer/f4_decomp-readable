@@ -41,7 +41,7 @@ extern void BSFixedString_ctor_char(void* string, const char* text);
 extern void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectBOOKBindings();
 extern int atexit_atonexit(void (*callback)());
 
-// src: reasoned name; initializes an empty static string and registers its cleanup.
+// Original: dynamic initializer for 'BSScript::Constants::sEmptyStateNameC'. src: reasoned name; initializes an empty static string and registers its cleanup.
 void InitializeStaticEmptyString()
 {
     BSFixedString_ctor_char(&sEmptyStateNameC_BGSTESObjectBOOKBindings, "");

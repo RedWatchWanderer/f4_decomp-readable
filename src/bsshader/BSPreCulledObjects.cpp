@@ -4668,7 +4668,7 @@ extern "C" int atexit_atonexit(void (*fn)());
 
 // Dynamic initialiser of the engine's shared 4-byte BSTArray: it constructs the
 // heap allocator and the array base, reserves 0x1000 elements, and registers the
-// array's destructor with the CRT.  src: reasoned name
+// array's destructor with the CRT.  Original: dynamic initializer for 'BSPreCulledObjects::PreCulledShadowIDA'. src: reasoned name
 void init_BSPreCulledObjects_PreCulledShadowIDA()
 {
     BSTArrayHeapAllocator* allocator = (BSTArrayHeapAllocator*)BSPreCulledObjects_PreCulledShadowIDA;

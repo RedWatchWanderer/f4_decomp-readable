@@ -631,7 +631,7 @@ int atexit_atonexit(void* teardown);
 extern unsigned char autoRegisterPathBuilderPathingRequest[];
 extern unsigned char atexit_autoRegisterPathBuilderPathingRequest[];
 
-// src: reasoned name (dynamic initializer of the AutoRegisterPathBuilderFactory
+// Original: dynamic initializer for '(anonymous namespace)::autoRegisterPathBuilderPathingRequest'. src: reasoned name (dynamic initializer of the AutoRegisterPathBuilderFactory
 // object for PathingRequest; RTTI names the registered builder class)
 void RegisterPathingRequestBuilderFactory()
 {

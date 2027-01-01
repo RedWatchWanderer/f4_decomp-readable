@@ -7526,7 +7526,7 @@ struct FindEdgePredicateB
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -7584,7 +7584,7 @@ struct FindEdgeFunctor
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -10096,7 +10096,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 // @f4 0x142beb030
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

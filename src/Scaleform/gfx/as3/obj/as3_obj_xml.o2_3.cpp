@@ -18195,7 +18195,7 @@ void* Scaleform_GFx_AS3_Instances_fl_Array_AS3reverse();
 
 extern HavokCreateEntry Scaleform_GFx_AS3_ThunkFunc0_Method_Array_5;
 
-// src: reasoned name (static initializer storing a create function and cleared flags)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl::Array,5,Scaleform::GFx::AS3::SPtr<Scaleform::GFx:...'. src: reasoned name (static initializer storing a create function and cleared flags)
 void InitHavokCreateEntry()
 {
     HavokCreateEntry entry = {Scaleform_GFx_AS3_Instances_fl_Array_AS3reverse, HavokCreateFlags()};
@@ -19253,7 +19253,7 @@ void* Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_ASString();
 
 extern HavokCreateEntry Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_0;
 
-// src: reasoned name (static initializer storing a create function and cleared flags)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl::RegExp,0,Scaleform::GFx::ASString>::Method'. src: reasoned name (static initializer storing a create function and cleared flags)
 void init_Scaleform_GFx_AS3_ThunkFunc0_Method_RegExp_0()
 {
     HavokCreateEntry entry = {Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_ASString, HavokCreateFlags()};

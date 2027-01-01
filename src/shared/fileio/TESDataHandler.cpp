@@ -7481,7 +7481,7 @@ public:
     BSTFormArray pFormArrayA[159];
 };
 
-// Hands every form of one type to the visitor until it returns 0.  src: reasoned name
+// Hands every form of one type to the visitor until it returns 0.  src: PDB 1.10.155 (name)
 void TESDataHandler::ForEachFormOfType(int32_t aeType, void* arFunc)
 {
     BSTFormArray& forms = pFormArrayA[aeType];

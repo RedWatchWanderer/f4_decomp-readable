@@ -369,7 +369,7 @@ extern const float fHk2BSScaleSC_HUDCriticalMeter;
 
 extern NiPoint3 vHk2BSScaleSC_HUDCriticalMeter;
 
-// src: reasoned name (static initializer: sets all three components of a global point to one constant)
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name (static initializer: sets all three components of a global point to one constant)
 void InitUniformPointGlobal()
 {
     vHk2BSScaleSC_HUDCriticalMeter.x = fHk2BSScaleSC_HUDCriticalMeter;
@@ -381,7 +381,7 @@ void InitUniformPointGlobal()
 // @f4 0x142bc85e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

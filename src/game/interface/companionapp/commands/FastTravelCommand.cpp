@@ -489,7 +489,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand()
 
 // @f4 0x142a760c0  bshavok/bhkconvert.h:61
 // Fills a three-float global (x, y, z) with one value from another global.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name: a placeholder.
 
 extern float fBS2HkScaleSC_FastTravelCommand;
 extern float vBS2HkScaleSC_FastTravelCommand;

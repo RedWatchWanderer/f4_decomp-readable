@@ -11491,7 +11491,7 @@ BSExtraData* ExtraCannotWear_scalar_deleting_dtor(BSExtraData* object, unsigned 
 
 // @f4 0x1400d5d90
 namespace ns_ExtraCellGrassData_scalar_deleting_dtor {
-// The engine memory manager with its one-time-init state.  src: reasoned name
+// The engine memory manager with its one-time-init state.  Original: ExtraCellGrassData::scalar deleting destructor. src: reasoned name
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);

@@ -6592,7 +6592,7 @@ extern void BSCullingGroup_Cleanup(void* object, bool releaseA, bool releaseB);
 extern void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(void* member);
 extern void BSTObjectArena_dtor_CullingJob(void* member);
 
-// src: reasoned name (exit-time destructor of the global at 0x146723810: clears it, then its members in reverse)
+// Original: dynamic atexit destructor for 'DrawWorld::kUmbraCullingGroup'. src: reasoned name (exit-time destructor of the global at 0x146723810: clears it, then its members in reverse)
 void DestroyGlobal()
 {
     BSCullingGroup_Cleanup(DrawWorld_kUmbraCullingGroup, true, true);

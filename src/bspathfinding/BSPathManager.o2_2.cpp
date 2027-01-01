@@ -248,7 +248,7 @@ inline MemoryManager* GetMemoryManager()
     return (MemoryManager*)MemoryManager_Instance_cbuffer;
 }
 
-// The refcounted pointer held by the object.  src: reasoned name
+// The refcounted pointer held by the object.  Original: PathManagerMessage::scalar deleting destructor. src: reasoned name
 
 // src: PDB 1.10.155 (name)
 struct PathManagerMessage

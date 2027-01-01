@@ -1120,7 +1120,7 @@ extern "C" void atexit_EyeRotationParents();
 extern "C" int atexit_atonexit(void (__cdecl*)());
 
 // The engine global zeroed by the initialiser.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::EyeRotationParents'. src: reasoned name
 extern "C" uint64_t EyeRotationParents[];
 
 // Zero-initialises the global and registers its destructor.
@@ -1148,7 +1148,7 @@ extern "C" void atexit_EyesTracking();
 extern "C" int atexit_atonexit(void (__cdecl*)());
 
 // The engine global zeroed by the initialiser.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::EyesTracking'. src: reasoned name
 extern "C" uint64_t EyesTracking[];
 
 // Zero-initialises the global and registers its destructor.
@@ -1184,7 +1184,7 @@ extern "C" void atexit_HeadTrackTargets();
 extern "C" int atexit_atonexit(void (__cdecl*)());
 
 // The engine global zeroed by the initialiser.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::HeadTrackTargets'. src: reasoned name
 extern "C" uint64_t HeadTrackTargets[];
 
 // Zero-initialises the global and registers its destructor.
@@ -1203,7 +1203,7 @@ extern "C" void atexit_spEyeTrackingDebugSphere();
 extern "C" int atexit_atonexit(void (__cdecl*)());
 
 // The engine global zeroed by the initialiser.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::spEyeTrackingDebugSphere'. src: reasoned name
 extern "C" uint64_t spEyeTrackingDebugSphere[];
 
 // Zero-initialises the global and registers its destructor.

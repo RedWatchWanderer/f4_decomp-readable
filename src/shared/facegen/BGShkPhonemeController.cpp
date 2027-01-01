@@ -793,7 +793,7 @@ extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 
-// Destroys the interned string at +0x18.  src: reasoned name
+// Destroys the interned string at +0x18.  Original: BGShkPhonemeController::scalar deleting destructor. src: reasoned name
 extern "C" void BSFixedString_dtor(void* string);
 
 // The base class's vtable, restored by the destructor.  src: RTTI

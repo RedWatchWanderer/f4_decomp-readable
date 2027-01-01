@@ -6477,7 +6477,7 @@ struct IdleResultMovementData {
 
 void BSFixedString_dtor(void* part);  // destroys a member
 
-// src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0xd0,
+// Original: IdleResultMovementData::scalar deleting destructor. src: reasoned name (a scalar deleting destructor, written out). Destroys the member at +0xd0,
 // then returns the memory to the engine heap when bit 0 of flags is set.
 void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object, unsigned int flags)
 {

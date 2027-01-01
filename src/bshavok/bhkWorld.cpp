@@ -10862,7 +10862,7 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 extern void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
 extern void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
-// src: reasoned name; releases a packed reference and optionally frees its aligned owner.
+// Original: DeferredPhysicsWorld::Command<DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand>::scalar deleting destructor. src: reasoned name; releases a packed reference and optionally frees its aligned owner.
 void* DestroyPackedReferenceOwner(void* owner, unsigned int flags)
 {
     PackedReferenceObject** slot = reinterpret_cast<PackedReferenceObject**>(
@@ -11205,7 +11205,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hclBSClothParameterizedWindAction>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)

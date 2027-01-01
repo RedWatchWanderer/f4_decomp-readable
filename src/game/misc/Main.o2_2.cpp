@@ -11220,7 +11220,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char BSTreeManager_IQueryCullingCamera_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_MainCullingCamera;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: (anonymous namespace)::MainCullingCamera::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* MainCullingCamera_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     BSTSingletonSDMBase_pinstanceS_MainCullingCamera = 0;

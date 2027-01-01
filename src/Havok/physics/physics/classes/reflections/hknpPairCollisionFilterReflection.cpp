@@ -74,7 +74,7 @@ void init_hknpPairCollisionFilterClass()
 extern uint8_t hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass[];   // descriptor of the registered type
 extern uint8_t hknpPairCollisionFilter_MapPairFilterKeyOverrideTypeClass_Members[];   // its member layout table
 
-// Fills a type descriptor from the parts of its definition.  src: reasoned name
+// Fills a type descriptor from the parts of its definition.  Original: dynamic initializer for 'hknpPairCollisionFilterMapPairFilterKeyOverrideTypeClass'. src: reasoned name
 void hkClass_ctor(void* descriptor, const char* name, void* base, uint32_t typeSize, void* reserved,
                    uint32_t field14, void* field18, uint32_t field20, void* layout, uint32_t field30,
                    void* field38, void* field40, uint32_t field48, uint32_t field4C);
