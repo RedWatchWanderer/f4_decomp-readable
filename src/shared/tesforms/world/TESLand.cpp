@@ -3360,14 +3360,14 @@ void TESObjectLAND_SetNormal_CHAR_NORM(layout::TESObjectLAND* self, uint64_t aiB
 {
     layout::TESObjectLAND_LoadedLandData* value1 = self->pLoadedData;
     if (value1 != 0) {
-        const uint8_t value2 = arNorm->cX;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(value1) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+        const uint8_t cX = arNorm->cX;
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + reinterpret_cast<uint64_t>(value1) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(cX));
         layout::TESObjectLAND_LoadedLandData* value4 = self->pLoadedData;
-        const uint8_t value5 = arNorm->cY;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value4) + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+        const uint8_t cY = arNorm->cY;
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value4) + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(cY));
         layout::TESObjectLAND_LoadedLandData* value7 = self->pLoadedData;
-        const uint8_t value8 = arNorm->cZ;
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value7) + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
+        const uint8_t cZ = arNorm->cZ;
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + reinterpret_cast<uint64_t>(value7) + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(cZ));
     }
 }
 

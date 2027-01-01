@@ -2197,12 +2197,12 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     if (apLooseMod == 0) {
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
-    if (value1 != 0x23) {
+    const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
+    if (formType != 0x23) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 7)) & 1) == 0) {
         return;
     }
     localState1.value1 = apLooseMod;

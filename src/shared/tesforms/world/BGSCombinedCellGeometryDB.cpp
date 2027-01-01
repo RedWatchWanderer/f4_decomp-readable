@@ -575,10 +575,10 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* a
         BGSCombinedCellGeometryDB_LoadTask* value5 = arStorage->spOwner;
         if (apArg3->spOwner != 0)
         {
-            void* value2 = apArg3->spOwner;
+            void* owner = apArg3->spOwner;
             void* storageOwner = arStorage->spOwner;
             _InterlockedIncrement((long*)&apArg3->spOwner->iRefCount);
-            value4 = value2;
+            value4 = owner;
             value5 = (BGSCombinedCellGeometryDB_LoadTask*)storageOwner;
         }
         arStorage->spOwner = (BGSCombinedCellGeometryDB_LoadTask*)value4;
@@ -14225,9 +14225,9 @@ uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int
 
 uint64_t BSBTreeFile_BPTree_NewPage_BGSCombinedCellGeometryDB(uint64_t arg1, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t fPol = *reinterpret_cast<const uint64_t*>(arg1);
     uint64_t    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(fPol, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     *reinterpret_cast<uint64_t*>(arResult) = outputValue1;
     return callResult1;
 }
