@@ -13394,10 +13394,10 @@ void* Scaleform_GFx_AS3_ClassTraits_Function_ctor(Function* apArg1, VM* vm, void
                 void* value42 = apArg1->ThunkFunctionTraits;
                 if ((apArg1->ThunkFunctionTraits->pConstructor->RefCount & 0x3fffff) != 0)
                 {
-                    void* value40 = apArg1->ThunkFunctionTraits->pConstructor;
+                    void* oldConstructor = apArg1->ThunkFunctionTraits->pConstructor;
                     void* value39 = apArg1->ThunkFunctionTraits;
                     --apArg1->ThunkFunctionTraits->pConstructor->RefCount;
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value40);
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(oldConstructor);
                     value42 = value39;
                 }
                 value43 = value42;

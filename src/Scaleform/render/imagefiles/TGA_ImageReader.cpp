@@ -917,7 +917,7 @@ void Scaleform_Render_FileImageSource_ctor(__int64, __int64, int, int);
 __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 file, __int64 args)
 {
     unsigned char isValid;
-    __int64 v1021;
+    __int64 globalHeap;
     __int64 memory;
     __int64 v1038;
     unsigned int v1039;
@@ -930,8 +930,8 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
     if (file != (__int64)0) {
         isValid = (unsigned char)((Scaleform::File *)file)->IsValid();
         if (isValid != (unsigned char)0) {
-            v1021 = *(__int64*)Scaleform_Memory_pGlobalHeap;
-            memory = ((MemoryHeap*)(v1021))->Alloc((int)((unsigned int)0 + (unsigned int)72), (int)(0));
+            globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
+            memory = ((MemoryHeap*)(globalHeap))->Alloc((int)((unsigned int)0 + (unsigned int)72), (int)(0));
             v1038 = memory;
             if (memory != (__int64)0) {
                 v1039 = (unsigned int)(*(int*)((char*)(args) + 32));

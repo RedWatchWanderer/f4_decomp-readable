@@ -925,16 +925,16 @@ void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t val
     };
     LocalHelperState1 localState1;
     localState1.value2 = value;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(key);
+    const uint64_t param = *reinterpret_cast<const uint64_t*>(key);
     localState1.value1 = key;
-    const uint16_t blurStrength = *reinterpret_cast<const uint16_t*>(value2 + 0x12);
-    const uint16_t blurY = *reinterpret_cast<const uint16_t*>(value2 + 0x10);
-    const uint16_t blurX = *reinterpret_cast<const uint16_t*>(value2 + 0xe);
-    const uint16_t flags = *reinterpret_cast<const uint16_t*>(value2 + 0xc);
-    const uint16_t fontSize = *reinterpret_cast<const uint16_t*>(value2 + 0xa);
-    const uint16_t glyphIndex = *reinterpret_cast<const uint16_t*>(value2 + 0x8);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint16_t blurStrength = *reinterpret_cast<const uint16_t*>(param + 0x12);
+    const uint16_t blurY = *reinterpret_cast<const uint16_t*>(param + 0x10);
+    const uint16_t blurX = *reinterpret_cast<const uint16_t*>(param + 0xe);
+    const uint16_t flags = *reinterpret_cast<const uint16_t*>(param + 0xc);
+    const uint16_t fontSize = *reinterpret_cast<const uint16_t*>(param + 0xa);
+    const uint16_t glyphIndex = *reinterpret_cast<const uint16_t*>(param + 0x8);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(param);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(param);
     Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(self, self, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(blurY)) + static_cast<uint64_t>(static_cast<uint32_t>(blurY))) ^ static_cast<uint64_t>(static_cast<uint32_t>(blurStrength))) ^ static_cast<uint64_t>(static_cast<uint32_t>(blurX))) ^ static_cast<uint64_t>(static_cast<uint32_t>(flags))) ^ static_cast<uint64_t>(static_cast<uint32_t>(fontSize))) ^ static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex))) ^ (value10 >> 6)) ^ value11));
 }
 
