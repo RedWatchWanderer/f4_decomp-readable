@@ -190,7 +190,7 @@ extern BSFixedString BGSRefAlias_Type;
 extern BSFixedString BGSRefAlias_CollType;
 extern BSFixedString PlayerLabel;   // src: PC_PDB_2019 data name PlayerLabel
 extern BSFixedString CurrentNameSubTag;   // src: PC_PDB_2019 data name CurrentNameSubTag
-extern TESObjectREFR* pPlayer_2;   // the player (map: NiPointer<PlayerCharacter> pPlayer)
+extern TESObjectREFR* pPlayer;   // the player (map: NiPointer<PlayerCharacter> pPlayer)
 
 const BGSMessage* BGSRefAlias_QDisplayName(const BGSRefAlias* apAlias);
 
@@ -213,7 +213,7 @@ const char* InstanceDataParserFunc::GetAliasText(const char* apSubTag, const cha
     BSFixedString label(apLabel);
     if (label == PlayerLabel)
     {
-        pform = pPlayer_2->data.pObjectReference;
+        pform = pPlayer->data.pObjectReference;
     }
     else if (pTextData)
     {

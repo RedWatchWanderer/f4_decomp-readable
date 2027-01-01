@@ -763,7 +763,7 @@ class PlayerCharacter : public Actor
 {
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // pPlayer (src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;  // pPlayer (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (class template BSTOptional: members, constructors, QValue, QHasValue)
 template <class T>
@@ -825,7 +825,7 @@ public:
 
 bool PipboyHandler::GetPipboyBlocked() const
 {
-    char powerArmorState = pPlayer_2->spExtraList->GetPowerArmorState();
+    char powerArmorState = pPlayer->spExtraList->GetPowerArmorState();
     auto checkGraph = []() -> bool {
         bool bblockPipboy = false;
         // The lambda's function-local static BSFixedString "bBlockPipboy" (src: PDB 1.10.155 for the static and its
@@ -836,7 +836,7 @@ bool PipboyHandler::GetPipboyBlocked() const
             new (&blockPipboy) BSFixedString("bBlockPipboy");
             atexit(atexit_lambda_d145360e_operator_blockPipboy);
         }
-        return pPlayer_2->GetGraphVariable(blockPipboy, bblockPipboy) && bblockPipboy;
+        return pPlayer->GetGraphVariable(blockPipboy, bblockPipboy) && bblockPipboy;
     };
     auto checkEvent = [this]() -> bool {
         BSTValueEventSink<BlockPipboyOpeningEvent>::BSTEventValueData blockPipboyEvent = BlockPipboyOpening.CopyEventData();
@@ -844,7 +844,7 @@ bool PipboyHandler::GetPipboyBlocked() const
             return true;
         return false;
     };
-    return pPlayer_2->IsDead(false) || (powerArmorState != 0 && powerArmorState != 2 && powerArmorState != 7) || checkGraph() || checkEvent();
+    return pPlayer->IsDead(false) || (powerArmorState != 0 && powerArmorState != 2 && powerArmorState != 7) || checkGraph() || checkEvent();
 }
 }   // namespace ns_PipboyHandler_GetPipboyBlocked
 

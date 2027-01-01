@@ -648,7 +648,7 @@ void __fastcall ConditionCheckParams_ctor_TESForm(ConditionCheckParams*, void*, 
 char __fastcall TESCondition_IsTrue_ConditionCheckParams(TESCondition*, ConditionCheckParams*);
 
 // pPlayer singleton pointer
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 // BGSScenePhase::EndPhase // src: PDB 1.10.155
 char __fastcall BGSScenePhase_EndPhase(
@@ -666,7 +666,7 @@ char __fastcall BGSScenePhase_EndPhase(
             pParentQuest = apParent->pParentQuest;
         else
             pParentQuest = nullptr;
-        ConditionCheckParams_ctor_TESForm(&conditionParams, pPlayer_2, nullptr, pParentQuest);
+        ConditionCheckParams_ctor_TESForm(&conditionParams, pPlayer, nullptr, pParentQuest);
         if (thisPtr->CompletionConditions.pHead != nullptr)
         {
             if (TESCondition_IsTrue_ConditionCheckParams(&thisPtr->CompletionConditions, &conditionParams))

@@ -397,7 +397,7 @@ struct PowerArmor
     static void DrainPlayerBattery(float afAmountToDrain);
 };
 
-extern PlayerCharacter* pPlayer_2;  // pPlayer.m_pObject
+extern PlayerCharacter* pPlayer;  // pPlayer.m_pObject
 
 // src: PDB 1.10.155, BSTSingletonImplicit<ActorValue>::QInstance
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
@@ -410,17 +410,17 @@ ActorValueInfo* PowerArmor_GetBatteryDamageRateValue();
 // src: PC_PDB_2019 0x1409cb800
 void PowerArmor::DrainPlayerBattery(float afAmountToDrain)
 {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     ActorValueInfo* battery = (*reinterpret_cast<ActorValueInfo**>(reinterpret_cast<char*>(BSTSingletonImplicit_ActorValue_QInstance()) + 0x190));
     if ((*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(player) + 0x58)).GetActorValue(battery) > 0.0f)
     {
         const ActorValueInfo* pbatteryDrainRate = PowerArmor_GetBatteryDamageRateValue();
         if (pbatteryDrainRate)
-            afAmountToDrain = afAmountToDrain * (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer_2) + 0x58)).GetActorValue(pbatteryDrainRate);
+            afAmountToDrain = afAmountToDrain * (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(pPlayer) + 0x58)).GetActorValue(pbatteryDrainRate);
 
         if (afAmountToDrain > 0.0f)
         {
-            PlayerCharacter* drained = pPlayer_2;
+            PlayerCharacter* drained = pPlayer;
             ActorValueInfo* batteryToDrain = (*reinterpret_cast<ActorValueInfo**>(reinterpret_cast<char*>(BSTSingletonImplicit_ActorValue_QInstance()) + 0x190));
             (*reinterpret_cast<ActorValueOwner*>(reinterpret_cast<char*>(drained) + 0x58)).ModActorValue(AVM_DAMAGE, batteryToDrain, -afAmountToDrain);
         }

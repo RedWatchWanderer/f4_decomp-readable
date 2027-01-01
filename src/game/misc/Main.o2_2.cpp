@@ -3320,7 +3320,7 @@ struct PlayerCharacter
     void* pickRefUpdateEventSource;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;   // pPlayer.m_pObject
+extern "C" PlayerCharacter* pPlayer;   // pPlayer.m_pObject
 extern "C" void* appMain;              // appMain
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;              // MenuTopicManager::pinstanceS
 extern "C" void* tes_2;              // tes
@@ -3336,38 +3336,38 @@ void Main_RegisterPlayerForEvents()
 {
     void* sink;
 
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_movementAvoidBoxManagerEventAdapter);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, appMain);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_movementAvoidBoxManagerEventAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, appMain);
 
     void* menuTopicManager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
     if (menuTopicManager != nullptr)
         sink = &((EventSinkHolder8*)menuTopicManager)->eventSink;
     else
         sink = nullptr;
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, sink);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, sink);
 
     void* tes = tes_2;
     sink = tes != nullptr ? &((EventSinkHolder8*)tes)->eventSink : nullptr;
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, sink);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, sink);
 
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_pathManagerPositionPlayerEventAdapter);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_characterCollisionPlayerEventAdapter);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_sleepWaitMovementAdapter_at_20);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_pathManagerPositionPlayerEventAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_characterCollisionPlayerEventAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_sleepWaitMovementAdapter_at_20);
 
     void* gameVm = BSTSingletonSDMBase_pinstanceS_GameVM;
     if (gameVm != nullptr)
         sink = &((EventSinkHolder20*)gameVm)->eventSink;
     else
         sink = nullptr;
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, sink);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, sink);
 
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, BSTSingletonSDMBase_pinstanceS_ProcessLists);
 
     sink = nullptr;
     void* multiActivateManager = BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
     if (multiActivateManager != nullptr)
         sink = &((EventSinkHolder8*)multiActivateManager)->eventSink;
-    BSTEventSource_PickRefUpdateEvent_RegisterSink(&pPlayer_2->pickRefUpdateEventSource, sink);
+    BSTEventSource_PickRefUpdateEvent_RegisterSink(&pPlayer->pickRefUpdateEventSource, sink);
 }
 }   // namespace ns_Main_RegisterPlayerForEvents
 

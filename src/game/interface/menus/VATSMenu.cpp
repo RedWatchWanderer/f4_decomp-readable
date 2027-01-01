@@ -1465,7 +1465,7 @@ public:
     unsigned char unknown490[0x980];
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // pPlayer (src: PDB 1.10.155; no shared-map name)
+extern NiPointer<PlayerCharacter> pPlayer;  // pPlayer (src: PDB 1.10.155; no shared-map name)
 
 
 // src: PDB 1.10.155 (class, base, member, the destructor, QAP_RATE_MULT; the size, 0x478)
@@ -1582,10 +1582,10 @@ namespace VATSMenuPrivate
 
 void VATSMenuPrivate::GameState::Capture()
 {
-    bCullFirstPerson = pPlayer_2->Is3rdPersonVisible();
+    bCullFirstPerson = pPlayer->Is3rdPersonVisible();
     bCullBloodSplatter = ScreenSplatter::GetCurrentRoot() ? ScreenSplatter::GetCurrentRoot()->GetAppCulled() : false;
     fWorldFOV = PlayerCamera::QInstance().QWorldFOV();
-    fActionPointRestoreMult = pPlayer_2->GetBaseActorValue(ActorValue::QAP_RATE_MULT());
+    fActionPointRestoreMult = pPlayer->GetBaseActorValue(ActorValue::QAP_RATE_MULT());
 }
 }   // namespace ns_VATSMenuPrivate_GameState_Capture
 

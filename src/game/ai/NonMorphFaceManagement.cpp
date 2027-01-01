@@ -126,7 +126,7 @@ void NonMorphFaceManagement_KillSDM()
 // @f4 0x1409c44d0  game/ai/NonMorphFaceManagement.cpp:216
 namespace ns_NonMorphFaceManagement_RequestInstanceHandle {
 // src: PDB 1.10.155
-extern bool bInitialized_3;   // `anonymous namespace'::bInitialized
+extern bool bInitialized;   // `anonymous namespace'::bInitialized
 
 void ReleaseInternalHandle_NMFM_InternalInstanceData(void* apInstanceData);   // `anonymous namespace'::ReleaseInternalHandle  // src: PDB 1.10.155
 void BSFixedString_operator_assign(BSFixedString* apDest, const BSFixedString* apSource);   // BSFixedString::operator=  // src: PDB 1.10.155
@@ -226,7 +226,7 @@ public:
 // src: PC_PDB_2019 0x1409c44d0
 void NonMorphFaceManagement::RequestInstanceHandle(InstanceData& arResult, unsigned int auiNumChannels, const BSFixedString* apChannelNames, IAnimationGraphManagerHolder& arGraphHolder)
 {
-    if (!bInitialized_3)
+    if (!bInitialized)
         return;
 
     ReleaseInternalHandle_NMFM_InternalInstanceData(arResult.pInstanceData);

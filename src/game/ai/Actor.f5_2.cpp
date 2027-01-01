@@ -4019,7 +4019,7 @@ public:
     bool bAiControlledPackage : 1;
 };
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // pPlayer (src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;  // pPlayer (src: PDB 1.10.155)
 
 extern SettingT<GameSettingCollection> fBigBumpSpeed;
 
@@ -4053,13 +4053,13 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
 
                     NiPointer<Actor> spplayerMount;
                     if (spotherActor->IsBeingRidden())
-                        pPlayer_2->GetMount(spplayerMount);
+                        pPlayer->GetMount(spplayerMount);
 
-                    if ((spotherActor == pPlayer_2 && !pPlayer_2->bAiControlledPackage && !IsEscortingPlayer()) ||
+                    if ((spotherActor == pPlayer && !pPlayer->bAiControlledPackage && !IsEscortingPlayer()) ||
                         spotherActor == spplayerMount)
                     {
                         if ((GetMovementSpeed() >= fBigBumpSpeed.uValue.f || spotherActor->GetSprinting()) &&
-                            !IsFollowing(pPlayer_2))
+                            !IsFollowing(pPlayer))
                         {
                             pCurrentProcess->SetBumped(BUMP_TYPE_LARGE);
                             InitiateBumpReactionPackage(spotherActor, true, false);

@@ -1373,7 +1373,7 @@ namespace InventoryUserUIUtils
 }
 
 // a .data global with no name in the shared map: the player reference, whose equipped items are walked (pPlayer, src: PDB 1.10.155)
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // src: PC_PDB_2019 0x140aefb70
 void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotalInfoArray, Scaleform::GFx::Value& aSlotInfoArray)
@@ -1382,7 +1382,7 @@ void InventoryUserUIUtils::GetTotalResistTypesInfo(Scaleform::GFx::Value& aTotal
     {
         BSScrapArray<BSTTuple<unsigned int, float> > TotalResistanceValues;
         BSScrapArray<BSTTuple<unsigned int, float> > SlotResistanceValues[9];
-        pPlayer_2->ForEachEquippedItem(FillEquippedResistTypesClosure(TotalResistanceValues, SlotResistanceValues));
+        pPlayer->ForEachEquippedItem(FillEquippedResistTypesClosure(TotalResistanceValues, SlotResistanceValues));
 
         aTotalInfoArray.ClearElements();
 

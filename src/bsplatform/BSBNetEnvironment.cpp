@@ -782,24 +782,24 @@ void atexit_iIsLiveEventLogging()
 }
 
 // @f4 0x142c04930
-extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog_2;
+extern SettingT<INISettingCollection> iMinHttpResonseStatusToLog;
 
 // Atexit destructor of the INI setting iMinHttpResonseStatusToLog (BSBNetEnvironment.cpp).
 // src: PC_PDB_2019 0x142c04930
 void atexit_iMinHttpResonseStatusToLog()
 {
-    iMinHttpResonseStatusToLog_2.~SettingT();
+    iMinHttpResonseStatusToLog.~SettingT();
 }
 
 // @f4 0x142c04980
 // `dynamic atexit destructor for 'sAccountsURL'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04980
 // The object (key "sAccountsURL:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sAccountsURL_2;
+extern SettingT<INISettingCollection> sAccountsURL;
 
 void atexit_sAccountsURL()
 {
-    sAccountsURL_2.~SettingT<INISettingCollection>();
+    sAccountsURL.~SettingT<INISettingCollection>();
 }
 
 // @f4 0x142c049d0
@@ -839,9 +839,9 @@ void atexit_sBethesdaOAuthId()
 // `dynamic atexit destructor for 'sModsURL'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04ac0
 // The object (key "sModsURL:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sModsURL_2;
+extern SettingT<INISettingCollection> sModsURL;
 
 void atexit_sModsURL()
 {
-    sModsURL_2.~SettingT<INISettingCollection>();
+    sModsURL.~SettingT<INISettingCollection>();
 }

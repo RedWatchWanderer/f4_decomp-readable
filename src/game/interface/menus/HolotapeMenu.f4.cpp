@@ -784,7 +784,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // The two singletons' instance pointers, each read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr, one per
@@ -836,20 +836,20 @@ void HolotapeMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
             NiPointer<TESObjectREFR> sptaperef;
             unsigned int uitapebaseID = 0;
             unsigned short ustapeuniqueID = 0;
-            if (pPlayer_2->pCurrHolotape)
+            if (pPlayer->pCurrHolotape)
             {
                 const HolotapeCallVisit itemVisit = { ustapeuniqueID, uitapebaseID, sptaperef };
-                pPlayer_2->ForEachInventoryItem(itemVisit, false);
+                pPlayer->ForEachInventoryItem(itemVisit, false);
             }
 
             if (params.ArgCount == 1)
             {
-                TESObjectREFR_Events::SendHolotapeChatter(static_cast<TESObjectREFR*>(pPlayer_2), sptaperef, uitapebaseID,
+                TESObjectREFR_Events::SendHolotapeChatter(static_cast<TESObjectREFR*>(pPlayer), sptaperef, uitapebaseID,
                                                           ustapeuniqueID, params.pArgs[0].GetString(), 0.0f);
             }
             else if (params.ArgCount == 2 && params.pArgs[1].IsNumber())
             {
-                TESObjectREFR_Events::SendHolotapeChatter(static_cast<TESObjectREFR*>(pPlayer_2), sptaperef, uitapebaseID,
+                TESObjectREFR_Events::SendHolotapeChatter(static_cast<TESObjectREFR*>(pPlayer), sptaperef, uitapebaseID,
                                                           ustapeuniqueID, params.pArgs[0].GetString(),
                                                           (float)params.pArgs[1].GetNumber());
             }

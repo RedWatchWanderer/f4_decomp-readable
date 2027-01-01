@@ -535,7 +535,7 @@ public:
 };
 
 
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer (src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (class and function names)
 class VATSMenu
@@ -597,9 +597,9 @@ void MenuOpenHandler::HandleEvent(const ButtonEvent* apEvent)
         apEvent->QUserEvent() == UserEvents::QPause() || apEvent->QUserEvent() == UserEvents::QConsole();
     const bool menusAllowed = BSInputEnableManager::QInstance().UserEventEnabled(UserEvents::UEF_MENU) &&
         VATS::QInstance().eMode == VATS::VATS_MODE_NONE;
-    const bool bdeadOrDying = pPlayer_2 &&
-        (pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DYING || pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
-    const int powerArmorState = pPlayer_2 ? pPlayer_2->spExtraList->GetPowerArmorState() : 0;
+    const bool bdeadOrDying = pPlayer &&
+        (pPlayer->GetLifeState() == ACTOR_LIFE_STATE_DYING || pPlayer->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
+    const int powerArmorState = pPlayer ? pPlayer->spExtraList->GetPowerArmorState() : 0;
 
     if (!UI::QInstance().QMenuMode() && !bdeadOrDying && apEvent->QUserEvent() == UserEvents::QVATS() &&
         BSInputEnableManager::QInstance().UserEventEnabled(UserEvents::UEF_VATS | UserEvents::UEF_FIGHTING) &&
@@ -611,7 +611,7 @@ void MenuOpenHandler::HandleEvent(const ButtonEvent* apEvent)
     }
     else if (apEvent->QReleased(0.0f) && !MenuOpenHandler_bMenuOpenedThisFrame && (menusAllowed || pauseOrConsole))
     {
-        if (pPlayer_2->GetDifficultyLevel() != DIFFICULTY_TRUE_SURVIVAL || bEnableConsoleMenuDuringSurvival.uValue.b)
+        if (pPlayer->GetDifficultyLevel() != DIFFICULTY_TRUE_SURVIVAL || bEnableConsoleMenuDuringSurvival.uValue.b)
         {
             if (apEvent->QReleased(0.0f) && apEvent->QUserEvent() == UserEvents::QConsole() &&
                 BSGameStreamUtility::QInstance().doGetAllGameDataAvailable())

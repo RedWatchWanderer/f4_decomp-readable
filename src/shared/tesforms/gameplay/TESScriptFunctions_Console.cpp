@@ -5864,7 +5864,7 @@ struct SCRIPT_PARAMETER;  // src: PDB 1.10.155
 extern "C" unsigned char TESObjectREFR_RTTI_Type_Descriptor[];   // RTTI type descriptor of the reference's class
 extern "C" unsigned char Actor_RTTI_Type_Descriptor[];   // RTTI type descriptor of the actor class
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;             // g_console
-extern "C" void* pPlayer_2;             // pPlayer.m_pObject
+extern "C" void* pPlayer;             // pPlayer.m_pObject
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;  // console output enabled
 
 typedef void (__fastcall* SetRefractionFn)(void* pObject, bool bOn, float amount);
@@ -5895,7 +5895,7 @@ bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char
 
     float amount = famount[0];
     if (pObject == nullptr)
-        pObject = pPlayer_2;
+        pObject = pPlayer;
 
     // Clamp the parsed strength into [0, 1].
     if (!(amount >= 1.0f))
@@ -9415,7 +9415,7 @@ struct PlayerCharacter;
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId); // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" int ShowQuestTargetsFunctor_operator_call(struct ShowQuestTargetsFunctor* apSelf, TESQuest** apKey, QuestTargetArray* apValue); // ShowQuestTargetsFunctor::operator()  // src: PDB 1.10.155
-extern "C" PlayerCharacter* pPlayer_2;                            // pPlayer  // src: PDB 1.10.155
+extern "C" PlayerCharacter* pPlayer;                            // pPlayer  // src: PDB 1.10.155
 
 struct ShowQuestTargetsFunctor
 {
@@ -9512,7 +9512,7 @@ struct QuestTargetAccess
 bool Script_ShowQuestTargetsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer)
 {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     QuestTargetAccess access;
     access.Enter(player->QuestTargetLock);
 

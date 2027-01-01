@@ -1306,7 +1306,7 @@ __forceinline int hknpGskUtil::findBestQuad2D_isNotFlat2(const float* __restrict
 }
 
 // src: PC_PDB_2019 (mask -> order table read at hknpcollision2dfastprocessutil.inl:1021 and :1043; rows list the set components first)
-extern hkUint8 hkVector4ComparisonMask_indexRemap_2[16][4];   // hkVector4ComparisonMask_indexRemap
+extern hkUint8 hkVector4ComparisonMask_indexRemap[16][4];   // hkVector4ComparisonMask_indexRemap
 
 // src: PC_PDB_2019 (hknpCollision2dUtil_matchContactPointSolverProperties, hknpcollision2dfastprocessutil.inl:78-196, 0x141915740; inlined at :1088)
 // Carries the solver properties of the old contact points over to the points of the new quad: an old point keeps its
@@ -1337,7 +1337,7 @@ static __forceinline int hknpCollision2dUtil_matchContactPointSolverProperties(c
 	impulses.load<4>(oldImpulses);
 	hkVector4fComparison hasImpulse = impulses.greaterZero();
 	int filter = 0xf >> (4 - oldNumContactPoints);
-	const hkUint8* remap = hkVector4ComparisonMask_indexRemap_2[hasImpulse.getMask() & filter];
+	const hkUint8* remap = hkVector4ComparisonMask_indexRemap[hasImpulse.getMask() & filter];
 
 	int d = 0;
 	for (int k = 0; k < oldNumContactPoints; k++)
@@ -1814,7 +1814,7 @@ NP_FACE_FACE_INTERSECT:
 				const hkUint64 mask = static_cast<hkUint64>(prevImpulses.greaterZero().getMask()) & (0xf >> (4 -
 					numContactPoints));
 				// Q14: Compare the four indices of a table row as one 32-bit value (PC_PDB_2019 L1021).
-				if (*reinterpret_cast<const hkUint32*>(hkVector4ComparisonMask_indexRemap_2[mask]) != *reinterpret_cast<const hkUint32*>(hkVector4ComparisonMask_indexRemap_2[0]))
+				if (*reinterpret_cast<const hkUint32*>(hkVector4ComparisonMask_indexRemap[mask]) != *reinterpret_cast<const hkUint32*>(hkVector4ComparisonMask_indexRemap[0]))
 				{
 					const hkUint8 oldBestQuad0 = cvxCache->m_bestQuad[0];
 					const hkUint8 oldBestQuad1 = cvxCache->m_bestQuad[1];
@@ -1835,7 +1835,7 @@ NP_FACE_FACE_INTERSECT:
 
 					// Q14: PC_PDB_2019 shows one loop over the four entries (L1043-L1049). It is written out here.
 					{
-						const int newIndex = hkVector4ComparisonMask_indexRemap_2[mask][0];
+						const int newIndex = hkVector4ComparisonMask_indexRemap[mask][0];
 						if (newIndex != 0)
 						{
 							impulses[newIndex] = oldImpulses[0];
@@ -1845,7 +1845,7 @@ NP_FACE_FACE_INTERSECT:
 						}
 					}
 					{
-						const int newIndex = hkVector4ComparisonMask_indexRemap_2[mask][1];
+						const int newIndex = hkVector4ComparisonMask_indexRemap[mask][1];
 						if (newIndex != 1)
 						{
 							impulses[newIndex] = oldImpulses[1];
@@ -1855,7 +1855,7 @@ NP_FACE_FACE_INTERSECT:
 						}
 					}
 					{
-						const int newIndex = hkVector4ComparisonMask_indexRemap_2[mask][2];
+						const int newIndex = hkVector4ComparisonMask_indexRemap[mask][2];
 						if (newIndex != 2)
 						{
 							impulses[newIndex] = oldImpulses[2];
@@ -1865,7 +1865,7 @@ NP_FACE_FACE_INTERSECT:
 						}
 					}
 					{
-						const int newIndex = hkVector4ComparisonMask_indexRemap_2[mask][3];
+						const int newIndex = hkVector4ComparisonMask_indexRemap[mask][3];
 						if (newIndex != 3)
 						{
 							impulses[newIndex] = oldImpulses[3];

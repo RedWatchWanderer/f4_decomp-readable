@@ -2,7 +2,6 @@
 // Q14: Use the constructor switches for direct vector and quaternion member copies.
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
-#define hkPackedUnitVector_m_offset hkPackedUnitVector_m_offset_2
 #include "hknpCollisionTypes.h"
 #include "shared/hknpDeactivationState.h"
 #include "types/hkBlockStreamCommandWriter.h"
@@ -13,7 +12,7 @@ struct hknpSolverStep;
 extern const hkIntVector g_intVectorConstants_8_0;
 extern const hkQuadFloat32 hkIntSpaceUtil_s_aabb16Max;
 
-extern const hkUint32 hkPackedUnitVector_m_offset_2[4];
+extern const hkUint32 hkPackedUnitVector_m_offset[4];
 
 // Our names for the aligned local and the four bounds helpers.
 struct __declspec(align(16)) AlignedAabb16 : public hkAabb16

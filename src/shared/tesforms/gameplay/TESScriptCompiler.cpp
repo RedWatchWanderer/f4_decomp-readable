@@ -3144,8 +3144,8 @@ extern "C" __declspec(dllimport) int _stricmp(const char *string1, const char *s
 // flow[], scriptFunctions[] and scriptConsole[] are contiguous tables of entries:
 // each DAT_...d0 names a table, the DAT_...d8 symbols name the short-name cells the
 // loops walk.
-extern SCRIPT_FUNCTION flow_2[];
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION flow[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 extern SCRIPT_FUNCTION scriptConsole[];
 extern const char *scriptFunctions_0_pShortName[];
 extern const char *scriptFunctions_818_pShortName[];
@@ -3159,13 +3159,13 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
     int iConsole = 0;
     const char **pName;
 
-    pName = &flow_2[0].pShortName;
+    pName = &flow[0].pShortName;
     do
     {
         if (_stricmp(pName[-1], apWord->pText) == 0 || _stricmp(pName[0], apWord->pText) == 0)
         {
             apWord->cVariableType = 0x58;
-            apWord->eFunctionCode = flow_2[i].eOutput;
+            apWord->eFunctionCode = flow[i].eOutput;
             return 1;
         }
         pName += 10;
@@ -3173,13 +3173,13 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
     } while ((__int64)pName < (__int64)scriptFunctions_0_pShortName);
 
     i = 0;
-    pName = &scriptFunctions_2[0].pShortName;
+    pName = &scriptFunctions[0].pShortName;
     do
     {
         if (_stricmp(apWord->pText, pName[-1]) == 0 || _stricmp(apWord->pText, pName[0]) == 0)
         {
             apWord->cVariableType = 0x58;
-            apWord->eFunctionCode = scriptFunctions_2[i].eOutput;
+            apWord->eFunctionCode = scriptFunctions[i].eOutput;
             return 1;
         }
         pName += 10;

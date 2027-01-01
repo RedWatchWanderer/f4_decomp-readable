@@ -428,7 +428,7 @@ public:
 };
 
 // Globals the shared map does not name (src: PDB 1.10.155 for their names)
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer
 extern bool EyeTrackingService_bLookAtCamera;                         // EyeTrackingService::bLookAtCamera
 extern TESObjectREFR* LooksMenuUtils_pTarget1;               // LooksMenuUtils::pTarget1
 extern TESObjectREFR* LooksMenuUtils_pTarget2;               // LooksMenuUtils::pTarget2
@@ -449,7 +449,7 @@ void LooksMenuUtils::ShowLooksMenu(TESObjectREFR* apTarget, unsigned int aMode, 
     AutoMemContext memContext(MC_UI_SYSTEM, false, __FILE__, __LINE__);
 
     EyeTrackingService_bLookAtCamera = true;
-    LooksMenuUtils_pTarget1 = (apTarget && apTarget->IsActor()) ? apTarget : pPlayer_2;
+    LooksMenuUtils_pTarget1 = (apTarget && apTarget->IsActor()) ? apTarget : pPlayer;
 
     if (aMode >= BGSChargenUtils::Mode_Haircut && LooksMenuUtils_pTarget1->IsActor()->QInteractingState() != IS_INTERACTING)
         return;
@@ -459,7 +459,7 @@ void LooksMenuUtils::ShowLooksMenu(TESObjectREFR* apTarget, unsigned int aMode, 
     LooksMenuUtils_pVendor = apVendor;
     LooksMenuUtils_EditMode = static_cast<BGSChargenUtils::EditMode>(aMode);
 
-    pPlayer_2->SetInLooksMenu(true);
+    pPlayer->SetInLooksMenu(true);
 
     if (UIMessageQueue::QInitialized())
         UIMessageQueue::QInstance().AddMessage(BSFixedString("LooksMenu"), UIMT_SHOW);

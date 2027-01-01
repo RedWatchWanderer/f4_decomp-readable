@@ -68038,8 +68038,8 @@
 ],
 "symbols":{
 "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z":"0x1414d7200",
+"?hkSingletonInitList@ns_hkBaseSystem_initSingletons@@3PEAUhkSingletonInitNode@@EA":"0x145b06c80",
 "?hkSingletonInitList@ns_hkBaseSystem_quitSingletons@@3PEAUhkSingletonInitNode@@EA":"0x145b06c80",
-"?hkSingletonInitList_2@ns_hkBaseSystem_initSingletons@@3PEAUhkSingletonInitNode@@EA":"0x145b06c80",
 "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A":"0x14382a4c8"
 }
@@ -84546,10 +84546,10 @@
 }
 ],
 "symbols":{
-"?hkMath_hkSse_floatThree@hkMath@@3QBHB":"0x142db9ea0",
-"?hkMath_hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
-"?hkPackedUnitVector_m_offset_2@@3QBIB":"0x142dc4250",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
+"?hkMath_hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
+"?hkMath_hkSse_floatThree@hkMath@@3QBHB":"0x142db9ea0",
+"?hkPackedUnitVector_m_offset@@3QBIB":"0x142dc4250",
 "?set@hkRotationf@@QEAAXAEBVhkQuaternionf@@@Z":"0x1416a3850",
 "?setMulInverse@hkMatrix3f@@QEAAXAEBV1@AEBVhkRotationf@@@Z":"0x14169cad0"
 }
@@ -95300,7 +95300,7 @@
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
 "?getNumPlanes@hkgpConvexHull@@QEBAHXZ":"0x1418192b0",
 "?getPlane@hkgpConvexHull@@QEBAAEBVhkVector4f@@H@Z":"0x141819380",
-"g_intVectorConstants_2":"0x142dcccf0"
+"g_intVectorConstants":"0x142dcccf0"
 }
 },
 {

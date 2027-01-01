@@ -1247,7 +1247,7 @@ public:
     BGSPackageDataList Data;
 };
 
-extern const BSFixedString kPackageDataRef2TypeName_2;   // type name of BGSPackageDataRef (kPackageDataRef2TypeName)
+extern const BSFixedString kPackageDataRef2TypeName;   // type name of BGSPackageDataRef (kPackageDataRef2TypeName)
 extern const BSFixedString kPackageDataBoolTypeName;   // type name of BGSPackageDataBool
 
 // src: PC_PDB_2019 0x140720b50
@@ -1256,7 +1256,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     typedef IBSTCreator<IPackageData> Creator;
     typedef BSTFactoryManager<BSFixedString, Creator, 256, BSTSingletonImplicit> Factory;
 
-    BGSPackageDataRef* pdataActorToPursue = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName_2));
+    BGSPackageDataRef* pdataActorToPursue = static_cast<BGSPackageDataRef*>(Factory::QInstance().Create(kPackageDataRef2TypeName));
     PackageTarget* ppackTarg = pdataActorToPursue->pTarget;
     ppackTarg->SetTargType(PTT_REFERENCE);
     ppackTarg->SetTargReference(apActorToPursue->GetHandle());

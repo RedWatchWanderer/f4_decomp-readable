@@ -11019,7 +11019,7 @@ struct BSPointerHandleSmartPointer {
 
 extern "C" WorkshopMenuNode Workshop_WireNode;  // Workshop::WireNode
 extern "C" __int64 Workshop_hCurrentWorkshop;            // Workshop::hCurrentWorkshop
-extern "C" TESObjectREFR* pPlayer_2;     // pPlayer.m_pObject
+extern "C" TESObjectREFR* pPlayer;     // pPlayer.m_pObject
 
 WorkshopMenuNode* Workshop_GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int* auiColumn);
 unsigned int Workshop_GetBuildCount(WorkshopMenuNode* pNode, unsigned int* storedCount);
@@ -11049,7 +11049,7 @@ bool Workshop_GetAvailableCount(unsigned int* auiTotalAvailable, unsigned int au
     *auiTotalAvailable = BuildCount;
     if (storedCount == 0) {
         void* pConditions = (reinterpret_cast<uint8_t*>(pChild->pRecipe) + 0x58);
-        if (!TESCondition_IsTrue_TESObjectREFR(pConditions, pPlayer_2, pPlayer_2)) {
+        if (!TESCondition_IsTrue_TESObjectREFR(pConditions, pPlayer, pPlayer)) {
             *auiTotalAvailable = 0;
         }
     }

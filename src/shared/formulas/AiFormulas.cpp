@@ -124,7 +124,7 @@ extern float fBarterMax_uValue_str;               // src: PDB 1.10.155  fBarterM
 extern float fBarterMin_uValue_str;               // src: PDB 1.10.155  fBarterMin
 extern float fBarterBuyMax_uValue_str;               // src: PDB 1.10.155  fBarterBuyMax
 extern float fBarterSellMax_uValue_str;               // src: PDB 1.10.155  fBarterSellMax
-extern unsigned __int64 pPlayer_2;    // src: PDB 1.10.155  pPlayer.m_pObject
+extern unsigned __int64 pPlayer;    // src: PDB 1.10.155  pPlayer.m_pObject
 
 
 class TBO_InstanceData                    // src: PDB 1.10.155
@@ -193,7 +193,7 @@ float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSel
     BGSObjectInstance instance(apRefTarget, nullptr);
     BGSEntryPoint::HandleEntryPoint(
         abSelling ? BGSEntryPoint::eBarterSell : BGSEntryPoint::eBarterBuy,
-        reinterpret_cast<Actor*>(pPlayer_2), &instance, &fnewPrice);
+        reinterpret_cast<Actor*>(pPlayer), &instance, &fnewPrice);
 
     float fResult = fnewPrice;
     float fRatio = fnewPrice / afBaseValue;

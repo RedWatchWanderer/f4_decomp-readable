@@ -1730,7 +1730,7 @@ namespace
 
 extern bool bUseConsoleHotkeys_uValue_str;
 extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;    // ConsoleMacroArray
-extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;   // ConsoleHotkeyArray
+extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray;   // ConsoleHotkeyArray
 
 namespace BSStringUtilities
 {
@@ -1773,8 +1773,8 @@ uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
                 {
                     uint32_t uihotkeyIndex = FindHotkey(pName);
                     if (uihotkeyIndex == 0xFFFFFFFF)
-                        uihotkeyIndex = BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(&ConsoleHotkeyArray_2);
-                    ConsoleHotkeyArray_2[uihotkeyIndex] = ConsoleHotkey(pName, pCommand, abDefault);
+                        uihotkeyIndex = BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_Add(&ConsoleHotkeyArray);
+                    ConsoleHotkeyArray[uihotkeyIndex] = ConsoleHotkey(pName, pCommand, abDefault);
                 }
                 ++uicount;
             }
@@ -1804,16 +1804,16 @@ uint32_t ReadConsoleFile(const char* apFileName, bool abDefault)
         // ConsoleHotkeyArray.Sort: the partition and the first recursion level are inlined
         {
             lambda_18d7ce68704a0c0c67912ab68e3b5c97 hotkeySort = {};
-            if (ConsoleHotkeyArray_2.size > 1)
+            if (ConsoleHotkeyArray.size > 1)
             {
-                uint32_t uiHigh = ConsoleHotkeyArray_2.size - 1;
+                uint32_t uiHigh = ConsoleHotkeyArray.size - 1;
                 if (0 < uiHigh)
                 {
-                    uint32_t uiPivot = ArrayPartitionRecursive_lambda_18d7ce68(ConsoleHotkeyArray_2, hotkeySort, 0, uiHigh);
+                    uint32_t uiPivot = ArrayPartitionRecursive_lambda_18d7ce68(ConsoleHotkeyArray, hotkeySort, 0, uiHigh);
                     if (uiPivot > 0)
-                        ArrayQuickSortRecursive_lambda_18d7ce68(ConsoleHotkeyArray_2, hotkeySort, 0, uiPivot - 1);
-                    if (uiPivot < ConsoleHotkeyArray_2.size - 1)
-                        ArrayQuickSortRecursive_lambda_18d7ce68(ConsoleHotkeyArray_2, hotkeySort, uiPivot + 1, uiHigh);
+                        ArrayQuickSortRecursive_lambda_18d7ce68(ConsoleHotkeyArray, hotkeySort, 0, uiPivot - 1);
+                    if (uiPivot < ConsoleHotkeyArray.size - 1)
+                        ArrayQuickSortRecursive_lambda_18d7ce68(ConsoleHotkeyArray, hotkeySort, uiPivot + 1, uiHigh);
                 }
             }
         }

@@ -166,7 +166,7 @@ float asinf_2(float fValue);   // arc sine
 
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::pinstanceS
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;       // TESObjectREFR::pPlayerRefr
-extern TESObjectREFR* pPlayer_2;       // pPlayer.m_pObject
+extern TESObjectREFR* pPlayer;       // pPlayer.m_pObject
 extern bool bPlayDialogueRotationsS_uValue_str;                 // bPlayDialogueRotations
 extern const float fDialogueRotationSecs_uValue_str;          // fDialogueRotationSecs
 extern const float fDialogueRotationPitchOffset_uValue_str;          // fDialogueRotationPitchOffset
@@ -236,7 +236,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
         return;
 
     if (!abForce && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen
-        && Actor_IsPointInAimCone(pPlayer_2, &pspeaker->data.Location, DEG_45_PlayerCharacter))
+        && Actor_IsPointInAimCone(pPlayer, &pspeaker->data.Location, DEG_45_PlayerCharacter))
         return;
 
     NiPoint3 kLookAt;

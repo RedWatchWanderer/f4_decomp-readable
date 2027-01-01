@@ -1463,7 +1463,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155), the global pointer to the player, not named in the shared map
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (members, FinishLoadGame; the size, 0x60)
 class MenuTopicManager
@@ -1486,9 +1486,9 @@ void MenuTopicManager::FinishLoadGame(BGSLoadGameBuffer*)
     if (bMenuOpen)
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > speaker(hSpeaker);
-        pPlayer_2->SetLastDialogueInput(SAPR_NONE);
+        pPlayer->SetLastDialogueInput(SAPR_NONE);
         if (speaker)
-            pPlayer_2->SetCurrentScene(speaker->GetCurrentScene());
+            pPlayer->SetCurrentScene(speaker->GetCurrentScene());
         else
             bMenuOpen = false;
     }

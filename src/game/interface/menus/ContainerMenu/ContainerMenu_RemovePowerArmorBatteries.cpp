@@ -786,7 +786,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // a .data global with no name in the shared map: the inventory update suppression flag (src: PDB 1.10.155)
 extern bool InventoryUpdateData_bSuppressInventoryUpdateMessages;
@@ -841,12 +841,12 @@ void ContainerMenu::RemovePowerArmorBatteries()
         for (BSTArrayIterator<nsContainerMenu::BatteryCollector::Data> iter = collectBatteries.ItemDataA.RBegin();
              iter != collectBatteries.ItemDataA.REnd(); --iter)
         {
-            pPlayer_2->AddPlayerAddItemEvent((*iter).pObj,
+            pPlayer->AddPlayerAddItemEvent((*iter).pObj,
                 pActor ? spcontainer->data.pObjectReference : spcontainer->GetOwner(),
                 spcontainer,
                 pActor ? AQUIRE_TYPE_DEADBODY : AQUIRE_TYPE_CONTAINER);
             TESObjectREFR::RemoveItemData data((*iter).pObj, (*iter).uiCount, IRR_STORE_IN_CONTAINER, (*iter).uiStackID,
-                pPlayer_2, 0, 0);
+                pPlayer, 0, 0);
             spcontainer->RemoveItem(data);
             (*iter).pObj->HandleRemoveItemFromContainer(spcontainer);
         }

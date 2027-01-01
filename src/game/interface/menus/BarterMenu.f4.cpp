@@ -1975,7 +1975,7 @@ private:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x140afc450
 unsigned int BarterMenu::GetInvestableCaps() const
@@ -1987,13 +1987,13 @@ unsigned int BarterMenu::GetInvestableCaps() const
     {
         float maxCaps = 0.0f;
         BGSObjectInstance vendorInstance(spvendorActor, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::INVEST_IN_VENDOR, pPlayer_2, &vendorInstance, &maxCaps);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::INVEST_IN_VENDOR, pPlayer, &vendorInstance, &maxCaps);
 
         // what the vendor already holds from the player's investments comes off the perk's total
         const float delta = maxCaps - spvendorContainer->QExtra().GetExtraInvestedGold();
 
         // the player can invest it only with that many caps at hand
-        if (delta > 0.0f && pPlayer_2->GetGoldAmount() >= delta)
+        if (delta > 0.0f && pPlayer->GetGoldAmount() >= delta)
             uiInvestable = static_cast<unsigned int>(delta);
     }
     return uiInvestable;

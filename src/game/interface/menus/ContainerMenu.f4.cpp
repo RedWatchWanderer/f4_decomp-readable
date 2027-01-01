@@ -2254,7 +2254,7 @@ class PlayerCharacter : public Actor
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x1401a3650 (RequestInventoryItem), 0x1401a38f0 (GetStealValue); src: PDB 1.10.155 (class)
 class BGSInventoryInterface
@@ -2603,11 +2603,11 @@ void ContainerMenu::UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContain
                     const float fWeight =
                         TESWeightForm::GetFormWeight(pitem->QObject(), 0) * static_cast<unsigned int>(aQuantity);
                     iPickpocketResult = AiFormulas::ComputePickpocketSuccess(
-                        pPlayer_2->GetActorValue(ActorValue::QAGILITY()),
+                        pPlayer->GetActorValue(ActorValue::QAGILITY()),
                         pActor->GetActorValue(ActorValue::QPERCEPTION()),
                         BSMAX(uiStealValue, 1u),
                         fWeight,
-                        pPlayer_2,
+                        pPlayer,
                         pActor,
                         pitem->QObject(),
                         !aInContainer);
@@ -2921,7 +2921,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 
 
@@ -3214,7 +3214,7 @@ namespace nsContainerMenu
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spInventoryRef(ahInventoryRef);
             Actor* pInventoryActor = spInventoryRef ? spInventoryRef->IsActor() : 0;
-            iDetectionLevel = pInventoryActor ? pInventoryActor->RequestDetectionLevel(pPlayer_2, DETECTION_PRIORITY_NORMAL) : 0;
+            iDetectionLevel = pInventoryActor ? pInventoryActor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_NORMAL) : 0;
         }
 
         virtual bool operator()(const BGSInventoryItem&, unsigned int) const;
@@ -3251,7 +3251,7 @@ void ContainerMenu::UpdateList(bool abInContainer)
     }
     else
     {
-        BSPointerHandle<TESObjectREFR> hplayerRef = pPlayer_2->GetHandle();
+        BSPointerHandle<TESObjectREFR> hplayerRef = pPlayer->GetHandle();
         nsContainerMenu::ValidFunc playerValidFunc(hplayerRef, *this, eMode);
         MenuObj.GetMember("playerListArray", &listArray);
         UpdateList_Helper(PlayerInv, PartialPlayerUpdateList, listArray, playerValidFunc, false);
@@ -4083,7 +4083,7 @@ protected:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // The two singletons' instance pointers, each read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr, one per
@@ -4098,7 +4098,7 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
     if (aItemIndex > -1)
     {
         // the player equips, or in the container's list the container itself when it is an actor
-        Actor* pactor = pPlayer_2;
+        Actor* pactor = pPlayer;
         if (aInContainer)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(QContainerRef());

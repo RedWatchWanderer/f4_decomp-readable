@@ -487,7 +487,7 @@ struct BGSSaveLoadGame { char pad00[0x320]; BGSSaveLoadHistory History; };   // 
 // BGSSaveLoadManager_SaveGameOnMemory: BGSSaveLoadManager::SaveGameOnMemory  // src: PC_PDB_2019 0x140ced400
 
 extern BGSSaveLoadGame* pSaveLoadGame;  // pSaveLoadGame
-extern unsigned __int64 pPlayer_2;  // pPlayer.m_pObject
+extern unsigned __int64 pPlayer;  // pPlayer.m_pObject
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
@@ -572,7 +572,7 @@ extern "C" bool BGSSaveLoadManager_SaveGameOnMemory(BGSSaveLoadManager* apThis, 
     bool isExitSave = apFile != nullptr && _strnicmp(apFile->pSaveFileName, "Exitsave", 8) == 0;
     bool clearDiskspaceFlag = bautosave || (apThis->uiQueuedTasks & 2) != 0;
 
-    Actor_FadeIn(pPlayer_2);
+    Actor_FadeIn(pPlayer);
 
     char pgeneratedFileName[272];
     if (apFile == nullptr)

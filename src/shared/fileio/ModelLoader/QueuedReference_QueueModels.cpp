@@ -43,7 +43,7 @@ class TESRace;
 struct QueueData;
 class QueuedReference;
 
-extern TES* tes_2;   // tes
+extern TES* tes;   // tes
 
 template<class T> struct BSTSmartPointerGamebryoRefCount
 {
@@ -419,7 +419,7 @@ void QueuedReference::QueueModels()
                 if (model && *model->GetModel())
                 {
                     unsigned int loadLevel = ModelLoader_uiTextureLoadLevel;
-                    if (!TES_IsCellLoaded(tes_2, spref->pParentCell, true))
+                    if (!TES_IsCellLoaded(tes, spref->pParentCell, true))
                         loadLevel = 2;
                     ModelLoader::BoundObjectInfo info;
                     ModelLoader_BoundObjectInfo_ctor(&info, pobj, spref.m_pObject, false);

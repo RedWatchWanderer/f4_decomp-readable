@@ -1027,7 +1027,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the IO manager (pIOManager, src: PDB 1.10.155)
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 template <class TLookup, class TStored, class TKVStorage>
 struct BSTScatterTableEntry
@@ -1234,7 +1234,7 @@ unsigned int ExteriorCellLoader::TryCancelTasks()
         if (pIterCurr)
             spTask = pIterCurr->Value;
         if (_InterlockedCompareExchange(reinterpret_cast<long*>(&spTask->CellData.uiState), BS_TASK_STATE_CANCELED, BS_TASK_STATE_PENDING) == BS_TASK_STATE_PENDING &&
-            pIOManager_2->TryCancelTask(spTask, 0))
+            pIOManager->TryCancelTask(spTask, 0))
         {
             QueuedCellMap.RemoveAt(iter);
         }

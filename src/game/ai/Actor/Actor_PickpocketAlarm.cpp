@@ -1130,7 +1130,7 @@ public:
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // pPlayer (src: PDB 1.10.155), a global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // .rdata floats (src: PC_PDB_2019 0x140d83530)
 
@@ -1218,7 +1218,7 @@ void ProcessLists::ForHighProcessArray<FindActorsToRespondToCrimeinHighListVisit
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainumb)
 {
-    if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->bCrimeReporting)
+    if (this == TESObjectREFR_pPlayerRefr && !pPlayer->bCrimeReporting)
         return;
 
     Actor* ptargactor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; // ACHR_ID (src: PDB 1.10.155, enumeration ENUM_FORM_ID)
@@ -1255,7 +1255,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
         }
     }
 
-    if (this != pPlayer_2)
+    if (this != pPlayer)
     {
         if (GetClampedActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().pSNEAK) == 100.0f && IsSneaking())
             return;
@@ -1327,7 +1327,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
             if (spactor)
             {
                 TESFaction* pcrimfaction = spactor->GetCrimeTrackingFaction();
-                if (!pwitness && pcrimfaction && pcrimefac != pcrimfaction && pcrimfaction->CrimeData.Crimevalues.iPickpocketCrimeGold > 0 && spactor->HasFactionThatCaresAboutCrime(pcrimefac) && spactor->RequestDetectionLevel(pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0)
+                if (!pwitness && pcrimfaction && pcrimefac != pcrimfaction && pcrimfaction->CrimeData.Crimevalues.iPickpocketCrimeGold > 0 && spactor->HasFactionThatCaresAboutCrime(pcrimefac) && spactor->RequestDetectionLevel(pPlayer, DETECTION_PRIORITY_NORMAL) > 0)
                 {
                     if (spactor->m_uFlags.GetBit(0x40000000))
                     {
@@ -1360,7 +1360,7 @@ void Actor::PickpocketAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int 
         if (!ptargactor->m_uFlags.GetBit(0x40000000))
         {
             if (!ptargactor->GetFlag(BOOL_ANGRY_WITH_PLAYER))
-                pPlayer_2->ClearCachedFactionFightReaction(true);
+                pPlayer->ClearCachedFactionFightReaction(true);
             ptargactor->SetFlag(BOOL_ANGRY_WITH_PLAYER, true);
         }
         if (!pcrime->bguardrespond)

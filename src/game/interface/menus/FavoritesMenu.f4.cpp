@@ -503,7 +503,7 @@ extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;     
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;    // BSInputEnableManager's pinstanceS (src: PDB 1.10.155)
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;         // PlayerControls's pinstanceS (src: PDB 1.10.155)
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;           // PlayerCamera's pinstanceS (src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;  // the player (pPlayer, src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer;  // the player (pPlayer, src: PDB 1.10.155)
 
 bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
 {
@@ -512,9 +512,9 @@ bool FavoritesManager::ShouldHandleEvent(const InputEvent* apEvent)
         !pUI->GetMenuOpen(InterfaceStrings::QFavoritesMenu()) &&
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x20) && BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV() &&
         !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xc);
-    const bool bPlayerDyingOrDead = pPlayer_2 &&
-        (pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DYING ||
-         pPlayer_2->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
+    const bool bPlayerDyingOrDead = pPlayer &&
+        (pPlayer->GetLifeState() == ACTOR_LIFE_STATE_DYING ||
+         pPlayer->GetLifeState() == ACTOR_LIFE_STATE_DEAD);
     const bool inWorkbench = Workshop::QEnabled();
     bool bHasQuickContainerEvent = false;
     {
@@ -1871,7 +1871,7 @@ extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 // The favorites menu's input layer.  src: PC_PDB_2019 (spInputLayer)
-extern BSTSmartPointer<BSInputEnableLayer> spInputLayer_3;
+extern BSTSmartPointer<BSInputEnableLayer> spInputLayer;
 
 // The favorites menu (the quick keys).  src: PC_PDB_2019 (class name and field names)
 class FavoritesMenu : public GameMenuBase {
@@ -1897,13 +1897,13 @@ FavoritesMenu::FavoritesMenu(const UIMessage&)
         BSGFxObject::make_unique_ptr(filterHolder, menuObj);
         filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
         shaderFXObjects.push_back(filterHolder.get());
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer_3, "Favorites Menu Input Layer");
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0xffffffff, false, UserEvents::kSender_Menu);
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0x44b, true, UserEvents::kSender_Menu);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer, "Favorites Menu Input Layer");
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0xffffffff, false, UserEvents::kSender_Menu);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0x44b, true, UserEvents::kSender_Menu);
     }
     if (!BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QUsingGamepad()) {
         menuFlags |= 0x8000000;
-        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer_3, 0x41, false, UserEvents::kSender_Menu);
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(spInputLayer, 0x41, false, UserEvents::kSender_Menu);
     }
 }
 }   // namespace ns_FavoritesMenu_ctor

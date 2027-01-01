@@ -4222,7 +4222,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // a .data global with no name in the shared map: the invalid handle (hNull, src: PDB 1.10.155)
 extern BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
@@ -4273,7 +4273,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
         if (spactor.getPtr() && !spactor->GetDeleted())
         {
             if ((apNpc && (apNpc == spactor->GetObjectReference() || spactor->QExtra().GetLevCreaOriginalBase() == apNpc)) ||
-                (apFaction && spactor->GetActorBase()->GetFactionRank(apFaction, spactor.getPtr() == pPlayer_2.getPtr()) > -1))
+                (apFaction && spactor->GetActorBase()->GetFactionRank(apFaction, spactor.getPtr() == pPlayer.getPtr()) > -1))
             {
             if (!spactor->IsDead(false) && spactor->nLifeState != 3)
             {
@@ -4284,7 +4284,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
                 unsigned int uiLOSCount = 0;
                 if (!abPlayerCriminal)
                 {
-                    int iDetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2.getPtr(), uiLOSCount);
+                    int iDetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer.getPtr(), uiLOSCount);
                     if (static_cast<float>(iDetection) + fweight > 0.0f)
                     {
                         hresult = hactor;
@@ -4293,7 +4293,7 @@ BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ProcessLists::GetOwnerIfS
                 }
                 else
                 {
-                    int iDetectionLevel = spactor->RequestDetectionLevel(pPlayer_2.getPtr(), DETECTION_PRIORITY_NORMAL);
+                    int iDetectionLevel = spactor->RequestDetectionLevel(pPlayer.getPtr(), DETECTION_PRIORITY_NORMAL);
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spcrim(apCrime->GetCriminal());
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget(apCrime->GetCrimeTarget());
                     PackageNS::CRIME_TYPE eCrimeType = apCrime->GetCrimeType();
@@ -14392,7 +14392,7 @@ protected:
 
 
 // a .data global with no name in the shared map: the player handle (hPlayer, src: PDB 1.10.155)
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // src: PDB 1.10.155 (the closure's member)
@@ -14402,7 +14402,7 @@ public:
     BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> aspPassenger) const
     {
         const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor = aspPassenger->QActorHandle();
-        if (hActor != hPlayer_2) dependentA.Add(hActor);
+        if (hActor != hPlayer) dependentA.Add(hActor);
         return BSContainer::Continue;
     }
 

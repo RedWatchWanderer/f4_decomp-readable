@@ -7941,7 +7941,7 @@ private:
 
 // tes (src: PDB 1.10.155), the game's TES instance: a global the shared map does not name, read through its
 // placeholder
-extern TES* tes_2;
+extern TES* tes;
 
 // The instance is written as its explicit specialization; the body is the template's: the interior cell when one is
 // loaded, else every attached cell of the grid and then the sky cell when it is attached, passed to the functor while
@@ -7951,7 +7951,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleAdder>(const ObstacleA
                                                                   TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pinterior = tes_2->GetInterior();
+    TESObjectCELL* pinterior = tes->GetInterior();
     if (pinterior)
     {
         result = arFunc(*pinterior);
@@ -8066,7 +8066,7 @@ private:
 
 // tes (src: PDB 1.10.155), the game's TES instance: a global the shared map does not name, read through its
 // placeholder
-extern TES* tes_2;
+extern TES* tes;
 
 // The instance is written as its explicit specialization; the body is the template's: the interior cell when one is
 // loaded, else every attached cell of the grid and then the sky cell when it is attached, passed to the functor while
@@ -8076,7 +8076,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
                                                                     TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pinterior = tes_2->GetInterior();
+    TESObjectCELL* pinterior = tes->GetInterior();
     if (pinterior)
     {
         result = arFunc(*pinterior);

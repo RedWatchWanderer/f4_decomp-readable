@@ -1185,7 +1185,7 @@ class PlayerCharacter : public Actor
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x1401a3650 (RequestInventoryItem), 0x1401a38f0 (GetStealValue); src: PDB 1.10.155 (class)
 class BGSInventoryInterface
@@ -1326,7 +1326,7 @@ namespace nsContainerMenu
 }
 
 // a .data global with no name in the shared map: the player's handle (hPlayer, src: PDB 1.10.155)
-extern BSPointerHandle<Actor> hPlayer_2;
+extern BSPointerHandle<Actor> hPlayer;
 
 // a .data global with no name in the shared map: the player reference (pPlayerRefr, src: PDB 1.10.155)
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
@@ -1357,9 +1357,9 @@ bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsi
         : 0;
 
     if (TESContainer::IsGold(arItem.QObject()))
-        bValid = (hInventoryRef != pPlayer_2->GetHandle());
+        bValid = (hInventoryRef != pPlayer->GetHandle());
     if (arItem.QObject() && arItem.QObject()->cFormType == 0x2f)   // KEYM_ID
-        bValid = (hInventoryRef != pPlayer_2->GetHandle());
+        bValid = (hInventoryRef != pPlayer->GetHandle());
 
     switch (eMode)
     {
@@ -1416,7 +1416,7 @@ bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsi
     if (eMode == STEALING_FROM_CONTAINER || eMode == PICKPOCKET || eMode == STEALING_FROM_POWER_ARMOR)
     {
         // Q14: whether the stack is equipped when the inventory is not the player's, kept for the bytes (the PDB lists no such local)
-        const bool bEquipped = (hInventoryRef != hPlayer_2) && arItem.IsEquipped(auiStackID);
+        const bool bEquipped = (hInventoryRef != hPlayer) && arItem.IsEquipped(auiStackID);
         if (bValid && bEquipped)
         {
             if (iDetectionLevel <= 0)
@@ -1425,7 +1425,7 @@ bool nsContainerMenu::ValidFunc::operator()(const BGSInventoryItem& arItem, unsi
                 float fcheck = 0.0f;
                 BGSObjectInstance refInstance(spInventoryRef, 0);
                 BGSObjectInstance itemInstance(arItem.QObject(), arItem.GetInstanceData(0));
-                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CAN_PICKPOCKET_EQUIPPED_ITEM, pPlayer_2, &refInstance,
+                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CAN_PICKPOCKET_EQUIPPED_ITEM, pPlayer, &refInstance,
                     &itemInstance, &fcheck);
                 bValid = fcheck != 0.0f;
             }

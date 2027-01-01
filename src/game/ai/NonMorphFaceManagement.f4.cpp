@@ -58,7 +58,7 @@ namespace
     };
 }
 
-extern BSSpinLock ProtectInternalDataLock_2;                   // ProtectInternalDataLock
+extern BSSpinLock ProtectInternalDataLock;                   // ProtectInternalDataLock
 extern NMFM_InternalInstanceData* pFreeList;   // pFreeList
 extern NMFM_InternalInstanceData* pUpdateList;   // pUpdateList
 
@@ -67,7 +67,7 @@ namespace
 // src: PC_PDB_2019 0x1409c4890
 NMFM_InternalInstanceData* RetrieveInternalHandle(unsigned int auiNumChannels)
 {
-    BSAutoLock<BSSpinLock> guard(ProtectInternalDataLock_2);
+    BSAutoLock<BSSpinLock> guard(ProtectInternalDataLock);
     NMFM_InternalInstanceData* entry;
     if (auiNumChannels <= 6 && pFreeList)
     {

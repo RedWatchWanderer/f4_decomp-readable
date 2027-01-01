@@ -5478,7 +5478,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155): a global the shared map does not name, read through its placeholder
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call
 // operator), because the checker binds only placeholders. The shared map names its type for the ForEachTopicInfo
@@ -5575,8 +5575,8 @@ void TESQuest::FreeAllChildData(bool abForce)
         {
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->ReleaseForm(pScene);
             pScene->pParentQuest = 0;
-            if (pPlayer_2 && pPlayer_2->pAllowDialogueCameraScene == pScene)
-                pPlayer_2->pAllowDialogueCameraScene = 0;
+            if (pPlayer && pPlayer->pAllowDialogueCameraScene == pScene)
+                pPlayer->pAllowDialogueCameraScene = 0;
             delete pScene;
             iter = rScenes.RemoveFast(iter);
         }
@@ -5591,8 +5591,8 @@ void TESQuest::FreeAllChildData(bool abForce)
         {
             if (apScene)
             {
-                if (pPlayer_2 && pPlayer_2->pAllowDialogueCameraScene == apScene)
-                    pPlayer_2->pAllowDialogueCameraScene = 0;
+                if (pPlayer && pPlayer->pAllowDialogueCameraScene == apScene)
+                    pPlayer->pAllowDialogueCameraScene = 0;
                 BSTSingletonSDMBase_pinstanceS_TESDataHandler->ReleaseForm(apScene);
                 apScene->pParentQuest = 0;
                 delete apScene;
@@ -5731,7 +5731,7 @@ public:
 };
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 
 class BGSScene : public TESForm
 {
@@ -5824,7 +5824,7 @@ bool TESQuest::IsSafeToFreeInfos()
     ActorDialogueChecker actorchecker(this);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->HighActorHandleArray.ForEach(actorchecker);
     if (actorchecker.bSafe)
-        actorchecker(hPlayer_2);
+        actorchecker(hPlayer);
     bool bSafe = actorchecker.bSafe;
     if (bSafe)
     {

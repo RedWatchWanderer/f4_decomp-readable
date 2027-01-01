@@ -1827,8 +1827,8 @@ private:
     bool bPipboyMode;                                    // 0x1AB
 };
 
-extern PlayerCharacter* pPlayer_2;   // pPlayer.m_pObject  // src: PDB 1.10.155
-extern unsigned hPlayer_2;           // hPlayer.iBits  // src: PDB 1.10.155
+extern PlayerCharacter* pPlayer;   // pPlayer.m_pObject  // src: PDB 1.10.155
+extern unsigned hPlayer;           // hPlayer.iBits  // src: PDB 1.10.155
 extern unsigned char ThirdPersonState_bSkipDialogueCamera;      // ThirdPersonState::bSkipDialogueCamera  // src: PDB 1.10.155
 
 extern BSPointerHandle_Actor* Actor_GetMountHandle(PlayerCharacter* self, BSPointerHandle_Actor* out); // Actor::GetMountHandle  // src: PDB 1.10.155
@@ -1843,7 +1843,7 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
     if (spCurrentState.pPtr != nullptr && spCurrentState.pPtr == CameraStatesA[CS_DIALOGUE].pPtr)
     {
         SetCameraState(PopState());
-        pPlayer_2->bDialogueCameraConsiderResume = true;
+        pPlayer->bDialogueCameraConsiderResume = true;
     }
 
     if (spCurrentState.pPtr != nullptr && spCurrentState.pPtr == CameraStatesA[CS_FIRSTPERSON].pPtr)
@@ -1856,13 +1856,13 @@ void PlayerCamera::StartPipboyMode(bool abForcePipboyModeC)
     if (spCurrentState.pPtr != nullptr)
         bThirdPersonOrAbove = spCurrentState.pPtr->uiID >= CS_THIRDPERSON;
 
-    unsigned int iBits = hPlayer_2;
+    unsigned int iBits = hPlayer;
     if (hCameraTarget.iBits != iBits)
     {
         BSPointerHandle_Actor mountHandle;
-        if (hCameraTarget.iBits != Actor_GetMountHandle(pPlayer_2, &mountHandle)->iBits)
+        if (hCameraTarget.iBits != Actor_GetMountHandle(pPlayer, &mountHandle)->iBits)
             return;
-        iBits = hPlayer_2;
+        iBits = hPlayer;
     }
 
     if (!bThirdPersonOrAbove && !abForcePipboyModeC)

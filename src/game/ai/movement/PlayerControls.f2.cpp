@@ -197,7 +197,7 @@ extern const float real_43340000;          // 180.0f
 extern float DEG_TO_RAD_PlayerControls;                // DEG_TO_RAD
 extern float fReverseDirThreshold_G_uValue_str;                // fReverseDirThreshold_G.uValue.f
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;     // BSInputDeviceManager instance
-extern unsigned __int64 pPlayer_2;     // pPlayer
+extern unsigned __int64 pPlayer;     // pPlayer
 extern unsigned char strReverseDirAnim[];      // strReverseDirAnim
 extern unsigned S13_PlayerControls;             // one-time init guard
 extern void atexit_PlayerControls_HandleMovementInput_strReverseDirAnim();               // atexit destructor for strReverseDirAnim
@@ -257,15 +257,15 @@ void PlayerControls::HandleMovementInput()
     if (Data.bAutoMove)
         Data.MoveInputVec.y = 1.0f;
 
-    if (((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->IsSprinting(
-            (ActorState*)((char*)(void*)pPlayer_2 + 0x128))
-        && Actor_CanRun((void*)pPlayer_2))
+    if (((ActorState*)((char*)(void*)pPlayer + 0x128))->vtable->IsSprinting(
+            (ActorState*)((char*)(void*)pPlayer + 0x128))
+        && Actor_CanRun((void*)pPlayer))
         uiNewMoveMode = 0x100;
-    if (ActorState_DoGetMoveModeBits((ActorState*)((char*)(void*)pPlayer_2 + 0x128), 0x400))
+    if (ActorState_DoGetMoveModeBits((ActorState*)((char*)(void*)pPlayer + 0x128), 0x400))
         uiNewMoveMode |= 0x400;
 
     float negPi = -3.1415927f;
-    float fprevDirection = Actor_GetDirection((void*)pPlayer_2);
+    float fprevDirection = Actor_GetDirection((void*)pPlayer);
     float facing = fprevDirection;
     if (fprevDirection > real_40490fdb)
         facing = fmodf(fprevDirection - negPi, 6.2831855f) - real_40490fdb;
@@ -274,9 +274,9 @@ void PlayerControls::HandleMovementInput()
     else
         facing = fmodf(fprevDirection - negPi, 6.2831855f) + real_40490fdb;
 
-    if (Actor_GetDesiredSpeed((void*)pPlayer_2) > 0.0f)
+    if (Actor_GetDesiredSpeed((void*)pPlayer) > 0.0f)
     {
-        float heading = Actor_GetDirection((void*)pPlayer_2);
+        float heading = Actor_GetDirection((void*)pPlayer);
         float facing2 = heading;
         if (heading > 3.1415927f)
             facing2 = fmodf(heading - negPi, 6.2831855f) - 3.1415927f;
@@ -295,8 +295,8 @@ void PlayerControls::HandleMovementInput()
             uiNewMoveMode |= 2;
 
         NiPoint3 currentRotationSpeed;
-        ((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->GetRotationSpeed(
-            (ActorState*)((char*)(void*)pPlayer_2 + 0x128), &currentRotationSpeed);
+        ((ActorState*)((char*)(void*)pPlayer + 0x128))->vtable->GetRotationSpeed(
+            (ActorState*)((char*)(void*)pPlayer + 0x128), &currentRotationSpeed);
         float speedZ = currentRotationSpeed.z;
         if (speedZ < 0)
             uiNewMoveMode |= 0x10;
@@ -308,8 +308,8 @@ void PlayerControls::HandleMovementInput()
         else
             uiNewMoveMode |= 0x40;
 
-        if (Actor_GetMoving((void*)pPlayer_2)
-            && ((ActorState_DoGetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128)) | uiNewMoveMode) & 0xC) == 0xC
+        if (Actor_GetMoving((void*)pPlayer)
+            && ((ActorState_DoGetMoveMode((ActorState*)((char*)(void*)pPlayer + 0x128)) | uiNewMoveMode) & 0xC) == 0xC
             && fabsf(facing2 - facing) > fReverseDirThreshold_G_uValue_str * 180.0f * DEG_TO_RAD_PlayerControls)
         {
             if ((S13_PlayerControls & 1) == 0)
@@ -318,15 +318,15 @@ void PlayerControls::HandleMovementInput()
                 BSFixedString_ctor_char(&strReverseDirAnim, "reverseDirection");
                 atexit(atexit_PlayerControls_HandleMovementInput_strReverseDirAnim);
             }
-            ((AnimationHolder*)((char*)(void*)pPlayer_2 + 0x48))->vtable->NotifyAnimationGraphImpl(
-                (AnimationHolder*)((char*)(void*)pPlayer_2 + 0x48), &strReverseDirAnim);
+            ((AnimationHolder*)((char*)(void*)pPlayer + 0x48))->vtable->NotifyAnimationGraphImpl(
+                (AnimationHolder*)((char*)(void*)pPlayer + 0x48), &strReverseDirAnim);
         }
     }
     else
     {
-        Actor_GetMoving((void*)pPlayer_2);
+        Actor_GetMoving((void*)pPlayer);
     }
-    ActorState_DoSetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128), (unsigned short)uiNewMoveMode);
+    ActorState_DoSetMoveMode((ActorState*)((char*)(void*)pPlayer + 0x128), (unsigned short)uiNewMoveMode);
 }
 }   // namespace ns_PlayerControls_HandleMovementInput
 

@@ -454,7 +454,7 @@ float init_Float2PIDist()
 }   // namespace ns_init_Float2PIDist
 
 // @f4 0x142aecd60  bscore/BSRandom.cpp:27
-extern uint32_t Generator_2;
+extern uint32_t Generator;
 extern uint32_t Generator_Ax_1[];
 extern uint32_t Generator_Ax_624;
 
@@ -475,5 +475,5 @@ void GeneratorDynamicInitializer()
         *current++ = (uint32_t)value;
     } while ((intptr_t)current < (intptr_t)end);
 
-    Generator_2 = 0x270;
+    Generator = 0x270;
 }

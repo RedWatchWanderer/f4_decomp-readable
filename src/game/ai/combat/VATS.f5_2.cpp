@@ -160,7 +160,7 @@ class PlayerCharacter : public Actor
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;              // TESObjectREFR::pPlayerRefr
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer
 
 NiAVObject* AIProcess_GetHeadNode(AIProcess* process);   // src: PC_PDB_2019 (AIProcess::GetTorsoNode)
 // The constructor and the Actor members below are called by address: the shared Actor.h does not declare them, so
@@ -227,7 +227,7 @@ void VATS::AimActorAtObject(Actor& arActor, NiPointer<NiAVObject>& aspObject, bo
         if (&arActor == TESObjectREFR_pPlayerRefr)
         {
             BGSObjectInstanceT<TESObjectWEAP> weap;
-            Actor_GetCurrentWeapon(pPlayer_2.m_pObject, &weap, BGSEquipIndex_DEFAULT);
+            Actor_GetCurrentWeapon(pPlayer.m_pObject, &weap, BGSEquipIndex_DEFAULT);
             if (weap.pObject != nullptr)
             {
                 const TESObjectWEAP::InstanceData* pWeaponData = static_cast<const TESObjectWEAP::InstanceData*>(weap.spInstanceData.pPtr);

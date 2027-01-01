@@ -5,7 +5,7 @@
 // @f4 0x141893c20  Havok/common/base/system/hkBaseSystem.cpp:181
 namespace ns_hkBaseSystem_initSingletons {
 // src: rebuilt from the listing, the PDB layouts and the PDB line map of hkBaseSystem.cpp (no SDK source ships for hkBaseSystem.cpp)
-extern hkSingletonInitNode* hkSingletonInitList_2;   // hkSingletonInitList
+extern hkSingletonInitNode* hkSingletonInitList;   // hkSingletonInitList
 
 namespace hkBaseSystem {
     void initSingletons();   // the target
@@ -15,8 +15,8 @@ void hkBaseSystem::initSingletons()
 {
     hkArray<hkSingletonInitNode*, hkContainerTempAllocator> again;
     {
-        hkSingletonInitNode** prev = &hkSingletonInitList_2;
-        hkSingletonInitNode* node = hkSingletonInitList_2;
+        hkSingletonInitNode** prev = &hkSingletonInitList;
+        hkSingletonInitNode* node = hkSingletonInitList;
         while (node)
         {
             if (*node->m_value == 0 && node->m_createFunc)

@@ -557,11 +557,11 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // hPlayer (src: PDB 1.10.155), the player's actor handle: a .data global the shared map does not name, so it is read
 // through its address.
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 
 // bchallengesent (src: PDB 1.10.155), the dialogue challenge flag: a .data global the shared map does not name, so it
 // is read through its address. Q14: file-local (static) in this unit: the game compares ePlayerInput before this
@@ -756,7 +756,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                 }
             }
 
-            pPlayer_2->bSceneActionActive = true;
+            pPlayer->bSceneActionActive = true;
 
             if (pactor->IsDead(true) || ((unsigned char)(pactor->iFormFlags >> 11) & 1) || ((unsigned char)(pactor->iFormFlags >> 5) & 1) ||
                 !pactor->pCurrentProcess)
@@ -768,7 +768,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sphead(
                     pquest->GetAliasedRef(iDialogueTarget));
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spitem(
-                    pPlayer_2->GetDialogueItemTarget());
+                    pPlayer->GetDialogueItemTarget());
 
                 if (!sphead)
                 {
@@ -797,7 +797,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                         if (pDialogueActor && pDialogueActor->pCurrentProcess)
                             pDialogueActor->pCurrentProcess->SetTalkingtoPC(true);
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(sphead);
-                        pPlayer_2->StartDialogueRotation(sphead, false);
+                        pPlayer->StartDialogueRotation(sphead, false);
                         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetCanSkip(false);
                     }
                     else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue()->IsTalking())
@@ -808,22 +808,22 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
             }
             else
             {
-                pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
-                pPlayer_2->pCurrentProcess->SetScriptHeadTrackTarget(pPlayer_2, spref);
-                pProcess->SetScriptHeadTrackTarget(pactor, pPlayer_2);
+                pPlayer->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
+                pPlayer->pCurrentProcess->SetScriptHeadTrackTarget(pPlayer, spref);
+                pProcess->SetScriptHeadTrackTarget(pactor, pPlayer);
                 pactor->SetSceneRotationHeadTrack(QFaceHeadTrackTarget(apParentScene));
             }
 
             if (((unsigned char)(iFlags >> 17) & 1) != 0)
             {
-                pProcess->SetScriptHeadTrackTarget(pactor, pPlayer_2);
+                pProcess->SetScriptHeadTrackTarget(pactor, pPlayer);
 
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sphead(
                     pquest->GetAliasedRef(iDialogueTarget));
                 if (sphead)
                     pactor->SetDialogueItemTarget(sphead->GetHandle());
                 else
-                    pactor->SetDialogueItemTarget(hPlayer_2);
+                    pactor->SetDialogueItemTarget(hPlayer);
 
                 if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
                 {
@@ -887,8 +887,8 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
             {
                 if (pactor)
                     pactor->pCurrentProcess->SetTalkingtoPC(true);
-                if (pPlayer_2->Is3rdPersonVisible())
-                    pPlayer_2->StartDialogueRotation(spref, false);
+                if (pPlayer->Is3rdPersonVisible())
+                    pPlayer->StartDialogueRotation(spref, false);
             }
         }
     }

@@ -402,7 +402,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155), the player: a global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PDB 1.10.155 (base, members, the destructor, CreateAnimationGraphManagerHolder (private) with its
 // parameters and RetrieveProjectForBipedSlot (private) with its parameters; the size, 0x1e58)
@@ -432,7 +432,7 @@ bool BipedAnim::CreateAnimationGraphManagerHolder(const BIPED_OBJECT aeSlotC, TE
     if (!rObject.spObjectGraphManager && RetrieveProjectForBipedSlot(aeSlotC, projectPath))
     {
         BSTSmartPointer<WeaponAnimationGraphManagerHolder, BSTSmartPointerIntrusiveRefCount> spHolder(new WeaponAnimationGraphManagerHolder());
-        bool b1stPerson = pPlayer_2->Is1stPersonBiped(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>(this));
+        bool b1stPerson = pPlayer->Is1stPersonBiped(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>(this));
         if (spHolder)
         {
             if (spHolder->CreateWeaponManager(projectPath.QString(), arParentHolder, b1stPerson ? BSUntypedPointerHandle_21_5_hNull : hActorRef))

@@ -1334,7 +1334,7 @@ namespace
     struct TransmitterData;
 }
 
-extern StaticObjectCache<SceneChannel, 32> SceneChannelCache_2; // SceneChannelCache
+extern StaticObjectCache<SceneChannel, 32> SceneChannelCache; // SceneChannelCache
 // StaticObjectCache<SceneChannel, 32>::Release
 void StaticObjectCache_SceneChannel_32_Release(StaticObjectCache<SceneChannel, 32>* apCache, SceneChannel* apObject);
 
@@ -1409,7 +1409,7 @@ namespace
             {
                 if (pEntry->pNext)
                 {
-                    StaticObjectCache_SceneChannel_32_Release(&SceneChannelCache_2, pEntry->value);
+                    StaticObjectCache_SceneChannel_32_Release(&SceneChannelCache, pEntry->value);
                     pEntry->pNext = 0;
                 }
             }

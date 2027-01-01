@@ -1161,7 +1161,7 @@ public:
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // a .data global with no name in the shared map: pPlayer (PDB name in this comment)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // a .data global with no name in the shared map: TESObjectREFR::pPlayerRefr (PDB name in this comment)
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
@@ -1343,17 +1343,17 @@ void Actor::StopInteractingQuick(bool abInstant, bool abMoveActor, bool abUpdate
                     pCamera->SetState(pState);
                 }
                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopFurnitureMode(false);
-                if (pPlayer_2->GetAIControlledFromPosition())
+                if (pPlayer->GetAIControlledFromPosition())
                 {
-                    pPlayer_2->SetAIControlledFromPosition(false);
+                    pPlayer->SetAIControlledFromPosition(false);
                     pCurrentProcess->ClearRunOncePackage(*this);
                 }
-                else if (pPlayer_2->GetAIControlledToPosition())
+                else if (pPlayer->GetAIControlledToPosition())
                 {
                     pCurrentProcess->ClearRunOncePackage(*this);
-                    pPlayer_2->SetAIControlledToPosition(false);
+                    pPlayer->SetAIControlledToPosition(false);
                 }
-                pPlayer_2->SetAIControlledPackage(false);
+                pPlayer->SetAIControlledPackage(false);
                 UIUtils::ShowCraftingMenu(0);
             }
 

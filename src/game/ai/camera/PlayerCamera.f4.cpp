@@ -800,7 +800,7 @@ class PlayerCharacter : public Actor
 };
 
 // pPlayer (src: PDB 1.10.155), the player character, a global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 class TESCameraState;
 
@@ -871,7 +871,7 @@ bool PlayerCamera::GetCameraPosition(NiPoint3& arPosition, bool abAddPlayerPos)
         {
             Get1stPersonCameraPosition(arPosition);
             if (abAddPlayerPos)
-                arPosition += pPlayer_2->data.Location;
+                arPosition += pPlayer->data.Location;
             bfound = true;
         }
         else if (spCameraRoot)

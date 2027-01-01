@@ -1394,12 +1394,12 @@ namespace
     };
 }
 
-extern StaticObjectCache<SceneChannel, 32> SceneChannelCache_2;
+extern StaticObjectCache<SceneChannel, 32> SceneChannelCache;
 
 // Q14: compiler-generated initialization written by hand
 void init_SceneChannelCache()
 {
-    SceneChannel* pChannel = SceneChannelCache_2.m_entries;
+    SceneChannel* pChannel = SceneChannelCache.m_entries;
     for (int iIndex = 0x1f; iIndex-- >= 0; )
     {
         pChannel->table.uiSize = 0;
@@ -1413,7 +1413,7 @@ void init_SceneChannelCache()
         pChannel->bActive = false;
         ++pChannel;
     }
-    SceneChannelCache_2.m_uiInUseMask = 0;
+    SceneChannelCache.m_uiInUseMask = 0;
     atexit(&atexit_SceneChannelCache);
 }
 }   // namespace ns_init_SceneChannelCache

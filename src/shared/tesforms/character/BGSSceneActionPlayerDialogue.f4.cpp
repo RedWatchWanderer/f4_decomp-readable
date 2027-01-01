@@ -1382,7 +1382,7 @@ public:
 };
 
 // a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // src: PC_PDB_2019 0x1405dcf60 (GetAliasedRef, its parameter aiAliasID); src: PDB 1.10.155 (class; the size, 0x2f0)
 class TESQuest
@@ -1514,7 +1514,7 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
 
     if (aeType != SAPR_NONE)
     {
-        if (apTarget != pPlayer_2)
+        if (apTarget != pPlayer)
         {
             if (QResponseUsesSubtype(aeType))
             {
@@ -1522,19 +1522,19 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
                 DIALOGUE_SUBTYPE esubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
 
                 pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                    DT_PLAYERDIALOGUE, esubtype, pPlayer_2, apTarget, 0, 0, pKeyword);
+                    DT_PLAYERDIALOGUE, esubtype, pPlayer, apTarget, 0, 0, pKeyword);
                 if (!pTopicInfo && esubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
                 {
-                    pPlayer_2->ClearRumorInfos();
+                    pPlayer->ClearRumorInfos();
                     pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                        DT_PLAYERDIALOGUE, esubtype, pPlayer_2, apTarget, 0, 0, QResponseSubtypeKeyword(aeType));
+                        DT_PLAYERDIALOGUE, esubtype, pPlayer, apTarget, 0, 0, QResponseSubtypeKeyword(aeType));
                 }
             }
             else
             {
                 TESTopic* pTopic = QResponseTopic(aeType);
                 if (pTopic)
-                    pTopicInfo = pTopic->GetMatchingInfo(pPlayer_2, spref);
+                    pTopicInfo = pTopic->GetMatchingInfo(pPlayer, spref);
             }
         }
         else if (spref)
@@ -1545,19 +1545,19 @@ TESTopicInfo* BGSSceneActionPlayerDialogue::GetCurrentTopicInfo(BGSScene* apPare
                 DIALOGUE_SUBTYPE esubtype = pKeyword ? DST_PLAYERDIALOGUE_CUSTOM : DST_PLAYERDIALOGUE_PLAYER_RUMOR;
 
                 pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                    DT_PLAYERDIALOGUE, esubtype, spref, pPlayer_2, 0, 0, pKeyword);
+                    DT_PLAYERDIALOGUE, esubtype, spref, pPlayer, 0, 0, pKeyword);
                 if (!pTopicInfo && esubtype == DST_PLAYERDIALOGUE_PLAYER_RUMOR)
                 {
-                    pPlayer_2->ClearRumorInfos();
+                    pPlayer->ClearRumorInfos();
                     pTopicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(
-                        DT_PLAYERDIALOGUE, esubtype, spref, pPlayer_2, 0, 0, QNPCResponseSubtypeKeyword(aeType));
+                        DT_PLAYERDIALOGUE, esubtype, spref, pPlayer, 0, 0, QNPCResponseSubtypeKeyword(aeType));
                 }
             }
             else
             {
                 TESTopic* pTopic = QNPCResponseTopic(aeType);
                 if (pTopic)
-                    pTopicInfo = pTopic->GetMatchingInfo(spref, pPlayer_2);
+                    pTopicInfo = pTopic->GetMatchingInfo(spref, pPlayer);
             }
         }
     }

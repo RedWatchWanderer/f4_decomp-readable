@@ -1115,7 +1115,7 @@ namespace TerminalMenuUtils
     extern BGSTerminal* TerminalMenuUtils_pTerminalObj;   // TerminalMenuUtils::pTerminalObj (src: PDB 1.10.155; no map name)
 }
 
-extern NiPointer<PlayerCharacter> pPlayer_2;   // pPlayer (src: PDB 1.10.155; no map name)
+extern NiPointer<PlayerCharacter> pPlayer;   // pPlayer (src: PDB 1.10.155; no map name)
 
 namespace HackingGame
 {
@@ -1181,7 +1181,7 @@ void TerminalMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
                         // The lambda of this function, written out as the closure the compiler generates (its captures and its
                         // call operator), because the checker binds only placeholders.
                         const HasKeyVisit hasKeyVisit = { bhasKey, plock };
-                        pPlayer_2->ForEachInventoryItem(hasKeyVisit, false);
+                        pPlayer->ForEachInventoryItem(hasKeyVisit, false);
 
                         if (bhasKey)
                             eNewMode = TMM_LOGIN;

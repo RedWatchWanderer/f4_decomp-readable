@@ -215055,7 +215055,7 @@
 "?fAIRangeLineFormationSpacing@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371c5e8",
 "?fAIRangeSideSwitchCooldown@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371c5a0",
 "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B":"0x142c49380",
-"?pPlayer_2@@3V?$NiPointer@VActor@@@@A":"0x145aa4388",
+"?pPlayer@@3V?$NiPointer@VActor@@@@A":"0x145aa4388",
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",
 "CalculateRangingSpeed":"0x14001b110",
 "IsPlayerInDialogue":"0x14001b8e0",
@@ -218396,7 +218396,6 @@
 "symbols":{
 "?BGSProcedureSandboxExecState_ProceduresForActivities@@3PAHA":"0x143740530",
 "?BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries@@3PAVEntry@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@A":"0x1438cd030",
-"?hPlayer_2@@3V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@A":"0x145aa4390",
 "?GetDistanceFromReference@TESObjectREFR@@QEBAMPEBV1@_N1@Z":"0x14040f620",
 "?GetDistanceSqFromReference@TESObjectREFR@@QEBAMPEBV1@_N11@Z":"0x14040f6f0",
 "?GetFirstFreeMarkerIndex@TESObjectREFR@@QEAAIPEBVActor@@_N@Z":"0x14047c410",
@@ -218412,7 +218411,8 @@
 "?fSandBoxInterMarkerMinDist@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371bce8",
 "?fSandBoxSearchRadius@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371bc28",
 "?fSceneFillerMaxDistFromPlayer@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371c018",
-"?fSceneFillerMinDistFromPlayer@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371c000"
+"?fSceneFillerMinDistFromPlayer@@3V?$SettingT@VGameSettingCollection@@@@A":"0x14371c000",
+"?hPlayer@@3V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@A":"0x145aa4390"
 }
 },
 {

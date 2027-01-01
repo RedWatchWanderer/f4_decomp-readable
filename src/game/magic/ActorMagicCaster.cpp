@@ -1951,7 +1951,7 @@ public:
     unsigned int iGlobalFlags;   // 0x360
 };
 
-extern BGSSaveLoadGame* DAT_145a73360;   // pSaveLoadGame
+extern BGSSaveLoadGame* pSaveLoadGame;   // pSaveLoadGame
 
 class ActorMagicCaster
 {
@@ -1967,7 +1967,7 @@ public:
 // src: PC_PDB_2019 0x140c53ec0
 void ActorMagicCaster::DeselectSpellImpl()
 {
-    if (!DAT_145a73360->IsGlobalFlagSet(0x2)) {
+    if (!pSaveLoadGame->IsGlobalFlagSet(0x2)) {
         TaskQueueInterface_pInstance->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, false, true);
     } else {
         pCasterActor->HandleCastingAudioVisuals(eCastingSource, false, true);
@@ -2017,7 +2017,7 @@ public:
 };
 }
 
-extern ReticuleController DAT_143786528;   // reticuleController
+extern ReticuleController reticuleController;   // reticuleController
 
 inline void ReticuleController::Remove(MagicSystem::CastingSource aeSource)
 {
@@ -2053,9 +2053,9 @@ void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* apSpell)
 {
     if (pCasterActor && pCasterActor == TESObjectREFR_pPlayerRefr) {
         if (apSpell && GetDelivery(apSpell) == MagicSystem::TARGET_LOCATION) {
-            DAT_143786528.Add(eCastingSource);
+            reticuleController.Add(eCastingSource);
         } else {
-            DAT_143786528.Remove(eCastingSource);
+            reticuleController.Remove(eCastingSource);
         }
     }
 }

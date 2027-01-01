@@ -192,7 +192,7 @@ public:
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;    // 7d8
 };
 // The player's smart pointer (pPlayer), kept as a placeholder global.
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 
 namespace PlayerCharacterQuestEvent
@@ -240,7 +240,7 @@ void PipboyQuestData::Populate(bool)
     rQuestArray.Clear();
     BSScrapArray<BSTTuple<TESQuest*, uint32_t> > questInfoArray;
     bool bHasMisc = false;  // Q14: whether any miscellaneous quest was seen, kept for the bytes (the PDB lists no such local); 472 B with it, 469 B generating the entry inside the loop
-    for (BSTArrayIterator<BGSInstancedQuestObjective> it = pPlayer_2->listObjectives.begin(); it != pPlayer_2->listObjectives.end(); ++it)  // Q14: the walk over the player's objectives, kept for the bytes (the PDB lists no such local); 472 B with the iterator, 494 B as an indexed walk
+    for (BSTArrayIterator<BGSInstancedQuestObjective> it = pPlayer->listObjectives.begin(); it != pPlayer->listObjectives.end(); ++it)  // Q14: the walk over the player's objectives, kept for the bytes (the PDB lists no such local); 472 B with the iterator, 494 B as an indexed walk
     {
         BGSInstancedQuestObjective objInst = *it;
         TESQuest* pcurrQuest = objInst.pObjective->pOwnerQuest;  // Q14: the objective's owner quest, kept for the bytes (the PDB lists no such local); 472 B with it, 476 B reading it through the objective at each use

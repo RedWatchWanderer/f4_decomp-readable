@@ -746,7 +746,7 @@ public:
 
 
 extern SettingT<GameSettingCollection> fHackLevelMult; // src: PC_PDB_2019 0x1436e29f8
-extern Actor* pPlayer_2; // src: PDB 1.10.155 pPlayer
+extern Actor* pPlayer; // src: PDB 1.10.155 pPlayer
 
 // src: PC_PDB_2019 0x1403080b0
 class BGSTerminal
@@ -765,7 +765,7 @@ LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
         difficulty = plock->GetLockLevel(apRef);
         if (plock->IsLeveled())
         {
-            const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer_2->GetLevel();
+            const unsigned short level = apRef ? apRef->GetCalcLevel(false) : pPlayer->GetLevel();
             const int maxDifficulty = LL_VERYHARD;
             const int adjustment = static_cast<int>(static_cast<unsigned int>(
                 fHackLevelMult.uValue.f * level));

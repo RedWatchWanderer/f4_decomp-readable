@@ -6949,7 +6949,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 void PlayerCharacter::SayCommand()
 {
@@ -6957,7 +6957,7 @@ void PlayerCharacter::SayCommand()
     Actor* pActor = 0;
     {
         NiPointer<Actor> spActor;
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pPlayer_2->hActorDoingPlayerCommand, spActor);
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pPlayer->hActorDoingPlayerCommand, spActor);
         pActor = spActor.getPtr();
     }
     switch (PlayerCurrentCommandType.QValue())
@@ -6993,7 +6993,7 @@ void PlayerCharacter::SayCommand()
         eDialogueSubtype = DST_COMMANDDIALOGUE_ENTER;
         break;
     }
-    pPlayer_2->StopCurrentDialogue(false);
+    pPlayer->StopCurrentDialogue(false);
     if (!pCurrentProcess->ProcessGreet(this, DT_COMMANDDIALOGUE, eDialogueSubtype, pActor, 0, false, false, false, false) && pActor)
     {
         NiPointer<TESObjectREFR> spactor = pActor;
@@ -7004,7 +7004,7 @@ void PlayerCharacter::SayCommand()
         {
             if (target->CheckInGameFormFlags(0x10))
             {
-                pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer_2.getPtr(), 0, false, false, true, false);
+                pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer.getPtr(), 0, false, false, true, false);
                 pActor->pCurrentProcess->SetDoingCommand(false);
             }
             else if (target->CalculateWouldDoFavor(pActor) == COMMAND_REFUSAL_NONE)
@@ -7020,7 +7020,7 @@ void PlayerCharacter::SayCommand()
         }
         if (pActor->pCurrentProcess->IsDoingCommand())
         {
-            pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_AGREE, pPlayer_2.getPtr(), 0, false, false, true, false);
+            pActor->pCurrentProcess->ProcessGreet(pActor, DT_FAVORS, DST_FAVOR_AGREE, pPlayer.getPtr(), 0, false, false, true, false);
         }
     }
 }
@@ -11932,7 +11932,7 @@ public:
 };
 
 // the player (pPlayer, src: PDB 1.10.155): a .data global the shared map does not name
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 // the queued grenade trajectory preload (PerkUtilities::spGrenadeTrajectoryPreload, src: PDB 1.10.155):
 // a .data global the shared map does not name
@@ -11943,7 +11943,7 @@ namespace PerkUtilities
     // src: PC_PDB_2019 0x140ec4a10
     void PreloadGrenadeTrajectory()
     {
-        if (pPlayer_2->HasPerkEntries(0x85))
+        if (pPlayer->HasPerkEntries(0x85))
         {
             TESObjectSTAT* pGrenadeModel = PerkGrenadeTrajectoryObject_DO.QFormT<TESObjectSTAT>();
             TESEffectShader* pGrenadeShader = PerkGrenadeTrajectoryShader_DO.QFormT<TESEffectShader>();

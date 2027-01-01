@@ -162,7 +162,7 @@ struct ContactListenerData
     char data[0x58];
 };
 
-extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA_2;   // ContactListenerDataA
+extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA;   // ContactListenerDataA
 
 
 extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;   // the registered modifier
@@ -186,7 +186,7 @@ void BSRagdollContactListenerModifierInterface::KillSDM()
         BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface->~BSRagdollContactListenerModifierInterface();
         BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = 0;
     }
-    ContactListenerDataA_2.Clear(true);
+    ContactListenerDataA.Clear(true);
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterface_KillSDM
 
@@ -773,7 +773,7 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
 
 // ContactListenerDataA (src: PDB 1.10.155), the contact listeners' data, in the anonymous namespace; the shared map
 // does not name it, so it is read through its address
-extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA_2;
+extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA;
 
 namespace
 {
@@ -796,7 +796,7 @@ void onManifoldEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEv
         static_cast<unsigned short>(otherBody.m_collisionFilterInfo >> 16))
         return;
 
-    for (BSTArrayIterator<ContactListenerData> it = ContactListenerDataA_2.begin(), itEnd = ContactListenerDataA_2.end(); it != itEnd; ++it)
+    for (BSTArrayIterator<ContactListenerData> it = ContactListenerDataA.begin(), itEnd = ContactListenerDataA.end(); it != itEnd; ++it)
     {
         ContactListenerData& data = *it;
         if (data.spRagdoll)

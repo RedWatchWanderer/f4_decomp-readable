@@ -167,7 +167,7 @@ struct PlayerCharacterAccess {
     NiPoint3 pos;
 };
 
-extern PlayerCharacterAccess* pPlayer_2; // ?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A
+extern PlayerCharacterAccess* pPlayer; // ?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A
 extern TES* tes_2; // ?tes@@3PEAVTES@@EA
 extern int iFlyLandingPreferredSpeed_uValue_str;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // ?pinstanceS@
@@ -240,7 +240,7 @@ bool Actor::InitiateProceduralFlightCrashLanding()
         if (pprocess->ucProcessLevel <= 1 && ppack && !TestFlagBit(ppack->PackData_iPackageSpecificFlags, 13)) {
             result = true;
 
-    NiPoint3 dest = pPlayer_2->pos;
+    NiPoint3 dest = pPlayer->pos;
     TESObjectCELL* pcurrentCell = TES_GetCurrentCell(tes_2);
     if (pcurrentCell)
         TESObjectCELL_GetWorldXandY(pcurrentCell, dest.x, dest.y);

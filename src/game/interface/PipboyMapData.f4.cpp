@@ -3549,32 +3549,32 @@ public:
 };
 
 // Globals with no shared-map names, read through their placeholders (src: PDB 1.10.155).
-extern NiPointer<PlayerCharacter> pPlayer_2;                   // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;                   // pPlayer
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;            // BSUntypedPointerHandle<21, 5>::hNull
 extern const BSFixedString PipboyMapData_MarkerVisibleKeySC;                               // PipboyMapData::MarkerVisibleKeySC
 
 void PipboyMapData::UpdateCustomMarker()
 {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > markerRefrHandle =
-        pPlayer_2 ? pPlayer_2->QPlayerMapMarker() : BSUntypedPointerHandle_21_5_hNull;
+        pPlayer ? pPlayer->QPlayerMapMarker() : BSUntypedPointerHandle_21_5_hNull;
     // The PDB lists spmarkerRefrHandle as a local whose smart-pointer lifetime spans the updates below.
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spmarkerRefrHandle(markerRefrHandle);
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > localMarkerRefrHandle =
-        (pPlayer_2->QPlayerMapMarker() == BSUntypedPointerHandle_21_5_hNull)
+        (pPlayer->QPlayerMapMarker() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
-                  pPlayer_2->QPlayerMapMarker(),
-                  pPlayer_2->QPlayerMarkerPath(),
+                  pPlayer->QPlayerMapMarker(),
+                  pPlayer->QPlayerMarkerPath(),
                   MapMarker::MS_LOCAL,
                   false);
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > worldMarkerRefrHandle =
-        (pPlayer_2->QPlayerMapMarker() == BSUntypedPointerHandle_21_5_hNull)
+        (pPlayer->QPlayerMapMarker() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
-                  pPlayer_2->QPlayerMapMarker(),
-                  pPlayer_2->QPlayerMarkerPath(),
+                  pPlayer->QPlayerMapMarker(),
+                  pPlayer->QPlayerMarkerPath(),
                   MapMarker::MS_WORLD,
                   false);
 
@@ -4024,32 +4024,32 @@ public:
 };
 
 // Globals with no shared-map names, read through their placeholders (src: PDB 1.10.155).
-extern NiPointer<PlayerCharacter> pPlayer_2;                   // pPlayer
+extern NiPointer<PlayerCharacter> pPlayer;                   // pPlayer
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;            // BSUntypedPointerHandle<21, 5>::hNull
 extern const BSFixedString PipboyMapData_MarkerVisibleKeySC;                               // PipboyMapData::MarkerVisibleKeySC
 
 void PipboyMapData::UpdatePowerArmorMarker()
 {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > markerRefrHandle =
-        pPlayer_2 ? pPlayer_2->QLastUsedPowerArmor() : BSUntypedPointerHandle_21_5_hNull;
+        pPlayer ? pPlayer->QLastUsedPowerArmor() : BSUntypedPointerHandle_21_5_hNull;
     // The PDB lists spmarkerRefrHandle as a local whose smart-pointer lifetime spans the updates below.
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spmarkerRefrHandle(markerRefrHandle);
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > localMarkerRefrHandle =
-        (pPlayer_2->QLastUsedPowerArmor() == BSUntypedPointerHandle_21_5_hNull)
+        (pPlayer->QLastUsedPowerArmor() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
-                  pPlayer_2->QLastUsedPowerArmor(),
-                  pPlayer_2->QLastUsedPowerArmorMarkerPath(),
+                  pPlayer->QLastUsedPowerArmor(),
+                  pPlayer->QLastUsedPowerArmorMarkerPath(),
                   MapMarker::MS_LOCAL,
                   false);
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > worldMarkerRefrHandle =
-        (pPlayer_2->QLastUsedPowerArmor() == BSUntypedPointerHandle_21_5_hNull)
+        (pPlayer->QLastUsedPowerArmor() == BSUntypedPointerHandle_21_5_hNull)
             ? BSUntypedPointerHandle_21_5_hNull
             : MapMarker::GetTrackingRef(
-                  pPlayer_2->QLastUsedPowerArmor(),
-                  pPlayer_2->QLastUsedPowerArmorMarkerPath(),
+                  pPlayer->QLastUsedPowerArmor(),
+                  pPlayer->QLastUsedPowerArmorMarkerPath(),
                   MapMarker::MS_WORLD,
                   false);
 

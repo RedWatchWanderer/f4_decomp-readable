@@ -501,7 +501,7 @@ typedef hkUint32 hkBool32;           // src: Havok 2014.1.0 SDK, hkBaseTypes.h
 typedef __m128 hkQuadFloat32;        // src: Havok 2014.1.0 SDK (SSE)
 
 
-extern const hkQuadFloat32 g_vectorfConstants_2[];   // g_vectorfConstants (src: PDB 1.10.155)
+extern const hkQuadFloat32 g_vectorfConstants[];   // g_vectorfConstants (src: PDB 1.10.155)
 
 
 
@@ -511,7 +511,7 @@ class hkVector4f
 {
 public:
     template <int vectorConstant>
-    static const hkVector4f& getConstant() { return *(const hkVector4f*)(g_vectorfConstants_2 + vectorConstant); }
+    static const hkVector4f& getConstant() { return *(const hkVector4f*)(g_vectorfConstants + vectorConstant); }
 
     static const hkVector4f& getZero() { return getConstant<HK_QUADREAL_0>(); }
 

@@ -4,7 +4,7 @@
 #endif
 #include "hkPlanarPrelude.h"
 
-extern const hkQuadDouble64 g_vectordConstants_2[HK_QUADREAL_END];   // g_vectordConstants (not in the shared map)
+extern const hkQuadDouble64 g_vectordConstants[HK_QUADREAL_END];   // g_vectordConstants (not in the shared map)
 
 // src: PC_PDB_2019 0x141ff2890
 hkBool32 __cdecl hkcdPlanarGeometryPredicates::coplanar(
@@ -21,7 +21,7 @@ hkBool32 __cdecl hkcdPlanarGeometryPredicates::coplanar(
 		{
 			const Plane& planeD				= testPlanes[k];
 			const hkVector4d& plane			= planeD.getApproxEquation();
-			hkVector4d pc;					pc.setXYZ_W(p, (hkSimdDouble64::convert(g_vectordConstants_2[HK_QUADREAL_1].xy)));
+			hkVector4d pc;					pc.setXYZ_W(p, (hkSimdDouble64::convert(g_vectordConstants[HK_QUADREAL_1].xy)));
 			hkSimdDouble64 dotRes;			dotRes = pc.dot<4>(plane);
 			hkSimdDouble64 absDotRes;		absDotRes.setAbs(dotRes);
 			hkSimdDouble64 tol;				tol = hkSimdDouble64::fromFloat((1 << (2)));

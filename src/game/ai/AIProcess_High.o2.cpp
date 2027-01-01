@@ -3602,7 +3602,7 @@ void* GetActorKnowledge_Util(HighProcessData* arData, Actor* apTarget)
 namespace ns_CheckShouldAggro {
 // Global data (from DECLS.txt)
 extern "C" float fTeammateAggroOnDistancefromPlayer_uValue_str;           // fTeammateAggroOnDistancefromPlayer.uValue.f
-extern "C" unsigned __int64 pPlayer_2;  // pPlayer.m_pObject
+extern "C" unsigned __int64 pPlayer;  // pPlayer.m_pObject
 
 // Actor type - fields at offsets used by this function
 struct Actor {
@@ -3637,7 +3637,7 @@ bool CheckShouldAggro(Actor* apOwner, Actor* apTarget)  // src: PDB 1.10.155 ('a
             {
                 float f = fTeammateAggroOnDistancefromPlayer_uValue_str;
                 float fSquared = f * f;
-                float distance = TESObjectREFR_GetDistanceSqFromReference(apTarget, pPlayer_2, 0, 0, 1);
+                float distance = TESObjectREFR_GetDistanceSqFromReference(apTarget, pPlayer, 0, 0, 1);
                 if (distance >= fSquared)
                 {
                     return false;

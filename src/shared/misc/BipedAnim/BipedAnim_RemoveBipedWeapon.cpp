@@ -629,7 +629,7 @@ public:
 };
 
 // pPlayer (src: PDB 1.10.155), a global the shared map does not name
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // bSkipRemovePart (src: PDB 1.10.155), a global the shared map does not name
 extern bool bSkipRemovePart;
 
@@ -676,7 +676,7 @@ void BipedAnim::RemoveBipedWeapon(BIPED_OBJECT aeBipedObject, bool abQueue3DTask
         ShadowSceneNode* pssn = BSShaderManager::GetShadowSceneNode(0);
         if (pssn)
         {
-            const bool bfirstPerson = pPlayer_2->Is1stPersonBiped(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>(this));
+            const bool bfirstPerson = pPlayer->Is1stPersonBiped(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>(this));
             BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(object[aeBipedObject].spPartClone, lambda_bb9b499b59714c92d63514925638e778(pssn, pactor, bfirstPerson));
         }
     }
