@@ -99,6 +99,8 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/TESObjectARMO.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1409cb090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -7345,7 +7347,8 @@ void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(BSTArray
 }   // namespace ns_BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor
 
 // @f4 0x1409d7620  bscore/bstarrayalg.h:197
-int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_NiAVObject_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<NiAVObject*,NiAVObject*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

@@ -25,6 +25,8 @@
 #include "shared/BSPathingStreamRead.h"
 #include "layout/VelocityObstacle_ObstaclePolygon.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14253afe0  bspathfinding/MovementPlannerArbiter.cpp:115
 namespace ns_MovementPlannerArbiter_ctor {
 class MovementArbiter;
@@ -1326,7 +1328,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_IMovementPlannerAgent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<IMovementPlannerAgent*,IMovementPlannerAgent*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

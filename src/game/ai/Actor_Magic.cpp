@@ -43,6 +43,9 @@
 #include "layout/Actor.h"
 #include "layout/BGSObjectInstance.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace SoulsTrapped { struct Event; }
+
 // @f4 0x140e10680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
 class Entry;
@@ -8498,7 +8501,8 @@ unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, EquippedI
 // @f4 0x140e172e0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_SoulsTrapped_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<SoulsTrapped::Event>*,BSTEventSink<SoulsTrapped::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -8571,7 +8575,7 @@ int32_t Find_SpellsLearned(BSTArray_BSTEventSink_SpellsLearned_Event__ptr* arArr
 }   // namespace ns_Find_BSTEventSink_SpellsLearned_Event
 
 // @f4 0x140e17420  bscore/bstarrayalg.h:197
-uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<SpellItem*,SpellItem*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 16);
     uint32_t idx = static_cast<uint32_t>(-1);

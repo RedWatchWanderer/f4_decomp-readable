@@ -66,6 +66,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_BSLight.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BSDeferredDecal { class BSDFDecal; }
+
 // @f4 0x14280f220  bsshader/ShadowSceneNode.cpp:524
 namespace ns_ShadowSceneNode_PreOnVisible {
 struct BSCullingProcess;
@@ -3333,11 +3336,13 @@ namespace ns_Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* const& item, uint32_t startIndex,
+    const ArrayEqualFunctor<BSMultiBoundNode*,NiPointer<BSMultiBoundRoom> >& arFunctor) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* const& arValue, uint32_t aiStartIndex) const
+int32_t BSTPointerArray::Find_BSMultiBoundNode_NiPointer_BSMultiBoundRoom(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSMultiBoundNode*,NiPointer<BSMultiBoundRoom> >& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
@@ -3425,7 +3430,8 @@ uint32_t Find(BSPortalPtrArray& arArray, BSPortal*& arValue)
 // @f4 0x142814d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_NiPointer_BSDeferredDecal_BSDFDecal_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<NiPointer<BSDeferredDecal::BSDFDecal>,BSDeferredDecal::BSDFDecal*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -3465,11 +3471,12 @@ namespace ns_Find_NiPointer_BSLight {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BSLight(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSLight(void* const& item, uint32_t startIndex, const ArrayEqualFunctor<NiPointer<BSLight>,NiPointer<BSLight> >& arFunctor) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSLight(void* const& arValue, uint32_t aiStartIndex) const
+int32_t BSTPointerArray::Find_BSLight(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSLight>,NiPointer<BSLight> >& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
@@ -3510,11 +3517,13 @@ namespace ns_Find_BSPortalSharedNode {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BSPortalSharedNode(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSPortalSharedNode(void* const& item, uint32_t startIndex,
+    const ArrayEqualFunctor<NiPointer<NiAVObject>,BSPortalSharedNode*>& arFunctor) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSPortalSharedNode(void* const& arValue, uint32_t aiStartIndex) const
+int32_t BSTPointerArray::Find_BSPortalSharedNode(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<NiAVObject>,BSPortalSharedNode*>& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {

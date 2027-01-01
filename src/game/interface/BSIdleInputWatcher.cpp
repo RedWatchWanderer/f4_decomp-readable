@@ -16,6 +16,9 @@
 #include "enums/INPUT_DEVICE.h"
 #include "enums/BSEventNotifyControl.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct IdleInputEvent;
+
 // @f4 0x1409e6010  game/interface/BSIdleInputWatcher.cpp:97
 void* InterfaceStrings_QLoadingMenu();
 void* InterfaceStrings_QConsole();
@@ -269,7 +272,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<IdleInputEvent>*,BSTEventSink<IdleInputEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -308,7 +312,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<IdleInputEvent>*,BSTEventSink<IdleInputEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {

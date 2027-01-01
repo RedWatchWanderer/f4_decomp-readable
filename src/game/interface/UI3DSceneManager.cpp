@@ -33,6 +33,8 @@
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "types/BSShaderProperty.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1412b6090  game/interface/UI3DSceneManager.cpp:580
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_UI3DSceneManager_dtor {
@@ -1307,7 +1309,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<ImageSpaceModifierInstance>,NiPointer<ImageSpaceModifierInstance> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

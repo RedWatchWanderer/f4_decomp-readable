@@ -84,6 +84,8 @@
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/VATS.h"
 
+namespace VATSEvents { struct ModeChange; }
+
 // @f4 0x140fdf760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -5318,7 +5320,8 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *a
 namespace ns_Find_VATSEvents_ModeChange_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_VATSEvents_ModeChange__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_VATSEvents_ModeChange_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSEvents_ModeChange__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_VATSEvents_ModeChange_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSEvents_ModeChange__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<VATSEvents::ModeChange>*,BSTEventSink<VATSEvents::ModeChange>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -5354,7 +5357,8 @@ int32_t Find_BSTEventSink_VATSEvents_ModeChange(BSTArray_BSTEventSink_VATSEvents
 namespace ns_Find_VATSCommand_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_VATSCommand__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_VATSCommand_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSCommand__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_VATSCommand_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSCommand__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<VATSCommand>*,BSTEventSink<VATSCommand>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -5457,7 +5461,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

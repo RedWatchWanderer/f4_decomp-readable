@@ -33,6 +33,9 @@
 #include "layout/Archive.h"
 #include "layout/BSArchiveHeader_ArchiveFlag.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class Archive;
+
 // @f4 0x141b59f10  bssystem/Archive.cpp:78
 namespace ns_FindTexturePathOffset {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const char* s2, size_t n);
@@ -3026,7 +3029,7 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Archive(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_Archive(BSTPointerArray* array, void* const* key, uint32_t startIndex, const ArrayEqualFunctor<NiPointer<Archive>,Archive*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

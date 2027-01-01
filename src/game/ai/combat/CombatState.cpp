@@ -39,6 +39,8 @@
 #include "layout/BSTArray_UnreachableLocation.h"
 #include "layout/CombatState.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14108c3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatState_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -2844,7 +2846,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_CombatThreat(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_NiPointer_CombatThreat(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<NiPointer<CombatThreat>,NiPointer<CombatThreat> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -3010,7 +3013,8 @@ struct BSTArray_NiPointer_CombatThreat {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor(BSTArray_NiPointer_CombatThreat* arArray, void* const* arValue)
+bool IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor(BSTArray_NiPointer_CombatThreat* arArray, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<CombatThreat>,NiPointer<CombatThreat> >& arFunctor)
 {
     int found = -1;
 

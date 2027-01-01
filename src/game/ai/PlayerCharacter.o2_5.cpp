@@ -103,6 +103,47 @@
 #include "layout/ContainerObject.h"
 #include "layout/PlayerCharacter.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BobbleheadCollected { struct Event; }
+namespace Bounty { struct Event; }
+namespace ChestLooted { struct Event; }
+namespace CorpseEaten { struct Event; }
+namespace CriticalHitEvent { struct Event; }
+namespace CustomMarkerUpdate { struct Event; }
+namespace DaysJailed { struct Event; }
+namespace FatmanDeaths { struct Event; }
+namespace FinePaid { struct Event; }
+namespace FirstThirdPersonSwitch { struct Event; }
+namespace FusionCoreConsumed { struct Event; }
+namespace FusionCoreEjected { struct Event; }
+namespace HolotapeStateChanged { struct Event; }
+namespace InvestmentMade { struct Event; }
+namespace ItemCrafted { struct Event; }
+namespace ItemPickpocketed { struct Event; }
+namespace ItemSteal { struct Event; }
+namespace JailEscape { struct Event; }
+namespace Jailing { struct Event; }
+namespace JunkItemFound { struct Event; }
+namespace LevelIncrease { struct Event; }
+namespace LocationMarkerArrayUpdate { struct Event; }
+namespace MineDisarmed { struct Event; }
+namespace MysteriousStrangerVisits { struct Event; }
+namespace PlayerActiveEffectChanged { struct Event; }
+namespace PlayerAddicted { struct Event; }
+namespace PlayerCharacterQuestEvent { struct Event; }
+namespace PlayerDifficultySettingChanged { struct Event; }
+namespace PlayerInDialogueChanged { struct Event; }
+namespace PlayerLifeStateChanged { struct Event; }
+namespace PoisonedWeapon { struct Event; }
+namespace RelationshipChange { struct Event; }
+namespace RicochetHit { struct Event; }
+namespace SandmanKill { struct Event; }
+namespace SpeechChallengeSucceeded { struct Event; }
+namespace TerminalHacked { struct Event; }
+namespace TravelMarkerStateChange { struct Event; }
+namespace WeaponAttack { struct Event; }
+class TESCameraState;
+
 // @f4 0x140ebf760  game/ai/PlayerCharacter.cpp:5511
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
 class PlayerCharacter;
@@ -8394,7 +8435,8 @@ bool Unknown_Array::BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPoint
 namespace ns_Find_BobbleheadCollected_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BobbleheadCollected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_BobbleheadCollected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BobbleheadCollected::Event>*,BSTEventSink<BobbleheadCollected::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8430,7 +8472,8 @@ int32_t Find_BSTEventSink_BobbleheadCollected_Event(BSTArray_BSTEventSink_Bobble
 namespace ns_Find_Bounty_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_Bounty_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Bounty_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Bounty_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_Bounty_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Bounty_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<Bounty::Event>*,BSTEventSink<Bounty::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8466,7 +8509,8 @@ int32_t Find_BSTEventSink_Bounty_Event(BSTArray_BSTEventSink_Bounty_Event__ptr* 
 namespace ns_Find_ChestLooted_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_ChestLooted_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ChestLooted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ChestLooted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ChestLooted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ChestLooted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ChestLooted::Event>*,BSTEventSink<ChestLooted::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8502,7 +8546,8 @@ int32_t Find_BSTEventSink_ChestLooted_Event(BSTArray_BSTEventSink_ChestLooted_Ev
 namespace ns_Find_CorpseEaten_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_CorpseEaten_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_CorpseEaten_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CorpseEaten_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_CorpseEaten_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CorpseEaten_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<CorpseEaten::Event>*,BSTEventSink<CorpseEaten::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8538,7 +8583,8 @@ int32_t Find_BSTEventSink_CorpseEaten_Event(BSTArray_BSTEventSink_CorpseEaten_Ev
 namespace ns_Find_CriticalHitEvent_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_CriticalHitEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_CriticalHitEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<CriticalHitEvent::Event>*,BSTEventSink<CriticalHitEvent::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8574,7 +8620,8 @@ int32_t Find_BSTEventSink_CriticalHitEvent_Event(BSTArray_BSTEventSink_CriticalH
 namespace ns_Find_CustomMarkerUpdate_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<CustomMarkerUpdate::Event>*,BSTEventSink<CustomMarkerUpdate::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8610,7 +8657,8 @@ int32_t Find_BSTEventSink_CustomMarkerUpdate_Event(BSTArray_BSTEventSink_CustomM
 namespace ns_Find_DaysJailed_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_DaysJailed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_DaysJailed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_DaysJailed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_DaysJailed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_DaysJailed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<DaysJailed::Event>*,BSTEventSink<DaysJailed::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8646,7 +8694,8 @@ int32_t Find_BSTEventSink_DaysJailed_Event(BSTArray_BSTEventSink_DaysJailed_Even
 namespace ns_Find_FatmanDeaths_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_FatmanDeaths_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FatmanDeaths_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FatmanDeaths_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FatmanDeaths_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FatmanDeaths_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FatmanDeaths::Event>*,BSTEventSink<FatmanDeaths::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8682,7 +8731,8 @@ int32_t Find_BSTEventSink_FatmanDeaths_Event(BSTArray_BSTEventSink_FatmanDeaths_
 namespace ns_Find_FinePaid_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_FinePaid_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FinePaid_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FinePaid_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FinePaid_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FinePaid_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FinePaid::Event>*,BSTEventSink<FinePaid::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8718,7 +8768,8 @@ int32_t Find_BSTEventSink_FinePaid_Event(BSTArray_BSTEventSink_FinePaid_Event__p
 namespace ns_Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FirstThirdPersonSwitch::Event>*,BSTEventSink<FirstThirdPersonSwitch::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8754,7 +8805,8 @@ int32_t Find_BSTEventSink_FirstThirdPersonSwitch_Event(BSTArray_BSTEventSink_Fir
 namespace ns_Find_FusionCoreConsumed_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FusionCoreConsumed::Event>*,BSTEventSink<FusionCoreConsumed::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8790,7 +8842,8 @@ int32_t Find_BSTEventSink_FusionCoreConsumed_Event(BSTArray_BSTEventSink_FusionC
 namespace ns_Find_FusionCoreEjected_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FusionCoreEjected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FusionCoreEjected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FusionCoreEjected::Event>*,BSTEventSink<FusionCoreEjected::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8826,7 +8879,8 @@ int32_t Find_BSTEventSink_FusionCoreEjected_Event(BSTArray_BSTEventSink_FusionCo
 namespace ns_Find_HolotapeStateChanged_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HolotapeStateChanged::Event>*,BSTEventSink<HolotapeStateChanged::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8862,7 +8916,8 @@ int32_t Find_BSTEventSink_HolotapeStateChanged_Event(BSTArray_BSTEventSink_Holot
 namespace ns_Find_InvestmentMade_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_InvestmentMade_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_InvestmentMade_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InvestmentMade_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_InvestmentMade_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InvestmentMade_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<InvestmentMade::Event>*,BSTEventSink<InvestmentMade::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8899,7 +8954,8 @@ int32_t Find_BSTEventSink_InvestmentMade_Event(BSTArray_BSTEventSink_InvestmentM
 namespace ns_Find_ItemCrafted_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_ItemCrafted_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ItemCrafted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemCrafted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ItemCrafted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemCrafted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ItemCrafted::Event>*,BSTEventSink<ItemCrafted::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8936,7 +8992,8 @@ int32_t Find_BSTEventSink_ItemCrafted_Event(BSTArray_BSTEventSink_ItemCrafted_Ev
 namespace ns_Find_ItemPickpocketed_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ItemPickpocketed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ItemPickpocketed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ItemPickpocketed::Event>*,BSTEventSink<ItemPickpocketed::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8992,7 +9049,8 @@ int32_t Find_BSTEventSink_ItemPickpocketed_Event(const FormArray* arArray, Form*
 namespace ns_Find_ItemSteal_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_ItemSteal_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ItemSteal_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemSteal_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ItemSteal_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemSteal_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ItemSteal::Event>*,BSTEventSink<ItemSteal::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9029,7 +9087,8 @@ int32_t Find_BSTEventSink_ItemSteal_Event(BSTArray_BSTEventSink_ItemSteal_Event_
 namespace ns_Find_JailEscape_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_JailEscape_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_JailEscape_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JailEscape_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_JailEscape_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JailEscape_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<JailEscape::Event>*,BSTEventSink<JailEscape::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9066,7 +9125,8 @@ int32_t Find_BSTEventSink_JailEscape_Event(BSTArray_BSTEventSink_JailEscape_Even
 namespace ns_Find_Jailing_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_Jailing_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Jailing_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Jailing_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_Jailing_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Jailing_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<Jailing::Event>*,BSTEventSink<Jailing::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9103,7 +9163,8 @@ int32_t Find_BSTEventSink_Jailing_Event(BSTArray_BSTEventSink_Jailing_Event__ptr
 namespace ns_Find_JunkItemFound_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_JunkItemFound_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_JunkItemFound_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JunkItemFound_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_JunkItemFound_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JunkItemFound_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<JunkItemFound::Event>*,BSTEventSink<JunkItemFound::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9140,7 +9201,8 @@ int32_t Find_BSTEventSink_JunkItemFound_Event(BSTArray_BSTEventSink_JunkItemFoun
 namespace ns_Find_LevelIncrease_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_LevelIncrease_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_LevelIncrease_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LevelIncrease_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_LevelIncrease_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LevelIncrease_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<LevelIncrease::Event>*,BSTEventSink<LevelIncrease::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9177,7 +9239,8 @@ int32_t Find_BSTEventSink_LevelIncrease_Event(BSTArray_BSTEventSink_LevelIncreas
 namespace ns_Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<LocationMarkerArrayUpdate::Event>*,BSTEventSink<LocationMarkerArrayUpdate::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9214,7 +9277,8 @@ int32_t Find_BSTEventSink_LocationMarkerArrayUpdate_Event(BSTArray_BSTEventSink_
 namespace ns_Find_MineDisarmed_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_MineDisarmed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_MineDisarmed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MineDisarmed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_MineDisarmed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MineDisarmed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MineDisarmed::Event>*,BSTEventSink<MineDisarmed::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9251,7 +9315,8 @@ int32_t Find_BSTEventSink_MineDisarmed_Event(BSTArray_BSTEventSink_MineDisarmed_
 namespace ns_Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<MysteriousStrangerVisits::Event>*,BSTEventSink<MysteriousStrangerVisits::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9288,7 +9353,8 @@ int32_t Find_BSTEventSink_MysteriousStrangerVisits_Event(BSTArray_BSTEventSink_M
 namespace ns_Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerActiveEffectChanged::Event>*,BSTEventSink<PlayerActiveEffectChanged::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9325,7 +9391,8 @@ int32_t Find_BSTEventSink_PlayerActiveEffectChanged_Event(BSTArray_BSTEventSink_
 namespace ns_Find_PlayerAddicted_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PlayerAddicted_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerAddicted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerAddicted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerAddicted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerAddicted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerAddicted::Event>*,BSTEventSink<PlayerAddicted::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9362,7 +9429,8 @@ int32_t Find_BSTEventSink_PlayerAddicted_Event(BSTArray_BSTEventSink_PlayerAddic
 namespace ns_Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerCharacterQuestEvent::Event>*,BSTEventSink<PlayerCharacterQuestEvent::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9399,7 +9467,8 @@ int32_t Find_BSTEventSink_PlayerCharacterQuestEvent_Event(BSTArray_BSTEventSink_
 namespace ns_Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerDifficultySettingChanged::Event>*,BSTEventSink<PlayerDifficultySettingChanged::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9436,7 +9505,8 @@ int32_t Find_BSTEventSink_PlayerDifficultySettingChanged_Event(BSTArray_BSTEvent
 namespace ns_Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerInDialogueChanged::Event>*,BSTEventSink<PlayerInDialogueChanged::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9472,7 +9542,8 @@ int32_t Find_BSTEventSink_PlayerInDialogueChanged_Event(BSTArray_BSTEventSink_Pl
 namespace ns_Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerLifeStateChanged::Event>*,BSTEventSink<PlayerLifeStateChanged::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9508,7 +9579,8 @@ int32_t Find_BSTEventSink_PlayerLifeStateChanged_Event(BSTArray_BSTEventSink_Pla
 namespace ns_Find_PoisonedWeapon_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PoisonedWeapon_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PoisonedWeapon_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PoisonedWeapon::Event>*,BSTEventSink<PoisonedWeapon::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9544,7 +9616,8 @@ int32_t Find_BSTEventSink_PoisonedWeapon_Event(BSTArray_BSTEventSink_PoisonedWea
 namespace ns_Find_RelationshipChange_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_RelationshipChange_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_RelationshipChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RelationshipChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_RelationshipChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RelationshipChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RelationshipChange::Event>*,BSTEventSink<RelationshipChange::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9580,7 +9653,8 @@ int32_t Find_BSTEventSink_RelationshipChange_Event(BSTArray_BSTEventSink_Relatio
 namespace ns_Find_RicochetHit_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_RicochetHit_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_RicochetHit_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RicochetHit_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_RicochetHit_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RicochetHit_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<RicochetHit::Event>*,BSTEventSink<RicochetHit::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9616,7 +9690,8 @@ int32_t Find_BSTEventSink_RicochetHit_Event(BSTArray_BSTEventSink_RicochetHit_Ev
 namespace ns_Find_SandmanKill_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_SandmanKill_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SandmanKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SandmanKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_SandmanKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SandmanKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<SandmanKill::Event>*,BSTEventSink<SandmanKill::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9652,7 +9727,8 @@ int32_t Find_BSTEventSink_SandmanKill_Event(BSTArray_BSTEventSink_SandmanKill_Ev
 namespace ns_Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<SpeechChallengeSucceeded::Event>*,BSTEventSink<SpeechChallengeSucceeded::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9688,7 +9764,8 @@ int32_t Find_BSTEventSink_SpeechChallengeSucceeded_Event(BSTArray_BSTEventSink_S
 namespace ns_Find_TerminalHacked_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_TerminalHacked_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_TerminalHacked_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TerminalHacked_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_TerminalHacked_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TerminalHacked_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<TerminalHacked::Event>*,BSTEventSink<TerminalHacked::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9724,7 +9801,8 @@ int32_t Find_BSTEventSink_TerminalHacked_Event(BSTArray_BSTEventSink_TerminalHac
 namespace ns_Find_TravelMarkerStateChange_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<TravelMarkerStateChange::Event>*,BSTEventSink<TravelMarkerStateChange::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9760,7 +9838,8 @@ int32_t Find_BSTEventSink_TravelMarkerStateChange_Event(BSTArray_BSTEventSink_Tr
 namespace ns_Find_WeaponAttack_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_WeaponAttack_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_WeaponAttack_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_WeaponAttack_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_WeaponAttack_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_WeaponAttack_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<WeaponAttack::Event>*,BSTEventSink<WeaponAttack::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9793,7 +9872,7 @@ int32_t Find_BSTEventSink_WeaponAttack_Event(BSTArray_BSTEventSink_WeaponAttack_
 }   // namespace ns_Find_BSTEventSink_WeaponAttack_Event
 
 // @f4 0x140ecd650  bscore/bstarrayalg.h:197
-uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_MagicItem(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<MagicItem*,MagicItem*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 40);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -9839,7 +9918,8 @@ int32_t FindKey(SmallArr* arr, const uint64_t* key) {
 }
 
 // @f4 0x140ecd710  bscore/bstarrayalg.h:197
-int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -9919,7 +9999,8 @@ struct SearchValue
     uint8_t Second;
 };
 
-int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(BSTArray_BSTTuple_NiPointer_NiLight_bool* arArray, SearchValue* arValue, unsigned int aiStartIndex)
+int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(BSTArray_BSTTuple_NiPointer_NiLight_bool* arArray, SearchValue* arValue, unsigned int aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>,bool>,BSTTuple<NiPointer<NiLight>,bool> >& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -10006,7 +10087,8 @@ int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(BSTArray
 }   // namespace ns_Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool
 
 // @f4 0x140ecd910  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_PlayerCharacter(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,TESCameraState const*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -12739,11 +12821,13 @@ struct Item;
 
 // A BSTArray<Item*> on the heap allocator.
 struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool IsInArray_BobbleheadCollected(Item* const& item);
+    bool IsInArray_BobbleheadCollected(Item* const& item,
+    const ArrayEqualFunctor<BSTEventSink<BobbleheadCollected::Event>*,BSTEventSink<BobbleheadCollected::Event>*>& arFunctor);
 };
 
 // Returns whether the array holds the given pointer.
-bool ItemArray::IsInArray_BobbleheadCollected(Item* const& arValue)
+bool ItemArray::IsInArray_BobbleheadCollected(Item* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<BobbleheadCollected::Event>*,BSTEventSink<BobbleheadCollected::Event>*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i) {
@@ -13523,7 +13607,8 @@ namespace ns_IsInArray_ItemSteal_Event_ArrayEqualFunctor {
 
 struct PointerArray
 {
-	bool IsInArray_ItemSteal_Event_ArrayEqualFunctor(void* const& a_item);
+	bool IsInArray_ItemSteal_Event_ArrayEqualFunctor(void* const& a_item,
+    const ArrayEqualFunctor<BSTEventSink<ItemSteal::Event>*,BSTEventSink<ItemSteal::Event>*>& arFunctor);
 
 	uint32_t IndexOf(void* const& a_item) const
 	{
@@ -13539,7 +13624,8 @@ struct PointerArray
 	BSTArrayBase base;                // 10
 };
 
-bool PointerArray::IsInArray_ItemSteal_Event_ArrayEqualFunctor(void* const& arValue)
+bool PointerArray::IsInArray_ItemSteal_Event_ArrayEqualFunctor(void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<ItemSteal::Event>*,BSTEventSink<ItemSteal::Event>*>& arFunctor)
 {
 	return IndexOf(arValue) != 0xFFFFFFFF;
 }

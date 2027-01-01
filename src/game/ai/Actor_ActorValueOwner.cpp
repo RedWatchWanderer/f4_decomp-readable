@@ -78,6 +78,9 @@
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace DragonSoulGained { struct Event; }
+
 // @f4 0x140df6010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -3888,7 +3891,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_DragonSoulGained_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event>*,BSTEventSink<DragonSoulGained::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

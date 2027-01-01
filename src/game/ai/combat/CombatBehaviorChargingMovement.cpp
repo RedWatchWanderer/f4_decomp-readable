@@ -124,6 +124,8 @@
 #include "layout/CombatMathUtilities_GenericShape.h"
 #include "layout/NiPointer_CombatTargetLocationSearch.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
 class RegistryItem;
@@ -11226,7 +11228,8 @@ struct BSFastNavmeshEdgeHandle
     uint32_t iEdgeIndex;
 };
 
-int Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor(BSTArray_BSFastNavmeshEdgeHandle* arArray, BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex)
+int Find_BSFastNavmeshEdgeHandle_ArrayEqualFunctor(BSTArray_BSFastNavmeshEdgeHandle* arArray, BSFastNavmeshEdgeHandle* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSFastNavmeshEdgeHandle,BSFastNavmeshEdgeHandle>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;

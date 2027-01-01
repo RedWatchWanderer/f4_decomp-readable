@@ -64,6 +64,9 @@
 #include "layout/NiPointer_Actor.h"
 #include "layout/NiPointer_EquippedItemData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct ActorInventoryEvent;
+
 // @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
 class Entry;
@@ -18864,7 +18867,8 @@ bool BSTObjectArena_BSClothExtraData_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectA
 // @f4 0x140e88d00  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_ActorInventoryEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<ActorInventoryEvent>*,BSTEventSink<ActorInventoryEvent>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -21313,11 +21317,12 @@ struct PointerArrayHolder {
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& item);
+    bool IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& item, const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& arValue)
+bool PointerArrayHolder::IsInArray_TESObjectREFR_BSScrapArrayAllocator(void* const& arValue,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor)
 {
     uint32_t size = count.size;
     int32_t index = -1;

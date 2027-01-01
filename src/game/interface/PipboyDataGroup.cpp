@@ -12,6 +12,10 @@
 #include "types/PipboyThrottleManager.h"
 #include "shared/PipboyDataGroup.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+struct PipboyValueChangedEvent;
+
 // @f4 0x140c05010  game/interface/PipboyDataGroup.cpp:26
 namespace ns_PipboyDataGroup_ctor {
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -176,7 +180,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<PipboyValueChangedEvent>*,BSTEventSink<PipboyValueChangedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

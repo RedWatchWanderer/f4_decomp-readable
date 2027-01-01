@@ -16,6 +16,8 @@
 #include "enums/BSStorageDefs.h"
 #include "layout/std_unique_ptr_unsigned_char_0.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141b616d0  bssystem/BSBTar.cpp:225
 namespace ns_BTar_SourceFile_ctor_BSBTar {
 void BSFixedString_ctor_2(void* object, void* source);
@@ -429,7 +431,8 @@ namespace
 }   // namespace ns_PassesBlacklist
 
 // @f4 0x141b625a0  bscore/bstarrayalg.h:197
-int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSFixedString_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

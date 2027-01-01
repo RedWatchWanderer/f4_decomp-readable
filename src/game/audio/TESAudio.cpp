@@ -94,6 +94,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class MenuModeCounterChangedEvent;
+
 // @f4 0x140c8bdf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESAudio_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -6198,7 +6201,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_MenuModeCounterChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_MenuModeCounterChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<MenuModeCounterChangedEvent>*,BSTEventSink<MenuModeCounterChangedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -6229,7 +6233,7 @@ int32_t Find_BSTEventSink_MenuModeCounterChangedEvent(BSTArray_BSTEventSink_Menu
 }   // namespace ns_Find_BSTEventSink_MenuModeCounterChangedEvent
 
 // @f4 0x140c93b00  bscore/bstarrayalg.h:197
-uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_BGSMusicType(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<BGSMusicType*,BGSMusicType*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 24);
     uint32_t idx = static_cast<uint32_t>(-1);

@@ -42,6 +42,9 @@
 #include "layout/BSTScatterTableKernel_NiAVObject_NiAVObject.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace Umbra { class Tome; }
+
 // @f4 0x1427acf10  bsshader/visibility/BSPrecomputedVisibility.cpp:2082
 namespace ns_BSPrecomputedVisibility_InitSDM {
 extern float BSPrecomputedVisibility_fAccurateOcclusionThreshold;
@@ -1839,7 +1842,7 @@ bool BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTOb
 }   // namespace ns_BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena
 
 // @f4 0x1427b19f0  bscore/bstarrayalg.h:197
-int32_t Find_Umbra(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_Umbra(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<Umbra::Tome const*,Umbra::Tome const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

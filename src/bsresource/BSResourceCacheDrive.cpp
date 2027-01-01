@@ -54,7 +54,7 @@ const void* BGSProcedureRangeExecState::BSResource_QCacheEventSource() const
 
 // @f4 0x141b886b0  bsresource/BSResourceCacheDrive.cpp:973
 // Does nothing (an empty override or callback).
-void BSResource_CacheDrive_Message()
+void BSResource_CacheDrive_Message(const char* apLogMessage)
 {
 }
 

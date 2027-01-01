@@ -38,6 +38,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140f5f9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectionManager_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -726,7 +728,8 @@ uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** ar
 // @f4 0x140f60f50  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
+int Find_DetectionManager(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<NiPointer<ActorKnowledge>,NiPointer<ActorKnowledge> >& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;

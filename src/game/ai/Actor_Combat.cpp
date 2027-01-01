@@ -99,6 +99,10 @@
 #include "layout/EquippedWeapon.h"
 #include "layout/NiPointer_EquippedItemData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace Bleedout { struct Event; }
+namespace ContractedDisease { struct Event; }
+
 // @f4 0x140dfc920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -8036,7 +8040,8 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
 namespace ns_Find_Bleedout_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_Bleedout_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Bleedout_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Bleedout_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_Bleedout_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Bleedout_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<Bleedout::Event>*,BSTEventSink<Bleedout::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -8072,7 +8077,8 @@ int32_t Find_BSTEventSink_Bleedout_Event(BSTArray_BSTEventSink_Bleedout_Event__p
 namespace ns_Find_ContractedDisease_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_ContractedDisease_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ContractedDisease_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ContractedDisease_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ContractedDisease_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ContractedDisease_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ContractedDisease::Event>*,BSTEventSink<ContractedDisease::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;

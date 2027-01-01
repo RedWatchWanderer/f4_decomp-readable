@@ -19599,14 +19599,14 @@ class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindCover
 {
 public:
-    void CombatPathingGoalPolicyFindCover_FinishPath();
+    void CombatPathingGoalPolicyFindCover_FinishPath(CombatPathBuilder*);
 
 private:
     const CombatNavmeshSearch* pSearch;
     PinnedArrayAllocator* spCoverSearch;
 };
 
-void CombatPathingGoalPolicyFindCover::CombatPathingGoalPolicyFindCover_FinishPath()
+void CombatPathingGoalPolicyFindCover::CombatPathingGoalPolicyFindCover_FinishPath(CombatPathBuilder*)
 {
     CombatCoverSearch_FinishedPath(spCoverSearch);
 }

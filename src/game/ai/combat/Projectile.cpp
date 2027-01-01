@@ -83,6 +83,10 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/Projectile.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace InventoryKill { struct Event; }
+class ProjectileBeginUpdateEvent;
+
 // @f4 0x140fc80e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Projectile_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -9383,7 +9387,8 @@ void BSTArray_ConstructItems_BSPointerHandleSmartPointer(BSTArray* table, uint32
 namespace ns_Find_InventoryKill_Event_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_InventoryKill_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_InventoryKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InventoryKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_InventoryKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InventoryKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<InventoryKill::Event>*,BSTEventSink<InventoryKill::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -9421,7 +9426,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ProjectileBeginUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<ProjectileBeginUpdateEvent>*,BSTEventSink<ProjectileBeginUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

@@ -3564,7 +3564,7 @@ void CombatInventoryItemMagicT_Equip_CombatInventoryItemStaff_CombatMagicCasterW
 
 // @f4 0x14107f2e0  game/ai/combat/CombatMagicCaster.h:124
 // Does nothing (an empty override or callback).
-void CombatMagicCaster_Equip()
+void CombatMagicCaster_Equip(const CombatController*, const CombatInventoryItemMagic*)
 {
 }
 
@@ -4888,26 +4888,26 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMa
 
 // @f4 0x14107fbd0  game/ai/combat/CombatMagicCaster.h:283
 // src: reasoned - constant getter
-int CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic()
+int CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107fbe0  game/ai/combat/CombatMagicCaster.h:320
-int CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic()
+int CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107fbf0  game/ai/combat/CombatMagicCaster.h:156
 // CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic: returns zero.
-int CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic()
+int CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::OFFENSIVE;
 }
 
 // @f4 0x14107fc00  game/ai/combat/CombatMagicCaster.h:211
-int CombatMagicCasterRestore_GetCategory_CombatInventoryItemMagic()
+int CombatMagicCasterRestore_GetCategory_CombatInventoryItemMagic(const CombatInventoryItemMagic*)
 {
     return CombatInventoryItem::RESTORE;
 }

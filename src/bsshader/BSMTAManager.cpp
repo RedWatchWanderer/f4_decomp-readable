@@ -9,6 +9,9 @@
 #include <windows.h>
 #include <stdlib.h>
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BSMTAManager { class CalculateBoneMatricesTask; }
+
 // @f4 0x142860570  bsshader/BSMTAManager.cpp:313
 namespace ns_BSMTAManager_SetEnabled {
 // mov byte ptr [rip -> BSMTAManager_Enabled], cl. // src: reasoned name
@@ -770,7 +773,8 @@ struct BSTArray_BSMTAManager_CalculateBoneMatricesTask
     uint32_t iSize;
 };
 
-uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_ArrayEqualFunctor(BSTArray_BSMTAManager_CalculateBoneMatricesTask* arArray, Object** arValue, uint32_t aiStartIndex)
+uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_ArrayEqualFunctor(BSTArray_BSMTAManager_CalculateBoneMatricesTask* arArray, Object** arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSMTAManager::CalculateBoneMatricesTask,BSMTAManager::CalculateBoneMatricesTask>& arFunctor)
 {
     uint32_t found = UINT32_MAX;
     uint32_t index = aiStartIndex;

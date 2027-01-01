@@ -3482,7 +3482,8 @@ static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
 
 // src: PC_PDB_2019 0x141260df0
 // SortedFind<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int> in the 2019 PC symbols; placeholder name kept (template: SortedFind<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>)
-unsigned int SortedFind_uint_ArrayQuickSortFunctor(const RefArray& arArray, const RefHandle& arValue)
+unsigned int SortedFind_uint_ArrayQuickSortFunctor(const RefArray& arArray, const RefHandle& arValue,
+    const ArrayQuickSortFunctor<unsigned int>& arFunctor)
 {
     int high = (int)arArray.size;
     unsigned int foundIndex = 0xFFFFFFFFu;

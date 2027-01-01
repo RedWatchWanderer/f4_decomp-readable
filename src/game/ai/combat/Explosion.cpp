@@ -5378,7 +5378,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTBTree_ctor_hknpBodyId_uint(Object* object)
+Object* BSTBTree_ctor_hknpBodyId_uint(Object* object, unsigned int auiBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -5415,7 +5415,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTBTreePolicy_ctor_hknpBodyId_uint(Object* object)
+Object* BSTBTreePolicy_ctor_hknpBodyId_uint(Object* object, unsigned int)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -5452,7 +5452,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint(Object* object)
+Object* BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint(Object* object, unsigned int auiBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -5489,7 +5489,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTScrapSet_hknpBodyId_ctor(Object* object)
+Object* BSTScrapSet_hknpBodyId_ctor(Object* object, unsigned int aBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;

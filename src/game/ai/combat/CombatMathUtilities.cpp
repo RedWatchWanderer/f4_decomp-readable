@@ -1683,7 +1683,7 @@ void CombatMathUtilities_Shutdown()
 
 // @f4 0x1408cb7a0  game/ai/combat/CombatMathUtilities.cpp:1499
 // src: REASONED copies the observed fields in order.
-uint32_t* CopyDword4To0And8To4AndCTo8(uint32_t* dest, const uint32_t* src) {
+uint32_t* CopyDword4To0And8To4AndCTo8(uint32_t* dest, const uint32_t* src, const NiPoint3& arDirection) {
     dest[0] = src[1];
     dest[1] = src[2];
     dest[2] = src[3];

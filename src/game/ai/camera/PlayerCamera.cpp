@@ -72,6 +72,10 @@
 #include "layout/BSTSmartPointer_TESCameraState.h"
 #include "layout/PlayerCamera.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BleedoutCameraState;
+class FurnitureCameraState;
+
 // @f4 0x1412489b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -5138,7 +5142,8 @@ uint32_t BSTArray_Add_PlayerCamera(void* pThis, void* aP0) {
 }   // namespace ns_BSTArray_Add_PlayerCamera
 
 // @f4 0x14124efb0  bscore/bstarrayalg.h:197
-uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,BleedoutCameraState*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -5154,7 +5159,8 @@ uint32_t Find_BleedoutCameraState(uint8_t* arr, const uint64_t* key, uint32_t st
 }
 
 // @f4 0x14124f010  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,FurnitureCameraState*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -5170,7 +5176,8 @@ uint32_t Find_PlayerCamera(uint8_t* arr, const uint64_t* key, uint32_t start)
 }
 
 // @f4 0x14124f070  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_PlayerCamera_2(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>,FurnitureCameraState const*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 112);
     uint32_t idx = static_cast<uint32_t>(-1);
