@@ -1655,7 +1655,7 @@ void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& 
 		fGravity = fGravity * 0.5f * CombatUtilities_fWorldGravity;
 		float fDeltaX = arProjectile.position.x - location.x;
 		float fDeltaY = arProjectile.position.y - location.y;
-		fDrop = (fDeltaX * fDeltaX + fDeltaY * fDeltaY) * fGravity / (projectileVelocity.SqrXYLength());
+		fDrop = (fDeltaX * fDeltaX + fDeltaY * fDeltaY) * fGravity / projectileVelocity.SqrXYLength();
 	}
 	arTrajectoryLocation.z = location.z - fDrop;
 }

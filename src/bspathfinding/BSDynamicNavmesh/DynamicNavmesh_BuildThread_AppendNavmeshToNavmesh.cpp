@@ -369,7 +369,7 @@ inline bool IsCloseToSegment(const NiPoint3& point, const NiPoint3& closestPoint
 inline float SquaredDistance(const NiPoint3& a, const NiPoint3& b)
 {
     NiPoint3 delta = a - b;
-    return delta.SqrXYLength() + delta.z * delta.z;
+    return delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
 }
 
 inline bool CanSplitEdge(const NiPoint3& vertex, const NiPoint3& start, const NiPoint3& end,
